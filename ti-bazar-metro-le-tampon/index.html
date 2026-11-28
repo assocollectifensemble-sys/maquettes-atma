@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b3a1c">
+<title>Ti Bazar Metro · Primeur &amp; épicerie fine · Le Tampon</title>
+<meta name="description" content="Maquette : Ti Bazar Metro, primeur et épicerie fine au 38 bis rue du Paille en Queue, Le Tampon. Fruits et légumes péi, accueil chaleureux, large choix.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ti Bazar Metro — une page imaginée pour vous">
+<meta property="og:description" content="« Manz frui ek legum, so le bon » : le primeur et épicerie fine de la rue du Paille en Queue, au Tampon. Une maquette offerte par Jonathan, ATMA Digital.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/ti-bazar-metro-le-tampon/img/banane-pei.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/ti-bazar-metro-le-tampon/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vert:#13b913;      /* vert vif de l'enseigne */
+  --vert-2:#0e9a12;
+  --foret:#0b3a1c;     /* vert profond du bandeau de l'enseigne */
+  --foret-2:#0f4a25;
+  --rouge:#bf1927;     /* lettres rouges de l'enseigne */
+  --banane:#f6c91f;    /* banane péi */
+  --orange:#ef8a1d;    /* étiquettes de prix */
+  --ardoise:#ffe23d;   /* ardoise jaune des prix */
+  --creme:#fbf6e7;
+  --creme-2:#f2ead0;
+  --encre:#13210f;
+  --titre:'Baloo 2',system-ui,sans-serif;
+  --main:'Caveat','Comic Sans MS',cursive;
+  --texte:'Nunito',system-ui,sans-serif;
+  --bar:62px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--texte);font-size:1.0625rem;line-height:1.65;color:var(--encre);background:var(--creme);padding-bottom:var(--bar);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--banane);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.hero .wrap,.bazar .wrap,.etals .wrap,.avis .wrap,.venir .wrap,.citations{grid-template-columns:minmax(0,1fr)}
+.wrap>*{min-width:0}
+h1,h2,h3{font-family:var(--titre);font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+.etiquette{display:inline-block;font-family:var(--texte);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--rouge);margin-bottom:.8rem}
+
+/* ruban */
+.ruban{background:var(--foret);color:#cfe8cf;font-size:.8rem;line-height:1.35;text-align:center;padding:.55rem 1rem}
+.ruban b{color:var(--banane)}
+
+/* HÉRO */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--vert);padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(3.4rem,8vw,6rem)}
+.hero .motif{position:absolute;inset:0;opacity:.13;pointer-events:none;background-size:150px 150px;animation:glisse 40s linear infinite}
+@keyframes glisse{to{background-position:150px 150px}}
+.hero .wrap{position:relative;display:grid;gap:2.4rem;align-items:center}
+.kicker{font-weight:800;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--foret)}
+.titre-logo{margin:.6rem 0 .4rem;font-size:clamp(3.6rem,17vw,8.6rem);line-height:.88;color:var(--rouge);
+  -webkit-text-stroke:0;text-shadow:3px 3px 0 #fff,-3px 3px 0 #fff,3px -3px 0 #fff,-3px -3px 0 #fff,0 4px 0 #fff,4px 0 0 #fff,0 -4px 0 #fff,-4px 0 0 #fff,6px 9px 0 rgba(11,58,28,.35)}
+.titre-logo span{display:block}
+.slogan{font-family:var(--main);font-size:clamp(1.7rem,6.5vw,2.6rem);line-height:1.1;color:var(--foret);transform:rotate(-2deg);transform-origin:left;margin-top:.6rem}
+.accroche{margin-top:1.1rem;font-size:1.12rem;font-weight:600;max-width:34ch;color:#05240f}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.75rem 1.4rem;border-radius:999px;font-weight:800;font-size:1.02rem;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:0 5px 0 #7d0f19}
+.btn-rouge:hover{transform:translateY(2px);box-shadow:0 3px 0 #7d0f19}
+.btn-blanc{background:#fff;color:var(--foret);box-shadow:0 5px 0 rgba(11,58,28,.35)}
+.btn-blanc:hover{transform:translateY(2px);box-shadow:0 3px 0 rgba(11,58,28,.35)}
+.enseigne{position:relative;justify-self:center;width:min(100%,400px)}
+.enseigne .cadre{border-radius:28px;overflow:hidden;border:7px solid #fff;box-shadow:0 22px 46px rgba(5,36,15,.45);transform:rotate(2deg);aspect-ratio:4/5;background:var(--foret)}
+.enseigne img{width:100%;height:100%;object-fit:cover}
+.enseigne figcaption{margin-top:1rem;text-align:center;font-family:var(--main);font-size:1.35rem;color:var(--foret)}
+.tampon{position:absolute;left:-.6rem;top:-1rem;width:96px;height:96px;border-radius:50%;background:var(--banane);color:var(--foret);display:grid;place-items:center;text-align:center;font-family:var(--titre);font-weight:800;font-size:.86rem;line-height:1.02;transform:rotate(-12deg);box-shadow:0 8px 18px rgba(0,0,0,.25);animation:balance 4s ease-in-out infinite alternate}
+@keyframes balance{from{transform:rotate(-12deg)}to{transform:rotate(-4deg)}}
+
+/* bande défilante */
+.defile{background:var(--foret);color:var(--banane);overflow:hidden;white-space:nowrap;border-block:4px solid var(--banane)}
+.defile .piste{display:inline-flex;gap:2.2rem;padding:.8rem 0;font-family:var(--titre);font-weight:700;font-size:1.25rem;animation:defile 38s linear infinite}
+.defile span::after{content:"✦";margin-left:2.2rem;color:var(--vert)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* LE BAZAR */
+.bazar{padding:clamp(3.5rem,9vw,7rem) 0;position:relative}
+.bazar .wrap{display:grid;gap:3rem}
+.bazar h2{font-size:clamp(2.4rem,8vw,4.4rem);color:var(--foret);margin-bottom:1.2rem}
+.bazar h2 em{font-style:normal;color:var(--rouge)}
+.lead{font-size:1.22rem;font-weight:600;line-height:1.5}
+.bazar p+p{margin-top:1rem}
+.atouts{list-style:none;display:grid;gap:.8rem;margin-top:1.8rem}
+.atouts li{display:flex;gap:.9rem;align-items:flex-start;background:#fff;border-radius:18px;padding:1rem 1.1rem;box-shadow:0 6px 0 var(--creme-2)}
+.atouts svg{flex:none;width:38px;height:38px}
+.atouts b{display:block;font-family:var(--titre);font-size:1.2rem;line-height:1.15;color:var(--foret)}
+.atouts small{font-size:.95rem;color:#3d4a37}
+.etal{position:relative;min-height:440px}
+.etal figure{position:absolute;background:#fff;padding:8px 8px 2.2rem;box-shadow:0 16px 32px rgba(19,33,15,.22);border-radius:6px}
+.etal img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.etal figcaption{position:absolute;left:0;right:0;bottom:.35rem;text-align:center;font-family:var(--main);font-size:1.25rem;color:var(--foret)}
+.etal .f1{left:0;top:0;width:58%;aspect-ratio:3/4;transform:rotate(-3deg)}
+.etal .f2{right:0;top:14%;width:56%;aspect-ratio:3/4;transform:rotate(3.5deg)}
+.etal .f1 img,.etal .f2 img{height:calc(100% - 0px)}
+
+/* SUR LES ÉTALS (ardoise jaune) */
+.etals{background:var(--ardoise);padding:clamp(3.5rem,9vw,7rem) 0;position:relative;overflow:hidden}
+.etals::before,.etals::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 7px 0,transparent 7px,var(--ardoise) 7.5px) 0 0/14px 14px repeat-x}
+.etals .wrap{display:grid;gap:2.6rem;align-items:center}
+.etals h2{font-size:clamp(2.4rem,8vw,4.2rem);color:var(--encre)}
+.etals .intro{margin-top:1rem;max-width:40ch;font-weight:600}
+.liste-main{list-style:none;margin-top:1.6rem;border:3px solid var(--encre);border-radius:22px 6px 26px 8px;padding:1.2rem 1.4rem;background:#fff8c4;transform:rotate(-1deg)}
+.liste-main li{font-family:var(--main);font-size:clamp(1.7rem,6vw,2.2rem);line-height:1.25;display:flex;align-items:baseline;gap:.6rem}
+.liste-main li::before{content:"";flex:none;width:.55em;height:.55em;border-radius:50%;background:var(--vert);transform:translateY(-.08em)}
+.liste-main li:nth-child(3n+2)::before{background:var(--orange)}
+.liste-main li:nth-child(3n)::before{background:var(--rouge)}
+.liste-main .note{display:block;font-family:var(--texte);font-size:.85rem;margin-top:.6rem;color:#4b4a2a}
+.ardoise-photo{width:min(100%,380px);justify-self:center;background:#fff;padding:9px 9px 2.4rem;border-radius:6px;box-shadow:0 18px 34px rgba(60,50,0,.28);transform:rotate(2.5deg);position:relative}
+.ardoise-photo img{border-radius:3px}
+.ardoise-photo figcaption{position:absolute;left:0;right:0;bottom:.4rem;text-align:center;font-family:var(--main);font-size:1.3rem}
+
+/* AVIS */
+.avis{background:var(--foret);color:var(--creme);padding:clamp(3.5rem,9vw,7rem) 0;position:relative;overflow:hidden}
+.avis .motif{position:absolute;inset:0;opacity:.06;background-size:150px 150px;pointer-events:none}
+.avis .wrap{position:relative;display:grid;gap:2.4rem}
+.avis .etiquette{color:var(--banane)}
+.avis h2{font-size:clamp(2.3rem,7.5vw,4rem)}
+.note-g{display:flex;align-items:center;gap:1rem;margin-top:1.3rem}
+.note-g strong{font-family:var(--titre);font-size:3.4rem;line-height:1;color:var(--banane)}
+.note-g span{font-size:.95rem;color:#cfe3cf}
+.etoiles{color:var(--banane);letter-spacing:.12em;font-size:1.15rem}
+.citations{display:grid;gap:1.2rem}
+blockquote{background:var(--foret-2);border-left:5px solid var(--vert);border-radius:6px 18px 18px 6px;padding:1.2rem 1.3rem}
+blockquote p{font-family:var(--titre);font-weight:600;font-size:clamp(1.15rem,4.2vw,1.45rem);line-height:1.3}
+blockquote.grande{border-left-color:var(--banane)}
+blockquote.grande p{font-size:clamp(1.3rem,4.8vw,1.75rem);font-weight:700}
+blockquote cite{display:block;margin-top:.6rem;font-style:normal;font-size:.85rem;font-weight:800;letter-spacing:.04em;color:#a9cfa9}
+
+/* FÊTES */
+.fetes{padding:clamp(3.5rem,9vw,7rem) 0;background:var(--creme);position:relative;overflow:hidden}
+.guirlande{position:absolute;top:0;left:0;width:100%;height:70px;pointer-events:none}
+.fetes .carte-fetes{position:relative;display:grid;gap:1.6rem;background:#fff;border-radius:28px;padding:clamp(1.6rem,5vw,3rem);box-shadow:0 10px 0 var(--creme-2),0 24px 44px rgba(19,33,15,.12);border:3px solid var(--rouge)}
+.fetes h2{font-size:clamp(2.3rem,7.5vw,3.8rem);color:var(--rouge)}
+.fetes h2 span{color:var(--vert-2)}
+.fetes p{max-width:52ch}
+.fetes .idees{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem}
+.fetes .idees li{background:var(--creme);border:2px dashed var(--vert);border-radius:999px;padding:.45rem 1rem;font-weight:800;font-size:.95rem;color:var(--foret)}
+.btn-wa{background:var(--vert-2);color:#fff;box-shadow:0 5px 0 #06620a}
+.btn-wa:hover{transform:translateY(2px);box-shadow:0 3px 0 #06620a}
+.fetes .petit{font-size:.92rem;color:#4b5a45}
+
+/* VENIR */
+.venir{padding:clamp(3.5rem,9vw,7rem) 0;background:var(--creme-2)}
+.venir .wrap{display:grid;gap:2.4rem}
+.venir h2{font-size:clamp(2.3rem,7.5vw,4rem);color:var(--foret);margin-bottom:1.5rem}
+.dl{display:grid;gap:1.4rem}
+.dl dt{font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--rouge)}
+.dl dd{font-family:var(--titre);font-weight:600;font-size:1.3rem;line-height:1.3;margin-top:.1rem}
+.dl dd small{display:block;font-family:var(--texte);font-weight:400;font-size:.92rem;color:#4b5a45;margin-top:.25rem}
+.dl a{text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--vert)}
+.horaires{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1rem;font-family:var(--texte);font-size:1rem;font-weight:600}
+.horaires span:nth-child(odd){color:#4b5a45;font-weight:400}
+.carte{display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:1.6rem;border-radius:24px;color:#fff;text-decoration:none;position:relative;overflow:hidden;background:var(--vert)}
+.carte .motif{position:absolute;inset:0;opacity:.16;background-size:150px 150px}
+.carte .pin{position:absolute;right:2rem;top:2rem;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rouge);box-shadow:0 0 0 10px rgba(191,25,39,.25);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(191,25,39,.08)}}
+.carte strong{position:relative;font-family:var(--titre);font-size:1.75rem;line-height:1.1;color:var(--foret)}
+.carte span{position:relative;margin-top:.4rem;font-weight:800;color:#05240f;text-decoration:underline;text-underline-offset:4px}
+
+/* PIED */
+footer{background:var(--encre);color:#b9c7b4;padding:2.6rem 0 2.2rem;font-size:.92rem}
+footer .nom{font-family:var(--titre);font-weight:800;font-size:1.7rem;color:#fff;line-height:1.1}
+footer .nom em{font-style:normal;color:var(--vert)}
+footer p{margin-top:.55rem;max-width:62ch}
+footer .atma-credit{max-width:none;margin-top:1.6rem}
+
+/* barre mobile */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr;height:var(--bar);background:var(--foret);border-top:3px solid var(--banane)}
+.barre a{display:flex;align-items:center;justify-content:center;font-weight:800;text-decoration:none;color:#fff;font-size:1rem;min-height:44px}
+.barre a:first-child{background:var(--rouge)}
+.barre a:nth-child(2){background:var(--vert-2)}
+
+/* apparition */
+.js .rev{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .rev.in{opacity:1;transform:none}
+
+@media (min-width:820px){
+  body{padding-bottom:0}
+  .barre{display:none}
+  .hero .wrap{grid-template-columns:1.3fr .85fr;gap:3.5rem}
+  .bazar .wrap{grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+  .etal{min-height:560px}
+  .etals .wrap{grid-template-columns:1.1fr .9fr;gap:4rem}
+  .avis .wrap{grid-template-columns:.8fr 1.2fr;gap:4.5rem;align-items:start}
+  .citations{grid-template-columns:1fr 1fr}
+  .citations .grande{grid-column:1/-1}
+  .fetes .carte-fetes{grid-template-columns:1.2fr .8fr;align-items:center;gap:3rem}
+  .venir .wrap{grid-template-columns:1.1fr .9fr;gap:4.5rem;align-items:stretch}
+  .carte{min-height:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rev{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Ti Bazar Metro</div>
+
+<header class="hero">
+  <div class="motif" aria-hidden="true" data-motif="#05240f"></div>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Primeur &amp; épicerie fine · Le Tampon</p>
+      <h1 class="titre-logo"><span>Ti Bazar</span><span>Metro</span></h1>
+      <p class="slogan">« Manz frui ek legum, so le bon »</p>
+      <p class="accroche">Fruits et légumes péi, belles trouvailles d’épicerie fine et un accueil qui donne le sourire, rue du Paille en Queue.</p>
+      <div class="cta">
+        <a class="btn btn-rouge" href="tel:+262692216021">Appeler · 0692 21 60 21</a>
+        <a class="btn btn-blanc" href="#venir">Venir au bazar</a>
+      </div>
+    </div>
+    <figure class="enseigne">
+      <div class="tampon" aria-hidden="true">Depuis<br>2018</div>
+      <div class="cadre"><img src="img/enseigne.jpg" alt="L’enseigne vert vif de Ti Bazar Metro, lettres rouges cerclées de blanc, slogan « Manz frui ek Legum, so le bon » et numéro 0692 21 60 21" width="764" height="960"></div>
+      <figcaption>L’enseigne du bazar</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="defile" aria-hidden="true">
+  <div class="piste">
+    <span>Banane péi</span><span>Pastèque péi</span><span>Aubergine</span><span>Gros piment</span><span>Oignons</span><span>Ail</span><span>Fruits de saison</span><span>Épicerie fine</span>
+    <span>Banane péi</span><span>Pastèque péi</span><span>Aubergine</span><span>Gros piment</span><span>Oignons</span><span>Ail</span><span>Fruits de saison</span><span>Épicerie fine</span>
+  </div>
+</div>
+
+<section class="bazar" id="bazar">
+  <div class="wrap">
+    <div class="rev">
+      <p class="etiquette">Le bazar</p>
+      <h2>Le frais du jour, <em>avec le sourire</em></h2>
+      <p class="lead">Au Tampon, secteur de la Pointe, sur la route de Bérive, Ti Bazar Metro réunit depuis 2018 un primeur et une épicerie fine.</p>
+      <p>Des étals bien garnis de fruits et légumes péi, des ardoises écrites à la main, et un accueil que les clients citent à chaque avis. On vient pour quelques bananes, on repart avec le sourire et l’envie de revenir.</p>
+      <ul class="atouts">
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13b913"/><path d="M11 23c4 6 14 6 18-2-6 3-12 3-18 2z" fill="#f6c91f"/><path d="M27 20c1-4 0-7-2-9" stroke="#0b3a1c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          <div><b>Fruits et légumes péi</b><small>Banane péi, pastèque péi, gros piment… au fil des saisons.</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ef8a1d"/><rect x="13" y="12" width="14" height="18" rx="3" fill="#fbf6e7"/><rect x="15" y="9" width="10" height="5" rx="1.5" fill="#bf1927"/><path d="M16 21h8M16 25h6" stroke="#0b3a1c" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><b>Épicerie fine</b><small>De quoi compléter le panier et faire plaisir.</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#bf1927"/><path d="M12 17h16l-2 11H14z" fill="#fbf6e7"/><path d="M15 17c0-4 2-6 5-6s5 2 5 6" stroke="#fbf6e7" stroke-width="2.4" fill="none"/></svg>
+          <div><b>Retrait en magasin</b><small>Un coup de fil, et le panier vous attend.</small></div>
+        </li>
+      </ul>
+    </div>
+    <div class="etal rev" aria-label="Photos des étals de Ti Bazar Metro">
+      <figure class="f1"><img src="img/banane-pei.jpg" alt="Régimes de bananes péi jaunes et vertes sur l’étal, avec leur étiquette orange" width="1000" height="1330" loading="lazy"><figcaption>La banane péi</figcaption></figure>
+      <figure class="f2"><img src="img/pasteque-pei.jpg" alt="Une pastèque péi posée sur l’étal avec son étiquette orange" width="1000" height="1330" loading="lazy"><figcaption>La pastèque péi</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="etals" id="etals">
+  <div class="wrap">
+    <div class="rev">
+      <p class="etiquette">Sur les étals</p>
+      <h2>Écrit à la main, choisi avec soin</h2>
+      <p class="intro">Au bazar, les prix s’affichent sur de grandes ardoises jaunes. Quelques noms qu’on y a lus :</p>
+      <ul class="liste-main">
+        <li>Banane péi</li>
+        <li>Pastèque péi</li>
+        <li>Aubergine</li>
+        <li>Gros piment</li>
+        <li>Oignons</li>
+        <li>Ail</li>
+        <li><span>Et toute la récolte de saison
+        <span class="note">L’arrivage change au fil des semaines : un appel au 0692 21 60 21 pour savoir ce qui est arrivé.</span></span></li>
+      </ul>
+    </div>
+    <figure class="ardoise-photo rev">
+      <img src="img/ardoise-prix.jpg" alt="Ardoise jaune écrite à la main : aubergine, gros piment, oignons et ail" width="720" height="960" loading="lazy">
+      <figcaption>Une ardoise du bazar</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="motif" aria-hidden="true" data-motif="#f6c91f"></div>
+  <div class="wrap">
+    <div class="rev">
+      <p class="etiquette">Ce qu’on en dit</p>
+      <h2>Une boutique qu’on aime retrouver</h2>
+      <div class="note-g"><strong>4,4</strong><div><div class="etoiles" aria-hidden="true">★★★★☆</div><span>sur 5, 20 avis sur la fiche Google du bazar</span></div></div>
+    </div>
+    <div class="citations rev">
+      <blockquote class="grande">
+        <p>« Petit commerce de proximité au top !!! Beaucoup de choix et super accueil !! »</p>
+        <cite>Avis Google · mars 2026</cite>
+      </blockquote>
+      <blockquote>
+        <p>« Accueil est top Les prix plus que abordable et les produits plus que frais »</p>
+        <cite>Avis Google · juin 2026</cite>
+      </blockquote>
+      <blockquote>
+        <p>« Accueil chaleureux. Large choix. »</p>
+        <cite>Avis Google · octobre 2026</cite>
+      </blockquote>
+      <blockquote>
+        <p>« Très bon accueil, au Tampon comme à Montvert, des produits variés »</p>
+        <cite>Avis Pages Jaunes · juillet 2024</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="fetes" id="fetes">
+  <svg class="guirlande" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 8 Q150 60 300 8 T600 8 T900 8 T1200 8" fill="none" stroke="#0b3a1c" stroke-width="2"/>
+    <g>
+      <circle cx="75" cy="30" r="9" fill="#bf1927"/><circle cx="150" cy="40" r="9" fill="#f6c91f"/><circle cx="225" cy="30" r="9" fill="#13b913"/>
+      <circle cx="375" cy="30" r="9" fill="#ef8a1d"/><circle cx="450" cy="40" r="9" fill="#bf1927"/><circle cx="525" cy="30" r="9" fill="#f6c91f"/>
+      <circle cx="675" cy="30" r="9" fill="#13b913"/><circle cx="750" cy="40" r="9" fill="#bf1927"/><circle cx="825" cy="30" r="9" fill="#ef8a1d"/>
+      <circle cx="975" cy="30" r="9" fill="#f6c91f"/><circle cx="1050" cy="40" r="9" fill="#13b913"/><circle cx="1125" cy="30" r="9" fill="#bf1927"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="carte-fetes rev">
+      <div>
+        <p class="etiquette">Pour les fêtes</p>
+        <h2>Une table de fêtes <span>haute en couleur</span></h2>
+        <p>Fruits péi pour le dessert, légumes du jour pour le carry, petites douceurs d’épicerie fine à glisser dans un panier à offrir : le bazar a tout ce qu’il faut pour une belle table de fin d’année.</p>
+        <ul class="idees" style="margin-top:1.2rem">
+          <li>Corbeille de fruits péi</li>
+          <li>Légumes pour le carry</li>
+          <li>Douceurs d’épicerie fine</li>
+        </ul>
+      </div>
+      <div>
+        <a class="btn btn-wa" href="https://wa.me/262692216021?text=Bonjour%2C%20je%20voudrais%20pr%C3%A9parer%20mes%20fruits%20et%20l%C3%A9gumes%20pour%20les%20f%C3%AAtes." target="_blank" rel="noopener">Préparer mon panier des fêtes</a>
+        <p class="petit" style="margin-top:1rem">Un message au 0692 21 60 21, et l’équipe vous dit ce qui est arrivé pour les fêtes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="wrap">
+    <div class="rev">
+      <p class="etiquette">Venir</p>
+      <h2>Rue du Paille en Queue, au Tampon</h2>
+      <dl class="dl">
+        <div><dt>Adresse</dt><dd>38 bis rue du Paille en Queue<br>97430 Le Tampon<small>Secteur de la Pointe, route de Bérive.</small></dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:+262692216021">0692 21 60 21</a><small>Pour un renseignement ou un retrait en magasin.</small></dd></div>
+        <div><dt>Horaires</dt><dd><div class="horaires"><span>Lundi au samedi</span><span>8 h – 19 h</span><span>Dimanche</span><span>8 h – 12 h</span></div></dd></div>
+        <div><dt>Aussi à Montvert</dt><dd>2 b boulevard Hubert Delisle<small>Montvert-les-Hauts, face à la pharmacie.</small></dd></div>
+      </dl>
+    </div>
+    <a class="carte rev" href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.2924283,55.5252004" target="_blank" rel="noopener">
+      <div class="motif" aria-hidden="true" data-motif="#05240f"></div>
+      <div class="pin" aria-hidden="true"></div>
+      <strong>38 bis rue du Paille en Queue, Le Tampon</strong>
+      <span>Ouvrir l’itinéraire dans Google Maps</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="nom" style="margin-top:0">Ti Bazar <em>Metro</em></p>
+    <p>Primeur &amp; épicerie fine · 38 bis rue du Paille en Queue, 97430 Le Tampon · <a href="tel:+262692216021">0692 21 60 21</a></p>
+    <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Ti Bazar Metro. Photos : page Facebook de la maison. Motifs de fruits : illustration.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+262692216021">Appeler</a>
+  <a href="https://wa.me/262692216021" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.2924283,55.5252004" target="_blank" rel="noopener">Itinéraire</a>
+</nav>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  /* motif de fruits dessiné en SVG (illustration) */
+  function motif(c){
+    var s='<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
+     +'<path d="M18 40c8 14 30 14 38-4-12 6-26 6-38 4z"/><path d="M52 34c2-6 0-10-3-12"/>'
+     +'<ellipse cx="108" cy="42" rx="13" ry="17"/><path d="M108 25l-6-10M108 25l0-12M108 25l6-10"/><path d="M98 36l20 12M98 48l20-12"/>'
+     +'<circle cx="40" cy="108" r="14"/><path d="M40 94c0-6 4-9 8-9"/>'
+     +'<path d="M98 100c4-8 18-8 22 0 4 10-4 24-11 24s-15-14-11-24z"/><path d="M109 94v-6"/>'
+     +'</svg>';
+    return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
+  }
+  document.querySelectorAll('[data-motif]').forEach(function(e){e.style.backgroundImage=motif(e.getAttribute('data-motif'))});
+  var els=document.querySelectorAll('.rev');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Ti Bazar Metro" defer></script>
+</body>
+</html>
