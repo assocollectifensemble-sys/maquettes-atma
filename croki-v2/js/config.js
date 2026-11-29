@@ -69,7 +69,7 @@ const CONFIG = {
         texte: "Quel est le super-pouvoir du crocodile du Nil ?",
         options: ["Il peut voler sur de courtes distances 🦅", "Il peut rester près d'une heure sous l'eau en retenant son souffle 🫧", "Il change de couleur comme un caméléon 🦎", "Il peut courir aussi vite qu'une gazelle 🐆"],
         bonne: 1,
-        explication: "Eh oui, brav Super Marmaille ! Le crocodile du Nil peut retenir sa respiration et rester immobile sous l'eau pendant presque une heure avant de remonter reprendre son souffle. Un vrai champion d'apnée !"
+        explication: "Eh oui, bravo Super Marmaille ! Le crocodile du Nil peut retenir sa respiration et rester immobile sous l'eau pendant presque une heure avant de remonter reprendre son souffle. Un vrai champion d'apnée !"
       },
       defi: {
         type: "oeil", capteur: "camera",
@@ -118,7 +118,7 @@ const CONFIG = {
         texte: "Comment s'appelle le dernier maki catta né au CrocParc en 2020 ?",
         options: ["Scarlette", "Bijou", "Nala", "Praline"],
         bonne: 0,
-        explication: "Brav toi ! Scarlette est née au CrocParc en 2020. Les makis catta vivent en troupe dirigée par… une femelle ! C'est elle la cheffe du groupe."
+        explication: "Bravo à toi ! Scarlette est née au CrocParc en 2020. Les makis catta vivent en troupe dirigée par… une femelle ! C'est elle la cheffe du groupe."
       },
       defi: {
         type: "beatbox", capteur: "toucher",
@@ -147,7 +147,7 @@ const CONFIG = {
           "Allez, on y va ensemble : compte d'abord les verts, puis les bleus, et additionne les deux 😉"
         ],
         indiceTrop: "Oh là, c'est beaucoup ! Chaque oiseau compte une seule fois : recompte tranquillement 🔎",
-        explication: "Brav, il y en a 19, verts et bleus réunis ! Les inséparables portent bien leur nom : ils forment des couples pour la vie et restent toujours collés l'un à l'autre."
+        explication: "Bravo, il y en a 19, verts et bleus réunis ! Les inséparables portent bien leur nom : ils forment des couples pour la vie et restent toujours collés l'un à l'autre."
       },
       defi: {
         type: "jumelles", capteur: "camera",
