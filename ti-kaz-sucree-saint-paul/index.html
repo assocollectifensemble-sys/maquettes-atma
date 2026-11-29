@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ti Kaz Sucrée — pâtisserie gourmande à Saint-Paul</title>
+<meta name="description" content="Tartes aux fruits, trompe-l'œil, chemins de fer et brioches moelleuses : la petite maison sucrée de la rue Fond Générèse, à Saint-Paul.">
+<meta property="og:title" content="Ti Kaz Sucrée — la petite maison gourmande de Saint-Paul">
+<meta property="og:description" content="Tartes aux fruits, trompe-l'œil, chemins de fer et brioches moelleuses : une maquette offerte par Jonathan, ATMA Digital.">
+<meta property="og:image" content="https://une2cvmillehistoires.re/maquettes/ti-kaz-sucree-saint-paul/img/tarte-fruits.jpg">
+<meta property="og:url" content="https://une2cvmillehistoires.re/maquettes/ti-kaz-sucree-saint-paul/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#FDF6EA; --creme-2:#F6E9D3; --sable:#EAD7B9;
+  --brun:#764D2B; --brun-2:#9C754E; --brun-d:#4E3019;
+  --fraise:#C7323F; --fraise-l:#F2B8B5;
+  --mangue:#E8A33A; --kiwi:#7FA14A;
+  --ink:#3A2716; --muted:#7A6450; --line:rgba(118,77,43,.18);
+  --script:'Dancing Script',cursive; --serif:'Fraunces',Georgia,serif; --sans:'Nunito Sans',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--sans);background:var(--creme);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:84px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fraise);outline-offset:3px;border-radius:4px}
+.ribbon{background:var(--brun-d);color:var(--creme);font-size:13px;padding:9px var(--pad);text-align:center}
+.ribbon b{color:var(--mangue)}
+/* sucre qui tombe */
+.sugar{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sugar i{position:absolute;top:-20px;width:8px;height:8px;border-radius:50%;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(260deg)}}
+main,header,section,footer{position:relative;z-index:1}
+.hero{overflow:hidden;max-width:1180px;margin:0 auto;padding:clamp(28px,6vw,80px) var(--pad);display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr}}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:82px;height:82px;border-radius:50%;box-shadow:0 8px 22px -10px rgba(78,48,25,.6);object-fit:cover}
+.brand span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--brun-2);font-weight:800}
+.hello{font-family:var(--script);color:var(--fraise);font-size:clamp(28px,4vw,36px);margin-top:24px}
+h1{font-family:var(--serif);font-weight:650;color:var(--brun-d);font-size:clamp(40px,8.4vw,84px);line-height:1;letter-spacing:-.015em;margin:4px 0 20px}
+h1 em{font-style:italic;font-weight:500;color:#8A6239}
+.lede{max-width:38ch;font-size:clamp(18px,2.2vw,21px);color:var(--brun)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--brun);transition:transform .2s,background .2s,color .2s}
+.btn.main{background:var(--brun);color:var(--creme)}
+.btn.main:hover{transform:translateY(-2px);background:var(--brun-d)}
+.btn.ghost{color:var(--brun)}
+.btn.ghost:hover{background:var(--brun);color:var(--creme)}
+.cake{position:relative;aspect-ratio:4/5;max-width:460px;width:100%;justify-self:center}
+.cake .frame{position:absolute;inset:0;border-radius:220px 220px 26px 26px;overflow:hidden;box-shadow:0 34px 60px -28px rgba(78,48,25,.6);border:6px solid #fff}
+.cake .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 6s ease}
+.cake .frame img.on{opacity:1;transform:scale(1)}
+.cake .dots{position:absolute;inset:-14px;border-radius:234px 234px 36px 36px;border:2px dashed var(--brun-2);opacity:.5}
+.cake .tag{position:absolute;left:-6px;bottom:8%;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 12px 26px -14px rgba(0,0,0,.45);max-width:72%}
+.cake .tag small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fraise);font-weight:800}
+.cake .tag strong{font-family:var(--serif);font-size:20px;color:var(--brun-d);line-height:1.15}
+.marquee{background:var(--fraise);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.4vw,24px)}
+.marquee .track{display:inline-block;animation:slide 32s linear infinite}
+.marquee span{margin:0 18px}
+.marquee span.d{color:var(--fraise-l)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.story{max-width:1080px;margin:0 auto;padding:clamp(56px,9vw,110px) var(--pad);display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.story{grid-template-columns:1fr 1fr}}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--fraise)}
+h2{font-family:var(--serif);font-weight:650;color:var(--brun-d);font-size:clamp(32px,5.2vw,54px);line-height:1.04;margin:10px 0 16px}
+h2 em{font-style:italic;font-weight:500;color:var(--brun-2)}
+.story p{color:var(--brun);max-width:56ch}
+.story p+p{margin-top:14px}
+.quote{font-family:var(--script);font-size:clamp(26px,3.4vw,34px);color:var(--fraise);line-height:1.2;margin-top:22px}
+.quote small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo img{border-radius:18px;aspect-ratio:3/4;object-fit:cover;box-shadow:0 20px 40px -26px rgba(78,48,25,.7)}
+.duo img:last-child{margin-top:40px}
+.cdf{background:var(--creme-2);padding:clamp(56px,9vw,110px) var(--pad)}
+.cdf .in{max-width:1080px;margin:0 auto;display:grid;gap:36px;align-items:center}
+@media(min-width:880px){.cdf .in{grid-template-columns:.9fr 1.1fr}}
+.cdf .box{background:#fff;border-radius:22px;padding:clamp(22px,4vw,36px);box-shadow:0 26px 50px -34px rgba(78,48,25,.6);border:1px solid var(--line)}
+.cdf .box h3{font-family:var(--serif);font-size:26px;color:var(--brun-d);margin-bottom:4px}
+.cdf .box p{color:var(--muted);font-size:15px}
+.flav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0 14px}
+.flav div{text-align:center;font-size:13px;font-weight:800;color:var(--brun)}
+.flav div i{display:block;height:54px;border-radius:12px;margin-bottom:6px;transform:translateY(10px);opacity:0;transition:transform .6s,opacity .6s}
+.box.seen .flav div i{transform:none;opacity:1}
+.flav div:nth-child(2) i{transition-delay:.1s}.flav div:nth-child(3) i{transition-delay:.2s}.flav div:nth-child(4) i{transition-delay:.3s}.flav div:nth-child(5) i{transition-delay:.4s}
+.pill{display:inline-block;background:var(--fraise);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
+.gallery{padding:clamp(56px,9vw,100px) 0}
+.gallery .head{max-width:1080px;margin:0 auto 22px;padding:0 var(--pad)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 18px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(70vw,290px);scroll-snap-align:start}
+.strip img{aspect-ratio:4/5;object-fit:cover;border-radius:18px;transition:transform .35s}
+.strip figure:hover img{transform:translateY(-4px) rotate(-1deg)}
+.strip figcaption{font-family:var(--serif);font-size:19px;color:var(--brun-d);margin-top:8px;line-height:1.25}
+.strip figcaption small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted)}
+.noel{background:var(--brun-d);color:var(--creme);padding:clamp(56px,9vw,110px) var(--pad);position:relative;overflow:hidden}
+.noel .in{max-width:1080px;margin:0 auto;display:grid;gap:36px;align-items:center}
+@media(min-width:880px){.noel .in{grid-template-columns:1.1fr .9fr}}
+.noel .kicker{color:var(--mangue)}
+.noel h2{color:var(--creme)}
+.noel h2 em{color:var(--fraise-l)}
+.noel p{color:#EADBC6;max-width:54ch}
+.gifts{list-style:none;padding:0;margin-top:22px;display:grid;gap:12px}
+.gifts li{background:rgba(253,246,234,.08);border:1px solid rgba(253,246,234,.18);border-radius:16px;padding:14px 16px}
+.gifts li b{display:block;font-family:var(--serif);font-size:20px;color:#fff}
+.gifts li span{font-size:15px;color:#E2CFB5}
+.noel figure img{border-radius:22px;aspect-ratio:3/4;object-fit:cover;border:6px solid rgba(253,246,234,.9)}
+.noel figcaption{font-size:13px;color:#CDB797;margin-top:8px;text-align:center}
+.star{position:absolute;color:var(--mangue);opacity:.35;font-size:22px;animation:twinkle 3.5s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.9;transform:scale(1.25)}}
+.info{padding:clamp(56px,9vw,100px) var(--pad)}
+.info .in{max-width:1080px;margin:0 auto;display:grid;gap:22px}
+@media(min-width:820px){.info .in{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{font-family:var(--serif);font-size:25px;color:var(--brun-d);margin-bottom:10px}
+.card p,.card li{color:var(--brun)}
+.hours{list-style:none;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:16px}
+.hours li b{font-weight:800}
+.hours li.off span{color:var(--muted)}
+.big{font-family:var(--serif);font-size:24px;color:var(--fraise);text-decoration:none;font-weight:650}
+.card .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.card .links a{font-weight:800;font-size:15px}
+footer{text-align:center;padding:36px var(--pad);color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .sig{font-family:var(--script);font-size:32px;color:var(--brun);display:block;margin-bottom:6px}
+footer p+p{margin-top:8px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;gap:10px;background:rgba(253,246,234,.96);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 12px 30px -12px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.bar a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;color:var(--brun-d)}
+.bar a.m{background:var(--brun);color:var(--creme)}
+@media(min-width:900px){.bar{left:auto;right:24px;width:380px}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.flav div i{opacity:1;transform:none}.sugar{display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Ti Kaz Sucrée</div>
+<div class="sugar" aria-hidden="true"></div>
+
+<header class="hero">
+  <div>
+    <div class="brand"><img src="img/logo.jpg" alt="Logo Ti Kaz Sucrée"><span>Pâtisserie · Saint-Paul</span></div>
+    <p class="hello">Une petite touche de gourmandise…</p>
+    <h1>La petite maison <em>où l'on vient se faire plaisir</em></h1>
+    <p class="lede">Tartes aux fruits, trompe-l'œil, chemins de fer et brioches moelleuses : au fil des semaines, de nouvelles douceurs rejoignent la vitrine de la rue Fond Générèse.</p>
+    <div class="cta">
+      <a class="btn main" href="tel:+262692626458">Réserver au 0692 62 64 58</a>
+      <a class="btn ghost" href="#vitrine">Voir la vitrine</a>
+    </div>
+  </div>
+  <div class="cake" aria-hidden="true">
+    <div class="dots"></div>
+    <div class="frame">
+      <img class="on" src="img/tarte-fruits.jpg" alt="" data-n="Tarte aux fruits frais">
+      <img src="img/trompe-loeil.jpg" alt="" data-n="Les trompe-l'œil">
+      <img src="img/tartes-fraises.jpg" alt="" data-n="Tartes aux fraises">
+      <img src="img/tartelettes.jpg" alt="" data-n="Tartelettes aux fruits">
+    </div>
+    <div class="tag"><small>En vitrine</small><strong id="dish">Tarte aux fruits frais</strong></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Tartes aux fruits</span><span class="d">✿</span><span>Trompe-l'œil</span><span class="d">✿</span><span>Chemins de fer</span><span class="d">✿</span><span>Brioches moelleuses</span><span class="d">✿</span><span>Muffins</span><span class="d">✿</span><span>Cookies</span><span class="d">✿</span>
+  <span>Tartes aux fruits</span><span class="d">✿</span><span>Trompe-l'œil</span><span class="d">✿</span><span>Chemins de fer</span><span class="d">✿</span><span>Brioches moelleuses</span><span class="d">✿</span><span>Muffins</span><span class="d">✿</span><span>Cookies</span><span class="d">✿</span>
+</div></div>
+
+<section class="story">
+  <div class="reveal">
+    <p class="kicker">Ti Kaz, la petite maison</p>
+    <h2>Une jeune maison, <em>déjà pleine de douceurs</em></h2>
+    <p>Ti Kaz Sucrée a ouvert ses portes en 2026 à Saint-Paul, au 254 rue Fond Générèse. Le nom dit tout : une petite case créole où le sucre tient la première place, et où chaque vitrine raconte une nouvelle création.</p>
+    <p>Fraises disposées en rosace, kiwis et fruits frais sur crème pâtissière, entremets glacés, gâteaux décorés de fleurs : le travail est fin, soigné, généreux. Et la maison aime surprendre avec ses trompe-l'œil, ces fruits plus vrais que nature.</p>
+    <p class="quote">« De quoi se faire plaisir ou faire plaisir à ses proches »<small>— Ti Kaz Sucrée, sur Facebook</small></p>
+  </div>
+  <div class="duo reveal">
+    <img src="img/tarte-rosace.jpg" alt="Tarte aux fraises disposées en rosace, Ti Kaz Sucrée" loading="lazy">
+    <img src="img/gateau-fleur.jpg" alt="Gâteau rond décoré d'une fleur, Ti Kaz Sucrée" loading="lazy">
+  </div>
+</section>
+
+<section class="cdf">
+  <div class="in">
+    <div class="reveal">
+      <p class="kicker">La boîte qui fait sourire</p>
+      <h2>Cinq chemins de fer, <em>cinq saveurs</em></h2>
+      <p style="color:var(--brun);max-width:46ch">« Une petite douceur pour se faire plaisir ! » La boîte de 5 chemins de fer arrive en quantité limitée : pensez à réserver la vôtre.</p>
+    </div>
+    <div class="box reveal">
+      <span class="pill">Sur réservation</span>
+      <div class="flav">
+        <div><i style="background:#F2B544"></i>Mangue</div>
+        <div><i style="background:#F3E27A"></i>Citron</div>
+        <div><i style="background:#F5EFE2;border:1px solid #E6D9C2"></i>Coco</div>
+        <div><i style="background:#E9A23B;background-image:radial-gradient(#4E3019 1.5px,transparent 2px);background-size:12px 12px"></i>Passion</div>
+        <div><i style="background:#F0DDB8"></i>Crème</div>
+      </div>
+      <h3>Boîte de 5 chemins de fer</h3>
+      <p>Mangue, citron, coco, passion, crème. Réservation par téléphone ou message au 0692 62 64 58.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="vitrine">
+  <div class="head reveal">
+    <p class="kicker">La vitrine</p>
+    <h2>Ce qui sort <em>des fourneaux</em></h2>
+  </div>
+  <div class="strip">
+    <figure><img src="img/tarte-fraises-kiwi.jpg" alt="Tarte aux fraises et kiwi" loading="lazy"><figcaption>Tarte fraises &amp; kiwi<small>Novembre 2026</small></figcaption></figure>
+    <figure><img src="img/trompe-loeil-2.jpg" alt="Pâtisseries en trompe-l'œil" loading="lazy"><figcaption>Les trompe-l'œil<small>En magasin jusqu'en décembre</small></figcaption></figure>
+    <figure><img src="img/tartelettes.jpg" alt="Tartelettes aux fruits" loading="lazy"><figcaption>Tartelettes aux fruits<small>Fraise, fruits rouges, mangue</small></figcaption></figure>
+    <figure><img src="img/entremet-chocolat.jpg" alt="Entremet au chocolat" loading="lazy"><figcaption>Entremet chocolat<small>Glaçage strié</small></figcaption></figure>
+    <figure><img src="img/vitrine-douceurs.jpg" alt="Plateau de douceurs colorées en vitrine" loading="lazy"><figcaption>Plateau de douceurs<small>Toutes les couleurs de l'île</small></figcaption></figure>
+    <figure><img src="img/muffins.jpg" alt="Muffins dorés" loading="lazy"><figcaption>Muffins dorés<small>Pour le goûter</small></figcaption></figure>
+    <figure><img src="img/cookies.jpg" alt="Cookies" loading="lazy"><figcaption>Cookies<small>Croustillants et généreux</small></figcaption></figure>
+  </div>
+</section>
+
+<section class="noel">
+  <span class="star" style="top:8%;left:6%">✦</span><span class="star" style="top:18%;right:9%;animation-delay:1s">✦</span><span class="star" style="bottom:12%;left:44%;animation-delay:2s">✦</span>
+  <div class="in">
+    <div class="reveal">
+      <p class="kicker">Pour les fêtes</p>
+      <h2>Des douceurs <em>à offrir</em> pour Noël</h2>
+      <p>« Une petite touche de gourmandise pour cette fin d'année ! » Les trompe-l'œil de Ti Kaz Sucrée sont en magasin jusqu'au mois de décembre, en quantités limitées.</p>
+      <ul class="gifts">
+        <li><b>Les trompe-l'œil</b><span>Des fruits plus vrais que nature, parfaits à glisser sous le sapin.</span></li>
+        <li><b>La boîte de 5 chemins de fer</b><span>Mangue, citron, coco, passion, crème : un joli coffret à partager.</span></li>
+        <li><b>Les brioches moelleuses</b><span>Sur commande, pour un matin de fête tout en douceur.</span></li>
+      </ul>
+      <p style="margin-top:18px">Pour réserver vos douceurs de fêtes : <a href="tel:+262692626458" style="color:#fff;font-weight:800">0692 62 64 58</a>.</p>
+    </div>
+    <figure class="reveal">
+      <img src="img/trompe-loeil.jpg" alt="Trompe-l'œil en forme de fruits, Ti Kaz Sucrée" loading="lazy">
+      <figcaption>Les trompe-l'œil, publiés le 25 novembre 2026</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="info" id="infos">
+  <div class="in">
+    <div class="card reveal">
+      <h3>Horaires</h3>
+      <ul class="hours">
+        <li><b>Mercredi</b><span>8 h – 17 h</span></li>
+        <li><b>Jeudi</b><span>8 h – 17 h</span></li>
+        <li><b>Vendredi</b><span>8 h – 17 h</span></li>
+        <li><b>Samedi</b><span>8 h – 17 h</span></li>
+        <li><b>Dimanche</b><span>7 h 30 – 12 h</span></li>
+        <li class="off"><b>Lundi &amp; mardi</b><span>repos</span></li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Nous trouver</h3>
+      <p>254 rue Fond Générèse<br>97460 Saint-Paul, La Réunion</p>
+      <div class="links"><a href="https://www.google.com/maps/place/?q=place_id:ChIJpReWTQCRgiERlwnR3Mkv5-c">Itinéraire Google Maps →</a></div>
+    </div>
+    <div class="card reveal">
+      <h3>Commander</h3>
+      <a class="big" href="tel:+262692626458">0692 62 64 58</a>
+      <p style="margin-top:6px">Brioches, boîtes et douceurs sur réservation.</p>
+      <div class="links">
+        <a href="https://www.facebook.com/people/Ti-Kaz-Sucr%C3%A9e/61585450377759/">Facebook</a>
+        <a href="https://www.instagram.com/tikaz_sucree/">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="sig">Ti Kaz Sucrée</span>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Ti Kaz Sucrée.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<nav class="bar" aria-label="Contact rapide">
+  <a class="m" href="tel:+262692626458">Appeler</a>
+  <a href="https://wa.me/262692626458?text=Bonjour%20Ti%20Kaz%20Sucr%C3%A9e%20!">WhatsApp</a>
+</nav>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.reveal,.box').forEach(function(el){io.observe(el)});
+  var imgs=document.querySelectorAll('.cake .frame img'),dish=document.getElementById('dish'),i=0;
+  if(!reduce&&imgs.length>1){setInterval(function(){imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');dish.textContent=imgs[i].dataset.n},3800)}
+  if(!reduce){var s=document.querySelector('.sugar'),c=['#F2B8B5','#E8A33A','#EAD7B9','#C7323F','#fff'];
+    for(var k=0;k<16;k++){var d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.background=c[k%c.length];d.style.animationDuration=(14+Math.random()*14)+'s';d.style.animationDelay=(-Math.random()*20)+'s';var z=4+Math.random()*6;d.style.width=d.style.height=z+'px';if(k%3==0)d.style.borderRadius='2px';s.appendChild(d)}}
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Ti Kaz Sucrée" defer></script>
+</body>
+</html>
