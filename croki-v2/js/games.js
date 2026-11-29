@@ -101,6 +101,34 @@ function apercuPolaroid(zone, img, legende, { recommencer, coller }) {
   if (recommencer) $("[data-refaire]", zone).addEventListener("click", recommencer);
 }
 
+// Vignette carrée recadrée au centre avec zoom numérique (jumelles, chasse au vert)
+function vignetteZoom(video, zoom = 1, taille = 360) {
+  const w = video.videoWidth, h = video.videoHeight;
+  if (!w || !h) return null;
+  const cote = Math.min(w, h) / Math.max(1, zoom);
+  const c = document.createElement("canvas");
+  c.width = c.height = taille;
+  try {
+    c.getContext("2d").drawImage(video, (w - cote) / 2, (h - cote) / 2, cote, cote, 0, 0, taille, taille);
+    return c.toDataURL("image/jpeg", 0.78);
+  } catch (e) { return null; }
+}
+
+// Ouvre la caméra arrière dans un viseur déjà dessiné ; renvoie arreter()
+function brancherCamera(zone, video, { surPret, surRepli }) {
+  let actif = true, stream = null;
+  Capteurs.camera("environment").then(r => {
+    if (!actif) { if (r.ok) r.stream.getTracks().forEach(t => t.stop()); return; }
+    if (!r.ok) { surRepli(r.raison); return; }
+    stream = r.stream;
+    video.srcObject = stream;
+    video.play().catch(() => {});
+    const pret = () => { const a = $(".viseur-attente", zone); if (a) a.remove(); if (actif) surPret(); };
+    if (video.readyState >= 2) pret(); else video.addEventListener("loadeddata", pret, { once: true });
+  });
+  return () => { actif = false; if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } };
+}
+
 const Defis = {
 
   /* =========== 1. L'ŒIL DU CROCO (caméra) =========== */
@@ -462,5 +490,395 @@ const Defis = {
       fin = true; cancelAnimationFrame(raf);
       if (micro) { micro.couper(); micro.stream.getTracks().forEach(t => t.stop()); micro = null; }
     };
+  },
+
+  /* =========== 4. LES JUMELLES (caméra + zoom, comptage) =========== */
+  jumelles(zone, stage, fini) {
+    let arreterCourant = () => {};
+    const legende = "Mes jumelles magiques";
+    const BUT = 3; // 3 verts + 3 bleus repérés
+
+    function apercu(img) {
+      apercuPolaroid(zone, img, legende, {
+        recommencer: camera,
+        coller: () => { Store.collerVignette(stage.id, img, legende); fini(img); }
+      });
+    }
+    function compteurs(v, b) {
+      return `<div class="compteurs-jumelles" aria-live="polite">
+        <span class="${v >= BUT ? "plein" : ""}">💚 <b>${v}</b> / ${BUT}</span>
+        <span class="${b >= BUT ? "plein" : ""}">💙 <b>${b}</b> / ${BUT}</span></div>`;
+    }
+    function camera() {
+      arreterCourant();
+      let zoom = 2, verts = 0, bleus = 0, pretOk = false;
+      zone.innerHTML = `
+        <div class="viseur viseur-jumelles" style="--zoom:${zoom}">
+          <video playsinline muted autoplay></video>
+          <div class="masque-jumelles" aria-hidden="true"></div>
+          <div class="viseur-flash" aria-hidden="true"></div>
+          <p class="viseur-attente">Réglage des jumelles…</p>
+        </div>
+        <div class="rangee-centre"><button class="btn btn-doux petit" data-zoom type="button">🔍 Zoom ×${zoom}</button></div>
+        <div class="zone-compte">${compteurs(0, 0)}</div>
+        <p class="consigne-courte">Un oiseau repéré ? Touche sa couleur !</p>
+        <div class="rangee-boutons-compte">
+          <button class="btn-oiseau vert" data-c="v" type="button" disabled>💚 Un vert !</button>
+          <button class="btn-oiseau bleu" data-c="b" type="button" disabled>💙 Un bleu !</button>
+        </div>
+        <button class="lien-repli" data-touch type="button">✋ Jouer au toucher</button>`;
+      const vis = $(".viseur", zone), video = $("video", zone);
+      const stop = brancherCamera(zone, video, {
+        surPret: () => { pretOk = true; $$(".btn-oiseau", zone).forEach(b => b.disabled = false); },
+        surRepli: raison => repli(raison)
+      });
+      arreterCourant = stop;
+      $("[data-touch]", zone).addEventListener("click", () => repli("choix"));
+      $("[data-zoom]", zone).addEventListener("click", e => {
+        zoom = zoom >= 3 ? 1 : zoom + 1;
+        vis.style.setProperty("--zoom", zoom);
+        e.currentTarget.textContent = `🔍 Zoom ×${zoom}`;
+        Sons.jouer("tap");
+      });
+      $$(".btn-oiseau", zone).forEach(b => b.addEventListener("click", () => {
+        if (!pretOk) return;
+        if (b.dataset.c === "v") verts++; else bleus++;
+        Sons.jouer("plume"); Sons.vibrer(15);
+        b.classList.remove("pouet"); void b.offsetWidth; b.classList.add("pouet");
+        $(".zone-compte", zone).innerHTML = compteurs(Math.min(verts, BUT), Math.min(bleus, BUT));
+        if (verts >= BUT && bleus >= BUT) {
+          const img = vignetteZoom(video, zoom);
+          Sons.jouer("declic"); Sons.vibrer(30);
+          const f = $(".viseur-flash", zone); f.classList.add("go");
+          stop();
+          setTimeout(() => apercu(img || Stickers.creer("🦜", "Repérés !", "#4cc38a", "#2f7fd8")), reduireAnim() ? 50 : 450);
+        }
+      }));
+    }
+
+    // Alternative au toucher : promener les jumelles dans une volière dessinée
+    function repli(raison) {
+      arreterCourant();
+      const msg = raison === "choix" ? "" : `<p class="note-repli">✋ Ton doigt devient les jumelles magiques !</p>`;
+      const places = melanger([[10, 16], [30, 10], [52, 20], [76, 12], [88, 34], [16, 42], [40, 46], [64, 40], [82, 62], [24, 70], [50, 74], [70, 82], [8, 84], [90, 86]]);
+      const oiseaux = places.slice(0, 10).map((p, i) => ({ p, c: i % 2 ? "b" : "v" }));
+      zone.innerHTML = `${msg}
+        <p class="consigne-courte">${stage.defi.consigne}</p>
+        <div class="voliere" style="--x:50%;--y:50%" role="application" aria-label="La volière des inséparables">
+          ${oiseaux.map((o, i) => `<button type="button" class="oiseau ${o.c === "v" ? "vert" : "bleu"}" data-c="${o.c}" style="left:${o.p[0]}%;top:${o.p[1]}%" aria-label="Inséparable ${o.c === "v" ? "vert" : "bleu"}">🦜</button>`).join("")}
+          <div class="lentilles" aria-hidden="true"></div>
+        </div>
+        <div class="zone-compte">${compteurs(0, 0)}</div>`;
+      const vol = $(".voliere", zone);
+      let verts = 0, bleus = 0, fin = false;
+      const viser = e => {
+        const r = vol.getBoundingClientRect();
+        vol.style.setProperty("--x", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+        vol.style.setProperty("--y", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      };
+      vol.addEventListener("pointermove", viser);
+      vol.addEventListener("pointerdown", viser);
+      $$(".oiseau", vol).forEach(b => b.addEventListener("click", () => {
+        if (fin || b.classList.contains("trouve")) return;
+        b.classList.add("trouve");
+        if (b.dataset.c === "v") verts++; else bleus++;
+        Sons.jouer("plume"); Sons.vibrer(15);
+        $(".zone-compte", zone).innerHTML = compteurs(Math.min(verts, BUT), Math.min(bleus, BUT));
+        if (verts >= BUT && bleus >= BUT) {
+          fin = true;
+          setTimeout(() => apercu(Stickers.creer("🦜", "Repérés !", "#4cc38a", "#2f7fd8") || "assets/img/croki-salut-4pattes.webp"), reduireAnim() ? 50 : 600);
+        }
+      }));
+      arreterCourant = () => { fin = true; };
+    }
+
+    zone.innerHTML = `
+      <div class="carte-capteur">
+        <div class="icone-capteur">🔭</div>
+        <p>${stage.defi.consigne}</p>
+        <button class="btn btn-principal" data-go type="button">Sortir mes jumelles</button>
+        <button class="lien-repli" data-touch type="button">✋ Jouer au toucher</button>
+      </div>`;
+    $("[data-go]", zone).addEventListener("click", camera);
+    $("[data-touch]", zone).addEventListener("click", () => repli("choix"));
+    return () => arreterCourant();
+  },
+
+  /* =========== 6. SECOUE LE SEAU (accéléromètre) + TRI =========== */
+  seau(zone, stage, fini) {
+    let plein = 0, fin = false, capteur = null, prec = null, raf = 0;
+    zone.innerHTML = `
+      <div class="scene-seau">
+        <div class="seau" aria-hidden="true"><span class="seau-ico">🪣</span><div class="seau-niveau"><i></i></div></div>
+        <div class="pluie-foin" aria-hidden="true"></div>
+        <div class="mangeoire" aria-hidden="true">🐐<span>🐐</span></div>
+      </div>
+      <div class="zone-commande">
+        <p class="consigne-courte">${stage.defi.consigne}</p>
+        <button class="btn btn-principal" data-go type="button">📳 Prendre le seau</button>
+        <button class="lien-repli" data-touch type="button">✋ Jouer au toucher</button>
+      </div>`;
+    const niveau = $(".seau-niveau i", zone), pluie = $(".pluie-foin", zone), seauEl = $(".seau", zone);
+    let dernierBrin = 0;
+    function remplir(n) {
+      if (fin) return;
+      plein = Math.min(100, plein + n);
+      niveau.style.setProperty("--w", plein + "%");
+      seauEl.classList.remove("secoue"); void seauEl.offsetWidth; seauEl.classList.add("secoue");
+      const t = performance.now();
+      if (!reduireAnim() && t - dernierBrin > 140) {
+        dernierBrin = t;
+        const b = document.createElement("i");
+        b.textContent = ["🌿", "🌾", "🍃"][Math.floor(Math.random() * 3)];
+        b.style.left = 30 + Math.random() * 40 + "%";
+        pluie.appendChild(b); setTimeout(() => b.remove(), 900);
+      }
+      if (plein >= 100) { fin = true; arreterCapteur(); setTimeout(tri, reduireAnim() ? 200 : 900); Sons.jouer("bonne"); Sons.vibrer([30, 40, 30]); }
+    }
+    function arreterCapteur() { if (capteur) { capteur.arreter(); capteur = null; } }
+
+    async function demarrer() {
+      Sons.debloquer();
+      const btn = $("[data-go]", zone); btn.disabled = true; btn.textContent = "📳 Le seau arrive…";
+      const r = await Capteurs.mouvement(a => {
+        const v = [a.x || 0, a.y || 0, a.z || 0];
+        if (prec) {
+          const d = Math.abs(v[0] - prec[0]) + Math.abs(v[1] - prec[1]) + Math.abs(v[2] - prec[2]);
+          if (d > 6) { remplir(Math.min(4, d / 8)); if (d > 14) Sons.jouer("tchak"); }
+        }
+        prec = v;
+      });
+      if (fin) { if (r.ok) r.arreter(); return; }
+      if (!r.ok) { repli(r.raison); return; }
+      capteur = r;
+      $(".zone-commande", zone).innerHTML = `<p class="consigne-courte">📳 Secoue, secoue le seau ! Le repas tombe dans la mangeoire.</p>
+        <button class="lien-repli" data-touch type="button">✋ Jouer au toucher</button>`;
+      $("[data-touch]", zone).addEventListener("click", () => repli("choix"));
+    }
+    function repli(raison) {
+      arreterCapteur();
+      $(".zone-commande", zone).innerHTML = `${raison !== "choix" ? `<p class="note-repli">✋ Ton doigt devient le seau magique !</p>` : ""}
+        <p class="consigne-courte">${stage.defi.consigneTouch}</p>
+        <div class="rangee-centre"><button class="btn-couac btn-seau" type="button">🪣 Tchak !</button></div>`;
+      const b = $(".btn-seau", zone);
+      const tchak = e => {
+        e.preventDefault();
+        Sons.jouer("tchak"); Sons.vibrer(15);
+        b.classList.remove("pouet"); void b.offsetWidth; b.classList.add("pouet");
+        remplir(7);
+      };
+      b.addEventListener("pointerdown", tchak);
+      // Le dessin du seau marche aussi : le petit tapote là où il regarde
+      $(".scene-seau", zone).addEventListener("pointerdown", tchak);
+      // Le gros bouton « Tchak ! » reste sous le pouce, même sur un petit écran
+      requestAnimationFrame(() => {
+        const r = b.getBoundingClientRect();
+        if (r.bottom > window.innerHeight - 16) window.scrollBy({ top: r.bottom - window.innerHeight + 20, behavior: reduireAnim() ? "auto" : "smooth" });
+      });
+    }
+
+    // Phase 2 : le tri glisser-déposer (ou toucher l'aliment, puis sa place)
+    function tri() {
+      const ALIMENTS = melanger([
+        { e: "🌿", n: "Herbe", ok: true }, { e: "🌾", n: "Foin", ok: true }, { e: "🍃", n: "Feuilles", ok: true },
+        { e: "🍬", n: "Bonbon", ok: false }, { e: "🍟", n: "Frites", ok: false }, { e: "🍭", n: "Sucette", ok: false }
+      ]);
+      // L'en-tête du défi suit la phase : place au tri
+      const entete = zone.parentElement && zone.parentElement.querySelector(".entete-defi");
+      if (entete) {
+        const h = entete.querySelector("h1"), p = entete.querySelector("p");
+        if (h) h.textContent = "Le grand tri des chèvres";
+        if (p) p.textContent = "Chaque aliment à sa place : la mangeoire pour les chèvres, le sac pour le goûter des humains !";
+      }
+      zone.innerHTML = `
+        <p class="consigne-courte">${esc2(stage.defi.tri)}</p>
+        <div class="tri-pioche">${ALIMENTS.map((a, i) => `<button type="button" class="aliment" data-i="${i}" aria-label="${a.n}"><span>${a.e}</span><small>${a.n}</small></button>`).join("")}</div>
+        <div class="tri-cibles">
+          <div class="tri-cible" data-ok="1" role="button" tabindex="0" aria-label="La mangeoire des chèvres"><b>🐐 Mangeoire</b><div class="tri-rangement"></div></div>
+          <div class="tri-cible" data-ok="0" role="button" tabindex="0" aria-label="Le sac des humains"><b>🎒 Sac des humains</b><div class="tri-rangement"></div></div>
+        </div>
+        <p class="indice" aria-live="polite">Glisse un aliment, ou touche-le puis touche sa place.</p>`;
+      const indice = $(".indice", zone);
+      let choisi = null, ranges = 0, glisse = null, finTri = false;
+      function poser(btn, cible) {
+        const a = ALIMENTS[+btn.dataset.i];
+        const bon = (cible.dataset.ok === "1") === a.ok;
+        if (bon) {
+          btn.classList.remove("choisi"); btn.disabled = true; btn.classList.add("range");
+          $(".tri-rangement", cible).insertAdjacentHTML("beforeend", `<span>${a.e}</span>`);
+          Sons.jouer("pop"); Sons.vibrer(15); ranges++;
+          indice.textContent = a.ok ? `Miam ! ${a.n} : un vrai repas de chèvre 🐐` : `${a.n} : le goûter des humains, bien rangé dans le sac 🎒`;
+          if (ranges === ALIMENTS.length && !finTri) { finTri = true; setTimeout(gagne, reduireAnim() ? 100 : 700); }
+        } else {
+          Sons.jouer("faux"); Sons.vibrer(50);
+          btn.classList.remove("hop"); void btn.offsetWidth; btn.classList.add("hop");
+          indice.textContent = a.ok ? "Les chèvres adorent ça ! Essaie la mangeoire 🐐" : "Ça, c'est le goûter des humains : il va dans le sac 🎒";
+        }
+        choisi = null; $$(".aliment", zone).forEach(x => x.classList.remove("choisi"));
+      }
+      $$(".aliment", zone).forEach(btn => {
+        btn.addEventListener("pointerdown", e => {
+          if (btn.disabled) return;
+          glisse = { btn, x: e.clientX, y: e.clientY, bouge: false, id: e.pointerId };
+          try { btn.setPointerCapture(e.pointerId); } catch (er) {}
+        });
+        btn.addEventListener("pointermove", e => {
+          if (!glisse || glisse.btn !== btn) return;
+          const dx = e.clientX - glisse.x, dy = e.clientY - glisse.y;
+          if (!glisse.bouge && Math.hypot(dx, dy) > 10) { glisse.bouge = true; btn.classList.add("glisse"); }
+          if (glisse.bouge) btn.style.transform = `translate(${dx}px, ${dy}px) scale(1.12)`;
+        });
+        const lacher = e => {
+          if (!glisse || glisse.btn !== btn) return;
+          const g = glisse; glisse = null;
+          btn.classList.remove("glisse"); btn.style.transform = "";
+          if (!g.bouge) {
+            if (btn.disabled) return;
+            choisi = btn; $$(".aliment", zone).forEach(x => x.classList.toggle("choisi", x === btn));
+            Sons.jouer("tap"); indice.textContent = `${ALIMENTS[+btn.dataset.i].n} : touche maintenant sa place !`;
+            return;
+          }
+          btn.style.visibility = "hidden";
+          const sous = document.elementFromPoint(e.clientX, e.clientY);
+          btn.style.visibility = "";
+          const cible = sous && sous.closest(".tri-cible");
+          if (cible) poser(btn, cible);
+        };
+        btn.addEventListener("pointerup", lacher);
+        btn.addEventListener("pointercancel", () => { if (glisse && glisse.btn === btn) { glisse = null; btn.classList.remove("glisse"); btn.style.transform = ""; } });
+      });
+      $$(".tri-cible", zone).forEach(c => {
+        const go = () => { if (choisi) poser(choisi, c); };
+        c.addEventListener("click", go);
+        c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      });
+    }
+    async function gagne() {
+      Sons.jouer("fanfare"); Sons.vibrer([40, 50, 80]);
+      zone.insertAdjacentHTML("afterbegin", `<p class="consigne-courte gros">🐐 La mangeoire est pleine !</p>`);
+      await attendre(reduireAnim() ? 200 : 1200);
+      const img = Stickers.creer("🐐", "Miam !", "#9bd36a", "#4e8f2e");
+      if (img) Store.collerVignette(stage.id, img, "Le repas des chèvres");
+      fini(img);
+    }
+    $("[data-go]", zone).addEventListener("click", demarrer);
+    $("[data-touch]", zone).addEventListener("click", () => repli("choix"));
+    return () => { fin = true; cancelAnimationFrame(raf); arreterCapteur(); };
+  },
+
+  /* =========== 7. CHASSE AU VERT (caméra, couleur au centre) =========== */
+  chasseVert(zone, stage, fini) {
+    let arreterCourant = () => {};
+    const legende = "Mon trésor tout vert";
+    function apercu(img) {
+      apercuPolaroid(zone, img, legende, {
+        recommencer: camera,
+        coller: () => { Store.collerVignette(stage.id, img, legende); fini(img); }
+      });
+    }
+    // Teinte (0-360), saturation et luminosité (0-1) d'une couleur RVB
+    function tsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+      let h = 0;
+      if (d) h = max === r ? 60 * (((g - b) / d) % 6) : max === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+      return { h: (h + 360) % 360, s: max ? d / max : 0, v: max };
+    }
+    const estVert = c => c.h >= 65 && c.h <= 175 && c.s >= 0.16 && c.v >= 0.14;
+
+    function camera() {
+      arreterCourant();
+      let minuteur = 0, aide = 0, jauge = 0, fin = false;
+      zone.innerHTML = `
+        <div class="viseur viseur-vert">
+          <video playsinline muted autoplay></video>
+          <div class="cible-vert" aria-hidden="true"><i></i></div>
+          <img class="viseur-croki" src="assets/img/croki-appuye-malin.webp" alt="">
+          <div class="viseur-flash" aria-hidden="true"></div>
+          <p class="viseur-attente">Ouverture de l'œil de l'iguane…</p>
+        </div>
+        <div class="jauge-vert" aria-hidden="true"><i style="width:0%"></i></div>
+        <p class="consigne-courte etat-vert" aria-live="polite">Vise un objet bien vert avec le rond !</p>
+        <div class="rangee-centre aide-vert"></div>
+        <button class="lien-repli" data-touch type="button">✋ Jouer au toucher</button>`;
+      const video = $("video", zone), cible = $(".cible-vert", zone), jaugeEl = $(".jauge-vert i", zone), etat = $(".etat-vert", zone);
+      const cv = document.createElement("canvas"); cv.width = cv.height = 24;
+      const g = cv.getContext("2d", { willReadFrequently: true });
+      const stop = brancherCamera(zone, video, {
+        surPret: () => {
+          minuteur = setInterval(mesurer, 200); // 5 mesures par seconde : léger pour le téléphone
+          aide = setTimeout(() => {
+            if (fin) return;
+            $(".aide-vert", zone).innerHTML = `<button class="btn btn-doux" data-promis type="button">🌿 Mon objet est bien vert !</button>`;
+            $("[data-promis]", zone).addEventListener("click", reussi);
+          }, 20000);
+        },
+        surRepli: raison => repli(raison)
+      });
+      function mesurer() {
+        if (fin || !video.videoWidth) return;
+        const w = video.videoWidth, h = video.videoHeight, c = Math.min(w, h) * 0.18;
+        try { g.drawImage(video, (w - c) / 2, (h - c) / 2, c, c, 0, 0, 24, 24); } catch (e) { return; }
+        const d = g.getImageData(0, 0, 24, 24).data;
+        let r = 0, gg = 0, b = 0;
+        for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; }
+        const n = d.length / 4; r /= n; gg /= n; b /= n;
+        cible.style.setProperty("--couleur", `rgb(${r | 0},${gg | 0},${b | 0})`);
+        const ok = estVert(tsl(r, gg, b));
+        cible.classList.toggle("vert", ok);
+        jauge = Math.max(0, Math.min(100, jauge + (ok ? 14 : -3)));
+        jaugeEl.style.width = jauge + "%";
+        etat.textContent = ok ? "🦎 Oh, du vert ! Garde-le dans le rond…" : "Vise un objet bien vert avec le rond !";
+        if (ok) Sons.vibrer(8);
+        if (jauge >= 100) reussi();
+      }
+      function reussi() {
+        if (fin) return; fin = true;
+        clearInterval(minuteur); clearTimeout(aide);
+        const img = vignetteZoom(video, 1);
+        Sons.jouer("declic"); Sons.vibrer(30);
+        const f = $(".viseur-flash", zone); if (f) f.classList.add("go");
+        stop();
+        setTimeout(() => apercu(img || Stickers.creer("🦎", "Tout vert !", "#7bd389", "#1f7a4d")), reduireAnim() ? 50 : 450);
+      }
+      arreterCourant = () => { fin = true; clearInterval(minuteur); clearTimeout(aide); stop(); };
+      $("[data-touch]", zone).addEventListener("click", () => repli("choix"));
+    }
+
+    // Alternative au toucher : 3 bébés iguanes camouflés dans le feuillage
+    function repli(raison) {
+      arreterCourant();
+      const msg = raison === "choix" ? "" : `<p class="note-repli">✋ Ton doigt devient l'œil de l'iguane !</p>`;
+      const feuilles = Array.from({ length: 26 }, (_, i) => `<span class="feuille-deco" style="left:${(i * 37) % 92}%;top:${(i * 53) % 88}%;--r:${(i * 47) % 360}deg">${i % 3 ? "🌿" : "🍃"}</span>`).join("");
+      const places = melanger([[12, 20], [44, 12], [74, 24], [22, 56], [58, 48], [82, 66], [36, 78], [64, 82]]).slice(0, 3);
+      zone.innerHTML = `${msg}
+        <p class="consigne-courte">${stage.defi.consigneTouch}</p>
+        <div class="feuillage" role="application" aria-label="Le feuillage de l'iguane">
+          ${feuilles}
+          ${places.map(([x, y]) => `<button type="button" class="bebe-iguane" style="left:${x}%;top:${y}%" aria-label="Un bébé iguane">🦎</button>`).join("")}
+          <div class="compteur-bulle"><b>0</b> / 3</div>
+        </div>`;
+      let trouves = 0, fin = false;
+      $$(".bebe-iguane", zone).forEach(b => b.addEventListener("click", () => {
+        if (fin || b.classList.contains("trouve")) return;
+        b.classList.add("trouve"); trouves++;
+        $(".compteur-bulle b", zone).textContent = trouves;
+        Sons.jouer("pop"); Sons.vibrer(20);
+        if (trouves >= 3) { fin = true; setTimeout(() => apercu(Stickers.creer("🦎", "Tout vert !", "#7bd389", "#1f7a4d") || "assets/img/croki-reflechit-pilier.webp"), reduireAnim() ? 50 : 600); }
+      }));
+      arreterCourant = () => { fin = true; };
+    }
+
+    zone.innerHTML = `
+      <div class="carte-capteur">
+        <div class="icone-capteur">🦎</div>
+        <p>${stage.defi.consigne}</p>
+        <button class="btn btn-principal" data-go type="button">Ouvrir l'œil de l'iguane</button>
+        <button class="lien-repli" data-touch type="button">✋ Jouer au toucher</button>
+      </div>`;
+    $("[data-go]", zone).addEventListener("click", camera);
+    $("[data-touch]", zone).addEventListener("click", () => repli("choix"));
+    return () => arreterCourant();
   }
 };
+const esc2 = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

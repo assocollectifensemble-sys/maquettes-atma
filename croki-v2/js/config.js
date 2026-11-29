@@ -1,5 +1,5 @@
 /* ============================================================
-   CONFIG.JS — Croki v2 « pilote » : tout le contenu de l'aventure
+   CONFIG.JS — Croki v2 : tout le contenu de l'aventure
    ============================================================
    ADN gardé de la v28 (décisions du parc) :
    - 7 étapes dans l'ordre du plan numéroté 1 → 7 ;
@@ -18,14 +18,12 @@
    ============================================================ */
 
 const CONFIG = {
-  // 🔑 DRAPEAU UNIQUE de la maquette pilote.
-  // false = pilote : étapes 1, 2, 3, 5 jouables, les autres avec cadenas
-  //         « Version complète » (leurs lettres sont offertes à la fin).
-  // true  = les 7 étapes s'ouvrent ; celles dont le défi n'est pas encore
-  //         construit se jouent en mode « question » comme en v28.
-  versionComplete: false,
+  // Les 7 étapes ont leur défi et gagnent leur lettre.
+  versionComplete: true,
 
-  version: "crokiv2-pilote-1",
+  version: "crokiv2-1",
+  // Statistiques anonymes (même collecteur que la v28, champ version = "v2")
+  stats: { url: "https://app.croc-parc.re/stats/collect.php", version: "v2" },
   parc: { nom: "Croc Parc", lieu: "Étang-Salé, La Réunion" },
   motCible: "PARADIS",
 
@@ -41,7 +39,6 @@ const CONFIG = {
     solo: "Ok, Super Marmaille ! Garde un grand à côté de toi, et en avant pour l'aventure !",
     carte: "Voici le plan du parc ! Suis les panneaux de 1 à 7. Devant le bon panneau, appuie sur « Je suis arrivé(e) » et ton défi commence !",
     secretTrouve: "Ooh, un mot doré ! Garde-le précieusement : il fait partie d'un message secret…",
-    offertes: "Les étapes 4, 6 et 7 arrivent dans la version complète. Pour ta fête, je t'offre leurs lettres et leurs décorations !",
     enigme: "Dernière énigme, Super Marmaille : c'est l'endroit où on est heureux, entouré de ceux qu'on aime, où la fête dure toujours… Range tes lettres pour former ce mot magique !",
     motTrouve: "PARADIS ! Nou lé arrivé, sa lé le paradis ! Grâce à toi, tous mes amis sont réunis pour la fête !",
     photoFete: "Tout le monde se serre bien fort dans le cadre… et on fait le plus grand sourire de la journée !",
@@ -75,7 +72,7 @@ const CONFIG = {
         explication: "Eh oui, brav Super Marmaille ! Le crocodile du Nil peut retenir sa respiration et rester immobile sous l'eau pendant presque une heure avant de remonter reprendre son souffle. Un vrai champion d'apnée !"
       },
       defi: {
-        type: "oeil", pilote: true, capteur: "camera",
+        type: "oeil", capteur: "camera",
         titre: "L'œil du croco",
         accroche: "Photographie mon cousin le croco et colle-le dans ton carnet !",
         role: { tient: "grand", geste: "petit", texteGeste: "montre du doigt où se cache le croco" },
@@ -99,7 +96,7 @@ const CONFIG = {
         explication: "Sa lé bon, hein ! Malgré sa lourde traîne de plumes, le paon peut sauter à plus d'1m70 de haut d'un seul bond pour rejoindre les branches et échapper à ses prédateurs !"
       },
       defi: {
-        type: "roue", pilote: true, capteur: "mouvement",
+        type: "roue", capteur: "mouvement",
         titre: "Fais la roue !",
         accroche: "Penche ton téléphone pour déployer la roue du paon !",
         role: { tient: "petit", geste: "grand", texteGeste: "compte les yeux de la roue avec le petit" },
@@ -124,7 +121,7 @@ const CONFIG = {
         explication: "Brav toi ! Scarlette est née au CrocParc en 2020. Les makis catta vivent en troupe dirigée par… une femelle ! C'est elle la cheffe du groupe."
       },
       defi: {
-        type: "beatbox", pilote: true, capteur: "toucher",
+        type: "beatbox", capteur: "toucher",
         titre: "Le beatbox du maki",
         accroche: "Croki tape un rythme… à toi de le rejouer sur les tam-tams !",
         role: { tient: "petit", geste: "grand", texteGeste: "fais le rythme avec ta bouche : boum, tchak, tss !" },
@@ -153,9 +150,12 @@ const CONFIG = {
         explication: "Brav, il y en a 19, verts et bleus réunis ! Les inséparables portent bien leur nom : ils forment des couples pour la vie et restent toujours collés l'un à l'autre."
       },
       defi: {
-        type: "jumelles", pilote: false, capteur: "toucher",
+        type: "jumelles", capteur: "camera",
         titre: "Les jumelles",
-        accroche: "Sors tes jumelles magiques et compte les verts et les bleus !"
+        accroche: "Sors tes jumelles magiques et compte les verts et les bleus !",
+        role: { tient: "grand", geste: "petit", texteGeste: "compte à voix haute les oiseaux que tu vois" },
+        consigne: "Mes jumelles magiques sont prêtes ! Promène-les dans la volière et touche chaque inséparable que tu repères : 3 verts 💚 et 3 bleus 💙 pour gagner !",
+        bravo: "Super coup d'œil ! Tu as repéré toute la petite famille des inséparables !"
       }
     },
     {
@@ -173,7 +173,7 @@ const CONFIG = {
         explication: "Et oui, jusqu'à 40 ans, lontan sa ! C'est bien plus longtemps que la plupart des oiseaux de basse-cour."
       },
       defi: {
-        type: "cacardage", pilote: true, capteur: "micro",
+        type: "cacardage", capteur: "micro",
         titre: "Le grand cacardage",
         accroche: "Faites le plus de bruit possible pour faire décoller l'oie !",
         role: { tient: "grand", geste: "petit", texteGeste: "cacarde le plus fort possible : « Couac ! Couac ! »" },
@@ -197,9 +197,14 @@ const CONFIG = {
         explication: "Et oui, 4 estomacs ! La chèvre est un ruminant : ses 4 estomacs (dont la fameuse panse) lui permettent de digérer même l'herbe la plus coriace !"
       },
       defi: {
-        type: "seau", pilote: false, capteur: "mouvement",
+        type: "seau", capteur: "mouvement",
         titre: "Secoue le seau",
-        accroche: "Secoue ton téléphone pour remplir la mangeoire des chèvres !"
+        accroche: "Secoue ton téléphone pour remplir la mangeoire des chèvres !",
+        role: { tient: "petit", geste: "grand", texteGeste: "range les aliments avec le petit" },
+        consigne: "Les chèvres broutent toute la journée : de l'herbe, du foin et des feuilles ! Secoue le téléphone comme un seau pour faire tomber le repas dans la mangeoire.",
+        consigneTouch: "Les chèvres broutent toute la journée : de l'herbe, du foin et des feuilles ! Tapote très vite le seau pour faire tomber le repas dans la mangeoire.",
+        tri: "Dans le seau, il y a aussi le goûter des humains ! Glisse chaque aliment au bon endroit : la mangeoire des chèvres 🐐 ou le sac des humains 🎒.",
+        bravo: "Miam ! La mangeoire est pleine et les chèvres se régalent !"
       }
     },
     {
@@ -217,13 +222,15 @@ const CONFIG = {
         explication: "Assiz aou, jusqu'à 60 œufs d'un coup ! L'iguane verte est une championne de la ponte."
       },
       defi: {
-        type: "chasseVert", pilote: false, capteur: "camera",
+        type: "chasseVert", capteur: "camera",
         titre: "Chasse au vert",
-        accroche: "Trouve autour de toi un objet du même vert que l'iguane !"
+        accroche: "Trouve autour de toi un objet du même vert que l'iguane !",
+        role: { tient: "grand", geste: "petit", texteGeste: "montre du doigt les choses vertes autour de toi" },
+        consigne: "L'iguane vert vit dans les arbres et mange des feuilles ; les petits iguanes se camouflent dans les buissons. À toi ! Vise une feuille, une plante ou un objet bien vert avec le rond du viseur.",
+        consigneTouch: "L'iguane vert vit dans les arbres et mange des feuilles ; les petits iguanes se camouflent dans les buissons. Retrouve les 3 bébés iguanes cachés dans le feuillage en les touchant !",
+        bravo: "Bien vu ! Tu as l'œil d'un iguane : tu repères le vert du premier coup !"
       }
     }
   ]
 };
 
-// Étape jouable dans cette version ?
-CONFIG.estJouable = s => CONFIG.versionComplete || !!(s.defi && s.defi.pilote);

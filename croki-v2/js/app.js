@@ -1,5 +1,5 @@
 /* ============================================================
-   APP.JS — Croki v2 « pilote » : écrans, parcours, fête finale
+   APP.JS — Croki v2 : écrans, parcours, fête finale
    ------------------------------------------------------------
    Navigation : un seul écran à la fois, rendu dans #ecran.
    Retour Android : History API (une entrée « garde » ; le bouton
@@ -12,12 +12,13 @@
 
   const PARAMS = new URLSearchParams(location.search);
   const DEMO = PARAMS.get("demo") === "1";
+  // Écran « Pour le parc » : réservé à l'équipe du parc (?parc=1)
+  const PARC = PARAMS.get("parc") === "1";
   const S = CONFIG.stages;
   const MOT = CONFIG.motCible;
-  const jouables = () => S.filter(CONFIG.estJouable);
 
   // ---------------- État de la partie ----------------
-  const NEUVE = () => ({ v: 2, mode: null, faits: [], mots: [], offerts: false, etape: null, phase: null, finale: null, prenom: "", debut: Date.now() });
+  const NEUVE = () => ({ v: 2, mode: null, faits: [], mots: [], etape: null, phase: null, finale: null, prenom: "", debut: Date.now() });
   let P = Store.partie() || null;
   let R = Store.reglages();
   Sons.actif = R.son !== false;
@@ -28,9 +29,24 @@
   const overlay = document.getElementById("overlay");
 
   function sauver() { if (P) Store.sauverPartie(P); }
+
+  // Statistiques : mêmes types que la v28 (stats/commun.php), précisions dans « details ».
+  // Rien n'est compté tant que la famille n'a pas appuyé sur « C'est parti » (comme la v28).
+  let tempsEtape = 0, tempsCache = 0, lancee = false;
+  function stat(type, extra = {}) {
+    if (!lancee && !["app_ouverte", "session_reprise", "reprise_refusee"].includes(type)) return;
+    const s = P && P.etape ? stage(P.etape) : null;
+    Store.stat(type, {
+      etape: s ? s.num : "",
+      stageNom: s ? s.nom : "",
+      tempsEtapeMs: s && tempsEtape ? Date.now() - tempsEtape : "",
+      tempsTotalMs: P && P.debut ? Date.now() - P.debut : "",
+      ...extra
+    });
+  }
   const stage = id => S.find(s => s.id === id);
-  const prochaine = () => jouables().find(s => !P.faits.includes(s.id)) || null;
-  const lettresAcquises = () => S.map(s => P.faits.includes(s.id) || (P.offerts && !CONFIG.estJouable(s)));
+  const prochaine = () => S.find(s => !P.faits.includes(s.id)) || null;
+  const lettresAcquises = () => S.map(s => P.faits.includes(s.id));
   const nbAcquises = () => lettresAcquises().filter(Boolean).length;
 
   // ---------------- Outils d'affichage ----------------
@@ -89,7 +105,7 @@
   const PARENTS = {
     video: "accueil", joueurs: "accueil", parcours: "accueil",
     route: "parcours", intro: "parcours", question: "parcours", defi: "parcours", recompense: "parcours",
-    offertes: "parcours", enigme: "parcours", fete: "parcours", photo: "fete", diplome: "fete", secret: "fete", merci: "fete"
+    enigme: "parcours", fete: "parcours", photo: "fete", diplome: "fete", secret: "fete", merci: "fete"
   };
 
   function nettoyer() {
@@ -181,9 +197,8 @@
         <p class="sous">Tes photos et tes stickers restent dans ce téléphone.</p>
         <div class="carnet-grille">${S.map(s => {
           const v = c[s.id] || Store.vignette(s.id);
-          const ouvert = CONFIG.estJouable(s);
-          return `<figure class="sticker ${v ? "colle" : ""} ${ouvert ? "" : "verrou"}">
-            ${v ? `<img src="${v.img}" alt="${esc(v.legende)}">` : `<div class="sticker-vide">${ouvert ? s.emoji : "🔒"}</div>`}
+          return `<figure class="sticker ${v ? "colle" : ""}">
+            ${v ? `<img src="${v.img}" alt="${esc(v.legende)}">` : `<div class="sticker-vide">${s.emoji}</div>`}
             <figcaption>${v ? esc(v.legende) : `n°${s.num} · ${esc(s.court)}`}</figcaption></figure>`;
         }).join("")}</div>`;
     },
@@ -195,10 +210,10 @@
           <li><b>⏱️ Plus de temps devant les enclos.</b> Chaque défi se joue face à l'animal : les familles observent, cherchent, comptent.</li>
           <li><b>👨‍👩‍👧 Des familles actives ensemble.</b> Le grand tient le téléphone, le petit fait le geste : tout le monde joue.</li>
           <li><b>📸 Un souvenir photo qui voyage.</b> La photo de fête aux couleurs de Croki circule chez les proches : une belle visibilité pour le parc.</li>
-          <li><b>🔒 Des données qui restent chez le visiteur.</b> Photos et sons restent sur le téléphone.</li>
+          <li><b>🛡️ Des données qui restent chez le visiteur.</b> Photos et sons restent sur le téléphone.</li>
         </ul>
         <div class="tableau-bord">
-          <div class="tb-tete"><b>Aperçu du tableau de bord</b><span class="etiquette-fictive">données fictives</span></div>
+          <div class="tb-tete"><b>Aperçu du tableau de bord</b><span class="etiquette-fictive">exemple chiffré</span></div>
           <div class="tb-kpis">
             <div><b>1 240</b><span>familles / mois</span></div>
             <div><b>78 %</b><span>parcours finis</span></div>
@@ -206,14 +221,14 @@
           </div>
           <p class="tb-legende">Minutes passées devant chaque enclos (v2 / v1)</p>
           ${barres.map(([n, v2, v1]) => `<div class="tb-ligne"><span>${n}</span><div class="tb-barres"><i class="v2" style="width:${v2 * 14}%"></i><i class="v1" style="width:${v1 * 14}%"></i></div><em>${String(v2).replace(".", ",")}</em></div>`).join("")}
-          <p class="tb-note">Exemple de présentation : chiffres inventés pour la maquette.</p>
+          <p class="tb-note">Exemple de présentation : les vrais chiffres arrivent dans le Google Sheet des statistiques.</p>
         </div>`;
     },
     reglages() {
       return `<h2>⚙️ Réglages</h2>
         <div class="ligne-reglage"><span>Sons du jeu</span><button class="interrupteur ${Sons.actif ? "on" : ""}" type="button" data-act="son" aria-pressed="${Sons.actif}"><i></i></button></div>
         <div class="pile-boutons">
-          <button class="btn btn-doux" type="button" data-act="parc">🌴 Pour le parc</button>
+          ${PARC ? `<button class="btn btn-doux" type="button" data-act="parc">🌴 Pour le parc</button>` : ""}
           <button class="btn btn-doux" type="button" data-act="recommencer">🔄 Recommencer l'aventure</button>
         </div>
         <p class="petite-note">Version ${esc(CONFIG.version)}${DEMO ? " · mode démo" : ""}</p>`;
@@ -243,7 +258,7 @@
                       : `<button class="btn btn-principal btn-geant" type="button" data-act="partir">C'est parti !</button>`}
           </div>
           <div class="accueil-pied">
-            <button class="lien-discret" type="button" data-act="parc">🌴 Pour le parc</button>
+            ${PARC ? `<button class="lien-discret" type="button" data-act="parc">🌴 Pour le parc</button>` : ""}
             <button class="lien-discret" type="button" data-act="reglages">⚙️ Réglages</button>
           </div>
           ${DEMO ? `<div class="badge-demo">Mode démo</div>` : ""}
@@ -284,7 +299,7 @@
     parcours() {
       barre(true);
       const suiv = prochaine();
-      const gagnes = new Set(P.faits.concat(P.offerts ? S.filter(s => !CONFIG.estJouable(s)).map(s => s.id) : []));
+      const gagnes = new Set(P.faits);
       const acq = lettresAcquises(); acq.nouveau = -1;
       let cta;
       if (suiv) {
@@ -309,15 +324,14 @@
         ${cta}
         <h2 class="titre-section">Mon parcours</h2>
         <ol class="sentier">${S.map(s => {
-          const fait = P.faits.includes(s.id), ouvert = CONFIG.estJouable(s), courant = suiv && suiv.id === s.id;
+          const fait = P.faits.includes(s.id), courant = suiv && suiv.id === s.id;
           const v = c[s.id];
-          const cls = fait ? "fait" : !ouvert ? "verrou" : courant ? "courant" : "avenir";
+          const cls = fait ? "fait" : courant ? "courant" : "avenir";
           return `<li class="pas ${cls}" style="--c:${s.couleur}">
-            <span class="pas-num">${fait ? "✓" : !ouvert ? "🔒" : s.num}</span>
+            <span class="pas-num">${fait ? "✓" : s.num}</span>
             <div class="pas-texte">
               <b>${s.emoji} ${esc(s.court)} <em>· ${esc(s.defi.titre)}</em></b>
               <span>${esc(s.defi.accroche)}</span>
-              ${!ouvert ? `<i class="badge-complete">Version complète</i>${P.offerts ? `<i class="badge-offerte">Lettre ${s.lettre} offerte</i>` : ""}` : ""}
             </div>
             ${fait && v ? `<img class="pas-vignette" src="${v.img}" alt="">` : fait ? `<span class="pas-lettre">${s.lettre}</span>` : ""}
           </li>`;
@@ -376,9 +390,9 @@
         if (b.disabled) return;
         if (i === q.bonne) {
           b.classList.add("juste"); Sons.jouer("bonne"); Sons.vibrer(30);
-          Store.stat("question", `${s.id} · ${essais + 1} essai(s)`);
+          stat("reponse", { reponseTexte: q.options[i], correct: true, essai: essais + 1 });
           $$(".option", ecran).forEach(x => x.disabled = true);
-          const suite = CONFIG.estJouable(s) && s.defi.pilote;
+          const suite = !!(s.defi && Defis[s.defi.type]);
           $(".indice", ecran).textContent = "";
           $(".suite-question", ecran).innerHTML = `
             ${bulle(q.explication, `${s.id}__explication`, { image: "croki-victoire-peace", classe: "apparait" })}
@@ -388,10 +402,12 @@
           setTimeout(() => $(".suite-question", ecran).scrollIntoView({ behavior: reduireAnim() ? "auto" : "smooth", block: "start" }), 120);
         } else {
           essais++;
+          stat("reponse", { reponseTexte: q.options[i], correct: false, essai: essais });
           b.classList.add("faux"); b.disabled = true; Sons.jouer("faux"); Sons.vibrer(70);
           let indice = "Presque ! Relis bien le panneau et essaie encore 😉";
           if (q.indices) indice = (q.indiceTrop && i > q.bonne) ? q.indiceTrop : q.indices[Math.min(essais, q.indices.length) - 1];
           $(".indice", ecran).textContent = indice;
+          stat("indice_question", { essai: essais, details: (q.indiceTrop && i > q.bonne) ? "indice « trop grand »" : "indice " + essais + " affiché" });
         }
       }));
     },
@@ -427,7 +443,7 @@
     recompense(id) {
       barre(true);
       const s = stage(id);
-      const gagnes = new Set(P.faits.concat(P.offerts ? S.filter(x => !CONFIG.estJouable(x)).map(x => x.id) : []));
+      const gagnes = new Set(P.faits);
       const acq = lettresAcquises(); acq.nouveau = S.indexOf(s);
       const suiv = prochaine();
       ecran.innerHTML = `
@@ -446,22 +462,6 @@
       setTimeout(() => confettis(36), 250);
     },
 
-    offertes() {
-      barre(true);
-      const manquantes = S.filter(s => !CONFIG.estJouable(s));
-      P.offerts = true; sauver();
-      const gagnes = new Set(S.map(s => s.id).filter(id => P.faits.includes(id) || manquantes.some(m => m.id === id)));
-      const acq = lettresAcquises(); acq.nouveau = -1;
-      ecran.innerHTML = `
-        <div class="recompense">
-          ${bulle(CONFIG.textes.offertes, "lettres_offertes", { image: "croki-espoir-nuage" })}
-          <div class="cadeaux">${manquantes.map((s, i) => `<div class="cadeau" style="--c:${s.couleur};--d:${i * .25}s"><b>${s.lettre}</b><span>${s.accessoireEmoji} ${esc(s.accessoire)}</span></div>`).join("")}</div>
-          <div class="cadre-fete grand">${Art.fete(gagnes, null, acq)}</div>
-          <div class="pile-boutons"><button class="btn btn-principal" type="button" data-act="enigme">🔤 La dernière énigme</button></div>
-        </div>`;
-      Sons.jouer("lettre"); confettis(30);
-    },
-
     enigme() {
       barre(true);
       P.finale = "enigme"; sauver();
@@ -478,6 +478,8 @@
           <div class="rangee-centre"><button class="btn btn-doux petit" type="button" data-reset>↺ Tout reprendre</button></div>
         </div>`;
       const casesEl = $$(".case", ecran), jetons = $$(".jeton", ecran), indice = $(".indice", ecran);
+      let tentatives = 0;
+      stat("puzzle_affiche", { etape: "", stageNom: "Énigme finale" });
       function maj() {
         casesEl.forEach((c, i) => {
           const j = cases[i];
@@ -487,6 +489,11 @@
           c.classList.toggle("mal", j !== null && pioche[j].l !== lettres[i]);
         });
         jetons.forEach((b, j) => b.classList.toggle("utilise", cases.includes(j)));
+        if (cases.every(j => j !== null)) {
+          tentatives++;
+          const mot = cases.map(j => pioche[j].l).join("");
+          stat("puzzle_tentative", { etape: "", stageNom: "Énigme finale", reponseTexte: mot, correct: mot === MOT, essai: tentatives });
+        }
         if (cases.every((j, i) => j !== null && pioche[j].l === lettres[i])) gagne();
       }
       jetons.forEach((b, j) => b.addEventListener("click", () => {
@@ -508,7 +515,7 @@
         Sons.jouer("fanfare"); Sons.vibrer([50, 50, 50, 50, 120]);
         confettis(60);
         P.finale = "fete"; sauver();
-        Store.stat("parcours_termine", Math.round((Date.now() - P.debut) / 60000) + " min");
+        stat("session_complete", { etape: "", stageNom: "", essai: tentatives, details: "PARADIS · " + P.mode });
         setTimeout(() => aller("fete"), reduireAnim() ? 600 : 1800);
       }
     },
@@ -526,7 +533,7 @@
           <button class="btn btn-principal" type="button" data-act="photo">📸 La photo de fête</button>
           <button class="btn btn-doux" type="button" data-act="film">🎬 Le film de la fête</button>
           <button class="btn btn-doux" type="button" data-act="diplome">🏅 Mon diplôme</button>
-          <button class="btn btn-doux" type="button" data-act="secret">🔐 Le bonus secret</button>
+          <button class="btn btn-doux" type="button" data-act="secret">🎁 Le bonus secret</button>
         </div>`;
       Sons.victoire(); confettis(50);
     },
@@ -565,7 +572,7 @@
         <div class="diplome-apercu"></div>
         <div class="pile-boutons">
           <a class="btn btn-principal" id="dl-diplome" download="diplome-super-marmaille.png" href="#">💾 Enregistrer le diplôme</a>
-          <button class="btn btn-doux" type="button" data-act="secret">🔐 Le bonus secret</button>
+          <button class="btn btn-doux" type="button" data-act="secret">🎁 Le bonus secret</button>
         </div>`;
       const apercu = $(".diplome-apercu", ecran), lien = $("#dl-diplome", ecran), champ = $("#prenom", ecran);
       let url = null;
@@ -584,14 +591,14 @@
       barre(true);
       const mots = CONFIG.secret;
       ecran.innerHTML = `
-        <div class="titre-bloc"><h1>🔐 Le bonus secret</h1></div>
+        <div class="titre-bloc"><h1>🎁 Le bonus secret</h1></div>
         ${bulle(CONFIG.textes.secretBonus, "secret_bonus", { image: "croki-appuye-malin" })}
         <div class="coffre">
           <div class="mots-secrets">${mots.map((m, i) => {
             const s = S[i], trouve = P.mots.includes(s.id);
             return `<span class="mot-secret ${trouve ? "trouve" : "offert"}" style="--d:${i * .18}s">${esc(m)}</span>`;
           }).join("")}<span class="mot-secret point" style="--d:${mots.length * .18}s">?</span></div>
-          <p class="legende-secret"><span class="pastille trouve"></span> trouvé par toi · <span class="pastille offert"></span> offert par Croki</p>
+          <p class="legende-secret"><span class="pastille trouve"></span> trouvé par toi · <span class="pastille offert"></span> soufflé par Croki</p>
         </div>
         <div class="carte-golf">⛳ <b>Mission bonus :</b> filez au mini golf et comptez les trous tous ensemble !</div>
         <div class="pile-boutons"><button class="btn btn-principal" type="button" data-act="merci">💚 Le mot de la fin</button></div>`;
@@ -624,15 +631,11 @@
     const suiv = prochaine();
     if (suiv) P.etape = suiv.id;
     sauver();
-    Store.stat("defi_reussi", id);
+    { const s = stage(id); stat("stage_complete", { etape: s.num, stageNom: s.nom, details: s.defi ? "défi " + s.defi.type + " réussi" : "" }); }
     aller("recompense", id);
   }
 
-  function versFete() {
-    const manquent = S.some(s => !CONFIG.estJouable(s));
-    if (manquent && !P.offerts) aller("offertes");
-    else aller("enigme");
-  }
+  function versFete() { aller("enigme"); }
 
   function reprendre() {
     if (!P || !P.mode) { aller("joueurs"); return; }
@@ -672,7 +675,7 @@
     if (b.matches("[data-voix]")) { Sons.dire(b.dataset.voix); return; }
     if (b.dataset.mode) {
       P = NEUVE(); P.mode = b.dataset.mode; sauver();
-      Store.stat("debut", P.mode);
+      stat("session_start", { details: "mode " + P.mode });
       Sons.jouer("bonne");
       toast(b.dataset.mode === "famille" ? CONFIG.textes.famille : CONFIG.textes.solo, 3600);
       aller("parcours"); return;
@@ -680,13 +683,16 @@
     const act = b.dataset.act, id = b.dataset.id;
     if (act !== "fermer" && act !== "zoom" && act !== "son") Sons.jouer("tap");
     switch (act) {
-      case "partir": P = null; aller("video"); break;
+      case "partir": P = null; lancee = true; Store.nouvelleSession(); stat("app_ouverte"); aller("video"); break;
       case "apres-video": aller("joueurs"); break;
-      case "reprendre": reprendre(); break;
-      case "nouvelle": if (confirm("Commencer une nouvelle partie ? Ton carnet repart à zéro.")) { Store.effacerPartie(); P = null; aller("video"); } break;
+      case "reprendre": lancee = true; stat("session_reprise"); reprendre(); break;
+      case "nouvelle": if (confirm("Commencer une nouvelle partie ? Ton carnet repart à zéro.")) { stat("reprise_refusee", { details: "a préféré recommencer à zéro" }); lancee = true; Store.nouvelleSession(); Store.effacerPartie(); P = null; aller("video"); } break;
       case "parcours": if (overlayOuvert) { fermerOverlay(); retirerEntreeOverlay(); } P && P.mode ? aller("parcours") : aller("accueil"); break;
-      case "route": aller("route", id); break;
-      case "arrive": Sons.jouer("bonne"); aller("intro", id); break;
+      case "route": P.etape = id; tempsEtape = Date.now(); stat("stage_enter"); aller("route", id); break;
+      case "arrive":
+        if (P.etape !== id) { P.etape = id; tempsEtape = Date.now(); }
+        stat("arrivee", { details: "temps de marche jusqu'au panneau" });
+        Sons.jouer("bonne"); aller("intro", id); break;
       case "question": aller("question", id); break;
       case "defi": aller("defi", id); break;
       case "gagner": gagner(id); break;
@@ -700,6 +706,7 @@
       case "secret": aller("secret"); break;
       case "merci": aller("merci"); break;
       case "plan": case "carnet": case "parc": case "reglages":
+        if (act === "plan") stat("carte_agrandie", { details: "plan du parc" });
         if (overlayOuvert) { overlay.innerHTML = ""; overlayOuvert = null; ouvrirOverlay(act); }
         else { history.pushState({ croki: "overlay" }, ""); ouvrirOverlay(act); }
         break;
@@ -712,12 +719,18 @@
         break;
       case "recommencer":
         if (confirm("Recommencer l'aventure depuis le début ? Ton carnet repart à zéro.")) {
-          Store.effacerPartie(); P = null; if (overlayOuvert) { fermerOverlay(); retirerEntreeOverlay(); } aller("accueil");
+          stat("rejouer", { etape: "", stageNom: "" }); Store.effacerPartie(); P = null; if (overlayOuvert) { fermerOverlay(); retirerEntreeOverlay(); } aller("accueil");
         }
         break;
     }
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && overlayOuvert) { fermerOverlay(); retirerEntreeOverlay(); } });
+
+  // Pause / retour (téléphone verrouillé, autre appli) : comme la v28
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { tempsCache = Date.now(); stat("app_cachee", { details: ecranCourant }); }
+    else if (tempsCache) { stat("app_revenue", { tempsEtapeMs: Date.now() - tempsCache, details: "durée de la pause ; écran : " + ecranCourant }); tempsCache = 0; }
+  });
 
   // ---------------- Démarrage ----------------
   document.documentElement.classList.toggle("demo", DEMO);

@@ -1,5 +1,5 @@
 /* ============================================================
-   STYLE.CSS — Croki v2 « pilote »
+   STYLE.CSS — Croki v2
    Direction artistique : tropical réunionnais, chaleureux, illustré.
    Papier crème + vert lagon profond + corail + soleil.
    Lisible en plein soleil : textes sombres sur fonds clairs,
@@ -274,27 +274,22 @@ h1:focus, h2:focus { outline: none; }
 .pas.fait .pas-num { background: var(--c); color: #fff; }
 .pas.courant .pas-num { background: var(--c); color: #fff; animation: pulse 1.6s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 60%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
-.pas.verrou .pas-num { background: #ece4d6; border-color: #cfc3ae; font-size: 18px; font-family: var(--emoji); }
 .pas-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 rgba(43, 33, 24, .07); }
-.pas.verrou .pas-texte { background: rgba(255, 255, 255, .6); }
 .pas-texte b { font-family: var(--titre); font-weight: 600; font-size: 17px; }
 .pas-texte b em { font-style: normal; color: var(--c); }
 .pas-texte span { font-size: 14px; color: var(--encre-douce); font-weight: 700; }
-.badge-complete, .badge-offerte { align-self: flex-start; font-style: normal; font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 999px; margin-top: 3px; letter-spacing: .03em; }
-.badge-complete { background: linear-gradient(90deg, #ffe08a, #ffc23d); color: #6a3d00; }
-.badge-offerte { background: #e3f6ef; color: var(--lagon); }
 .pas-vignette { position: absolute; right: 8px; width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 3px solid #fff; box-shadow: var(--ombre-douce); transform: rotate(6deg); }
 .pas-lettre { position: absolute; right: 12px; font-family: var(--titre); font-weight: 700; font-size: 26px; color: var(--c); }
 .pas.fait .pas-texte { padding-right: 64px; }
 .pied-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
 
 /* ---------------- Étape : route / intro / question ---------------- */
-.entete-etape { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 16px; border-radius: 20px; color: #fff; background: var(--c); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .15); }
+.entete-etape { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 16px; border-radius: 20px; color: #fff; background: var(--c); background: color-mix(in srgb, var(--c) 82%, #000); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .15); }
 .entete-etape span { font-weight: 900; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
 .entete-etape b { font-family: var(--titre); font-size: 24px; font-weight: 600; }
 .plan-carte { display: block; position: relative; width: 100%; padding: 0; border: 4px solid #fff; border-radius: var(--rayon); overflow: hidden; box-shadow: var(--ombre); cursor: zoom-in; background: #e8f3e0; margin: 8px 0 0; }
 .plan-carte img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 45%; }
-.plan-cible { position: absolute; left: 10px; top: 10px; background: var(--c); color: #fff; font-weight: 900; padding: 6px 12px; border-radius: 999px; font-size: 15px; box-shadow: 0 3px 0 rgba(0, 0, 0, .2); }
+.plan-cible { position: absolute; left: 10px; top: 10px; background: var(--c); background: color-mix(in srgb, var(--c) 82%, #000); color: #fff; font-weight: 900; padding: 6px 12px; border-radius: 999px; font-size: 15px; box-shadow: 0 3px 0 rgba(0, 0, 0, .2); }
 .plan-loupe { position: absolute; right: 10px; bottom: 10px; background: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 900; font-size: 14px; }
 .cta-colle { position: sticky; bottom: calc(10px + var(--bas)); margin-top: 14px; z-index: 5; }
 .cta-colle .btn { width: 100%; }
@@ -316,7 +311,7 @@ h1:focus, h2:focus { outline: none; }
 .indice { min-height: 1.4em; margin: 12px 4px 0; text-align: center; font-weight: 800; color: #b04a00; }
 
 /* ---------------- Défi ---------------- */
-.entete-defi { text-align: center; padding: 16px 14px 18px; border-radius: 26px; background: var(--c); color: #fff; position: relative; overflow: hidden; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .15); }
+.entete-defi { text-align: center; padding: 16px 14px 18px; border-radius: 26px; background: var(--c); background: color-mix(in srgb, var(--c) 82%, #000); color: #fff; position: relative; overflow: hidden; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .15); }
 .entete-defi::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 0%, rgba(255, 255, 255, .25), transparent 40%), radial-gradient(circle at 0% 100%, rgba(255, 255, 255, .15), transparent 40%); pointer-events: none; }
 .defi-etiquette { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .22); font-weight: 900; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 .entete-defi h1 { font-size: 34px; font-weight: 700; margin: 6px 0 4px; text-shadow: 0 3px 0 rgba(0, 0, 0, .15); }
@@ -565,7 +560,6 @@ h1:focus, h2:focus { outline: none; }
 .sticker img, .sticker-vide { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
 .sticker-vide { display: grid; place-items: center; font-size: 46px; font-family: var(--emoji); background: repeating-linear-gradient(45deg, #f6eedf 0 10px, #fbf5ea 10px 20px); border: 3px dashed #dccdb3; opacity: .8; }
 .sticker figcaption { font-family: var(--titre); text-align: center; font-size: 15px; padding: 6px 0 2px; color: var(--lagon); }
-.sticker.verrou figcaption { color: var(--encre-douce); }
 .atouts { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 10px; }
 .atouts li { padding: 12px 14px; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 rgba(0, 0, 0, .06); font-weight: 700; font-size: 15.5px; }
 .atouts b { display: block; color: var(--lagon); font-family: var(--titre); font-weight: 600; font-size: 17px; }
@@ -619,4 +613,76 @@ h1:focus, h2:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .confettis, .paillettes { display: none; }
+}
+
+
+/* ================= Étape 4 · Les jumelles ================= */
+.viseur-jumelles video { transform: scale(var(--zoom, 2)); transition: transform .3s; }
+.masque-jumelles { position: absolute; inset: 0; pointer-events: none; }
+.viseur-jumelles .masque-jumelles { background:
+  radial-gradient(circle at 60% 50%, transparent 0 62%, rgba(16, 37, 31, .92) 64%) left / 50% 100% no-repeat,
+  radial-gradient(circle at 40% 50%, transparent 0 62%, rgba(16, 37, 31, .92) 64%) right / 50% 100% no-repeat; }
+.compteurs-jumelles { display: flex; justify-content: center; gap: 12px; margin: 10px 0 0; }
+.compteurs-jumelles span { min-width: 112px; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: var(--ombre-douce); font-family: var(--titre); font-size: 22px; text-align: center; }
+.compteurs-jumelles span.plein { background: #e3f6ef; color: var(--lagon); outline: 3px solid var(--lagon-clair); }
+.rangee-boutons-compte { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-oiseau { min-height: 72px; border-radius: 22px; border: 4px solid #fff; font-family: var(--titre); font-size: 22px; font-weight: 700; color: #fff; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.btn-oiseau.vert { background: linear-gradient(180deg, #4cc38a, #1f8a57); box-shadow: 0 6px 0 #156b42; }
+.btn-oiseau.bleu { background: linear-gradient(180deg, #4aa3ff, #2165c4); box-shadow: 0 6px 0 #164b94; }
+.btn-oiseau:disabled { opacity: .55; }
+.btn-oiseau.pouet { animation: pouet .2s; }
+.voliere { position: relative; aspect-ratio: 6 / 5; border-radius: 28px; overflow: hidden; border: 5px solid #fff; box-shadow: var(--ombre); touch-action: none;
+  background: linear-gradient(180deg, #bfe8ff 0%, #d8f3c8 55%, #a7d98a 100%); }
+.voliere::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(80, 80, 80, .18) 1px, transparent 1px), linear-gradient(rgba(80, 80, 80, .18) 1px, transparent 1px); background-size: 18px 18px; }
+.oiseau { position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; border: 0; border-radius: 50%; background: radial-gradient(circle, rgba(40, 200, 100, .75) 0 56%, rgba(255, 255, 255, .9) 58% 64%, transparent 67%); font-family: var(--emoji); font-size: 34px; line-height: 52px; cursor: pointer; padding: 0; touch-action: manipulation; }
+.oiseau.bleu { filter: hue-rotate(95deg) saturate(1.3); }
+.oiseau.trouve { animation: pouet .3s; }
+.oiseau.trouve::after { content: "✓"; position: absolute; right: -2px; top: -4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--lagon); font: 900 15px/22px var(--texte); filter: none; }
+.lentilles { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at calc(var(--x) - 13%) var(--y), transparent 0 64px, rgba(16, 37, 31, .7) 66px),
+              radial-gradient(circle at calc(var(--x) + 13%) var(--y), transparent 0 64px, transparent 66px);
+  -webkit-mask: radial-gradient(circle at calc(var(--x) + 13%) var(--y), transparent 0 64px, #000 66px);
+          mask: radial-gradient(circle at calc(var(--x) + 13%) var(--y), transparent 0 64px, #000 66px); }
+
+/* ================= Étape 6 · Le seau des chèvres ================= */
+.scene-seau { position: relative; touch-action: manipulation; height: 220px; border-radius: 28px; overflow: hidden; border: 5px solid #fff; box-shadow: var(--ombre); background: linear-gradient(180deg, #ffe7b3, #f7d27d 70%, #c99a4a); }
+.seau { position: absolute; left: 50%; top: 8px; width: 200px; margin-left: -100px; text-align: center; }
+.seau-ico { font-family: var(--emoji); font-size: 74px; display: inline-block; line-height: 1.1; }
+.seau.secoue .seau-ico { animation: secoue .25s; }
+@keyframes secoue { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+.seau-niveau { position: relative; width: 180px; height: 22px; margin: 4px auto 0; border-radius: 14px; border: 3px solid #fff; background: rgba(78, 143, 46, .18); box-shadow: var(--ombre-douce); overflow: hidden; }
+.seau-niveau i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 0%); background: linear-gradient(90deg, #c6e48b, #4e8f2e); border-radius: 0 10px 10px 0; transition: width .15s; }
+.pluie-foin { position: absolute; inset: 0; pointer-events: none; }
+.pluie-foin i { position: absolute; top: 96px; font-style: normal; font-family: var(--emoji); font-size: 26px; animation: tombe .9s ease-in forwards; }
+@keyframes tombe { to { transform: translateY(80px) rotate(120deg); opacity: .2; } }
+.mangeoire { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-family: var(--emoji); font-size: 44px; letter-spacing: 40px; }
+.btn-seau { font-size: 26px; }
+.tri-pioche { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 12px; }
+.aliment { min-height: 76px; border-radius: 20px; border: 3px solid #fff; background: #fffaf0; box-shadow: var(--ombre-douce); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; z-index: 1; }
+.aliment span { font-family: var(--emoji); font-size: 34px; line-height: 1; }
+.aliment small { font-weight: 800; font-size: 14px; color: var(--encre-douce); }
+.aliment.choisi { outline: 4px solid var(--soleil); transform: scale(1.06); }
+.aliment.glisse { z-index: 20; box-shadow: 0 16px 30px rgba(0, 0, 0, .25); cursor: grabbing; }
+.aliment.range { opacity: .25; }
+.aliment.hop { animation: hop .4s; }
+@keyframes hop { 30% { transform: translateX(-8px); } 60% { transform: translateX(8px); } }
+.tri-cibles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tri-cible { min-height: 120px; border-radius: 22px; border: 4px dashed rgba(15, 107, 92, .45); background: #e3f6ef; padding: 10px 8px; text-align: center; cursor: pointer; }
+.tri-cible[data-ok="0"] { background: #fff0e6; border-color: rgba(232, 80, 91, .45); }
+.tri-cible b { display: block; font-family: var(--titre); font-size: 18px; }
+.tri-rangement { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 6px; font-family: var(--emoji); font-size: 28px; }
+
+/* ================= Étape 7 · La chasse au vert ================= */
+.cible-vert { position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 6px solid #fff; box-shadow: 0 0 0 999px rgba(16, 37, 31, .28), inset 0 0 0 6px var(--couleur, transparent); transition: border-color .2s; }
+.cible-vert.vert { border-color: #4cd47b; box-shadow: 0 0 0 999px rgba(16, 37, 31, .18), inset 0 0 0 6px var(--couleur, transparent), 0 0 24px #4cd47b; }
+.cible-vert i { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fff; }
+.jauge-vert { height: 18px; margin: 12px auto 0; width: min(100%, 52dvh); border-radius: 12px; background: #fff; box-shadow: var(--ombre-douce); overflow: hidden; }
+.jauge-vert i { display: block; height: 100%; background: linear-gradient(90deg, #a6e36b, #1f8a57); transition: width .2s; }
+.feuillage { position: relative; aspect-ratio: 6 / 5; border-radius: 28px; overflow: hidden; border: 5px solid #fff; box-shadow: var(--ombre); background: radial-gradient(circle at 30% 30%, #8fd16a, #3f8f3a 70%, #2e6e2b); touch-action: manipulation; }
+.feuille-deco { position: absolute; font-family: var(--emoji); font-size: 40px; transform: rotate(var(--r)); pointer-events: none; opacity: .95; }
+.bebe-iguane { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border: 0; border-radius: 50%; background: none; font-family: var(--emoji); font-size: 30px; cursor: pointer; padding: 0; opacity: .78; filter: saturate(.7) brightness(.9); touch-action: manipulation; z-index: 2; }
+.bebe-iguane.trouve { opacity: 1; filter: none; background: rgba(255, 255, 255, .85); animation: pouet .3s; box-shadow: 0 0 0 4px var(--soleil); }
+@media (prefers-reduced-motion: reduce) {
+  .seau.secoue, .btn-oiseau.pouet, .oiseau.trouve, .bebe-iguane.trouve, .aliment.hop { animation: none; }
+  .viseur-jumelles video, .jauge-vert i { transition: none; }
 }
