@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gadiamb City · Parc, centre équestre, restaurant et glamping à Saint-Pierre</title>
+<meta name="description" content="Une journée en famille sous les letchis à Saint-Pierre : parc de loisirs de 3 hectares, karting électrique, ferme pédagogique, centre équestre, restaurant Le Dodo Vert et 17 lodges glamping.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Gadiamb City · Parc, chevaux, restaurant et glamping à Saint-Pierre">
+<meta property="og:description" content="Parc de loisirs, centre équestre, restaurant Le Dodo Vert et glamping sous les letchis, à Bassin-Plat, Saint-Pierre.">
+<meta property="og:image" content="img/og-gadiamb.jpg">
+<meta name="theme-color" content="#6e2a1c">
+<link rel="icon" href="img/logo-gadiamb.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width: 699px)">
+<link rel="preload" as="image" href="img/hero-balade-coucher-soleil.webp" media="(min-width: 700px)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "TouristAttraction"],
+  "name": "Gadiamb City",
+  "description": "Parc de loisirs de 3 hectares, centre équestre, restaurant Le Dodo Vert et hébergement glamping sous les letchis à Saint-Pierre, La Réunion.",
+  "url": "https://www.gadiamb.com/",
+  "image": "img/hero-balade-coucher-soleil.webp",
+  "logo": "img/logo-gadiamb.webp",
+  "telephone": "+262693613826",
+  "email": "info@gadiamb.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "40 D Chemin Bassin Martin",
+    "postalCode": "97410",
+    "addressLocality": "Saint-Pierre",
+    "addressRegion": "La Réunion",
+    "addressCountry": "FR"
+  },
+  "sameAs": ["https://www.facebook.com/gadiambcity", "https://www.instagram.com/gadiambcity/"],
+  "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Parking gratuit", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Chambre glamping PMR", "value": true}
+  ],
+  "department": [
+    {"@type": "Restaurant", "name": "Le Dodo Vert", "telephone": "+262693613826", "servesCuisine": ["Créole", "Africaine", "Française", "Asiatique"]},
+    {"@type": "SportsActivityLocation", "name": "Centre équestre Gadiamb City", "telephone": "+262693611636"}
+  ]
+}
+</script>
+<style>
+:root{
+  --terre:#9a3e2a; --terre-fonce:#6e2a1c; --brique:#c25a3a;
+  --letchi:#3f7a4e; --letchi-fonce:#23462d; --letchi-clair:#6cac78;
+  --or:#e3a43a; --creme:#fbf6ee; --sable:#f3e7d6; --encre:#2a1e17; --gris:#6b5b50;
+  --r:20px; --ombre:0 10px 30px -12px rgba(60,30,15,.35);
+  --titre:"Fraunces", Georgia, "Times New Roman", serif;
+  --texte:"Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--texte);color:var(--encre);background:var(--creme);line-height:1.55;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,5.5vw,2.8rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:64px 0;scroll-margin-top:64px}
+.surtitre{display:inline-block;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terre);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .2s ease, background .2s ease, box-shadow .2s ease;min-height:48px;font-size:1rem}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--or);color:var(--encre);box-shadow:0 8px 20px -8px rgba(227,164,58,.8)}
+.btn-terre{background:var(--terre);color:#fff}
+.btn-ligne{border-color:currentColor;color:inherit;background:transparent}
+.btn-wa{background:#1f8f4e;color:#fff}
+.btn svg{width:20px;height:20px;flex:0 0 auto}
+
+/* Ruban maquette */
+.ruban{background:var(--encre);color:#f6e9d6;font-size:.82rem;text-align:center;padding:8px 14px;line-height:1.4}
+.ruban b{color:var(--or)}
+
+/* En-tête */
+header.tete{position:sticky;top:0;z-index:40;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(154,62,42,.12)}
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titre);font-weight:700;font-size:1.25rem;color:var(--terre-fonce)}
+.marque img{width:42px;height:42px;border-radius:50%}
+.marque small{display:block;font-family:var(--texte);font-weight:500;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--letchi)}
+.menu{display:none;gap:22px;align-items:center}
+.menu a{text-decoration:none;font-weight:500;font-size:.96rem}
+.menu a:hover{color:var(--terre)}
+.tete .btn{padding:10px 16px;min-height:42px;font-size:.92rem}
+
+/* Hero */
+.hero{position:relative;min-height:min(88svh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:0}
+.hero-img{position:absolute;inset:0}
+.hero-img picture{display:block;width:100%;height:100%}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:55% 30%;animation:zoom 22s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,30,23,.05) 0%,rgba(42,30,23,.15) 35%,rgba(58,22,12,.82) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 44px}
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);margin-bottom:.25em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero p.accroche{font-size:1.12rem;max-width:36ch;opacity:.96;margin-bottom:22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ctas .btn-ligne{color:#fff}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.puces li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:500}
+
+/* Bandeau aujourd'hui */
+.jour{margin-top:-26px;position:relative;z-index:5;padding:0}
+.jour-carte{background:#fff;border-radius:var(--r);box-shadow:var(--ombre);padding:20px;display:grid;gap:16px;border-top:5px solid var(--letchi)}
+.jour-titre{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem}
+.pastille{width:12px;height:12px;border-radius:50%;background:var(--letchi-clair);box-shadow:0 0 0 0 rgba(108,172,120,.7);animation:pouls 2.2s infinite}
+@keyframes pouls{0%{box-shadow:0 0 0 0 rgba(108,172,120,.7)}70%{box-shadow:0 0 0 12px rgba(108,172,120,0)}100%{box-shadow:0 0 0 0 rgba(108,172,120,0)}}
+.jour ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.jour li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem}
+.jour li .ico{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sable);font-size:1.1rem}
+.jour li b{display:block}
+.jour .avenir li .ico{background:#eaf3ec}
+.jour h3{font-family:var(--texte);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin:0 0 10px}
+.jour .note{font-size:.88rem;color:var(--gris);margin:0}
+.jour .note a{color:var(--terre);font-weight:600}
+
+/* Portes */
+.portes-grille{display:grid;gap:18px;margin-top:26px}
+.porte{position:relative;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--ombre);display:flex;flex-direction:column;text-decoration:none;transition:transform .3s ease, box-shadow .3s ease}
+.porte:hover{transform:translateY(-4px);box-shadow:0 18px 40px -14px rgba(60,30,15,.45)}
+.porte figure{margin:0;aspect-ratio:16/10;overflow:hidden}
+.porte figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.porte:hover figure img{transform:scale(1.06)}
+.porte .corps{padding:18px 20px 20px}
+.porte .num{position:absolute;top:14px;left:14px;background:var(--creme);color:var(--terre-fonce);font-weight:700;border-radius:999px;padding:4px 12px;font-size:.8rem}
+.porte ul{margin:0 0 14px;padding-left:1.1em;color:var(--gris);font-size:.95rem}
+.porte .lien{font-weight:600;color:var(--terre)}
+.porte .lien::after{content:" →";transition:margin .2s}
+.porte:hover .lien::after{margin-left:4px}
+
+/* Journée */
+.journee{background:var(--sable)}
+.etapes{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;position:relative}
+.etape{display:grid;grid-template-columns:52px 1fr;gap:16px;padding-bottom:26px;position:relative}
+.etape::before{content:"";position:absolute;left:25px;top:52px;bottom:0;width:2px;background:repeating-linear-gradient(var(--terre) 0 6px,transparent 6px 12px);opacity:.45}
+.etape:last-child::before{display:none}
+.etape .rond{width:52px;height:52px;border-radius:50%;background:var(--terre);color:#fff;display:grid;place-items:center;font-size:1.4rem;box-shadow:0 6px 14px -6px rgba(110,42,28,.7)}
+.etape h3{margin:.2em 0 .25em}
+.etape p{margin:0;color:var(--gris)}
+.etape .vignette{margin-top:12px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;max-width:420px}
+.etape .vignette img{width:100%;height:100%;object-fit:cover}
+
+/* Tarifs */
+.tarifs{background:var(--letchi-fonce);color:#f3efe6;position:relative;overflow:hidden}
+.tarifs::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(227,164,58,.22),transparent 65%);top:-200px;right:-200px}
+.tarifs .surtitre{color:var(--or)}
+.tarifs h2{color:#fff}
+.encart{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:20px;margin-top:20px}
+.encart.parc{background:var(--or);color:var(--encre);border:0;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.encart.parc h3{font-size:1.5rem}
+.encart.parc .btn{margin-top:6px}
+.lignes{display:grid;gap:14px;margin-top:20px}
+.ligne{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
+.ligne h3{font-family:var(--texte);font-size:1.02rem;font-weight:700;margin:0 0 6px;color:#fff;display:flex;gap:8px;align-items:center}
+.ligne p{margin:0;font-size:.95rem;color:#dfe8dc}
+.prix{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.prix span{background:rgba(227,164,58,.18);color:#ffd98f;border:1px solid rgba(227,164,58,.4);padding:4px 10px;border-radius:999px;font-weight:600;font-size:.9rem}
+.source{font-size:.78rem;opacity:.7;margin-top:6px!important}
+
+/* Calendrier */
+.semaine{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:26px}
+.jour-s{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;box-shadow:0 4px 14px -10px rgba(60,30,15,.5);min-height:112px;display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid transparent}
+.jour-s .nom{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.jour-s .evt{font-size:1.25rem;line-height:1}
+.jour-s.actif{background:var(--terre);color:#fff}
+.jour-s.actif .nom{color:#ffe3c9}
+.jour-s.auj{border-color:var(--or)}
+.jour-s .auj-badge{font-size:.62rem;font-weight:700;background:var(--or);color:var(--encre);border-radius:999px;padding:2px 6px}
+.rdv{display:grid;gap:14px;margin-top:22px}
+.rdv article{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--ombre);display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;border-left:5px solid var(--terre)}
+.rdv .quand{font-family:var(--titre);font-weight:700;color:var(--terre);font-size:1.05rem;line-height:1.1}
+.rdv h3{margin:0 0 4px;font-size:1.15rem}
+.rdv p{margin:0;color:var(--gris);font-size:.95rem}
+.rdv .prochain{display:inline-block;margin-top:8px;font-size:.82rem;font-weight:600;background:#eaf3ec;color:var(--letchi-fonce);padding:3px 10px;border-radius:999px}
+
+/* Galerie */
+.galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+.galerie figure{margin:0;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:1}
+.galerie figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:8px;bottom:8px;background:rgba(42,30,23,.72);color:#fff;font-size:.78rem;padding:3px 10px;border-radius:999px}
+.galerie .haut{grid-row:span 2;aspect-ratio:auto}
+
+/* Glamping */
+.glamp{display:grid;gap:26px;align-items:center}
+.glamp-photos{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.glamp-photos img{border-radius:16px;width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.glamp-photos img:first-child{aspect-ratio:auto;grid-row:span 2}
+.atouts{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.atouts li{padding-left:28px;position:relative}
+.atouts li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:4px;background:var(--letchi-clair);transform:rotate(45deg)}
+
+/* Avis */
+.avis{background:var(--terre-fonce);color:#fbeee2}
+.avis h2{color:#fff}
+.avis-grille{display:grid;gap:16px;margin-top:24px}
+.avis blockquote{margin:0;background:rgba(255,255,255,.07);border-radius:var(--r);padding:22px;border:1px solid rgba(255,255,255,.14)}
+.avis blockquote b{display:block;font-family:var(--titre);color:var(--or);font-size:1.15rem;margin-bottom:6px}
+.avis blockquote p{margin:0;font-size:.98rem}
+.avis .note-src{font-size:.82rem;opacity:.75;margin-top:16px}
+
+/* Événements */
+.evts{display:grid;gap:16px;margin-top:24px}
+.evt{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre)}
+.evt img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.evt div{padding:16px 18px}
+.evt p{margin:0;color:var(--gris);font-size:.95rem}
+
+/* Noël */
+.noel{background:linear-gradient(135deg,#7a1f17 0%,#9a3e2a 55%,#c25a3a 100%);color:#fff;position:relative;overflow:hidden}
+.noel .wrap{position:relative;z-index:2}
+.noel h2{color:#fff}
+.noel .surtitre{color:#ffd98f}
+.flocon{position:absolute;color:rgba(255,255,255,.55);font-size:18px;top:-20px;animation:tombe linear infinite;z-index:1;pointer-events:none}
+@keyframes tombe{to{transform:translateY(720px) rotate(240deg)}}
+.cadeaux{display:grid;gap:12px;margin:22px 0}
+.cadeau{background:rgba(255,255,255,.1);border:1px dashed rgba(255,217,143,.7);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center}
+.cadeau .ico{font-size:1.8rem;text-align:center}
+.cadeau b{display:block;font-size:1.05rem}
+.cadeau span{font-size:.92rem;opacity:.9}
+
+/* Venir */
+.venir-grille{display:grid;gap:18px;margin-top:22px}
+.bloc{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--ombre)}
+.bloc dl{margin:0;display:grid;gap:12px}
+.bloc dt{font-weight:700;color:var(--terre-fonce);font-size:.86rem;text-transform:uppercase;letter-spacing:.08em}
+.bloc dd{margin:0}
+.conseil{background:#eaf3ec;border-left:5px solid var(--letchi)}
+.conseil h3{color:var(--letchi-fonce)}
+.tel-liste{display:grid;gap:10px;margin-top:8px}
+.tel-liste a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;background:var(--sable);padding:12px 16px;border-radius:14px;font-weight:600}
+.tel-liste a span{font-weight:500;color:var(--gris);font-size:.9rem}
+
+/* Pied */
+footer{background:var(--encre);color:#e9dccd;padding:48px 0 110px;font-size:.95rem}
+footer .colonnes{display:grid;gap:24px}
+footer h3{color:#fff;font-size:1.1rem}
+footer a{color:#ffd98f}
+footer .mention{border-top:1px solid rgba(255,255,255,.14);margin-top:30px;padding-top:20px;text-align:center;font-size:.86rem;opacity:.85}
+.plantes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.plantes span{font-size:.8rem;background:rgba(108,172,120,.18);color:#cfe7d3;padding:3px 9px;border-radius:999px}
+
+/* Barre mobile */
+.barre{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(42,30,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.barre a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-decoration:none;font-size:.78rem;font-weight:600;padding:8px 4px;border-radius:12px;min-height:48px;justify-content:center}
+.barre a:first-child{background:var(--terre)}
+.barre svg{width:20px;height:20px}
+
+/* Révélation au défilement */
+.js .rev{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+.js .rev.vu{opacity:1;transform:none}
+
+@media (min-width:700px){
+  .portes-grille{grid-template-columns:repeat(2,1fr)}
+  .jour-carte{grid-template-columns:1fr 1fr;padding:26px 30px}
+  .jour-carte .note{grid-column:1/-1}
+  .lignes{grid-template-columns:repeat(2,1fr)}
+  .rdv{grid-template-columns:repeat(2,1fr)}
+  .galerie{grid-template-columns:repeat(4,1fr)}
+  .galerie .haut{grid-column:span 2}
+  .evts{grid-template-columns:repeat(3,1fr)}
+  .cadeaux{grid-template-columns:repeat(3,1fr)}
+  .avis-grille{grid-template-columns:repeat(3,1fr)}
+  .jour-s{min-height:130px;padding:14px 6px}
+  .jour-s .nom{font-size:.86rem}
+}
+@media (min-width:1000px){
+  body{font-size:18px}
+  section{padding:96px 0}
+  .menu{display:flex}
+  .barre{display:none}
+  footer{padding-bottom:48px}
+  .hero{min-height:min(86vh,820px)}
+  .hero .wrap{padding-bottom:90px}
+  .hero-img img{object-position:60% 55%}
+  .portes-grille{grid-template-columns:repeat(4,1fr)}
+  .etapes{grid-template-columns:repeat(5,1fr);gap:20px}
+  .etape{grid-template-columns:1fr;padding-bottom:0}
+  .etape::before{left:52px;right:-20px;top:25px;bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(90deg,var(--terre) 0 6px,transparent 6px 12px)}
+  .etape .vignette{aspect-ratio:4/3}
+  .tarifs .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start}
+  .encart.parc{position:sticky;top:96px}
+  .glamp{grid-template-columns:1.1fr 1fr;gap:56px}
+  .venir-grille{grid-template-columns:1.1fr 1fr 1fr}
+  footer .colonnes{grid-template-columns:1.4fr 1fr 1fr}
+  .noel .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+  .noel .cadeaux{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rev{opacity:1;transform:none}
+  .flocon{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Gadiamb City</div>
+
+<header class="tete">
+  <div class="wrap">
+    <a class="marque" href="#haut" aria-label="Gadiamb City, retour en haut">
+      <img src="img/logo-gadiamb.webp" alt="Logo de Gadiamb City" width="42" height="42">
+      <span>Gadiamb City<small>Saint-Pierre · La Réunion</small></span>
+    </a>
+    <nav class="menu" aria-label="Navigation principale">
+      <a href="#portes">Activités</a>
+      <a href="#journee">Votre journée</a>
+      <a href="#tarifs">Tarifs &amp; horaires</a>
+      <a href="#rendez-vous">Rendez-vous</a>
+      <a href="#venir">Venir</a>
+    </nav>
+    <a class="btn btn-terre" href="tel:+262693613826" aria-label="Appeler Gadiamb City au 0693 61 38 26">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      Appeler
+    </a>
+  </div>
+</header>
+
+<main id="haut">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"><picture><source media="(max-width: 699px)" srcset="img/hero-mobile.webp" width="900" height="900"><img src="img/hero-balade-coucher-soleil.webp" alt="Cavalière et son cheval au coucher du soleil dans la carrière de Gadiamb City" width="1800" height="703" fetchpriority="high"></picture></div>
+  <div class="wrap">
+    <ul class="puces">
+      <li>Parc de 3 hectares</li><li>Chevaux &amp; poneys</li><li>Glamping sous les letchis</li>
+    </ul>
+    <h1>Gadiamb City</h1>
+    <p class="accroche">Une journée en famille sous les letchis de Bassin-Plat : karting, ferme pédagogique, balades à cheval, cuisine du Dodo Vert, et une nuit au cœur de la nature.</p>
+    <div class="ctas">
+      <a class="btn btn-or" href="#journee">Préparer ma journée</a>
+      <a class="btn btn-ligne" href="#tarifs">Tarifs &amp; horaires</a>
+    </div>
+  </div>
+</section>
+
+<!-- AUJOURD'HUI / À VENIR -->
+<section class="jour" aria-labelledby="titre-jour">
+  <div class="wrap">
+    <div class="jour-carte rev">
+      <div>
+        <div class="jour-titre" id="titre-jour"><span class="pastille" aria-hidden="true"></span><span id="aujourdhui">Aujourd'hui à Gadiamb City</span></div>
+        <ul id="liste-jour" style="margin-top:12px">
+          <li><span class="ico" aria-hidden="true">🍽️</span><span><b>Le Dodo Vert</b>Restaurant ouvert midi et soir</span></li>
+          <li><span class="ico" aria-hidden="true">🌿</span><span><b>Parc de loisirs</b>Karting, mini-golf, ferme pédagogique, aire de jeux</span></li>
+        </ul>
+      </div>
+      <div class="avenir">
+        <h3>À venir</h3>
+        <ul id="liste-avenir">
+          <li><span class="ico" aria-hidden="true">🐎</span><span><b>Vendredi soir</b>Spectacle équestre dès 19h30</span></li>
+          <li><span class="ico" aria-hidden="true">🥞</span><span><b>Dimanche</b>Brunch à volonté de 10h à 15h</span></li>
+        </ul>
+      </div>
+      <p class="note">Horaires du jour confirmés en un appel : <a href="tel:+262693613826">0693 61 38 26</a> · centre équestre <a href="tel:+262693611636">0693 61 16 36</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 PORTES -->
+<section id="portes" aria-labelledby="titre-portes">
+  <div class="wrap">
+    <span class="surtitre rev">Quatre univers, un seul lieu</span>
+    <h2 id="titre-portes" class="rev">Par où commencer ?</h2>
+    <p class="rev" style="max-width:60ch;color:var(--gris)">Choisissez votre porte d'entrée : chaque univers se vit seul ou se combine avec les autres le temps d'une journée ou d'un séjour.</p>
+    <div class="portes-grille">
+      <a class="porte rev" href="https://www.gadiamb.com/parc-de-loisirs">
+        <span class="num">1 · Parc</span>
+        <figure><img src="img/karting.webp" alt="Karting électrique du parc de loisirs" loading="lazy" width="800" height="1067" style="object-position:50% 60%"></figure>
+        <div class="corps">
+          <h3>Parc de loisirs</h3>
+          <ul><li>Karting électrique, en solo ou à deux</li><li>Mini-golf, pétanque, aire de jeux</li><li>Ferme pédagogique : cabris, poules, lapins</li></ul>
+          <span class="lien">Découvrir le parc</span>
+        </div>
+      </a>
+      <a class="porte rev" href="https://www.gadiamb.com/centre-equestre">
+        <span class="num">2 · Chevaux</span>
+        <figure><img src="img/cours-poney.webp" alt="Cours de poney au centre équestre" loading="lazy" width="900" height="1200"></figure>
+        <div class="corps">
+          <h3>Centre équestre</h3>
+          <ul><li>Cours tous niveaux, tous âges</li><li>Balades en pleine nature, au coucher du soleil</li><li>Stages, compétitions, spectacle du vendredi</li></ul>
+          <span class="lien">Monter à cheval</span>
+        </div>
+      </a>
+      <a class="porte rev" href="https://www.gadiamb.com/restaurant">
+        <span class="num">3 · Table</span>
+        <figure><img src="img/restaurant-terrasse-sunset.webp" alt="Terrasse du restaurant Le Dodo Vert au coucher du soleil" loading="lazy" width="838" height="671"></figure>
+        <div class="corps">
+          <h3>Restaurant Le Dodo Vert</h3>
+          <ul><li>Midi et soir, vue océan et montagnes</li><li>Cuisines d'Afrique, de France et d'Asie</li><li>Brunch à volonté le dimanche</li></ul>
+          <span class="lien">Voir la table</span>
+        </div>
+      </a>
+      <a class="porte rev" href="https://www.gadiamb.com/h%C3%A9bergement-glamping">
+        <span class="num">4 · Nuit</span>
+        <figure><img src="img/glamp-nuit.webp" alt="Lodges glamping éclairés le soir sous les letchis" loading="lazy" width="1200" height="675"></figure>
+        <div class="corps">
+          <h3>Glamping</h3>
+          <ul><li>17 lodges de 32 m² sous les letchis</li><li>Terrasse privative, baignoire cocoon</li><li>Une chambre PMR, tout de plain-pied</li></ul>
+          <span class="lien">Dormir sur place</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNÉE -->
+<section id="journee" class="journee" aria-labelledby="titre-journee">
+  <div class="wrap">
+    <span class="surtitre rev">Parcours conseillé</span>
+    <h2 id="titre-journee" class="rev">Votre journée en famille</h2>
+    <p class="rev" style="max-width:62ch;color:var(--gris)">Un fil tout tracé pour profiter des trois hectares à votre rythme, des petits aux grands.</p>
+    <ol class="etapes">
+      <li class="etape rev"><span class="rond" aria-hidden="true">🐐</span><div><h3>Bonjour les animaux</h3><p>Arrivée au parking gratuit, puis visite de la ferme pédagogique : cabris, poules et lapins vous attendent.</p><div class="vignette"><img src="img/petanque.webp" alt="Terrain de pétanque ombragé du parc" loading="lazy" width="1100" height="880"></div></div></li>
+      <li class="etape rev"><span class="rond" aria-hidden="true">⛳</span><div><h3>Jeux et découvertes</h3><p>Mini-golf, maquette de La Réunion au 1/2000 et allée des plantes aromatiques et médicinales.</p><div class="vignette"><img src="img/maquette-reunion.webp" alt="Maquette de l'île de La Réunion à l'échelle 1/2000" loading="lazy" width="1100" height="654"></div></div></li>
+      <li class="etape rev"><span class="rond" aria-hidden="true">🥪</span><div><h3>Pause gourmande</h3><p>Un en-cas à la roulotte-snack ou un vrai repas au Dodo Vert, avec jus naturels des vergers.</p><div class="vignette"><img src="img/brunch.webp" alt="Assiettes colorées du restaurant Le Dodo Vert" loading="lazy" width="1100" height="733"></div></div></li>
+      <li class="etape rev"><span class="rond" aria-hidden="true">🏁</span><div><h3>À vous la piste</h3><p>Karting électrique pour enfants et adultes, aire de jeux pour les plus jeunes, pétanque pour les parents.</p><div class="vignette"><img src="img/anniversaire-poney.webp" alt="Enfants à poney lors d'un anniversaire" loading="lazy" width="1100" height="825"></div></div></li>
+      <li class="etape rev"><span class="rond" aria-hidden="true">🦄</span><div><h3>Un vœu pour finir</h3><p>Passage à la fontaine à la licorne, et le vendredi soir, spectacle équestre au restaurant dès 19h30.</p><div class="vignette"><img src="img/fontaine-licorne.webp" alt="Fontaine aux vœux à la licorne illuminée" loading="lazy" width="800" height="1067"></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs" class="tarifs" aria-labelledby="titre-tarifs">
+  <div class="wrap">
+    <div>
+      <span class="surtitre rev">Infos pratiques</span>
+      <h2 id="titre-tarifs" class="rev">Tarifs &amp; horaires du parc</h2>
+      <p class="rev">Toutes les informations utiles au même endroit, pour arriver l'esprit léger.</p>
+      <div class="encart parc rev">
+        <h3>Parc de loisirs &amp; karting</h3>
+        <p><b>Horaires et tarifs du parc : affichés ici dès que l'équipe les confirme.</b></p>
+        <p>En attendant, l'accueil vous renseigne avec plaisir par téléphone.</p>
+        <a class="btn btn-terre" href="tel:+262693613826">Appeler le 0693 61 38 26</a>
+      </div>
+    </div>
+    <div class="lignes">
+      <div class="ligne rev">
+        <h3>🥞 Brunch du dimanche</h3>
+        <p>Chaque dimanche de 10h à 15h, à volonté : buffet salé avec grillades, salad' bar, buffet sucré et boissons.</p>
+        <div class="prix"><span>32 € adulte</span><span>18 € enfant (4 à 12 ans)</span></div>
+        <p class="source">Tarif publié par Gadiamb City en novembre 2024</p>
+      </div>
+      <div class="ligne rev">
+        <h3>🐎 Spectacle équestre</h3>
+        <p>Tous les vendredis à partir de 19h30 : élèves, moniteurs, chevaux et poneys en piste.</p>
+        <div class="prix"><span>Entrée offerte</span><span>avec une consommation au bar ou au restaurant</span></div>
+      </div>
+      <div class="ligne rev">
+        <h3>🍽️ Restaurant Le Dodo Vert</h3>
+        <p>Ouvert midi et soir, à la carte, avec suggestions texanes « long and slow ». Réservation de table conseillée le vendredi.</p>
+      </div>
+      <div class="ligne rev">
+        <h3>🏕️ Nuit en glamping</h3>
+        <div class="prix"><span>dès 95 € · 1 à 2 pers.</span><span>dès 154 € · 3 à 4 pers.</span></div>
+        <p style="margin-top:8px">Packages tout inclus : <b>Sweet Family</b> dès 319 € (3 à 4 pers.), <b>Sweet Love</b> dès 307 € (2 pers.), réservables du mercredi au samedi.</p>
+      </div>
+      <div class="ligne rev">
+        <h3>🏇 Cours, balades &amp; stages</h3>
+        <p>Tarifs équestres : affichés ici dès que l'équipe les confirme. Le centre équestre vous répond au <a href="tel:+262693611636" style="color:#ffd98f">0693 61 16 36</a>.</p>
+      </div>
+      <div class="ligne rev">
+        <h3>🎂 Anniversaires enfants</h3>
+        <p>Mercredi et samedi après-midi, avec un baptême à poney pour chaque marmaille. Réservation au <a href="tel:+262693613826" style="color:#ffd98f">0693 61 38 26</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RENDEZ-VOUS -->
+<section id="rendez-vous" aria-labelledby="titre-rdv">
+  <div class="wrap">
+    <span class="surtitre rev">Chaque semaine</span>
+    <h2 id="titre-rdv" class="rev">Les rendez-vous réguliers</h2>
+    <div class="semaine rev" id="semaine" aria-label="Semaine type">
+      <div class="jour-s" data-j="1"><span class="nom">Lun</span></div>
+      <div class="jour-s" data-j="2"><span class="nom">Mar</span></div>
+      <div class="jour-s actif" data-j="3"><span class="nom">Mer</span><span class="evt" aria-hidden="true">🎂</span></div>
+      <div class="jour-s" data-j="4"><span class="nom">Jeu</span></div>
+      <div class="jour-s actif" data-j="5"><span class="nom">Ven</span><span class="evt" aria-hidden="true">🐎</span></div>
+      <div class="jour-s actif" data-j="6"><span class="nom">Sam</span><span class="evt" aria-hidden="true">🎂</span></div>
+      <div class="jour-s actif" data-j="0"><span class="nom">Dim</span><span class="evt" aria-hidden="true">🥞</span></div>
+    </div>
+    <div class="rdv">
+      <article class="rev"><div class="quand">Ven.<br>19h30</div><div><h3>Spectacle équestre</h3><p>Voltige, carrousel, attelage : un show unique à La Réunion, à vivre depuis votre table.</p><span class="prochain" data-prochain="5">Prochain : vendredi</span></div></article>
+      <article class="rev"><div class="quand">Dim.<br>10h–15h</div><div><h3>Brunch à volonté</h3><p>American breakfast, grillades, bar à salades, viennoiseries, fruits péi et miel de Gadiamb City.</p><span class="prochain" data-prochain="0">Prochain : dimanche</span></div></article>
+      <article class="rev"><div class="quand">Mer.<br>après-midi</div><div><h3>Anniversaire enfants</h3><p>Formule spéciale avec baptême à poney pour chaque enfant invité.</p><span class="prochain" data-prochain="3">Prochain : mercredi</span></div></article>
+      <article class="rev"><div class="quand">Sam.<br>après-midi</div><div><h3>Anniversaire enfants</h3><p>Même formule festive le samedi, sur réservation auprès de l'équipe.</p><span class="prochain" data-prochain="6">Prochain : samedi</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section style="padding-top:0" aria-labelledby="titre-galerie">
+  <div class="wrap">
+    <span class="surtitre rev">En images</span>
+    <h2 id="titre-galerie" class="rev">Trois hectares à explorer</h2>
+    <div class="galerie">
+      <figure class="haut rev"><img src="img/spectacle-equestre.webp" alt="Spectacle équestre du vendredi soir" loading="lazy" width="1300" height="866"><figcaption>Spectacle du vendredi</figcaption></figure>
+      <figure class="rev"><img src="img/caleche.webp" alt="Balade en calèche sur un chemin arboré" loading="lazy" width="1100" height="880"><figcaption>Calèche</figcaption></figure>
+      <figure class="rev"><img src="img/letchis.webp" alt="Grappes de letchis dans le verger" loading="lazy" width="1100" height="733"><figcaption>Forêt de letchis</figcaption></figure>
+      <figure class="rev"><img src="img/fontaine-licorne.webp" alt="Fontaine aux vœux à la licorne" loading="lazy" width="800" height="1067"><figcaption>Fontaine à vœux</figcaption></figure>
+      <figure class="rev"><img src="img/petanque.webp" alt="Terrains de pétanque" loading="lazy" width="1100" height="880"><figcaption>Pétanque</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- GLAMPING -->
+<section class="journee" aria-labelledby="titre-glamp">
+  <div class="wrap glamp">
+    <div class="glamp-photos rev">
+      <img src="img/glamp-exterieur.webp" alt="Lodge glamping et sa terrasse privative" loading="lazy" width="871" height="522">
+      <img src="img/chambre-glamping.webp" alt="Chambre d'un lodge glamping" loading="lazy" width="940" height="788">
+      <img src="img/glamp-nuit.webp" alt="Lodges éclairés à la tombée de la nuit" loading="lazy" width="1200" height="675">
+    </div>
+    <div>
+      <span class="surtitre rev">Prolonger le plaisir</span>
+      <h2 id="titre-glamp" class="rev">Une nuit sous les letchis</h2>
+      <p class="rev">Les 17 lodges de Gadiamb City sont posés dans un sous-bois d'un hectare de letchis trentenaires, avec vue sur l'océan et les montagnes.</p>
+      <ul class="atouts rev">
+        <li>32 m² avec grand lit, canapé convertible et coin bureau</li>
+        <li>Salle de bain privative avec baignoire cocoon</li>
+        <li>Terrasse privative, tous les lodges de plain-pied</li>
+        <li>Une chambre PMR avec douche, barre d'appui et rampe, à réserver au 0693 61 38 26</li>
+      </ul>
+      <a class="btn btn-terre rev" href="https://gadiambcity.thais-hotel.com/direct-booking/calendar">Voir les disponibilités</a>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="avis" aria-labelledby="titre-avis">
+  <div class="wrap">
+    <span class="surtitre rev" style="color:var(--or)">Ils en parlent</span>
+    <h2 id="titre-avis" class="rev">Un accueil qui marque les esprits</h2>
+    <div class="avis-grille">
+      <blockquote class="rev"><b>Séjour très sympa en famille</b><p>« Très chouette séjour en famille, simple et efficace. On a très bien mangé aussi... autour d'un spectacle équestre très sympa. Les lits sont très confortables, le bain relaxant et le personnel très souriant. Merci ! »</p></blockquote>
+      <blockquote class="rev"><b>Fabuleux</b><p>« Accueil chaleureux, un endroit atypique avec un spectacle équestre le soir qui nous a ravis. Un restaurant excellent notamment une planche de viande grillée à recommander. »</p></blockquote>
+      <blockquote class="rev"><b>Super</b><p>« Deuxième séjour là-bas est vraiment agréable le calme à notre arrivée dans le grand espace jardin, les chevaux magnifiques on se sent vraiment dépaysé, personnels accueillants et bienveillants. Très propre literie parfaite. Merci beaucoup nous reviendrons encore. »</p></blockquote>
+    </div>
+    <p class="note-src rev">Avis de visiteurs publiés sur gadiamb.com.</p>
+  </div>
+</section>
+
+<!-- ÉVÉNEMENTS -->
+<section aria-labelledby="titre-evts">
+  <div class="wrap">
+    <span class="surtitre rev">Fêtes &amp; événements</span>
+    <h2 id="titre-evts" class="rev">Vos grands moments, en pleine nature</h2>
+    <div class="evts">
+      <article class="evt rev"><img src="img/anniversaire-poney.webp" alt="Anniversaire d'enfants avec baptême à poney" loading="lazy" width="1100" height="825"><div><h3>Anniversaires enfants</h3><p>Mercredi et samedi, baptême à poney pour chaque marmaille, ou roulotte privatisée pour la fête.</p></div></article>
+      <article class="evt rev"><img src="img/caleche.webp" alt="Calèche pour les mariages" loading="lazy" width="1100" height="880"><div><h3>Mariages &amp; baptêmes</h3><p>Décoration, restauration et animations sur mesure, avec l'équipe de Gadiamb City.</p></div></article>
+      <article class="evt rev"><img src="img/restaurant-evenement.webp" alt="Salle du restaurant dressée pour un événement" loading="lazy" width="820" height="656"><div><h3>Séminaires</h3><p>Salle équipée pour réunions et formations, repas servis sur place pour joindre l'utile à l'agréable.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- NOËL -->
+<section class="noel" id="noel" aria-labelledby="titre-noel">
+  <div class="wrap">
+    <div>
+      <span class="surtitre">Idée cadeau</span>
+      <h2 id="titre-noel">Offrir Gadiamb City pour Noël</h2>
+      <p>Un souvenir à vivre ensemble : une balade à cheval, un brunch du dimanche ou une nuit sous les letchis, glissés au pied du sapin.</p>
+      <a class="btn btn-wa" id="lien-wa" href="https://wa.me/262693613826?text=Bonjour%20Gadiamb%20City%20%21%20Je%20souhaite%20offrir%20un%20bon%20cadeau%20pour%20No%C3%ABl%20%28balade%2C%20brunch%20ou%20nuit%20en%20glamping%29.%20Pouvez-vous%20me%20dire%20comment%20proc%C3%A9der%20%3F">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c.1.2.6 1 1.3 1.6.9.8 1.6 1 1.8 1.1.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.2 1.2z"/></svg>
+        Demander un bon cadeau
+      </a>
+    </div>
+    <div class="cadeaux">
+      <div class="cadeau"><span class="ico" aria-hidden="true">🐴</span><div><b>Une balade à cheval</b><span>En pleine nature, jusqu'à la balade au coucher du soleil.</span></div></div>
+      <div class="cadeau"><span class="ico" aria-hidden="true">🥐</span><div><b>Un brunch du dimanche</b><span>À volonté, de 10h à 15h, au Dodo Vert.</span></div></div>
+      <div class="cadeau"><span class="ico" aria-hidden="true">🌙</span><div><b>Une nuit en glamping</b><span>Lodge de 32 m², baignoire cocoon, réveil sous les letchis.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VENIR -->
+<section id="venir" aria-labelledby="titre-venir">
+  <div class="wrap">
+    <span class="surtitre rev">Accès</span>
+    <h2 id="titre-venir" class="rev">Venir à Gadiamb City</h2>
+    <div class="venir-grille">
+      <div class="bloc rev">
+        <dl>
+          <div><dt>Adresse</dt><dd>40 D Chemin Bassin Martin<br>97410 Saint-Pierre · Bassin-Plat</dd></div>
+          <div><dt>Repère</dt><dd>Entre le secteur de la Balance et la route de Mont Vert</dd></div>
+          <div><dt>En voiture</dt><dd>Parking gratuit sur place</dd></div>
+          <div><dt>En bus</dt><dd>Ligne 9, arrêt 38 « Chemin Bassin Martin »</dd></div>
+        </dl>
+        <a class="btn btn-terre" style="margin-top:18px" href="https://www.google.com/maps/search/?api=1&amp;query=Gadiamb%20City%2040%20Chemin%20Bassin%20Martin%2097410%20Saint-Pierre">Ouvrir l'itinéraire</a>
+      </div>
+      <div class="bloc conseil rev">
+        <h3>🧳 Arriver pour la nuit</h3>
+        <p>Les lodges se rejoignent par des allées naturelles en terre rouge, sous les letchis. Un sac de voyage ou une valise à grandes roues rend l'installation toute légère.</p>
+        <p>Prévenez l'accueil de votre heure d'arrivée au 0693 61 38 26 : l'équipe vous indique le chemin le plus direct jusqu'à votre lodge.</p>
+      </div>
+      <div class="bloc rev">
+        <h3>Une question ?</h3>
+        <div class="tel-liste">
+          <a href="tel:+262693613826">0693 61 38 26 <span>Accueil, restaurant, glamping</span></a>
+          <a href="tel:+262693611636">0693 61 16 36 <span>Centre équestre</span></a>
+          <a href="mailto:info@gadiamb.com">info@gadiamb.com <span>E-mail</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="colonnes">
+      <div>
+        <h3>Gadiamb City</h3>
+        <p>Hébergement insolite, restauration, équitation et parc botanique à Bassin-Plat, Saint-Pierre.</p>
+        <div class="plantes" aria-label="Quelques plantes du parc botanique"><span>Vanille</span><span>Vétiver</span><span>Curcuma</span><span>Géranium rosa</span><span>Ayapana</span><span>Citronnelle</span><span>Patchouli</span><span>Caféier</span></div>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>40 D Chemin Bassin Martin<br>97410 Saint-Pierre<br><a href="tel:+262693613826">0693 61 38 26</a><br>Centre équestre : <a href="tel:+262693611636">0693 61 16 36</a><br><a href="mailto:info@gadiamb.com">info@gadiamb.com</a></p>
+      </div>
+      <div>
+        <h3>Suivre</h3>
+        <p><a href="https://www.facebook.com/gadiambcity">Facebook</a><br><a href="https://www.instagram.com/gadiambcity/">Instagram</a><br><a href="https://gadiambcity.thais-hotel.com/direct-booking/calendar">Réserver un lodge</a></p>
+      </div>
+    </div>
+    <p class="mention">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des informations publiques de Gadiamb City.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit">ATMA Digital</a></p>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+262693613826"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
+  <a href="#tarifs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4V6h-2v7.4l4.6 2.8 1-1.7z"/></svg>Horaires</a>
+  <a href="#venir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Venir</a>
+</nav>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Apparition douce au défilement */
+  var blocs = document.querySelectorAll('.rev');
+  if ('IntersectionObserver' in window && !calme){
+    var io = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vu'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    blocs.forEach(function(b){ io.observe(b); });
+  } else { blocs.forEach(function(b){ b.classList.add('vu'); }); }
+
+  /* Aujourd'hui et à venir */
+  var jours = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  var mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var rdv = {
+    5:{ico:'🐎', titre:'Spectacle équestre', texte:'Ce soir dès 19h30, au restaurant'},
+    0:{ico:'🥞', titre:'Brunch à volonté', texte:'De 10h à 15h au Dodo Vert'},
+    3:{ico:'🎂', titre:'Anniversaires enfants', texte:'Avec baptême à poney, sur réservation'},
+    6:{ico:'🎂', titre:'Anniversaires enfants', texte:'Avec baptême à poney, sur réservation'}
+  };
+  var auj = new Date();
+  var j = auj.getDay();
+  function fmt(d){ return jours[d.getDay()] + ' ' + d.getDate() + ' ' + mois[d.getMonth()]; }
+  function li(ico, titre, texte){
+    return '<li><span class="ico" aria-hidden="true">' + ico + '</span><span><b>' + titre + '</b>' + texte + '</span></li>';
+  }
+  document.getElementById('aujourdhui').textContent = 'Aujourd\u2019hui, ' + fmt(auj);
+  if (rdv[j]){
+    document.getElementById('liste-jour').insertAdjacentHTML('afterbegin', li(rdv[j].ico, rdv[j].titre, rdv[j].texte));
+  }
+  var html = '', vus = 0;
+  for (var k = 1; k <= 7 && vus < 4; k++){
+    var d = new Date(auj); d.setDate(auj.getDate() + k);
+    var r = rdv[d.getDay()];
+    if (r){
+      var t = r.texte.replace('Ce soir dès', 'Dès');
+      html += li(r.ico, fmt(d).charAt(0).toUpperCase() + fmt(d).slice(1), r.titre + ' · ' + t);
+      vus++;
+    }
+  }
+  document.getElementById('liste-avenir').innerHTML = html;
+
+  /* Semaine type : jour courant + prochaines dates */
+  var cases = document.querySelectorAll('.jour-s');
+  cases.forEach(function(c){
+    if (+c.dataset.j === j){ c.classList.add('auj'); c.insertAdjacentHTML('beforeend','<span class="auj-badge">auj.</span>'); }
+  });
+  document.querySelectorAll('[data-prochain]').forEach(function(el){
+    var cible = +el.dataset.prochain;
+    var ecart = (cible - j + 7) % 7;
+    var d = new Date(auj); d.setDate(auj.getDate() + ecart);
+    el.textContent = (ecart === 0 ? 'Aujourd\u2019hui : ' : 'Prochain : ') + fmt(d);
+  });
+
+  /* Flocons discrets dans le bloc Noël */
+  if (!calme){
+    var noel = document.getElementById('noel');
+    for (var f = 0; f < 14; f++){
+      var s = document.createElement('span');
+      s.className = 'flocon'; s.textContent = '✦'; s.setAttribute('aria-hidden','true');
+      s.style.left = (Math.random()*100) + '%';
+      s.style.fontSize = (10 + Math.random()*12) + 'px';
+      s.style.animationDuration = (9 + Math.random()*10) + 's';
+      s.style.animationDelay = (-Math.random()*15) + 's';
+      noel.appendChild(s);
+    }
+  }
+})();
+</script>
+</body>
+</html>
