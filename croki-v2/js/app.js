@@ -270,7 +270,7 @@
       ecran.innerHTML = `
         <div class="video-plein">
           <video src="assets/video/intro.mp4" playsinline autoplay preload="auto"></video>
-          <button class="btn btn-doux passer" type="button" data-act="apres-video">Passer ⏭</button>
+          <button class="btn btn-principal passer" type="button" data-act="apres-video">Commencer l'aventure ▶️</button>
         </div>`;
       const v = $("video", ecran);
       const suite = () => { if (ecranCourant === "video") aller("joueurs"); };
@@ -641,7 +641,7 @@
     if (!P || !P.mode) { aller("joueurs"); return; }
     if (P.finale) { aller(P.finale === "enigme" ? "enigme" : P.finale === "merci" ? "merci" : "fete"); return; }
     if (P.etape && P.phase && ["intro", "question", "defi"].includes(P.phase)) {
-      toast("Te revoilà ! On reprend au panneau n°" + stage(P.etape).num);
+      toast("Te revoilà ! On repart au panneau n°" + stage(P.etape).num);
       aller(P.phase === "defi" ? "intro" : P.phase, P.etape); return;
     }
     aller("parcours");
