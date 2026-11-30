@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>L'Éveil des Sommets · Villa avec jacuzzi à Hell-Bourg, Salazie</title>
+<meta name="description" content="Villa de 3 chambres pour 6 personnes à Hell-Bourg, au cœur du cirque de Salazie : terrasse, vue sur les montagnes et jacuzzi.">
+<meta property="og:title" content="L'Éveil des Sommets · Villa à Hell-Bourg">
+<meta property="og:description" content="3 chambres, terrasse, vue sur les remparts et jacuzzi, au cœur du cirque de Salazie.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/eveil-des-sommets-salazie/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/eveil-des-sommets-salazie/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --foret:#2e4a3b; --foret-d:#1c2c23; --mousse:#6f8f5a; --brume:#f4f2ec; --papier:#fbfaf6;
+  --miel:#c99357; --miel-d:#a87437; --ciel:#8dbfdc; --basalte:#24221f; --texte:#2b2a27;
+  --rayon:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--texte);background:var(--papier);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;color:var(--foret-d)}
+h2{font-size:clamp(1.7rem,5vw,2.5rem)}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:700;color:var(--miel-d);margin-bottom:.6rem}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:72px 0}
+
+/* ruban */
+.ruban{background:var(--foret-d);color:#eae6da;font-size:.8rem;text-align:center;padding:8px 14px}
+.ruban b{color:var(--miel);font-weight:700}
+
+/* entête */
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e7e3d8}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marque svg{flex:none}
+.marque span{font-family:'Fraunces',serif;font-size:1.12rem;font-weight:600;color:var(--foret-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;font-size:.98rem;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(28,44,35,.18)}
+.btn-plein{background:var(--foret);color:#fff}
+.btn-miel{background:var(--miel);color:#1d1a14}
+.btn-wa{background:#1f9d55;color:#fff}
+.btn-clair{background:#fff;color:var(--foret-d);border:1.5px solid #d9d4c6}
+.btn-petit{padding:9px 16px;font-size:.88rem}
+
+/* héros */
+.hero{padding:40px 0 56px;background:linear-gradient(180deg,var(--brume),var(--papier))}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,9vw,4.2rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--mousse)}
+.hero .lead{font-size:1.12rem;margin:16px 0 22px;max-width:34em}
+.hero .lead q{font-style:italic}
+.pastilles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pastilles li{list-style:none;background:#fff;border:1px solid #e3ddcd;border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:600;color:var(--foret)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-visuel{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(28,44,35,.55)}
+.hero-visuel img{width:100%;height:100%;object-fit:cover;animation:lent 18s ease-in-out infinite alternate}
+@keyframes lent{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-visuel figcaption{position:absolute;left:14px;bottom:14px;background:rgba(28,44,35,.78);color:#fff;font-size:.8rem;padding:6px 12px;border-radius:999px}
+.note-hero{position:absolute;right:14px;top:14px;background:#fff;border-radius:16px;padding:10px 14px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.note-hero b{display:block;font-family:'Fraunces',serif;font-size:1.6rem;color:var(--foret)}
+.note-hero small{font-size:.72rem;color:#5d5a52}
+
+/* bandeau défilant */
+.defile{background:var(--foret);color:#efe9da;overflow:hidden;white-space:nowrap;padding:14px 0}
+.defile .piste{display:inline-flex;gap:38px;animation:defile 38s linear infinite;font-family:'Fraunces',serif;font-size:1.15rem;font-style:italic}
+.defile .piste span::after{content:"✦";margin-left:38px;color:var(--miel);font-style:normal}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* intro */
+.intro .wrap{display:grid;gap:34px;align-items:center}
+.intro blockquote{font-family:'Fraunces',serif;font-size:clamp(1.25rem,3.6vw,1.6rem);line-height:1.45;color:var(--foret-d);border-left:4px solid var(--miel);padding-left:18px;margin:18px 0}
+.intro .src{font-size:.82rem;color:#77736a}
+.cadre{border-radius:var(--rayon);overflow:hidden;box-shadow:0 20px 40px -24px rgba(0,0,0,.45)}
+.cadre img{width:100%;height:100%;object-fit:cover}
+.legende{font-size:.82rem;color:#6d695f;margin-top:8px}
+
+/* villa */
+.villa{background:var(--brume)}
+.cartes{display:grid;gap:16px;margin-top:30px}
+.carte{background:#fff;border-radius:var(--rayon);overflow:hidden;border:1px solid #e6e1d4}
+.carte img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.carte div{padding:18px 20px 22px}
+.carte h3{font-size:1.3rem;margin-bottom:6px}
+.chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+.chiffres div{background:var(--foret);color:#fff;border-radius:16px;padding:16px;text-align:center}
+.chiffres b{display:block;font-family:'Fraunces',serif;font-size:1.9rem;color:var(--miel)}
+.chiffres span{font-size:.86rem}
+
+/* jacuzzi */
+.bulle .wrap{display:grid;gap:28px;align-items:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .cadre{aspect-ratio:3/4}
+.liste-douce{list-style:none;margin-top:18px;display:grid;gap:10px}
+.liste-douce li{padding-left:28px;position:relative}
+.liste-douce li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--ciel),var(--foret))}
+
+/* galerie */
+.galerie{background:var(--foret-d);color:#e9e5d8}
+.galerie h2{color:#fff}
+.grille{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.grille figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+.grille figure.large{grid-column:span 2;aspect-ratio:16/10}
+.grille img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.grille figure:hover img{transform:scale(1.05)}
+.grille figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:.8rem;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}
+
+/* avis */
+.avis{text-align:center}
+.score{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:1px solid #e4dfd2;border-radius:24px;padding:26px 40px;margin-top:22px;box-shadow:0 18px 40px -28px rgba(0,0,0,.4)}
+.score b{font-family:'Fraunces',serif;font-size:3.4rem;color:var(--foret);line-height:1}
+.score .mot{font-weight:700;color:var(--miel-d);margin-top:4px}
+.score small{color:#6d695f;margin-top:6px}
+
+/* autour */
+.autour{background:var(--brume)}
+.lieux{display:grid;gap:14px;margin-top:28px}
+.lieu{background:#fff;border-radius:16px;padding:18px 20px;border-left:5px solid var(--mousse)}
+.lieu h3{font-size:1.12rem}
+.lieu p{font-size:.94rem;color:#55524a}
+.saison{margin-top:22px;background:var(--foret);color:#eef0e8;border-radius:16px;padding:18px 20px;font-size:.95rem}
+
+/* cadeau */
+.cadeau .boite{background:linear-gradient(135deg,var(--foret-d),var(--foret));color:#f3efe3;border-radius:26px;padding:34px 24px;display:grid;gap:24px;align-items:center;position:relative;overflow:hidden}
+.cadeau h2{color:#fff}
+.cadeau .bon{background:var(--papier);color:var(--texte);border-radius:18px;padding:22px;position:relative;transform:rotate(-1.5deg);box-shadow:0 20px 40px -18px rgba(0,0,0,.5)}
+.cadeau .bon::before{content:"";position:absolute;inset:8px;border:1.5px dashed var(--miel);border-radius:12px;pointer-events:none}
+.bon .titre{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--foret-d)}
+.bon .prix{font-weight:700;color:var(--miel-d);margin-top:6px}
+.flocon{position:absolute;color:rgba(255,255,255,.18);font-size:2rem;animation:tombe 9s linear infinite}
+@keyframes tombe{from{transform:translateY(-40px)}to{transform:translateY(420px)}}
+
+/* infos */
+.infos .wrap{display:grid;gap:26px}
+.bloc{background:#fff;border:1px solid #e6e1d4;border-radius:var(--rayon);padding:22px}
+.bloc h3{font-size:1.2rem;margin-bottom:10px}
+.ligne{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #e2ddcf;font-size:.95rem}
+.ligne:last-child{border-bottom:0}
+.ligne span:first-child{color:#6d695f}
+.ligne a,.ligne b{text-align:right;font-weight:700;color:var(--foret)}
+.presta{display:flex;flex-wrap:wrap;gap:7px}
+.presta li{list-style:none;background:var(--brume);border-radius:999px;padding:5px 12px;font-size:.84rem}
+
+footer{background:var(--basalte);color:#cfcabd;padding:40px 0 26px;text-align:center;font-size:.9rem}
+footer .nom{font-family:'Fraunces',serif;font-size:1.4rem;color:#fff;margin-bottom:6px}
+footer p{margin:6px 0}
+
+.wa-flottant{position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,0,0,.28);z-index:30}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.seen{opacity:1;transform:none}
+
+@media (min-width:760px){
+  .hero .wrap{grid-template-columns:1.05fr .95fr}
+  .intro .wrap,.bulle .wrap{grid-template-columns:1fr 1fr}
+  .cartes{grid-template-columns:repeat(3,1fr)}
+  .chiffres{grid-template-columns:repeat(4,1fr)}
+  .grille{grid-template-columns:repeat(4,1fr)}
+  .lieux{grid-template-columns:repeat(3,1fr)}
+  .cadeau .boite{grid-template-columns:1.3fr 1fr;padding:48px}
+  .infos .wrap{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour L'Éveil des Sommets</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#accueil">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="27" cy="13" r="6" fill="#c99357"/><path d="M2 34 L14 14 L21 24 L26 18 L38 34 Z" fill="#2e4a3b"/><path d="M14 14 L17.5 19.5 L12.5 21 Z" fill="#f4f2ec"/></svg>
+      <span>L'Éveil des Sommets</span>
+    </a>
+    <a class="btn btn-plein btn-petit" href="tel:+262692992104">Réserver</a>
+  </div>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Villa · Hell-Bourg · Cirque de Salazie</p>
+      <h1>L'Éveil<br>des <em>Sommets</em></h1>
+      <p class="lead"><q>À Hell‑Bourg, l'un des plus beaux villages de La Réunion, L'Éveil des Sommets vous accueille dans une villa où la nature s'invite à chaque instant.</q></p>
+      <ul class="pastilles">
+        <li>3 chambres</li><li>6 personnes</li><li>Jacuzzi</li><li>Terrasse panoramique</li><li>Meublé classé 3 ★</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-wa" href="https://wa.me/262692992104?text=Bonjour%2C%20je%20souhaite%20conna%C3%AEtre%20vos%20disponibilit%C3%A9s%20%C3%A0%20L%27%C3%89veil%20des%20Sommets." target="_blank" rel="noopener">Demander mes dates</a>
+        <a class="btn btn-clair" href="tel:+262692992104">06 92 99 21 04</a>
+      </div>
+    </div>
+    <figure class="hero-visuel reveal">
+      <img src="img/veranda-vue-montagnes.jpg" alt="La véranda vitrée de la villa, ouverte sur le jardin et les montagnes de Salazie" fetchpriority="high">
+      <div class="note-hero"><b>9,3</b><small>55 avis voyageurs</small></div>
+      <figcaption>La véranda, face aux montagnes</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="defile" aria-hidden="true">
+  <div class="piste">
+    <span>Hell-Bourg</span><span>Cirque de Salazie</span><span>Trou de Fer</span><span>Forêt de Bélouve</span><span>Cases créoles</span><span>Jacuzzi sous la véranda</span><span>Petit-déjeuner en terrasse</span>
+    <span>Hell-Bourg</span><span>Cirque de Salazie</span><span>Trou de Fer</span><span>Forêt de Bélouve</span><span>Cases créoles</span><span>Jacuzzi sous la véranda</span><span>Petit-déjeuner en terrasse</span>
+  </div>
+</div>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Au détour d'une impasse paisible</p>
+      <h2>Les remparts de Salazie en toile de fond</h2>
+      <blockquote>« Ici, on se repose, on respire, on partage : petit-déjeuner en terrasse, soirée cosy en famille, parenthèse romantique ou escapade entre amis. »</blockquote>
+      <p>Impasse de Bellevue, à deux pas du cœur du village : la verdure, l'air frais des Hauts et la vue sur le cirque accompagnent chaque moment du séjour. La villa devient le point de départ idéal pour le Trou de Fer, les sentiers de Bélouve et les ruelles créoles d'Hell-Bourg.</p>
+      <p class="src" style="margin-top:12px">Vos mots, tirés de votre fiche sur reunionest.fr</p>
+    </div>
+    <figure class="reveal">
+      <div class="cadre" style="aspect-ratio:3/4"><img src="img/vue-cirque-hell-bourg.jpg" alt="Vue sur les remparts verdoyants du cirque de Salazie et les toits d'Hell-Bourg" loading="lazy"></div>
+      <figcaption class="legende">La vue sur le cirque et les toits d'Hell-Bourg</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="villa" id="villa">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">La villa</p>
+      <h2>Spacieuse, lumineuse, toute à vous</h2>
+      <p style="max-width:40em;margin-top:12px">Trois chambres, un salon confortable et une cuisine entièrement équipée pour vivre le séjour en toute autonomie, à six.</p>
+    </div>
+    <div class="chiffres reveal">
+      <div><b>3</b><span>chambres</span></div>
+      <div><b>6</b><span>voyageurs</span></div>
+      <div><b>2</b><span>salles de bain</span></div>
+      <div><b>110</b><span>m² de villa</span></div>
+    </div>
+    <div class="cartes">
+      <article class="carte reveal">
+        <img src="img/chambre-tete-de-lit.jpg" alt="Chambre au lit blanc et à la tête de lit dorée illuminée" loading="lazy">
+        <div><h3>Les chambres</h3><p>Trois chambres au calme, linge de lit et serviettes fournis, lit bébé sur demande.</p></div>
+      </article>
+      <article class="carte reveal">
+        <img src="img/salon.jpg" alt="Salon avec canapé d'angle, table basse et boiseries claires" loading="lazy">
+        <div><h3>Le salon</h3><p>Un grand canapé, la télévision et la douceur du bois clair pour les soirées cosy en famille.</p></div>
+      </article>
+      <article class="carte reveal">
+        <img src="img/cuisine.jpg" alt="Cuisine équipée aux façades en bois et table ronde" loading="lazy">
+        <div><h3>La cuisine</h3><p>Four, micro-ondes, lave-vaisselle et réfrigérateur : tout est prêt pour cuisiner les produits du marché.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bulle" id="jacuzzi">
+  <div class="wrap">
+    <div class="duo reveal">
+      <div class="cadre"><img src="img/jacuzzi-veranda.jpg" alt="Le jacuzzi de la villa, entouré de bambous, sous la véranda" loading="lazy"></div>
+      <div class="cadre" style="margin-top:36px"><img src="img/terrasse-ciel.jpg" alt="Coin repas en plein air contre un mur bleu ciel, sur le gazon de la terrasse" loading="lazy"></div>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Après la randonnée</p>
+      <h2>Le jacuzzi vous attend</h2>
+      <p style="margin-top:12px">Les sentiers de Bélouve, le Trou de Fer, les cascades du cirque… puis l'eau chaude du jacuzzi, entre bambous et pierre noire, pour savourer la fin de journée.</p>
+      <ul class="liste-douce">
+        <li>Jacuzzi sous véranda, ouvert sur le jardin</li>
+        <li>Terrasse aux vues superbes et barbecue</li>
+        <li>Parking privé, Wi-Fi offert</li>
+        <li>Petit-déjeuner en terrasse, face aux montagnes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" id="galerie">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker" style="color:var(--miel)">En images</p>
+      <h2>Un aperçu du séjour</h2>
+    </div>
+    <div class="grille">
+      <figure class="large reveal"><img src="img/alentours-riviere.jpg" alt="Montagne boisée et rivière dans le cirque de Salazie" loading="lazy" style="object-position:center 60%"><figcaption>Les alentours, vert à perte de vue</figcaption></figure>
+      <figure class="reveal"><img src="img/jardin-kiosque.jpg" alt="Kiosque de jardin et salon d'extérieur en bois" loading="lazy"><figcaption>Le kiosque du jardin</figcaption></figure>
+      <figure class="reveal"><img src="img/jardin-allee.jpg" alt="Allée du jardin en pas japonais sous le ciel bleu" loading="lazy"><figcaption>L'allée du jardin</figcaption></figure>
+      <figure class="reveal"><img src="img/chambre-double.jpg" alt="Chambre double lumineuse" loading="lazy"><figcaption>Chambre double</figcaption></figure>
+      <figure class="reveal"><img src="img/salle-de-bain-bois.jpg" alt="Salle de bain en bois clair avec vasque et miroir" loading="lazy"><figcaption>Salle de bain</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap reveal">
+    <p class="kicker">Ils en parlent</p>
+    <h2>Des voyageurs conquis</h2>
+    <div class="score">
+      <b>9,3</b>
+      <span class="mot">Fantastique</span>
+      <small>Note moyenne sur 55 avis · bedandbreakfast.eu</small>
+    </div>
+  </div>
+</section>
+
+<section class="autour" id="autour">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Autour de la villa</p>
+      <h2>Hell-Bourg à pied, le cirque en grand</h2>
+    </div>
+    <div class="lieux">
+      <div class="lieu reveal"><h3>Circuit des cases créoles</h3><p>À moins d'un kilomètre : les jardins et varangues colorées d'Hell-Bourg.</p></div>
+      <div class="lieu reveal"><h3>Forêt de Bélouve</h3><p>Ses sentiers mènent au belvédère du Trou de Fer, l'un des sites les plus spectaculaires de l'île.</p></div>
+      <div class="lieu reveal"><h3>Au cœur du village</h3><p>Boulangerie, commerces, pharmacie et bureau d'information touristique, tout proches.</p></div>
+    </div>
+    <p class="saison reveal">Bon à savoir : de mai à octobre, l'air plus frais et plus sec rend la randonnée particulièrement agréable dans le cirque.</p>
+  </div>
+</section>
+
+<section class="cadeau" id="offrir">
+  <div class="wrap">
+    <div class="boite reveal">
+      <span class="flocon" style="left:8%;animation-delay:0s">❄</span>
+      <span class="flocon" style="left:55%;animation-delay:3s">❄</span>
+      <span class="flocon" style="left:85%;animation-delay:6s">❄</span>
+      <div>
+        <p class="kicker" style="color:var(--miel)">Pour les fêtes</p>
+        <h2>Offrez un week-end dans les Hauts</h2>
+        <p style="margin:12px 0 20px">Une idée cadeau qui laisse de beaux souvenirs : deux jours à Hell-Bourg, la terrasse au réveil et le jacuzzi au retour de balade. Demandez votre bon cadeau, il sera préparé avec soin.</p>
+        <div class="actions">
+          <a class="btn btn-miel" href="https://wa.me/262692992104?text=Bonjour%2C%20je%20souhaiterais%20offrir%20un%20s%C3%A9jour%20%C3%A0%20L%27%C3%89veil%20des%20Sommets." target="_blank" rel="noopener">Offrir un séjour</a>
+          <a class="btn btn-clair" href="tel:+262692992104">06 92 99 21 04</a>
+        </div>
+      </div>
+      <div class="bon">
+        <p class="kicker">Bon cadeau</p>
+        <p class="titre">Un week-end à L'Éveil des Sommets</p>
+        <p style="margin-top:6px">Villa de 3 chambres avec jacuzzi, Hell-Bourg</p>
+        <p class="prix">Week-end à partir de 500 €</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div class="bloc reveal">
+      <h3>Infos pratiques</h3>
+      <div class="ligne"><span>Adresse</span><a href="https://www.google.com/maps/search/?api=1&query=14%20Impasse%20de%20Bellevue%2C%20Hell-Bourg%2C%2097433%20Salazie" target="_blank" rel="noopener">14 impasse de Bellevue<br>Hell-Bourg, 97433 Salazie</a></div>
+      <div class="ligne"><span>Téléphone</span><a href="tel:+262692992104">06 92 99 21 04</a></div>
+      <div class="ligne"><span>E-mail</span><a href="mailto:nelcianaelle@gmail.com">nelcianaelle@gmail.com</a></div>
+      <div class="ligne"><span>Arrivée</span><b>à partir de 15h00</b></div>
+      <div class="ligne"><span>Départ</span><b>avant 10h30</b></div>
+      <div class="ligne"><span>Tarif</span><b>week-end à partir de 500 €</b></div>
+      <div class="ligne"><span>Règlement</span><b>espèces, virement</b></div>
+      <div class="ligne"><span>On vous accueille en</span><b>français et créole</b></div>
+    </div>
+    <div class="bloc reveal">
+      <h3>Inclus dans la villa</h3>
+      <ul class="presta">
+        <li>Jacuzzi</li><li>Terrasse</li><li>Vue panoramique</li><li>Barbecue</li><li>Wi-Fi</li><li>Parking privé</li><li>Linge de maison</li><li>Serviettes</li><li>Lit bébé</li><li>Four</li><li>Micro-ondes</li><li>Lave-vaisselle</li><li>Salon TV</li><li>Sèche-cheveux</li><li>Fer à repasser</li><li>Ventilateur</li>
+      </ul>
+      <div class="actions" style="margin-top:22px">
+        <a class="btn btn-wa" href="https://wa.me/262692992104?text=Bonjour%2C%20je%20souhaite%20conna%C3%AEtre%20vos%20disponibilit%C3%A9s%20%C3%A0%20L%27%C3%89veil%20des%20Sommets." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        <a class="btn btn-plein" href="mailto:nelcianaelle@gmail.com?subject=Demande%20de%20disponibilit%C3%A9s%20%E2%80%93%20L%27%C3%89veil%20des%20Sommets">Envoyer un e-mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="nom">L'Éveil des Sommets</p>
+    <p>Villa à Hell-Bourg · Cirque de Salazie · La Réunion</p>
+    <p><a href="tel:+262692992104">06 92 99 21 04</a> · <a href="mailto:nelcianaelle@gmail.com">nelcianaelle@gmail.com</a></p>
+    <p style="margin-top:18px;font-size:.82rem;opacity:.8">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de L'Éveil des Sommets.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<a class="wa-flottant" href="https://wa.me/262692992104?text=Bonjour%2C%20je%20souhaite%20conna%C3%AEtre%20vos%20disponibilit%C3%A9s%20%C3%A0%20L%27%C3%89veil%20des%20Sommets." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('seen')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('seen');io.unobserve(x.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="L&#x27;Éveil des Sommets" defer></script>
+</body>
+</html>

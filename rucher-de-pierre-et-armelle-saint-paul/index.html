@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Le Rucher de Pierre et Armelle · Miels péi de Tan Rouge, Saint-Paul</title>
+<meta name="description" content="Le Rucher de Pierre et Armelle : cinq miels péi récoltés et mis en pot à Tan Rouge, Saint-Paul (La Réunion). Miel de letchis crémeux, médaille d'argent au Concours des Miels de France 2026. Vente au rucher, au 0692 06 81 51.">
+<meta property="og:title" content="Le Rucher de Pierre et Armelle · Miels péi de Saint-Paul">
+<meta property="og:description" content="Letchis crémeux médaillé d'argent en 2026, baies roses, forêt, fleurs : les miels de Pierre et Armelle, récoltés au fil des miellées de l'île.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/rucher-de-pierre-et-armelle-saint-paul/img/og-rucher.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/rucher-de-pierre-et-armelle-saint-paul/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Jost:wght@300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--brun:#3a2413;--brun2:#4d3019;--ambre:#c46a12;--miel:#e8a317;--miel2:#f6cf6a;--creme:#fbf4e4;--cire:#f3e6c4;--menthe:#7fc4b4;--menthe2:#d9efe9;--ruche:#4f9fc2;--feuille:#4f7a43;--argent:#b9bec4;--txt:#3b2a1c;--doux:#7c6650}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,Arial,sans-serif;font-weight:300;color:var(--txt);background:var(--creme);line-height:1.7;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;color:var(--brun)}
+h2{font-size:clamp(2rem,5.6vw,3.2rem);margin:.4rem 0 1.1rem}
+h3{font-size:1.4rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.26em;font-size:.72rem;color:var(--ambre);font-weight:500}
+.hand{font-family:Caveat,cursive;font-weight:600}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+section{padding:96px 0;position:relative}
+.btn{display:inline-flex;align-items:center;gap:.55em;padding:.95em 1.5em;border-radius:999px;text-decoration:none;font-weight:500;font-size:.98rem;transition:transform .25s,box-shadow .25s,background .25s}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--miel);color:var(--brun);box-shadow:0 10px 26px -10px rgba(196,106,18,.7)}
+.btn-main:hover{background:var(--miel2)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn-dark{background:var(--brun);color:var(--creme)}
+.ribbon{background:var(--brun);color:var(--cire);text-align:center;font-size:.8rem;padding:.55em 1em;letter-spacing:.02em}
+.ribbon b{color:var(--miel2);font-weight:500}
+/* rideau d'apparition */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.vu{opacity:1;transform:none}
+/* HERO */
+.hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--brun)}
+.hero-img{position:absolute;inset:0;background:url(img/cinq-miels.webp) center 60%/cover;transform:scale(1.08);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,36,19,.25) 0%,rgba(58,36,19,.15) 35%,rgba(42,24,10,.88) 82%)}
+#abeilles{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero-in{position:relative;z-index:3;padding:0 22px 72px;max-width:1140px;margin:0 auto;width:100%}
+.hero .eyebrow{color:var(--miel2)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,8.4vw,5.6rem);margin:.5rem 0 .6rem;max-width:14ch}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--miel2)}
+.hero p.lead{font-size:clamp(1.05rem,2.6vw,1.3rem);max-width:36rem;color:#fbeed3}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8rem}
+.medal-chip{position:absolute;z-index:3;right:clamp(14px,4vw,56px);top:clamp(18px,5vw,56px);width:clamp(104px,16vw,160px);text-align:center;color:#fff;font-size:.72rem;letter-spacing:.06em;line-height:1.35}
+.medal-chip img{width:100%;border-radius:50%;box-shadow:0 14px 34px -12px rgba(0,0,0,.6);animation:balance 5s ease-in-out infinite;transform-origin:50% 0}
+.medal-chip span{display:block;margin-top:.5em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@keyframes balance{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+/* alvéoles décoratives */
+.hexbg{background-color:var(--cire);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%23e2cf9c' stroke-width='1.2'/%3E%3C/svg%3E")}
+/* MEDAILLE */
+.medaille .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.photo-frame{position:relative}
+.photo-frame img{border-radius:22px;box-shadow:0 30px 60px -30px rgba(58,36,19,.55);aspect-ratio:4/5;object-fit:cover;width:100%}
+.photo-frame .badge{position:absolute;right:-18px;bottom:-22px;width:120px;border-radius:50%;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);background:#fff}
+.quote{border-left:3px solid var(--miel);padding:.3em 0 .3em 1.1em;margin:1.4rem 0;font-family:Fraunces,serif;font-style:italic;font-size:1.15rem;color:var(--brun2)}
+.quote small{display:block;font-family:Jost,sans-serif;font-style:normal;font-size:.78rem;color:var(--doux);margin-top:.4em}
+/* MIELS */
+.miels{background:var(--brun);color:var(--cire)}
+.miels h2{color:#fff}
+.miels .eyebrow{color:var(--miel2)}
+.miels .intro{max-width:40rem;color:#e9d9b8}
+.pots{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:2.6rem}
+.pot{background:rgba(255,255,255,.05);border:1px solid rgba(246,207,106,.22);border-radius:20px;padding:22px 18px 22px;position:relative;transition:transform .3s,background .3s}
+.pot:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
+.jar{width:62px;height:74px;margin:0 0 14px;position:relative}
+.jar i{position:absolute;left:6px;right:6px;bottom:0;height:60px;border-radius:12px 12px 16px 16px;background:var(--c);box-shadow:inset -8px 0 0 rgba(0,0,0,.12),inset 6px 0 0 rgba(255,255,255,.18)}
+.jar b{position:absolute;left:10px;right:10px;top:4px;height:14px;border-radius:5px;background:#1d140c}
+.jar u{position:absolute;left:14px;right:14px;top:34px;height:22px;border-radius:4px;background:var(--cire);opacity:.92;text-decoration:none}
+.pot h3{color:#fff;font-size:1.2rem;margin-bottom:.35rem}
+.pot p{font-size:.92rem;color:#e3d2ae;line-height:1.55}
+.pot .star{position:absolute;top:14px;right:14px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(135deg,#eef0f2,#aab0b7);color:#2b2b2b;padding:.3em .7em;border-radius:99px;font-weight:500}
+.miels .bandeau{margin-top:3rem;border-radius:22px;overflow:hidden;position:relative}
+.miels .bandeau img{width:100%;aspect-ratio:21/8;object-fit:cover}
+.miels .bandeau span{position:absolute;left:18px;bottom:14px;color:#fff;font-size:1.5rem;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+/* HISTOIRE */
+.histoire .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo img{border-radius:18px;aspect-ratio:3/4;object-fit:cover;width:100%;box-shadow:0 20px 40px -24px rgba(58,36,19,.6)}
+.duo img:nth-child(2){margin-top:46px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:1.6rem}
+.roles div{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 10px 30px -22px rgba(58,36,19,.5)}
+.roles strong{font-family:Fraunces,serif;font-weight:600;color:var(--ambre);font-size:1.1rem;display:block}
+.roles span{font-size:.93rem}
+/* MIELLEES */
+.miellees{background:var(--menthe2)}
+.frise{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:2.4rem;position:relative}
+.frise::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--ambre) 0 10px,transparent 10px 18px);transform-origin:left;transform:scaleX(0);transition:transform 1.6s ease}
+.frise.vu::before{transform:scaleX(1)}
+.frise li{position:relative;padding-top:68px;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.frise.vu li{opacity:1;transform:none}
+.frise li::before{content:"";position:absolute;top:8px;left:0;width:40px;height:44px;background:var(--miel);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.frise .mois{font-family:Caveat,cursive;font-size:1.7rem;color:var(--ambre);line-height:1}
+.frise h3{font-size:1.15rem;margin:.3rem 0}
+.frise p{font-size:.93rem}
+.frise small{display:block;color:var(--doux);font-size:.76rem;margin-top:.4rem}
+.miellees .photos{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:3rem}
+.miellees .photos figure{position:relative;border-radius:20px;overflow:hidden}
+.miellees .photos img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;color:#fff;font-size:.88rem;background:linear-gradient(transparent,rgba(30,18,8,.75))}
+/* GALERIE */
+.galerie .g{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:230px;gap:12px;margin-top:2rem}
+.galerie figure{position:relative;border-radius:16px;overflow:hidden}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie .tall{grid-row:span 2}
+.galerie .wide{grid-column:span 2}
+.engagement{max-width:46rem;margin:3rem auto 0;text-align:center;font-family:Fraunces,serif;font-style:italic;font-size:clamp(1.15rem,2.8vw,1.45rem);color:var(--brun2)}
+.engagement small{display:block;font-family:Jost,sans-serif;font-style:normal;font-size:.8rem;color:var(--doux);margin-top:.6rem}
+/* NOEL */
+.noel{background:linear-gradient(160deg,#2d1b0e,#4a2b12);color:var(--cire);overflow:hidden}
+.noel h2{color:#fff}
+.noel .eyebrow{color:var(--miel2)}
+.noel .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.coffret{position:relative;aspect-ratio:1/1;max-width:420px;margin:0 auto;width:100%}
+.coffret svg{width:100%;height:100%;filter:drop-shadow(0 26px 40px rgba(0,0,0,.45))}
+.coffret .leg{text-align:center;font-size:.75rem;color:#cdb68e;margin-top:.4rem}
+.flocons{position:absolute;inset:0;pointer-events:none}
+.flocons i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:var(--miel2);opacity:.55;animation:tombe linear infinite}
+@keyframes tombe{to{transform:translateY(720px) translateX(30px);opacity:0}}
+.noel ul{list-style:none;margin:1.2rem 0 1.6rem}
+.noel li{padding-left:1.6em;position:relative;margin:.45rem 0}
+.noel li::before{content:"";position:absolute;left:0;top:.55em;width:11px;height:12px;background:var(--miel);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+/* CONTACT */
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:2rem}
+.card{background:#fff;border-radius:22px;padding:30px;box-shadow:0 20px 50px -34px rgba(58,36,19,.6)}
+.card h3{margin-bottom:.6rem}
+.card p{margin:.35rem 0}
+.card .lieu{display:flex;gap:12px;align-items:flex-start;margin:.9rem 0}
+.card .lieu svg{width:22px;height:22px;flex:none;color:var(--ambre);margin-top:3px}
+.card .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.3rem}
+.card .btn-main,.card .btn-dark{font-size:.92rem}
+.links a{color:var(--ambre);text-decoration:none;border-bottom:1px solid rgba(196,106,18,.35)}
+footer{background:var(--brun);color:#cdb68e;text-align:center;padding:34px 22px;font-size:.84rem}
+footer b{color:var(--miel2);font-weight:500}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:20;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .25s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:30px;height:30px;color:#fff}
+@media (max-width:900px){
+ .medaille .grid,.histoire .grid,.noel .grid,.contact .grid{grid-template-columns:1fr;gap:38px}
+ .pots{grid-template-columns:repeat(2,1fr)}
+ .frise{grid-template-columns:1fr 1fr;row-gap:30px}
+ .frise::before{display:none}
+ .miellees .photos{grid-template-columns:1fr}
+ .galerie .g{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+ .histoire .duo{order:-1}
+}
+@media (max-width:520px){
+ body{font-size:16px}
+ section{padding:70px 0}
+ .hero{min-height:90vh}
+ .hero-in{padding-bottom:54px}
+ .hero .cta .btn{flex:1 1 100%;justify-content:center}
+ .pots{grid-template-columns:1fr 1fr;gap:12px}
+ .pot{padding:18px 14px}
+ .pot .star{position:static;display:inline-block;margin-bottom:10px}
+ .roles{grid-template-columns:1fr}
+ .frise{grid-template-columns:1fr}
+ .galerie .g{grid-auto-rows:150px}
+ .galerie .wide{grid-column:span 2}
+ .photo-frame .badge{width:92px;right:-6px;bottom:-18px}
+ .miels .bandeau img{aspect-ratio:16/9}
+ .card{padding:24px 20px}
+ .card .btns .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.frise li{opacity:1;transform:none}.frise::before{transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Le Rucher de Pierre et Armelle</div>
+
+<header class="hero">
+  <div class="hero-img" role="img" aria-label="Les cinq miels du Rucher de Pierre et Armelle alignés sur un plateau en bois"></div>
+  <canvas id="abeilles" aria-hidden="true"></canvas>
+  <div class="medal-chip"><img src="img/medaille-argent-2026.webp" alt="Médaille d'argent, Concours des Miels de France 2026"><span>Médaille d'argent<br>Miels de France 2026</span></div>
+  <div class="hero-in">
+    <p class="eyebrow">Apiculteurs à Tan Rouge · Saint-Paul</p>
+    <h1>Le Rucher de <em>Pierre et Armelle</em></h1>
+    <p class="lead">Cinq miels péi récoltés et mis en pot par nos soins, au rythme des floraisons de l'île : letchis, baies roses, forêt, fleurs.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="https://wa.me/262692068151?text=Bonjour%20Pierre%20et%20Armelle%2C%20je%20voudrais%20commander%20du%20miel" ><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>Commander sur WhatsApp</a>
+      <a class="btn btn-ghost" href="#miels">Découvrir nos miels</a>
+    </div>
+  </div>
+</header>
+
+<section class="medaille hexbg" id="medaille">
+  <div class="wrap grid">
+    <div class="photo-frame rv">
+      <img src="img/letchis-cremeux.webp" alt="Pots de miel de letchis crémeux du Rucher de Pierre et Armelle, étiquettes vert menthe" loading="lazy">
+      <img class="badge" src="img/medaille-argent-2026.webp" alt="" loading="lazy">
+    </div>
+    <div class="rv">
+      <p class="eyebrow">Concours des Miels de France · Paris, 5 février 2026</p>
+      <h2>Notre letchis crémeux, médaille d'argent</h2>
+      <p>Au 9<sup>e</sup> Concours des Miels de France, à Paris, notre <strong>miel de letchis crémeux</strong> a décroché la médaille d'argent dans la catégorie Litchi. Une belle fierté pour un miel 100 % péi, à la couleur blanchâtre et à la texture fondante.</p>
+      <p class="quote">« Après de longs mois de travail, de sacrifice, de nuit blanche, on a décidé de présenter notre miel de Letchis crémeux au concours national 2026… nous avons décroché la médaille d'argent. »<small>Pierre et Armelle, sur leur page Facebook, 5 février 2026</small></p>
+      <p>Et l'objectif est déjà posé : <span class="hand" style="font-size:1.35rem;color:var(--ambre)">pousser la qualité vers l'excellence, et viser l'or.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="miels" id="miels">
+  <div class="wrap">
+    <p class="eyebrow rv">La gamme</p>
+    <h2 class="rv">Cinq miels, cinq coins de l'île</h2>
+    <p class="intro rv">Chaque miel raconte une floraison et un lieu. Pierre déplace ses ruches au fil des miellées pour aller chercher le meilleur de chaque floraison, puis tout est récolté et mis en pot à Tan Rouge.</p>
+    <div class="pots">
+      <article class="pot rv"><span class="star">Argent 2026</span><div class="jar" style="--c:#efe3c6"><b></b><i></i><u></u></div><h3>Letchis crémeux</h3><p>Blanc et onctueux, il rappelle le petit fruit rouge de l'été austral. Médaillé d'argent en 2026.</p></article>
+      <article class="pot rv"><div class="jar" style="--c:#e9a12a"><b></b><i></i><u></u></div><h3>Baies roses</h3><p>L'incontournable péi, délicieux en cuisine, jusque dans une réduction pour napper un magret rosé.</p></article>
+      <article class="pot rv"><div class="jar" style="--c:#7a3b12"><b></b><i></i><u></u></div><h3>Forêt</h3><p>Puissant et de couleur sombre, récolté dans les forêts des Hauts.</p></article>
+      <article class="pot rv"><div class="jar" style="--c:#d9861c"><b></b><i></i><u></u></div><h3>Fleurs de Saint-Gilles</h3><p>Butiné au Mont Roquefeuil : patate à Durand, raisins de mer, cocotiers, avec de subtiles notes iodées.</p></article>
+      <article class="pot rv"><div class="jar" style="--c:#c9701a"><b></b><i></i><u></u></div><h3>Fleurs</h3><p>Aux fragrances des jardins des Hauts de Saint-Denis.</p></article>
+    </div>
+    <figure class="bandeau rv"><img src="img/cadres-ruche.webp" alt="Cadres d'une ruche ouverte couverts d'abeilles, alvéoles de miel et de pollen" loading="lazy"><span class="hand">Tout commence ici, dans la ruche.</span></figure>
+  </div>
+</section>
+
+<section class="histoire" id="histoire">
+  <div class="wrap grid">
+    <div class="rv">
+      <p class="eyebrow">Notre histoire</p>
+      <h2>Un couple, des abeilles, et beaucoup de passion</h2>
+      <p>Pour Armelle, les ruches de son père ont toujours fait partie du décor. Pierre s'est pris de passion pour l'apiculture en aidant son beau-père, au point d'en faire son métier. Ensemble, ils ont fondé le Rucher de Pierre et Armelle sur les hauteurs de Saint-Paul, à Tan Rouge.</p>
+      <div class="roles">
+        <div><strong>Pierre</strong><span>Aux ruches : élevage, transhumances, récoltes, et une sélection d'abeilles plus douces.</span></div>
+        <div><strong>Armelle</strong><span>Aux pots : commercialisation des miels, partenaires et rencontres avec vous sur les marchés.</span></div>
+      </div>
+      <p style="margin-top:1.4rem">Au quotidien, ils s'engagent pour la biodiversité et pour l'abeille locale. Chaque année, leurs colonies viennent aussi polliniser les vergers de leurs voisins producteurs, comme le Verger des Caprices.</p>
+    </div>
+    <div class="duo rv">
+      <img src="img/cadre-ciel.webp" alt="Cadre de ruche couvert d'abeilles levé vers le ciel bleu" loading="lazy">
+      <img src="img/cadre-abeilles.webp" alt="Cadre de ruche doré par le soleil, abeilles au travail" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="miellees" id="miellees">
+  <div class="wrap">
+    <p class="eyebrow rv">Au fil de l'année</p>
+    <h2 class="rv">Le calendrier de nos miellées</h2>
+    <p class="rv" style="max-width:40rem">Les abeilles suivent les floraisons, et nous suivons les abeilles. Voici l'année du rucher, telle que Pierre et Armelle la racontent sur leur page.</p>
+    <ol class="frise" id="frise">
+      <li><span class="mois">Avril</span><h3>Baies roses et corse blanc</h3><p>« Le miel de baies roses approche à grand pas » ; transhumance pour la miellée de corse blanc.</p></li>
+      <li><span class="mois">Mai</span><h3>Dernière transhumance</h3><p>Le temps de souffler un peu avant la grande miellée de letchis.</p></li>
+      <li><span class="mois">Août</span><h3>Les letchis fleurissent</h3><p>Les premières fleurs s'ouvrent, les ruches partent aux vergers et les hausses sont posées.</p></li>
+      <li><span class="mois">Septembre</span><h3>Le letchis crémeux est prêt</h3><p>« Après beaucoup de patience, de travail et de sueur », le miel de letchis crémeux arrive dans les pots.</p></li>
+    </ol>
+    <div class="photos">
+      <figure class="rv"><img src="img/fleurs-letchi.webp" alt="Grappes de fleurs de letchi au milieu du feuillage" loading="lazy"><figcaption>Les fleurs de letchis, en août</figcaption></figure>
+      <figure class="rv"><img src="img/transhumance-nuit.webp" alt="Ruches sanglées sur un pick-up, de nuit, pour la transhumance" loading="lazy"><figcaption>Transhumance de nuit, vers la miellée suivante</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="galerie hexbg" id="galerie">
+  <div class="wrap">
+    <p class="eyebrow rv">Au rucher</p>
+    <h2 class="rv">Nos abeilles, nos ruches, nos pots</h2>
+    <div class="g">
+      <figure class="wide rv"><img src="img/rucher-colore.webp" alt="Rucher aux ruches colorées bleues, vertes et roses sous les arbres" loading="lazy"></figure>
+      <figure class="tall rv"><img src="img/cadre-ciel.webp" alt="Cadre de ruche couvert d'abeilles" loading="lazy"></figure>
+      <figure class="rv"><img src="img/fleurs-letchi.webp" alt="Fleurs de letchi" loading="lazy"></figure>
+      <figure class="rv"><img src="img/letchis-cremeux.webp" alt="Pots de letchis crémeux" loading="lazy"></figure>
+      <figure class="wide rv"><img src="img/cinq-miels.webp" alt="Les cinq miels du rucher" loading="lazy"></figure>
+      <figure class="rv"><img src="img/transhumance-nuit.webp" alt="Ruches prêtes pour la transhumance" loading="lazy"></figure>
+    </div>
+    <p class="engagement rv">« Mon engagement quotidien pour la biodiversité et pour la survie de l'abeille locale, afin de préserver notre environnement et nos paysages. »<small>Pierre, sur la page Facebook du rucher, mars 2026</small></p>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="flocons" id="flocons" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div class="rv">
+      <p class="eyebrow">Offrir pour Noël</p>
+      <h2>Un cadeau doux et 100 % péi</h2>
+      <p>Pour les fêtes, offrez un morceau de l'île : un pot de letchis crémeux médaillé, ou un assortiment de vos miels préférés.</p>
+      <ul>
+        <li>Le letchis crémeux, médaille d'argent 2026</li>
+        <li>Un duo ou un trio de miels, composé avec vous</li>
+        <li>Pour les cadeaux d'entreprise : écrivez-nous, on en parle ensemble</li>
+      </ul>
+      <a class="btn btn-main" href="https://wa.me/262692068151?text=Bonjour%20Pierre%20et%20Armelle%2C%20je%20voudrais%20offrir%20vos%20miels%20pour%20No%C3%ABl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>Préparer mon cadeau</a>
+    </div>
+    <div class="coffret rv">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs><linearGradient id="bx" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c88a4a"/><stop offset="1" stop-color="#8a5526"/></linearGradient>
+        <linearGradient id="m1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4ead2"/><stop offset="1" stop-color="#e2d0a6"/></linearGradient>
+        <linearGradient id="m2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3b13a"/><stop offset="1" stop-color="#d07a14"/></linearGradient>
+        <linearGradient id="m3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a4f18"/><stop offset="1" stop-color="#5e2c0c"/></linearGradient></defs>
+        <rect x="50" y="190" width="300" height="150" rx="14" fill="url(#bx)"/>
+        <rect x="50" y="190" width="300" height="22" rx="8" fill="#a66a33"/>
+        <g><rect x="82" y="118" width="64" height="16" rx="5" fill="#1d140c"/><rect x="78" y="132" width="72" height="92" rx="16" fill="url(#m1)"/><rect x="88" y="160" width="52" height="34" rx="5" fill="#7fc4b4"/></g>
+        <g><rect x="168" y="104" width="64" height="16" rx="5" fill="#1d140c"/><rect x="164" y="118" width="72" height="106" rx="16" fill="url(#m2)"/><rect x="174" y="150" width="52" height="34" rx="5" fill="#f3e6c4"/></g>
+        <g><rect x="254" y="118" width="64" height="16" rx="5" fill="#1d140c"/><rect x="250" y="132" width="72" height="92" rx="16" fill="url(#m3)"/><rect x="260" y="160" width="52" height="34" rx="5" fill="#f3e6c4"/></g>
+        <rect x="186" y="190" width="28" height="150" fill="#b8323a"/>
+        <path d="M200 196c-30-34-62-22-50 0 8 14 34 8 50 0Zm0 0c30-34 62-22 50 0-8 14-34 8-50 0Z" fill="#d34a4f"/>
+        <circle cx="200" cy="196" r="9" fill="#9c2a31"/>
+        <text x="200" y="290" text-anchor="middle" font-family="Caveat,cursive" font-size="34" fill="#fbf4e4">Joyeux Noël péi</text>
+      </svg>
+      <p class="leg">Illustration : idée de coffret à composer</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv">Nous trouver</p>
+    <h2 class="rv">Au rucher, au marché, ou en un message</h2>
+    <div class="grid">
+      <div class="card rv">
+        <h3>Vente au rucher</h3>
+        <div class="lieu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><p>17 chemin Ricquebourg, Tan Rouge<br>97435 Saint-Paul, La Réunion</p></div>
+        <p>Du lundi au vendredi, de 8 h à 17 h, sur rendez-vous : un petit appel avant de passer, et Pierre et Armelle vous accueillent au rucher.</p>
+        <div class="btns">
+          <a class="btn btn-main" href="tel:+262692068151"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>0692 06 81 51</a>
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=-21.058711,55.290652">Itinéraire</a>
+        </div>
+      </div>
+      <div class="card rv">
+        <h3>Ailleurs sur l'île</h3>
+        <div class="lieu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg><p><strong>Sur les marchés</strong>, comme le marché bio de l'Éperon : nos rendez-vous sont annoncés sur Facebook.</p></div>
+        <div class="lieu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6.2"/></svg><p><strong>Chez nos partenaires</strong> : les magasins Picard Réunion, la boutique de l'Office de Tourisme de l'Ouest et Weva.</p></div>
+        <p class="links" style="margin-top:1rem"><a href="mailto:lerucherdepierreetarmelle974@gmail.com">lerucherdepierreetarmelle974@gmail.com</a><br><a href="https://www.facebook.com/profile.php?id=100090486392154">Notre page Facebook</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><b>Le Rucher de Pierre et Armelle</b> · Miels péi récoltés et mis en pot à Tan Rouge, Saint-Paul, La Réunion<br>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications du Rucher de Pierre et Armelle.</footer>
+
+<a class="wa-float" href="https://wa.me/262692068151?text=Bonjour%20Pierre%20et%20Armelle" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv,#frise').forEach(function(el){io.observe(el)});
+document.querySelectorAll('#frise li').forEach(function(li,i){li.style.transitionDelay=(.3+i*.25)+'s'});
+document.querySelectorAll('.pots .pot').forEach(function(p,i){p.style.transitionDelay=(i*.1)+'s'});
+if(reduce)return;
+/* flocons dorés du bloc Noël */
+var f=document.getElementById('flocons');
+for(var k=0;k<22;k++){var s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*16)+'s';var z=3+Math.random()*5;s.style.width=s.style.height=z+'px';f.appendChild(s)}
+/* abeilles qui butinent sur le hero */
+var c=document.getElementById('abeilles'),x=c.getContext('2d'),W,H,B=[],run=true,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+var n=W<600?5:9;
+for(var i=0;i<n;i++)B.push({x:Math.random()*W,y:Math.random()*H*.75,a:Math.random()*6.28,v:.6+Math.random()*.9,t:Math.random()*100,s:.8+Math.random()*.5});
+document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(tick)});
+function bee(b,t){x.save();x.translate(b.x,b.y);x.rotate(b.a);x.scale(b.s,b.s);
+ var w=Math.sin(t/28+b.t)*.6;
+ x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(-1,-6,5,3.2,-.5+w*.4,0,6.283);x.fill();x.beginPath();x.ellipse(-1,6,5,3.2,.5-w*.4,0,6.283);x.fill();
+ x.fillStyle='#f2b630';x.beginPath();x.ellipse(0,0,8,5,0,0,6.283);x.fill();
+ x.fillStyle='#2a1a0c';x.fillRect(-3,-4.6,2.2,9.2);x.fillRect(1.6,-4.4,2.2,8.8);x.beginPath();x.arc(8,0,3,0,6.283);x.fill();
+ x.restore()}
+function tick(t){if(!run)return;x.clearRect(0,0,W,H);
+ for(var i=0;i<B.length;i++){var b=B[i];b.a+=Math.sin(t/900+b.t)*.03;b.x+=Math.cos(b.a)*b.v;b.y+=Math.sin(b.a)*b.v+Math.sin(t/160+b.t)*.35;
+  if(b.x<-30)b.x=W+20;if(b.x>W+30)b.x=-20;if(b.y<10)b.a=Math.abs(b.a);if(b.y>H*.8)b.a=-Math.abs(b.a);
+  x.strokeStyle='rgba(246,207,106,.18)';x.setLineDash([2,6]);x.beginPath();x.moveTo(b.x,b.y);x.lineTo(b.x-Math.cos(b.a)*26,b.y-Math.sin(b.a)*26);x.stroke();x.setLineDash([]);
+  bee(b,t)}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Le Rucher de Pierre et Armelle" defer></script>
+</body>
+</html>
