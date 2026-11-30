@@ -70,7 +70,7 @@
       s += '<g class="pin" data-act="etape" data-id="' + e.id + '" tabindex="0" role="button" aria-label="Étape ' + n + ' : ' + e.lieu + '">' +
         (jouable && !ok ? '<circle class="halo" cx="' + e.x + '" cy="' + e.y + '" r="22" fill="' + coul + '" opacity=".5"/>' : "") +
         '<circle cx="' + e.x + '" cy="' + e.y + '" r="19" fill="' + coul + '" stroke="#fff" stroke-width="4"/>' +
-        '<text x="' + e.x + '" y="' + (e.y + 6) + '" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">' + (ok ? "✓" : jouable ? n : "🔒") + '</text>' +
+        '<text x="' + e.x + '" y="' + (e.y + 6) + '" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">' + (ok ? "✓" : jouable ? n : "✨") + '</text>' +
         '<g transform="translate(' + e.x + ' ' + (e.y + 39) + ')"><rect x="' + (-e.lieuCourt.length * 3.6 - 8) + '" y="-11" width="' + (e.lieuCourt.length * 7.2 + 16) + '" height="20" rx="10" fill="rgba(255,255,255,.92)"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#16323c" font-family="system-ui,sans-serif">' + e.lieuCourt + '</text></g></g>';
     });
     if (C.perso) s += C.perso;

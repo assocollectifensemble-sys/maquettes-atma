@@ -1,349 +1,393 @@
 /* ============================================================
-   GAMES.JS — Mini-jeux tactiles du moteur commun.
-   Games.mount(cfg, hote, { onWin(res), say(texte) }) → { resoudre() }
-   Types : « chemin » (traverser le lagon sur le sable), « tuyaux » (guider l'eau de pluie),
-           « plage » (ramasser ce qui n'est pas de la plage), « chambre » (défis cachés dans la chambre).
-   res = { etoiles: 1..3, erreurs }
+   GAMES.JS — Défis de terrain de l'aventure v2.
+   Le téléphone guide, le parc fait le reste : l'enfant lit un vrai panneau, frotte une vraie feuille,
+   compte de vrais animaux, photographie un vrai poney, fait un vœu devant la vraie fontaine.
+   Games.mount(cfg, hote, { say(texte), onWin(res), planteQR }) → { resoudre(), arreter() }
+   Types : panneaux · ile · ferme · photo · voeu
+   Chaque défi à capteur propose « Passer ce défi en mode simple » (au doigt, tous téléphones).
    ============================================================ */
 (function () {
   "use strict";
-  const S = () => window.Audio2 ? Audio2.Sfx : { tap() {}, ok() {}, ko() {}, ramasse() {}, plouf() {}, bulle() {}, indice() {}, doux() {} };
+  const S = () => (window.Audio2 && Audio2.Sfx) || {};
+  const son = n => { try { const f = S()[n]; if (f) f(); } catch (e) { /* silence */ } };
+  const vibre = p => { try { if (window.Audio2) Audio2.vibre(p); } catch (e) { /* suite */ } };
   const NS = "http://www.w3.org/2000/svg";
+  const $ = (s, r) => r.querySelector(s), $$ = (s, r) => Array.from(r.querySelectorAll(s));
   const etoiles = e => e === 0 ? 3 : e <= 2 ? 2 : 1;
+  const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+  const melange = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const dire = t => { try { if (window.Capteurs) Capteurs.dire(t); } catch (e) { /* suite */ } };
   function barre(titre, n) { return '<div class="jeu-barre"><span>' + titre + '</span><span class="pastilles">' + Array.from({ length: n }, () => "<i></i>").join("") + '</span></div>'; }
-  function pastille(hote, k) { const p = hote.querySelectorAll(".pastilles i"); for (let i = 0; i < p.length; i++) p[i].classList.toggle("on", i < k); }
-  function pt(svg, e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const m = svg.getScreenCTM(); return m ? p.matrixTransform(m.inverse()) : { x: 0, y: 0 }; }
-  function fin(opts, erreurs, delai) { setTimeout(() => opts.onWin({ etoiles: etoiles(erreurs), erreurs }), delai || 900); }
-  const P = () => window.H;
+  function pastille(hote, k) { $$(".pastilles i", hote).forEach((p, i) => p.classList.toggle("on", i < k)); }
+  function fin(opts, erreurs, delai) { setTimeout(() => opts.onWin({ etoiles: etoiles(erreurs), erreurs }), delai || 1100); }
+  const lienSimple = '<button class="lien-simple" data-simple type="button">✋ Passer ce défi en mode simple</button>';
+  function noteCapteur(r) { return r === "refus" ? "Le téléphone garde son capteur fermé : on continue au doigt, c'est tout aussi rigolo !" : "On continue au doigt, c'est tout aussi rigolo !"; }
 
-  /* ======================= CHEMIN (lagon) ======================= */
-  function chemin(cfg, hote, opts) {
-    const G = cfg.grille, L = G.length, C = G[0].length, T = 60, ox = (360 - C * T) / 2, oy = 10;
-    const chemin = cfg.solution; // liste [c,r] du départ (plage) jusqu'à la cible
-    let pos = [cfg.depart[0], L], erreurs = 0, pas = 0, finie = false;
-    const couleursCorail = ["#e86f8f", "#f2a65a", "#9a6fd1", "#ff8fa3", "#e05a7a"];
-    let s = '<svg viewBox="0 0 360 440" aria-label="Le lagon : touche les taches de sable pour avancer">' +
-      '<rect width="360" height="440" fill="' + (cfg.eau || "#5fd0d6") + '"/>' +
-      '<path class="reflet" d="M20 40 q20 -6 40 0 M200 120 q20 -6 40 0 M120 260 q20 -6 40 0 M280 330 q20 -6 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>';
-    for (let r = 0; r < L; r++) for (let c = 0; c < C; c++) {
-      const x = ox + c * T, y = oy + r * T, t = G[r][c];
-      s += '<g class="obj case" data-c="' + c + '" data-r="' + r + '" data-t="' + t + '"><g class="obj-in">';
-      if (t === "S") s += '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (T - 8) + '" height="' + (T - 8) + '" rx="18" fill="#f5e6c4"/><circle cx="' + (x + 20) + '" cy="' + (y + 22) + '" r="2" fill="#e0c995"/><circle cx="' + (x + 38) + '" cy="' + (y + 36) + '" r="2.5" fill="#e0c995"/>';
-      else if (t === "C") {
-        const k = (r * 7 + c * 3) % 5, cc = couleursCorail[k], cc2 = couleursCorail[(k + 2) % 5];
-        s += '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="' + (T - 4) + '" height="' + (T - 4) + '" rx="14" fill="#47b9c3" opacity=".55"/>' +
-          '<path d="M' + (x + 16) + ' ' + (y + 48) + ' v-14 q-8 -6 -6 -16 M' + (x + 16) + ' ' + (y + 34) + ' q6 -8 4 -16 M' + (x + 16) + ' ' + (y + 40) + ' q10 -4 12 -12" stroke="' + cc + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-          '<circle cx="' + (x + 42) + '" cy="' + (y + 40) + '" r="11" fill="' + cc2 + '"/><path d="M' + (x + 34) + ' ' + (y + 40) + ' q8 -6 16 0 M' + (x + 34) + ' ' + (y + 44) + ' q8 -6 16 0" stroke="rgba(255,255,255,.5)" stroke-width="1.6" fill="none"/>' +
-          ((r + c) % 3 === 0 ? '<path d="M' + (x + 30) + ' ' + (y + 18) + ' q5 -4 10 0 q-5 4 -10 0z M' + (x + 39) + ' ' + (y + 18) + ' l4 -3 v6z" fill="#ff8c1a"/><path d="M' + (x + 33) + ' ' + (y + 15) + ' v6" stroke="#fff" stroke-width="1.5"/>' : "");
-      } else if (t === "N") s += '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (T - 8) + '" height="' + (T - 8) + '" rx="18" fill="#bff0e4"/>';
-      s += '<rect class="cible" x="' + x + '" y="' + y + '" width="' + T + '" height="' + T + '"/></g></g>';
-    }
-    // la cible (le personnage)
-    const ci = G.findIndex(l => l.includes("N")), cj = G[ci].indexOf("N");
-    s += '<g class="flotte" pointer-events="none"><g transform="translate(' + (ox + cj * T - 14) + ' ' + (oy + ci * T - 16) + ') scale(.44)">' + P().perso("coucou") + '</g></g>';
-    // la plage (départ)
-    s += '<path d="M0 ' + (oy + L * T + 6) + ' q90 -10 180 0 t180 0 V440 H0z" fill="#f6e7c6"/><path class="ressac" d="M0 ' + (oy + L * T + 6) + ' q90 -10 180 0 t180 0" stroke="#fff" stroke-width="4" fill="none"/>' +
-      '<text x="352" y="430" text-anchor="end" font-size="12" font-weight="800" fill="#a88a55" font-family="system-ui,sans-serif">' + (cfg.plageNom || "la plage") + '</text>' +
-      '<g id="pas"></g><g id="joueur" style="transition:transform .28s ease-out"><circle r="17" fill="#ffd166" stroke="#fff" stroke-width="3"/><rect x="-11" y="-7" width="22" height="9" rx="4" fill="#2a7fd4"/><rect x="-8" y="-5" width="7" height="5" rx="2" fill="#bfe9ff"/><rect x="1" y="-5" width="7" height="5" rx="2" fill="#bfe9ff"/><path d="M10 -5 q6 -2 5 -14" stroke="#ff7b3d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-6 7 q6 5 12 0" stroke="#7a4b1d" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
-    s += '</svg>';
-    hote.innerHTML = '<div class="jeu">' + barre(cfg.titreBarre || "🐾 Pas de héron", 3) + s + '</div>';
-    const svg = hote.querySelector("svg"), joueur = svg.querySelector("#joueur"), pasG = svg.querySelector("#pas");
-    const centre = (c, r) => r >= L ? [ox + c * T + T / 2, oy + L * T + 34] : [ox + c * T + T / 2, oy + r * T + T / 2];
-    function place() { const p = centre(pos[0], pos[1]); joueur.setAttribute("transform", "translate(" + p[0] + " " + p[1] + ")"); joueur.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; joueur.removeAttribute("transform"); }
-    place();
-    const total = chemin.length;
-    function avance(c, r) {
-      const anc = centre(pos[0], pos[1]);
-      pasG.insertAdjacentHTML("beforeend", '<g transform="translate(' + anc[0] + ' ' + anc[1] + ')" opacity=".55"><ellipse cx="-5" cy="2" rx="3" ry="5" fill="#fff"/><ellipse cx="5" cy="-2" rx="3" ry="5" fill="#fff"/></g>');
-      pos = [c, r]; pas++; place(); S().tap();
-      pastille(hote, Math.min(3, Math.floor(pas / Math.ceil(total / 3))));
-    }
-    function touche(g) {
-      if (finie) return;
-      const c = +g.dataset.c, r = +g.dataset.r, t = g.dataset.t;
-      const adj = Math.abs(c - pos[0]) + Math.abs(r - pos[1]) === 1;
-      if (!adj) { opts.say(cfg.msgLoin); S().doux(); return; }
-      if (t === "C") {
-        erreurs++; g.classList.remove("non"); void g.getBBox(); g.classList.add("non"); S().ko(); if (window.Audio2) Audio2.vibre(40);
-        opts.say(cfg.msgCorail[(erreurs - 1) % cfg.msgCorail.length]); return;
-      }
-      avance(c, r);
-      if (t === "N") { finie = true; pastille(hote, 3); S().ok(); opts.say(cfg.msgGagne); fin(opts, erreurs, 1100); }
-      else opts.say(cfg.msgPas[pas % cfg.msgPas.length]);
-    }
-    svg.addEventListener("click", e => { const g = e.target.closest(".case"); if (g) touche(g); });
-    opts.say(cfg.msgDebut);
-    return {
-      resoudre() { if (finie) return; let i = 0; const go = () => { if (finie || i >= chemin.length) return; const [c, r] = chemin[i++]; const g = svg.querySelector('.case[data-c="' + c + '"][data-r="' + r + '"]'); touche(g); setTimeout(go, 160); }; go(); }
-    };
-  }
+  /* ======================= 1. LA CHASSE AUX PANNEAUX (jardin) =======================
+     L'enfant lit le nom écrit sur un VRAI panneau du jardin et le tape (ou scanne le QR du panneau,
+     qui ouvre ?station=<plante>). Puis il frotte une vraie feuille et choisit ce qu'il sent. */
+  function panneaux(cfg, hote, opts) {
+    const P = cfg.plantes; let erreurs = 0, finie = false, essais = 0, actuelle = null;
+    const trouvees = new Set(Object.keys((window.Store && Store.carnet().plantes) || {}).filter(id => P.some(p => p.id === id)));
+    hote.innerHTML = '<div class="jeu jeu-panneaux">' + barre("🌿 La chasse aux panneaux", P.length) + '<div class="pn-corps"></div></div>';
+    const corps = $(".pn-corps", hote);
+    const restantes = () => P.filter(p => !trouvees.has(p.id));
 
-  /* ======================= TUYAUX (eau de pluie) ======================= */
-  const FORME = { I: 5, L: 3, T: 7 }; // bits : N=1 E=2 S=4 O=8
-  const tourne = (m, r) => { for (let i = 0; i < r; i++) m = ((m << 1) | (m >> 3)) & 15; return m; };
-  function tuyaux(cfg, hote, opts) {
-    const N = 4, T = 72, ox = 36, oy = 104;
-    const tuiles = cfg.tuiles.map(t => ({ f: t[0], sol: t[1], rot: t[2], chemin: !!t[3] }));
-    let coups = 0, finie = false;
-    let s = '<svg viewBox="0 0 360 440" aria-label="Fais tourner les tuyaux pour amener l\'eau de pluie au potager">' +
-      '<rect width="360" height="440" fill="#eaf6ef"/>' + (cfg.decorHaut || "") +
-      '<rect x="' + (ox - 8) + '" y="' + (oy - 8) + '" width="' + (N * T + 16) + '" height="' + (N * T + 16) + '" rx="16" fill="#cfe6d6"/>';
-    tuiles.forEach((t, i) => {
-      const c = i % N, r = Math.floor(i / N), x = ox + c * T, y = oy + r * T;
-      if (!t.chemin) { // case de jardin, non jouable : la grille respire et le chemin se lit d'un coup d'œil
-        const fl = ["#ff8fab", "#ffd166", "#ffffff", "#c77dff"][i % 4];
-        s += '<g class="jardin" aria-hidden="true" transform="translate(' + x + ' ' + y + ')"><rect x="6" y="6" width="60" height="60" rx="14" fill="#8cc9a0" opacity=".45"/>' +
-          '<circle cx="' + (24 + (i * 13) % 24) + '" cy="' + (26 + (i * 7) % 18) + '" r="4" fill="' + fl + '" opacity=".8"/></g>';
+    function liste() {
+      actuelle = null; essais = 0; pastille(hote, trouvees.size);
+      if (!restantes().length) return gagne();
+      corps.innerHTML =
+        '<div class="pn-indices">' + P.map((p, i) => {
+          const ok = trouvees.has(p.id);
+          return '<div class="pn-indice' + (ok ? " ok" : "") + '"><span class="pn-num">' + (ok ? "✓" : i + 1) + '</span><p>' + (ok ? "<b>" + p.affiche + "</b> trouvée !" : p.indice) + '</p></div>';
+        }).join("") + '</div>' +
+        '<form class="pn-saisie" autocomplete="off"><label for="pn-nom">🪧 Le nom écrit en gros sur le panneau :</label>' +
+        '<div class="pn-ligne"><input id="pn-nom" name="nom" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="Ex. : MOUROUM" maxlength="24"><button class="btn" type="submit">Valider</button></div></form>' +
+        '<p class="pn-astuce">📷 Le QR code du panneau marche aussi : il ouvre directement la bonne plante.</p>' +
+        '<div class="pn-aide"></div>';
+      const f = $(".pn-saisie", corps), inp = $("#pn-nom", corps);
+      f.addEventListener("submit", e => { e.preventDefault(); essai(inp.value); });
+      opts.say(cfg.msgDebut);
+    }
+    function aide() {
+      const noms = melange(restantes().map(p => p.affiche).concat(...restantes().map(p => p.leurres)));
+      $(".pn-aide", corps).innerHTML = '<p class="pn-aide-t">Coup de pouce : touche le nom que tu lis sur le panneau.</p><div class="pn-choix">' + noms.map(n => '<button class="pn-nomb" type="button" data-n="' + n + '">' + n + '</button>').join("") + '</div>';
+      $$(".pn-nomb", corps).forEach(b => b.addEventListener("click", () => essai(b.dataset.n, b)));
+    }
+    function essai(val, bouton) {
+      if (finie) return; const v = norm(val); if (!v) { opts.say("Écris le nom lu sur le panneau 🪧"); return; }
+      const p = restantes().find(x => x.noms.some(n => norm(n) === v) || norm(x.affiche) === v);
+      if (!p) {
+        erreurs++; essais++; son("ko"); vibre(60); opts.say(cfg.msgNomKo);
+        if (bouton) { bouton.classList.add("non"); bouton.disabled = true; }
+        else { const i = $("#pn-nom", corps); if (i) { i.classList.remove("secoue"); void i.offsetWidth; i.classList.add("secoue"); } }
+        if (essais >= 1 && !$(".pn-choix", corps)) aide();
         return;
       }
-      let tracé = t.f === "I" ? "M36 0 V72" : t.f === "L" ? "M36 0 V36 H72" : "M36 0 V72 M36 36 H72";
-      s += '<g class="tuile" data-i="' + i + '" tabindex="0" role="button" aria-label="Tuyau : fais-le tourner (flèches ou Entrée)" transform="translate(' + x + ' ' + y + ')"><rect x="3" y="6" width="66" height="66" rx="12" fill="rgba(0,0,0,.18)"/><rect class="fond-t" x="3" y="3" width="66" height="66" rx="12" fill="#fff" stroke="#2a6f97" stroke-width="3"/><text x="62" y="18" font-size="12" text-anchor="end" fill="#2a6f97" font-weight="900" aria-hidden="true">↻</text>' +
-        '<g class="rot" style="transform:rotate(' + (t.rot * 90) + 'deg)"><path class="tuyau" d="' + tracé + '" stroke-width="16" stroke-linecap="butt" fill="none"/><circle cx="36" cy="36" r="9" fill="#cfd8de"/></g></g>';
-    });
-    // indice animé : doigt fantôme qui dessine un rond sur le premier tuyau à tourner
-    const i0 = tuiles.findIndex(t => t.chemin && t.rot % 4 !== t.sol % 4);
-    if (i0 >= 0 && window.Geste) s += '<g class="fantome" transform="translate(' + (ox + (i0 % N) * T + 36) + ' ' + (oy + Math.floor(i0 / N) * T + 36) + ')">' + Geste.indiceRond(30, "#ff7a3d") + '</g>';
-    // repère d'arrivée : là où l'eau doit sortir
-    const ax = ox + (N - 1) * T + 36, ay = oy + N * T;
-    s += (cfg.decorBas || "") + '<g class="arrivee" aria-hidden="true"><circle class="indice-pulse" cx="' + ax + '" cy="' + (ay + 2) + '" r="13" fill="none" stroke="#ffd166" stroke-width="4"/><path d="M' + (ax - 7) + ' ' + (ay - 4) + ' l7 9 l7 -9" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
-    hote.innerHTML = '<div class="jeu">' + barre(cfg.titreBarre || "💧 Le chemin de l'eau", 3) + s + '</div>';
-    const svg = hote.querySelector("svg");
-    const m4 = x => ((x % 4) + 4) % 4;
-    const masque = t => t.chemin ? tourne(FORME[t.f], m4(t.rot)) : 0;
-    function coule() {
-      const vu = new Set(); const pile = [];
-      if (masque(tuiles[0]) & 1) { vu.add(0); pile.push(0); }
-      while (pile.length) {
-        const i = pile.pop(), c = i % N, r = Math.floor(i / N), m = masque(tuiles[i]);
-        [[1, 0, -1, 4], [2, 1, 0, 8], [4, 0, 1, 1], [8, -1, 0, 2]].forEach(([b, dc, dr, opp]) => {
-          const nc = c + dc, nr = r + dr; if (!(m & b) || nc < 0 || nr < 0 || nc >= N || nr >= N) return;
-          const j = nr * N + nc; if (vu.has(j) || !(masque(tuiles[j]) & opp)) return; vu.add(j); pile.push(j);
-        });
-      }
-      svg.querySelectorAll(".tuile").forEach(g => g.classList.toggle("eau", vu.has(+g.dataset.i)));
-      const enChemin = tuiles.filter((t, i) => t.chemin && vu.has(i)).length, nChemin = tuiles.filter(t => t.chemin).length;
-      pastille(hote, Math.floor(3 * enChemin / nChemin));
-      return vu.has(N * N - 1) && (masque(tuiles[N * N - 1]) & 4);
+      son("ok"); vibre(30); sens(p, true);
+    }
+    function sens(p, viaNom) {
+      actuelle = p; const s = p.sens;
+      corps.innerHTML = '<div class="pn-plaque"><span>🪧</span><b>' + p.affiche + '</b></div>' +
+        '<div class="pn-sens"><div class="pn-sens-ico" aria-hidden="true">' + (s.emoji === "👃" ? '<span class="doigts">🤏</span><span class="nez">👃</span>' : '<span class="nez">🔍</span>') + '</div>' +
+        '<p class="pn-consigne">' + s.consigne + '</p>' +
+        '<div class="pn-reps">' + melange(s.choix).map(c => '<button class="rep" type="button" data-ok="' + (c[2] ? 1 : 0) + '"><span aria-hidden="true">' + c[0] + '</span>' + c[1] + '</button>').join("") + '</div></div>';
+      opts.say((viaNom ? cfg.msgNomOk + " " : "") + (s.emoji === "👃" ? "Frotte, sens… puis choisis !" : "Observe bien, puis choisis !"));
+      dire(s.consigne);
+      $$(".rep", corps).forEach(b => b.addEventListener("click", () => {
+        if (b.dataset.ok === "1") {
+          b.classList.add("bon"); son("ramasse"); vibre([30, 40, 30]);
+          trouvees.add(p.id); if (window.Store) Store.plante(p.id); pastille(hote, trouvees.size);
+          opts.say("✅ " + s.ok); dire(s.ok);
+          $$(".rep", corps).forEach(x => { x.disabled = true; });
+          const suite = document.createElement("button"); suite.className = "btn grand pn-suite"; suite.type = "button";
+          suite.textContent = restantes().length ? "🔎 Plante suivante" : "🌟 J'ai trouvé les 3 plantes !";
+          suite.addEventListener("click", () => { son("page"); liste(); }); corps.appendChild(suite);
+        } else { erreurs++; son("ko"); b.classList.add("non"); b.disabled = true; opts.say(s.ko); }
+      }));
     }
     function gagne() {
-      finie = true; pastille(hote, 3); S().plouf(); setTimeout(() => S().ok(), 300);
-      svg.classList.add("pousse"); const sortie = svg.querySelector("#sortie"); if (sortie) sortie.style.opacity = 1;
-      opts.say(cfg.msgGagne); const minimum = cfg.coupsMini || 8; fin(opts, coups <= minimum + 2 ? 0 : coups <= minimum + 8 ? 2 : 3, 1500);
+      finie = true; corps.innerHTML = '<div class="pn-bravo">🌿🌹🎊</div>'; opts.say(cfg.msgGagne); son("indice"); fin(opts, erreurs, 1300);
     }
-    // GESTE CIRCULAIRE : le tuyau suit le doigt autour de son centre, puis s'aimante au quart de tour le plus proche.
-    // Un simple appui ne tourne rien (il faut balayer au moins ~45°). Clavier : flèches ou Entrée = un quart de tour.
-    const fantome = svg.querySelector(".fantome");
-    let rates = 0;
-    const vibre = p => { if (window.Audio2) Audio2.vibre(p); };
-    function applique(g, t, k) {
-      const rot = g.querySelector(".rot");
-      if (!k) { rot.style.transform = "rotate(" + (t.rot * 90) + "deg)"; return; }
-      t.rot += k; coups += Math.abs(k); rot.style.transform = "rotate(" + (t.rot * 90) + "deg)"; vibre(12);
-      if (fantome) fantome.classList.add("parti");
-      if (coule()) gagne(); else if (coups === 6 || coups % 14 === 0) opts.say(cfg.msgAide);
-    }
-    svg.querySelectorAll(".tuile").forEach(g => {
-      const i = +g.dataset.i, t = tuiles[i], rot = g.querySelector(".rot"), c = { x: ox + (i % N) * T + 36, y: oy + Math.floor(i / N) * T + 36 };
-      let quart = 0;
-      if (window.Geste) Geste.rotation(svg, g, {
-        centre: () => c, mort: 7, bloque: () => finie,
-        debut: () => { g.classList.add("tenu"); quart = 0; },
-        angle: a => { rot.style.transform = "rotate(" + (t.rot * 90 + a) + "deg)"; const q = Math.round(a / 90); if (q !== quart) { quart = q; S().tap(); } },
-        fin: (a, balaye) => {
-          g.classList.remove("tenu"); applique(g, t, Math.round(a / 90));
-          if (balaye < 25 && !finie) { rates++; opts.say(cfg.msgTap || "Fais tourner avec ton doigt : pose-le sur un tuyau et dessine un rond, comme une manivelle ↻"); if (fantome) fantome.classList.remove("parti"); }
-        }
-      });
-      g.addEventListener("keydown", e => {
-        if (finie) return;
-        if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); S().tap(); applique(g, t, 1); }
-        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); S().tap(); applique(g, t, -1); }
-      });
-    });
-    coule(); opts.say(cfg.msgDebut);
+    // QR d'un panneau scanné : on saute la saisie du nom pour cette plante
+    const qr = opts.planteQR && P.find(p => p.id === opts.planteQR && !trouvees.has(p.id));
+    if (qr) sens(qr, false); else liste();
     return {
-      resoudre() { if (finie) return; tuiles.forEach((t, i) => { if (t.chemin) { while (m4(t.rot) !== m4(t.sol) && !(t.f === "I" && m4(t.rot - t.sol) % 2 === 0)) t.rot++; svg.querySelector('.tuile[data-i="' + i + '"] .rot').style.transform = "rotate(" + (t.rot * 90) + "deg)"; } }); if (coule()) gagne(); }
+      resoudre() {
+        const go = () => {
+          if (finie) return;
+          if (actuelle) { const b = corps.querySelector('.rep[data-ok="1"]:not([disabled])'); if (b) b.click(); else { const n = corps.querySelector(".pn-suite"); if (n) n.click(); } }
+          else { const p = restantes()[0]; if (p) essai(p.affiche); }
+          setTimeout(go, 650);
+        }; go();
+      }, arreter() { }
     };
   }
 
-  /* ======================= PLAGE (ramasser) ======================= */
-  function plage(cfg, hote, opts) {
-    const items = cfg.objets.map((o, i) => Object.assign({ i, pris: false }, o));
-    const nDechets = items.filter(o => o.dechet).length, panier = cfg.panier || [292, 382];
-    let pris = 0, erreurs = 0, finie = false;
-    let s = '<svg viewBox="0 0 360 440" aria-label="La plage : touche ou glisse dans le panier ce qui n\'est pas de la plage">' + cfg.decor;
-    items.forEach(o => { s += '<g class="obj item" data-i="' + o.i + '" transform="translate(' + o.x + ' ' + o.y + ')"><g class="obj-in"><g transform="scale(' + (o.s || 1.15) + ')">' + Obj[o.obj]() + '</g></g><circle class="cible" r="30"/></g>'; });
-    s += '<g id="panier" transform="translate(' + panier[0] + ' ' + panier[1] + ')">' + (cfg.panierSvg || '<path d="M-40 -14 h80 l-8 44 h-64z" fill="#c98d4a"/><path d="M-40 -14 h80" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M-30 -2 h60 M-28 12 h56" stroke="#a8733a" stroke-width="3"/>') + '<text id="compte" y="62" text-anchor="middle" font-size="15" font-weight="900" fill="#5a3a16" font-family="system-ui,sans-serif">0 / ' + nDechets + '</text></g></svg>';
-    hote.innerHTML = '<div class="jeu">' + barre(cfg.titreBarre || "🧺 Le panier", 3) + s + '</div>';
-    const svg = hote.querySelector("svg"), compte = svg.querySelector("#compte");
-    function range(o, g) {
-      o.pris = true; pris++; g.style.transition = "transform .45s cubic-bezier(.5,-0.3,.6,1), opacity .45s"; g.setAttribute("transform", "translate(" + panier[0] + " " + (panier[1] - 6) + ") scale(.3)"); g.style.opacity = "0";
-      compte.textContent = pris + " / " + nDechets; pastille(hote, Math.floor(3 * pris / nDechets)); S().ramasse();
-      if (pris === nDechets) { finie = true; S().ok(); opts.say(cfg.msgGagne); fin(opts, erreurs, 1200); }
-      else opts.say(o.msg || cfg.msgPris[(pris - 1) % cfg.msgPris.length]);
-    }
-    function habitant(o, g) { erreurs++; g.classList.remove("non"); void g.getBBox(); g.classList.add("non"); S().bulle(); opts.say(o.msg); }
-    let drag = null;
-    svg.addEventListener("pointerdown", e => {
-      const g = e.target.closest(".item"); if (!g || finie) return; const o = items[+g.dataset.i]; if (o.pris) return;
-      const p = pt(svg, e); drag = { g, o, x0: p.x, y0: p.y, bouge: false }; try { svg.setPointerCapture(e.pointerId); } catch (x) { /* rien */ } e.preventDefault();
-    });
-    svg.addEventListener("pointermove", e => {
-      if (!drag) return; const p = pt(svg, e), dx = p.x - drag.x0, dy = p.y - drag.y0;
-      if (Math.abs(dx) + Math.abs(dy) > 8) drag.bouge = true;
-      if (drag.bouge) drag.g.setAttribute("transform", "translate(" + (drag.o.x + dx) + " " + (drag.o.y + dy) + ") scale(1.12)");
-    });
-    svg.addEventListener("pointerup", e => {
-      if (!drag) return; const d = drag; drag = null; const p = pt(svg, e);
-      const surPanier = Math.hypot(p.x - panier[0], p.y - panier[1]) < 62;
-      if (!d.bouge || surPanier) { if (d.o.dechet) range(d.o, d.g); else { d.g.setAttribute("transform", "translate(" + d.o.x + " " + d.o.y + ")"); habitant(d.o, d.g); } }
-      else d.g.setAttribute("transform", "translate(" + d.o.x + " " + d.o.y + ")");
-    });
-    svg.addEventListener("pointercancel", () => { if (drag) { drag.g.setAttribute("transform", "translate(" + drag.o.x + " " + drag.o.y + ")"); drag = null; } });
-    opts.say(cfg.msgDebut);
-    return { resoudre() { let k = 0; items.filter(o => o.dechet && !o.pris).forEach(o => setTimeout(() => { if (!o.pris) range(o, svg.querySelector('.item[data-i="' + o.i + '"]')); }, 220 * k++)); } };
-  }
-
-  /* ======================= CHAMBRE (défis cachés → micro-actions) =======================
-     1. la chambre : on touche un objet qui brille ;
-     2. le volet « action » : on FAIT le geste au doigt (Actions.scene, chambre.js) ;
-     3. « Bravo ! » + la phrase qui invite à faire pareil dans la vraie chambre (o.vrai). */
-  function chambre(cfg, hote, opts) {
-    const H = P(), objs = cfg.objets.map((o, i) => Object.assign({ i, fait: false }, o));
-    let n = 0, finie = false, ouvert = null;
-    let s = '<svg class="vue-chambre" viewBox="0 0 360 440" aria-label="La chambre : trouve les défis cachés">' + Obj.chambre(cfg.palette, cfg.vue);
-    objs.forEach(o => {
-      s += '<g class="obj defi" data-i="' + o.i + '" tabindex="0" role="button" aria-label="' + o.titre + '" transform="translate(' + o.x + ' ' + o.y + ')"><circle class="indice-pulse" r="' + (o.r || 40) + '" fill="none" stroke="' + H.couleurs.accent + '" stroke-width="3" stroke-dasharray="6 6"/>' +
-        '<g class="obj-in"><g class="dessin" transform="scale(' + (o.s || 1) + ')">' + Obj[o.obj]("avant", o.couleur) + '</g></g><circle class="cible" r="' + Math.max(o.r || 40, 26) + '"/></g>';
-    });
-    s += '<g transform="translate(296 352) scale(.36)" class="flotte" pointer-events="none">' + H.perso("coucou") + '</g></svg>';
-    hote.innerHTML = '<div class="jeu">' + barre(cfg.titreBarre || "🔎 Défis trouvés", objs.length) + s + '<div class="volet" hidden></div></div>';
-    const svg = hote.querySelector(".vue-chambre"), volet = hote.querySelector(".volet");
-    const vrai = o => o.vrai || o.defi;
-
-    function ouvre(o) {
-      if (finie || o.fait) return;
-      ouvert = o; S().bulle();
-      const sc = window.Actions && Actions.scene(o, { palette: cfg.palette, vue: cfg.vue });
-      if (!sc) { valide(o); return; }
-      svg.style.display = "none"; volet.hidden = false;
-      volet.innerHTML = '<div class="volet-tete"><button class="ib" data-v="retour" aria-label="Revenir à la chambre">←</button><b>' + o.icone + ' ' + o.titre + '</b></div>' +
-        '<p class="volet-consigne" aria-live="polite">' + Actions.consigne(o) + '</p>' +
-        '<svg class="scene-action" viewBox="0 0 360 300" aria-label="' + o.titre + ' : ' + Actions.consigne(o).replace(/"/g, "") + '">' + sc.svg + '</svg>' +
-        '<div class="volet-bravo" hidden></div>';
-      const el = volet.querySelector(".scene-action"), cons = volet.querySelector(".volet-consigne");
-      volet.querySelector('[data-v="retour"]').addEventListener("click", ferme);
-      opts.say(o.indice || "");
-      sc.init(el, {
-        say: t => { cons.textContent = t; cons.classList.remove("secoue"); void cons.offsetWidth; cons.classList.add("secoue"); },
-        fini: () => reussi(o, el)
-      });
-      hote.querySelector(".jeu").scrollIntoView({ behavior: "smooth", block: "start" });
-      const cible = el.querySelector('[tabindex="0"]'); if (cible && document.activeElement && document.activeElement.closest && document.activeElement.closest(".defi")) cible.focus({ preventScroll: true });
-    }
-    function reussi(o, el) {
-      if (o.fait) return;
-      const f = el.querySelector(".fete-act"); if (f) f.classList.add("on");
-      el.classList.add("gagne"); S().ok(); try { if (window.Audio2) Audio2.vibre([30, 60, 30]); } catch (e) { /* rien */ }
-      valide(o, true);
-      const der = n === objs.length, b = volet.querySelector(".volet-bravo");
-      volet.querySelector(".volet-consigne").textContent = "✓ " + (o.bravo || "Réussi !");
-      b.hidden = false;
-      b.innerHTML = '<div class="bravo-act"><span class="bravo-titre">Bravo !</span><p class="bravo-sous">' + (o.bravo || "") + '</p></div>' +
-        '<div class="vrai-defi"><h3>🏠 Et maintenant, pour de vrai…</h3><p>' + vrai(o) + '</p></div>' +
-        '<button class="btn grand" data-v="suite">' + (der ? "🎉 Voir ma clé" : "➜ Retour à la chambre (" + (objs.length - n) + " défi" + (objs.length - n > 1 ? "s" : "") + " à trouver)") + '</button>';
-      if (der) b.querySelector("button").textContent = "🎉 " + (cfg.boutonFin || "Terminer la mission");
-      b.querySelector("button").addEventListener("click", () => { if (der) { finie = true; opts.say(cfg.msgGagne); fin(opts, 0, 200); } else ferme(); });
-      setTimeout(() => b.scrollIntoView({ behavior: "smooth", block: "nearest" }), 350);
-    }
-    function ferme() {
-      ouvert = null; volet.hidden = true; volet.innerHTML = ""; svg.style.display = "";
-      opts.say(n ? (cfg.msgReste || "Encore {n} défi(s) caché(s) !").replace("{n}", objs.length - n) : cfg.msgDebut);
-    }
-    function valide(o, silencieux) {
-      if (o.fait) return; o.fait = true; n++;
-      const g = svg.querySelector('.defi[data-i="' + o.i + '"]');
-      g.querySelector(".dessin").innerHTML = Obj[o.obj]("apres", o.couleur); const ip = g.querySelector(".indice-pulse"); if (ip) ip.remove(); g.classList.add("fait");
-      pastille(hote, n);
-      if (silencieux) return;
-      S().ok();
-      if (n === objs.length) { finie = true; opts.say(cfg.msgGagne); fin(opts, 0, 1200); }
-      else opts.say(o.bravo + " " + (cfg.msgReste || "Encore {n} défi(s) caché(s) !").replace("{n}", objs.length - n));
-    }
-    const choisit = e => { const g = e.target.closest(".defi"); if (!g || finie) return; const o = objs[+g.dataset.i]; if (o.fait) { opts.say(o.bravo + " " + vrai(o)); return; } ouvre(o); };
-    svg.addEventListener("click", choisit);
-    svg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choisit(e); } });
-    opts.say(cfg.msgDebut);
-    return {
-      resoudre() { if (ouvert) ferme(); let k = 0; objs.filter(o => !o.fait).forEach(o => setTimeout(() => valide(o), 250 * k++)); },
-      ouvre: i => ouvre(objs[i]), objets: () => objs.map(o => ({ obj: o.obj, fait: o.fait }))
-    };
-  }
-
-  /* ======================= SENTEURS (« Qui sent bon ? ») =======================
-     Chaque manche : on touche « Sentir » → l'indice d'odeur s'envole, puis on choisit la bonne plante.
-     cfg.plantes = { id: { nom, svg } } ; cfg.manches = [{ indice, bonne, choix:[ids], ok, ko }] */
-  function senteurs(cfg, hote, opts) {
-    const M = cfg.manches; let k = 0, erreurs = 0, finie = false, senti = false;
-    hote.innerHTML = '<div class="jeu jeu-senteurs">' + barre(cfg.titreBarre || "👃 Qui sent bon ?", M.length) + '<div class="snt"></div></div>';
-    const zone = hote.querySelector(".snt");
-    function carte(id) { const p = cfg.plantes[id]; return '<button class="plante" data-k="' + id + '"><svg viewBox="0 0 100 100" aria-hidden="true">' + p.svg + '</svg><span>' + p.nom + '</span></button>'; }
-    function manche() {
-      const m = M[k]; senti = false;
-      zone.innerHTML = '<div class="snt-tete"><span class="snt-n">Plante ' + (k + 1) + ' / ' + M.length + '</span></div>' +
-        '<button class="sentir" data-act-jeu="sentir" aria-label="Sentir la plante mystère"><span class="nez" aria-hidden="true">👃</span><span class="vapeurs" aria-hidden="true"><i></i><i></i><i></i></span><b>Sentir la plante mystère</b></button>' +
-        '<div class="snt-indice" hidden></div><div class="snt-choix">' + m.choix.map(carte).join("") + '</div>';
-      opts.say(k === 0 ? cfg.msgDebut : cfg.msgSuite);
-    }
-    function sentir() {
-      if (senti || finie) return; senti = true; S().bulle();
-      const b = zone.querySelector(".sentir"); b.classList.add("respire");
-      const ind = zone.querySelector(".snt-indice"); ind.hidden = false; ind.innerHTML = '<span aria-hidden="true">💨</span> ' + M[k].indice;
-      zone.querySelector(".snt-choix").classList.add("ouvert");
-      opts.say(cfg.msgChoix);
-    }
-    function choisit(id, el) {
-      if (finie) return;
-      if (!senti) sentir();
-      const m = M[k];
-      if (id !== m.bonne) { erreurs++; S().ko(); el.classList.remove("non"); void el.offsetWidth; el.classList.add("non"); opts.say(m.ko || cfg.msgKo); return; }
-      el.classList.add("oui"); S().ok(); k++; pastille(hote, k); opts.say(m.ok);
-      if (k === M.length) { finie = true; setTimeout(() => opts.say(cfg.msgGagne), 900); fin(opts, erreurs, 2000); }
-      else setTimeout(manche, 1500);
-    }
-    zone.addEventListener("click", e => {
-      if (e.target.closest(".sentir")) { sentir(); return; }
-      const p = e.target.closest(".plante"); if (p) choisit(p.dataset.k, p);
-    });
-    manche();
-    return { resoudre() { const go = () => { if (finie) return; const el = zone.querySelector('.plante[data-k="' + M[k].bonne + '"]'); choisit(M[k].bonne, el); setTimeout(go, 1700); }; go(); } };
-  }
-
-  /* ======================= ÎLE (« Où est-ce ? » sur la maquette de l'île) =======================
-     cfg.fond (svg 360×340), cfg.lieux = [{ id, x, y }], cfg.questions = [{ q, bonne, ok, ko }] */
+  /* ======================= 2. OÙ EST-CE SUR L'ÎLE ? (maquette 1/2000) =======================
+     L'enfant place le lieu sur l'écran (avec des indices de direction), puis le retrouve sur la VRAIE maquette. */
   function ile(cfg, hote, opts) {
-    const Q = cfg.questions; let k = 0, erreurs = 0, finie = false;
-    let s = '<svg viewBox="0 0 360 340" class="ile-svg" aria-label="La Réunion en miniature : touche le bon repère">' + cfg.fond;
-    cfg.lieux.forEach(l => { s += '<g class="lieu-ile" data-id="' + l.id + '" tabindex="0" role="button" aria-label="Repère ' + l.lettre + '" transform="translate(' + l.x + ' ' + l.y + ')"><g class="in"><circle class="cible" r="22"/><circle class="pt" r="13"/><text y="5" text-anchor="middle">' + l.lettre + '</text></g></g>'; });
-    s += '</svg>';
-    hote.innerHTML = '<div class="jeu jeu-ile">' + barre(cfg.titreBarre || "🗺️ La Réunion miniature", Q.length) + '<div class="ile-q" aria-live="polite"></div>' + s + '</div>';
-    const svg = hote.querySelector("svg"), qz = hote.querySelector(".ile-q");
-    function pose() { qz.innerHTML = '<span class="ile-n">' + (k + 1) + ' / ' + Q.length + '</span> ' + Q[k].q; }
-    function touche(g) {
-      if (finie || !g) return; const q = Q[k], id = g.dataset.id;
-      if (id !== q.bonne) { erreurs++; S().ko(); g.classList.remove("non"); void g.getBBox(); g.classList.add("non"); opts.say(q.ko || cfg.msgKo); return; }
-      S().ok(); g.classList.add("trouve"); const nom = cfg.lieux.find(l => l.id === id).nom;
-      const t = g.querySelector("text"); t.textContent = "✓";
-      const et = document.createElementNS(NS, "text"); et.setAttribute("class", "ile-nom"); et.setAttribute("y", "-20"); et.setAttribute("text-anchor", "middle"); et.textContent = nom; g.appendChild(et);
-      k++; pastille(hote, k); opts.say(q.ok);
-      if (k === Q.length) { finie = true; qz.innerHTML = cfg.qFin || "🎉 Tout trouvé !"; setTimeout(() => opts.say(cfg.msgGagne), 1000); fin(opts, erreurs, 2100); }
-      else setTimeout(pose, 700);
+    const L = cfg.lieux; let k = 0, erreurs = 0, finie = false, attenteMaquette = false;
+    hote.innerHTML = '<div class="jeu jeu-ile">' + barre("🗺️ La Réunion miniature", L.length) + '<div class="ile-q" aria-live="polite"></div>' +
+      '<svg viewBox="0 0 360 340" class="ile-svg" role="img" aria-label="La Réunion : touche l\'île à l\'endroit du lieu">' + cfg.fond + '<g class="ile-marques"></g></svg><div class="ile-bas"></div></div>';
+    const svg = $("svg", hote), qz = $(".ile-q", hote), bas = $(".ile-bas", hote), marques = $(".ile-marques", hote);
+    function pose() { attenteMaquette = false; bas.innerHTML = ""; qz.innerHTML = '<span class="ile-n">' + (k + 1) + ' / ' + L.length + '</span> ' + L[k].q; dire(L[k].q); }
+    function pt(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const m = svg.getScreenCTM(); return m ? p.matrixTransform(m.inverse()) : { x: 0, y: 0 }; }
+    function marque(x, y, cl, nom) {
+      const g = document.createElementNS(NS, "g"); g.setAttribute("class", "ile-m " + cl); g.setAttribute("transform", "translate(" + x + " " + y + ")");
+      g.innerHTML = cl === "ok" ? '<circle r="15" class="pt"/><text y="5" text-anchor="middle" class="coche">✓</text><text y="-22" text-anchor="middle" class="ile-nom">' + nom + '</text>' : '<circle r="9" class="pt"/>';
+      marques.appendChild(g); if (cl !== "ok") setTimeout(() => g.remove(), 1100);
     }
-    svg.addEventListener("click", e => touche(e.target.closest(".lieu-ile")));
-    svg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); touche(e.target.closest(".lieu-ile")); } });
+    function touche(x, y) {
+      if (finie || attenteMaquette) return; const c = L[k], dx = x - c.x, dy = y - c.y, d = Math.hypot(dx, dy);
+      if (d <= 42) {
+        son("ok"); vibre(30); marque(c.x, c.y, "ok", c.nom); k++; pastille(hote, k); attenteMaquette = true;
+        opts.say("✅ " + c.ok);
+        qz.innerHTML = '<span class="ile-n">👣 Sur la vraie maquette</span> ' + c.maquette; dire(c.maquette);
+        bas.innerHTML = '<button class="btn grand" type="button" data-vu>✅ Je l\'ai trouvé sur la maquette !</button>';
+        $("[data-vu]", bas).addEventListener("click", () => { son("ramasse"); if (k === L.length) gagne(); else pose(); });
+        return;
+      }
+      erreurs++; son("ko"); marque(x, y, "non");
+      const dir = Math.abs(dy) > Math.abs(dx) ? (dy > 0 ? "plus au nord (vers le haut)" : "plus au sud (vers le bas)") : (dx > 0 ? "plus à l'ouest (vers la gauche)" : "plus à l'est (vers la droite)");
+      opts.say("Presque ! Cherche " + dir + " 🧭");
+    }
+    function gagne() { finie = true; bas.innerHTML = ""; qz.innerHTML = "🎉 Les 3 lieux sont retrouvés sur la vraie maquette !"; opts.say(cfg.msgGagne); fin(opts, erreurs, 1200); }
+    svg.addEventListener("click", e => { const p = pt(e); touche(p.x, p.y); });
     pose(); opts.say(cfg.msgDebut);
-    return { resoudre() { const go = () => { if (finie) return; touche(svg.querySelector('.lieu-ile[data-id="' + Q[k].bonne + '"]')); setTimeout(go, 900); }; go(); } };
+    return {
+      resoudre() { const go = () => { if (finie) return; if (attenteMaquette) { const b = $("[data-vu]", bas); if (b) b.click(); } else touche(L[k].x, L[k].y); setTimeout(go, 700); }; go(); },
+      arreter() { }
+    };
   }
 
-  window.Games = { mount(cfg, hote, opts) { return ({ chemin, tuyaux, plage, chambre, senteurs, ile })[cfg.type](cfg, hote, opts); } };
+  /* ======================= 3. COMPTE LES ANIMAUX (ferme) =======================
+     Compter pour de vrai, observer, puis 3 bonds de cabri (accéléromètre, ou mode simple au doigt). */
+  function ferme(cfg, hote, opts) {
+    let erreurs = 0, finie = false, phase = "compte", qi = 0, bonds = 0, capteur = null, dernier = 0;
+    const N = cfg.sauts || 3, total = 1 + cfg.questions.length + 1;
+    const cpt = {}; cfg.comptes.forEach(c => { cpt[c[1]] = 0; });
+    hote.innerHTML = '<div class="jeu jeu-ferme">' + barre("🐐 Compte les animaux", total) + '<div class="fm-corps"></div></div>';
+    const corps = $(".fm-corps", hote);
+
+    function comptage() {
+      phase = "compte";
+      corps.innerHTML = '<p class="fm-consigne">Depuis la barrière, compte chaque famille d\'animaux. Touche ➕ pour chaque animal que tu vois.</p>' +
+        cfg.comptes.map(c => '<div class="fm-ligne" data-k="' + c[1] + '"><span class="fm-ani" aria-hidden="true">' + c[0] + '</span><b>' + c[2] + '</b>' +
+          '<button class="fm-b" type="button" data-d="-1" aria-label="Un de moins">−</button><output aria-live="polite">0</output><button class="fm-b plus" type="button" data-d="1" aria-label="Un de plus">+</button></div>').join("") +
+        '<button class="btn grand" type="button" data-note>📒 Je note mes nombres</button>';
+      $$(".fm-b", corps).forEach(b => b.addEventListener("click", () => {
+        const l = b.closest(".fm-ligne"), k = l.dataset.k; cpt[k] = Math.max(0, Math.min(99, cpt[k] + Number(b.dataset.d)));
+        $("output", l).textContent = cpt[k]; son(b.dataset.d === "1" ? "ramasse" : "doux");
+        const a = $(".fm-ani", l); a.classList.remove("hop"); void a.offsetWidth; a.classList.add("hop");
+      }));
+      $("[data-note]", corps).addEventListener("click", () => {
+        const somme = Object.values(cpt).reduce((a, b) => a + b, 0);
+        if (!somme) { opts.say("Regarde bien dans l'enclos : compte au moins un animal ➕"); son("ko"); return; }
+        if (window.Store) Store.note("comptes", Object.assign({}, cpt));
+        son("ok"); pastille(hote, 1); opts.say("📒 Noté dans ton carnet : " + cfg.comptes.map(c => cpt[c[1]] + " " + c[0]).join(" · ")); question();
+      });
+      opts.say("Compte pour de vrai : tes nombres iront dans ton carnet 📒"); dire("Compte les cabris, les poules et les lapins.");
+    }
+    function question() {
+      phase = "question"; const q = cfg.questions[qi];
+      corps.innerHTML = '<p class="fm-q"><span class="ile-n">👀 ' + (qi + 1) + ' / ' + cfg.questions.length + '</span> ' + q.q + '</p><div class="pn-reps">' +
+        q.choix.map(c => '<button class="rep" type="button" data-v="' + c + '">' + c + '</button>').join("") + '</div>';
+      dire(q.q);
+      $$(".rep", corps).forEach(b => b.addEventListener("click", () => {
+        if (b.dataset.v === q.bonne) {
+          b.classList.add("bon"); son("ok"); opts.say("✅ " + q.ok); $$(".rep", corps).forEach(x => { x.disabled = true; });
+          qi++; pastille(hote, 1 + qi); setTimeout(() => { if (qi < cfg.questions.length) question(); else sauts(); }, 1500);
+        } else { erreurs++; son("ko"); b.classList.add("non"); b.disabled = true; opts.say(q.ko); }
+      }));
+    }
+    function sauts() {
+      phase = "sauts"; bonds = 0;
+      corps.innerHTML = '<div class="fm-cabri" aria-hidden="true">🐐</div><p class="fm-consigne">Dernier défi : saute <b>' + N + ' fois</b> comme un cabri, le téléphone bien tenu dans ta main (ou dans celle de ton parent) !</p>' +
+        '<div class="fm-bonds" aria-live="polite">' + Array.from({ length: N }, () => "<i>🐾</i>").join("") + '</div>' +
+        '<div class="fm-cmd"><button class="btn grand" type="button" data-capteur>🤸 Activer le compteur de bonds</button>' + lienSimple + '</div>';
+      $("[data-capteur]", corps).addEventListener("click", activer);
+      $("[data-simple]", corps).addEventListener("click", () => simple("choix"));
+      opts.say("Le téléphone compte tes bonds de cabri 🐐"); dire("Saute trois fois comme un cabri !");
+    }
+    function bond() {
+      if (finie || phase !== "sauts") return; bonds++; son("ramasse"); vibre(40);
+      $$(".fm-bonds i", corps).forEach((x, i) => x.classList.toggle("on", i < bonds));
+      const c = $(".fm-cabri", corps); if (c) { c.classList.remove("saut"); void c.offsetWidth; c.classList.add("saut"); }
+      opts.say(bonds < N ? "Bond n°" + bonds + " ! Encore " + (N - bonds) + " 🐐" : "Bêêê ! Bonds de champion !");
+      if (bonds >= N) { finie = true; if (capteur) capteur.arreter(); pastille(hote, total); opts.say(cfg.msgGagne); fin(opts, erreurs, 1400); }
+    }
+    async function activer() {
+      const b = $("[data-capteur]", corps); b.disabled = true; b.textContent = "🤸 Le compteur s'allume…";
+      const r = await Capteurs.mouvement(a => {
+        const g = Math.hypot(a.x || 0, a.y || 0, a.z || 0), t = performance.now();
+        if (g > 19 && t - dernier > 450) { dernier = t; bond(); }
+      });
+      if (finie) { if (r.ok) r.arreter(); return; }
+      if (!r.ok) { simple(r.raison); return; }
+      capteur = r; b.textContent = "🤸 C'est parti : saute !"; opts.say("Le compteur écoute tes bonds. Hop !");
+    }
+    function simple(raison) {
+      if (capteur) { capteur.arreter(); capteur = null; }
+      $(".fm-cmd", corps).innerHTML = (raison !== "choix" ? '<p class="note-simple">' + noteCapteur(raison) + '</p>' : "") +
+        '<p class="fm-consigne">Saute, puis touche le gros bouton à chaque bond !</p><button class="btn-rond" type="button" data-bond>🐐 Bond !</button>';
+      $("[data-bond]", corps).addEventListener("click", bond);
+    }
+    comptage();
+    return {
+      resoudre() {
+        const go = () => {
+          if (finie) return;
+          if (phase === "compte") { cfg.comptes.forEach((c, i) => { for (let n = 0; n < [3, 5, 2][i % 3]; n++) corps.querySelector('.fm-ligne[data-k="' + c[1] + '"] .plus').click(); }); $("[data-note]", corps).click(); }
+          else if (phase === "question") { const b = corps.querySelector('.rep[data-v="' + cfg.questions[qi].bonne + '"]:not([disabled])'); if (b) b.click(); }
+          else if (phase === "sauts") bond();
+          setTimeout(go, 1600);
+        }; go();
+      },
+      arreter() { if (capteur) capteur.arreter(); }
+    };
+  }
+
+  /* ======================= 4. LE PONEY PORTE-BONHEUR (centre équestre) =======================
+     Vraie photo avec la caméra (gardée sur le téléphone) ou mode simple, puis le pays de chaque cheval. */
+  function photo(cfg, hote, opts) {
+    let erreurs = 0, finie = false, phase = "photo", cam = null, ri = 0;
+    const R = cfg.races, total = 1 + R.length, pays = R.map(r => r[1]);
+    hote.innerHTML = '<div class="jeu jeu-photo">' + barre("📸 Le poney porte-bonheur", total) + '<div class="ph-corps"></div></div>';
+    const corps = $(".ph-corps", hote);
+    function accueil() {
+      phase = "photo";
+      corps.innerHTML = '<div class="ph-cadre vide"><div class="ph-rond" aria-hidden="true"></div><span class="ph-ico" aria-hidden="true">🐴</span></div>' +
+        '<p class="fm-consigne">' + cfg.consigne + '</p><div class="ph-cmd"><button class="btn grand" type="button" data-cam>📸 Ouvrir l\'appareil photo</button>' + lienSimple + '</div>' +
+        '<p class="pn-astuce">La photo reste dans ton téléphone, rangée dans ton carnet.</p>';
+      $("[data-cam]", corps).addEventListener("click", ouvrir); $("[data-simple]", corps).addEventListener("click", () => simple("choix"));
+      opts.say("Approche-toi de la barrière, tout doucement 🐴"); dire(cfg.consigne);
+    }
+    async function ouvrir() {
+      const b = $("[data-cam]", corps); b.disabled = true; b.textContent = "📸 L'appareil s'ouvre…";
+      const r = await Capteurs.camera("environment");
+      if (finie || phase !== "photo") { if (r.ok) r.stream.getTracks().forEach(t => t.stop()); return; }
+      if (!r.ok) { simple(r.raison); return; }
+      cam = r.stream;
+      corps.innerHTML = '<div class="ph-cadre"><video playsinline muted autoplay></video><div class="ph-rond" aria-hidden="true"></div><span class="ph-etoile" aria-hidden="true">⭐</span></div>' +
+        '<div class="ph-cmd"><button class="btn-declencheur" type="button" data-clic aria-label="Prendre la photo"></button>' + lienSimple + '</div>';
+      const v = $("video", corps); v.srcObject = cam; try { await v.play(); } catch (e) { /* lecture auto */ }
+      $("[data-clic]", corps).addEventListener("click", () => {
+        const img = Capteurs.vignette(v, 480, .8); if (!img) { opts.say("L'image arrive… réessaie dans une seconde 📸"); return; }
+        son("crac"); vibre(30); couper(); apercu(img);
+      });
+      $("[data-simple]", corps).addEventListener("click", () => { couper(); simple("choix"); });
+      opts.say("Cadre le poney dans le rond doré, puis clic ! 📸");
+    }
+    function couper() { if (cam) { cam.getTracks().forEach(t => t.stop()); cam = null; } }
+    function apercu(img) {
+      corps.innerHTML = '<div class="ph-cadre polaroid"><img alt="Ma photo du poney porte-bonheur" src="' + img + '"><span class="ph-etoile on" aria-hidden="true">⭐</span></div>' +
+        '<div class="pile"><button class="btn grand" type="button" data-garde>💜 Je garde cette photo</button><button class="btn sec" type="button" data-refait>↺ Reprendre une photo</button></div>';
+      $("[data-garde]", corps).addEventListener("click", () => garder(img));
+      $("[data-refait]", corps).addEventListener("click", accueil);
+    }
+    function simple(raison) {
+      couper(); phase = "photo";
+      corps.innerHTML = (raison !== "choix" ? '<p class="note-simple">' + noteCapteur(raison) + '</p>' : "") +
+        '<p class="fm-consigne">Regarde bien un poney ou un cheval depuis la barrière. De quelle couleur est sa robe ?</p>' +
+        '<div class="pn-reps grille2">' + cfg.robes.map(r => '<button class="rep" type="button" data-robe="' + r[1] + '"><span aria-hidden="true">' + r[0] + '</span>' + r[1] + '</button>').join("") + '</div>';
+      $$("[data-robe]", corps).forEach(b => b.addEventListener("click", () => { if (window.Store) Store.note("robe", b.dataset.robe); son("ok"); garder(null, b.dataset.robe); }));
+      opts.say("Observe sa robe : c'est le nom de la couleur d'un cheval 🐴");
+    }
+    function garder(img, robe) {
+      if (window.Store) { if (img) Store.note("photo", img); if (robe) Store.note("robe", robe); }
+      pastille(hote, 1); son("ramasse"); opts.say(img ? "📒 Ta photo est dans ton carnet !" : "📒 Noté dans ton carnet : un poney à la robe « " + robe + " »."); race();
+    }
+    function race() {
+      phase = "race"; const r = R[ri];
+      const q = "D'où vient le cheval <b>" + r[0] + "</b> ?";
+      corps.innerHTML = '<p class="fm-q"><span class="ile-n">🌍 ' + (ri + 1) + ' / ' + R.length + '</span> ' + q + '</p><div class="pn-reps grille2">' +
+        pays.map(p => '<button class="rep" type="button" data-v="' + p + '"><span aria-hidden="true">' + (cfg.drapeaux[p] || "🌍") + '</span>' + p + '</button>').join("") + '</div>';
+      dire(q);
+      $$(".rep", corps).forEach(b => b.addEventListener("click", () => {
+        if (b.dataset.v === r[1]) {
+          b.classList.add("bon"); son("ok"); opts.say("✅ Le " + r[0] + " vient de " + r[1].replace(/^(La|Les|Le|L')\s?/, m => m.toLowerCase()) + " !");
+          $$(".rep", corps).forEach(x => { x.disabled = true; }); ri++; pastille(hote, 1 + ri);
+          setTimeout(() => { if (ri < R.length) race(); else { finie = true; opts.say(cfg.msgGagne); fin(opts, erreurs, 900); } }, 1300);
+        } else { erreurs++; son("ko"); b.classList.add("non"); b.disabled = true; opts.say("Essaie un autre pays 🌍"); }
+      }));
+    }
+    accueil();
+    return {
+      resoudre() {
+        const go = () => {
+          if (finie) return;
+          if (phase === "photo") { const r = corps.querySelector("[data-robe]"); if (r) r.click(); else { const s = corps.querySelector("[data-simple]"); if (s) s.click(); } }
+          else { const b = corps.querySelector('.rep[data-v="' + R[ri].bonne + '"]') || Array.from(corps.querySelectorAll(".rep")).find(x => x.dataset.v === R[ri][1] && !x.disabled); if (b) b.click(); }
+          setTimeout(go, 1500);
+        }; go();
+      },
+      arreter() { couper(); }
+    };
+  }
+
+  /* ======================= 5. LE VŒU À LA LICORNE (fontaine) =======================
+     Dessin au doigt (gardé sur le téléphone), puis souffle vers la vraie fontaine (micro : niveau seul),
+     ou mode simple : garder le doigt sur l'étoile. */
+  function voeu(cfg, hote, opts) {
+    let finie = false, phase = "dessin", micro = null, raf = 0, force = 0, base = null, calib = [], aDessine = false;
+    hote.innerHTML = '<div class="jeu jeu-voeu">' + barre("✨ Le vœu à la licorne", 2) + '<div class="vx-corps"></div></div>';
+    const corps = $(".vx-corps", hote);
+    function dessin() {
+      corps.innerHTML = '<div class="vx-toile"><canvas width="600" height="600" aria-label="Zone de dessin de ton vœu"></canvas><span class="vx-cadre" aria-hidden="true">✨</span></div>' +
+        '<div class="vx-couleurs">' + ["#8e5bd6", "#ff6fb1", "#ffb703", "#2fbf71", "#1f7fb0"].map((c, i) => '<button type="button" class="vx-c' + (i ? "" : " on") + '" data-c="' + c + '" style="background:' + c + '" aria-label="Couleur ' + (i + 1) + '"></button>').join("") +
+        '<button type="button" class="vx-gomme" data-efface>🧽 Effacer</button></div>' +
+        '<button class="btn grand" type="button" data-pret>💫 Mon vœu est prêt</button>';
+      const cv = $("canvas", corps), g = cv.getContext("2d"); let coul = "#8e5bd6", tient = false, px = 0, py = 0;
+      g.fillStyle = "#fffaf0"; g.fillRect(0, 0, 600, 600); g.lineCap = g.lineJoin = "round"; g.lineWidth = 14;
+      const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 600 / r.width, (e.clientY - r.top) * 600 / r.height]; };
+      cv.addEventListener("pointerdown", e => { e.preventDefault(); tient = true; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* suite */ } [px, py] = pos(e); g.fillStyle = coul; g.beginPath(); g.arc(px, py, 7, 0, 7); g.fill(); aDessine = true; });
+      cv.addEventListener("pointermove", e => { if (!tient) return; const [x, y] = pos(e); g.strokeStyle = coul; g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke(); px = x; py = y; aDessine = true; });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(t => cv.addEventListener(t, () => { tient = false; }));
+      $$(".vx-c", corps).forEach(b => b.addEventListener("click", () => { coul = b.dataset.c; $$(".vx-c", corps).forEach(x => x.classList.toggle("on", x === b)); }));
+      $("[data-efface]", corps).addEventListener("click", () => { g.fillStyle = "#fffaf0"; g.fillRect(0, 0, 600, 600); aDessine = false; });
+      $("[data-pret]", corps).addEventListener("click", () => {
+        if (!aDessine) { opts.say("Dessine ou écris quelque chose avec ton doigt ✍️"); son("ko"); return; }
+        try { if (window.Store) Store.note("voeu", cv.toDataURL("image/jpeg", .75)); } catch (e) { /* suite */ }
+        son("ok"); pastille(hote, 1); souffle();
+      });
+      opts.say(cfg.msgDessin); dire("Dessine ou écris ton vœu avec ton doigt.");
+    }
+    function souffle() {
+      phase = "souffle";
+      corps.innerHTML = '<div class="vx-fontaine"><div class="vx-etoiles" aria-hidden="true">' + Array.from({ length: 5 }, (_, i) => '<i style="--i:' + i + '">⭐</i>').join("") + '</div>' +
+        '<div class="vx-jauge" aria-hidden="true"><i></i></div><span class="vx-licorne" aria-hidden="true">🦄</span></div>' +
+        '<p class="fm-consigne">' + cfg.msgSouffle + '</p><div class="vx-cmd"><button class="btn grand" type="button" data-micro>🌬️ Allumer le micro magique</button>' +
+        '<p class="pn-astuce">Le micro mesure juste la force du souffle, en direct, et tout reste dans le téléphone.</p>' + lienSimple + '</div>';
+      $("[data-micro]", corps).addEventListener("click", allumer); $("[data-simple]", corps).addEventListener("click", () => simple("choix"));
+      opts.say("Tourne-toi vers la vraie fontaine à la licorne 🦄"); dire("Tourne-toi vers la fontaine, et souffle ton vœu.");
+    }
+    function regle(v) {
+      force = Math.max(0, Math.min(100, v)); const j = $(".vx-jauge i", corps); if (j) j.style.height = force + "%";
+      $$(".vx-etoiles i", corps).forEach((x, i) => x.classList.toggle("on", force >= (i + 1) * 20 - 1));
+      if (force >= 100 && !finie) envol();
+    }
+    async function allumer() {
+      const b = $("[data-micro]", corps); b.disabled = true; b.textContent = "🌬️ Le micro s'allume…";
+      const r = await Capteurs.micro();
+      if (finie || phase !== "souffle") { if (r.ok) r.couper(); return; }
+      if (!r.ok) { simple(r.raison); return; }
+      micro = r; b.textContent = "🌬️ Souffle doucement… plus fort !";
+      let tp = performance.now();
+      const boucle = t => {
+        if (finie || !micro) return; const dt = Math.min(.1, (t - tp) / 1000); tp = t; const n = micro.niveau();
+        if (base === null) { calib.push(n); if (calib.length > 20) base = Math.min(.03, calib.slice().sort((a, c) => a - c)[10]); }
+        const seuil = Math.max(.015, (base || .01) * 2), f = Math.max(0, n - seuil);
+        regle(force + (f > 0 ? Math.min(45, 20 + f * 180) * dt : -5 * dt)); raf = requestAnimationFrame(boucle);
+      };
+      raf = requestAnimationFrame(boucle);
+    }
+    function simple(raison) {
+      cancelAnimationFrame(raf); if (micro) { micro.couper(); micro = null; }
+      $(".vx-cmd", corps).innerHTML = (raison !== "choix" ? '<p class="note-simple">' + noteCapteur(raison) + '</p>' : "") +
+        '<p class="fm-consigne">Garde ton doigt appuyé sur l\'étoile et pense très fort à ton vœu…</p><button class="btn-rond" type="button" data-tiens>⭐</button>';
+      const b = $("[data-tiens]", corps); let tient = false, tp = 0;
+      const boucle = t => { if (finie) return; const dt = Math.min(.1, (t - tp) / 1000); tp = t; regle(force + (tient ? 34 : -8) * dt); raf = requestAnimationFrame(boucle); };
+      b.addEventListener("pointerdown", e => { e.preventDefault(); tient = true; b.classList.add("tenu"); son("bulle"); });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(t => b.addEventListener(t, () => { tient = false; b.classList.remove("tenu"); }));
+      tp = performance.now(); raf = requestAnimationFrame(boucle);
+      opts.say("Garde le doigt sur l'étoile ⭐");
+    }
+    function envol() {
+      finie = true; cancelAnimationFrame(raf); if (micro) { micro.couper(); micro = null; }
+      const f = $(".vx-fontaine", corps); if (f) f.classList.add("envol"); son("indice"); vibre([40, 50, 40, 50, 80]); pastille(hote, 2);
+      $(".vx-cmd", corps).innerHTML = '<p class="fm-consigne gros">✨ Ton vœu s\'envole vers la fontaine !</p>';
+      opts.say(cfg.msgGagne); fin(opts, 0, 1900);
+    }
+    dessin();
+    return {
+      resoudre() {
+        if (phase === "dessin") { const cv = $("canvas", corps), g = cv.getContext("2d"); g.fillStyle = "#ff6fb1"; g.font = "160px serif"; g.fillText("❤", 210, 360); aDessine = true; $("[data-pret]", corps).click(); }
+        setTimeout(() => { if (!finie) regle(100); }, 900);
+      },
+      arreter() { cancelAnimationFrame(raf); if (micro) { micro.couper(); micro = null; } }
+    };
+  }
+
+  window.Games = { mount(cfg, hote, opts) { return ({ panneaux, ile, ferme, photo, voeu })[cfg.type](cfg, hote, opts); }, norm };
 })();
