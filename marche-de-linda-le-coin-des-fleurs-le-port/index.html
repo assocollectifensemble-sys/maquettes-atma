@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Marché de Linda · Le Coin des Fleurs · Fleuriste au Port</title>
+<meta name="description" content="Marché de Linda ~ Le Coin des Fleurs, fleuriste au 51 boulevard de Verdun, Le Port (La Réunion). Bouquets, compositions, orchidées et plantes en pot, ouvert 7j/7, livraison. 0692 98 39 76.">
+<meta property="og:title" content="Marché de Linda · Le Coin des Fleurs, fleuriste au Port">
+<meta property="og:description" content="Bouquets, compositions, orchidées et plantes en pot. Ravi de vous accueillir 7j/7 au 51 boulevard de Verdun.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/marche-de-linda-le-coin-des-fleurs-le-port/img/devanture-og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/marche-de-linda-le-coin-des-fleurs-le-port/">
+<meta name="theme-color" content="#b0195a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:wght@300;400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--magenta:#b0195a;--fuchsia:#d6337a;--rose:#f7c6d6;--poudre:#fdeef3;--creme:#fffaf6;--kraft:#d8bf98;--kraft2:#efe2cc;--rouge:#c8282e;--feuille:#2f6247;--feuille2:#e3efe6;--soleil:#f2b705;--encre:#3a1f2b;--doux:#7c5a68}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,Arial,sans-serif;font-weight:400;color:var(--encre);background:var(--creme);line-height:1.65;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;color:var(--encre)}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+.wrap{width:min(1120px,100% - 2.5rem);margin:0 auto}
+section{padding:clamp(4rem,9vw,7rem) 0;position:relative}
+.eyebrow{font-family:Caveat,cursive;font-size:1.6rem;color:var(--fuchsia);line-height:1;margin-bottom:.4rem;display:block}
+.lead{font-size:1.08rem;color:var(--doux);max-width:36rem}
+#petales{position:fixed;inset:0;pointer-events:none;z-index:40}
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--encre);color:#f6dfe8;text-align:center;font-size:.76rem;padding:.45rem 1rem;line-height:1.4;letter-spacing:.02em}
+.ribbon b{color:#ffd1e1;font-weight:600}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,250,246,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(176,25,90,.12);margin-top:2.05rem}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-family:Fraunces,serif;font-weight:600;font-size:1.15rem;text-decoration:none;line-height:1.05}
+.logo small{display:block;font-family:Caveat,cursive;font-size:1.05rem;color:var(--fuchsia);font-weight:500}
+nav ul{display:flex;gap:1.4rem;list-style:none;font-size:.92rem}
+nav ul a{text-decoration:none;color:var(--doux)}
+nav ul a:hover{color:var(--magenta)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;transition:transform .2s,box-shadow .2s}
+.btn svg{width:18px;height:18px}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--magenta);color:#fff;box-shadow:0 12px 28px -12px rgba(176,25,90,.7)}
+.btn-ghost{background:#fff;color:var(--magenta);border:1.5px solid rgba(176,25,90,.35)}
+.btn-sm{padding:.55rem 1rem;font-size:.85rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* hero */
+.hero{padding-top:clamp(2.5rem,6vw,5rem);background:radial-gradient(90% 70% at 85% 10%,var(--poudre) 0%,transparent 60%),radial-gradient(60% 50% at 0% 100%,var(--feuille2) 0%,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--magenta)}
+.hero .bio{font-family:Caveat,cursive;font-size:1.55rem;color:var(--feuille);margin:1rem 0 1.2rem;line-height:1.2}
+.hero p.lead{margin-bottom:1.8rem}
+.puces{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.puces span{background:#fff;border:1px solid rgba(176,25,90,.15);border-radius:999px;padding:.35rem .85rem;font-size:.82rem;color:var(--doux)}
+.puces b{color:var(--magenta)}
+.hero-visu{position:relative;height:min(600px,70vh);min-height:460px}
+.hero-visu .grand{position:absolute;right:0;top:0;width:72%;height:88%;object-fit:cover;border-radius:220px 220px 26px 26px;box-shadow:0 30px 60px -30px rgba(58,31,43,.6)}
+.hero-visu .petit{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;border:7px solid #fff;box-shadow:0 20px 40px -20px rgba(58,31,43,.6);animation:flotte 7s ease-in-out infinite}
+.hero-visu .tampon{position:absolute;left:4%;top:6%;width:118px;height:118px;border-radius:50%;background:var(--soleil);color:var(--encre);display:grid;place-items:center;text-align:center;font-family:Caveat,cursive;font-size:1.35rem;line-height:1;transform:rotate(-10deg);box-shadow:0 10px 24px -10px rgba(0,0,0,.4);animation:tourne 14s linear infinite}
+.hero-visu .tampon b{display:block;font-family:Fraunces,serif;font-size:1.9rem}
+@keyframes flotte{50%{transform:translateY(-10px)}}
+@keyframes tourne{0%{transform:rotate(-10deg)}50%{transform:rotate(4deg)}100%{transform:rotate(-10deg)}}
+
+/* bandeau */
+.bandeau{background:var(--magenta);color:#fff;overflow:hidden;padding:.9rem 0;white-space:nowrap}
+.bandeau .piste{display:inline-flex;gap:2.4rem;animation:defile 32s linear infinite;font-family:Fraunces,serif;font-style:italic;font-size:1.2rem}
+.bandeau .piste span::after{content:"✿";margin-left:2.4rem;color:var(--rose);font-style:normal}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* boutique */
+.boutique .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.duo{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;align-items:end}
+.duo img{border-radius:20px;object-fit:cover;width:100%}
+.duo img:first-child{aspect-ratio:1/1}
+.duo img:last-child{aspect-ratio:3/4;margin-bottom:-2rem}
+.boutique p{margin-bottom:1rem}
+.boutique .adresse{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border-radius:16px;padding:1rem 1.2rem;border-left:4px solid var(--fuchsia);margin:1.4rem 0;box-shadow:0 12px 30px -22px rgba(58,31,43,.5)}
+.boutique .adresse svg{flex:none;width:22px;height:22px;color:var(--magenta);margin-top:.2rem}
+
+/* créations */
+.creations{background:linear-gradient(180deg,var(--poudre),var(--creme))}
+.creations .tete{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.galerie{columns:3 260px;column-gap:1.1rem}
+.galerie figure{break-inside:avoid;margin-bottom:1.1rem;position:relative;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 16px 34px -26px rgba(58,31,43,.6)}
+.galerie img{width:100%;transition:transform .6s}
+.galerie figure:hover img{transform:scale(1.04)}
+.galerie figcaption{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;background:rgba(255,250,246,.93);border-radius:12px;padding:.55rem .8rem;font-size:.86rem;line-height:1.35}
+.galerie figcaption i{font-family:Caveat,cursive;font-style:normal;font-size:1.15rem;color:var(--magenta);display:block}
+
+/* occasions */
+.occasions .grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.2rem}
+.occ{background:#fff;border-radius:20px;padding:1.5rem 1.3rem;border:1px solid rgba(176,25,90,.1);transition:transform .3s,box-shadow .3s}
+.occ:hover{transform:translateY(-4px);box-shadow:0 20px 40px -26px rgba(176,25,90,.5)}
+.occ .ico{font-size:1.9rem;margin-bottom:.6rem}
+.occ h3{font-size:1.25rem;margin-bottom:.4rem}
+.occ p{font-size:.93rem;color:var(--doux)}
+.arrivage{margin-top:2.4rem;background:var(--feuille);color:#eaf4ec;border-radius:24px;padding:2rem;display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center}
+.arrivage .cit{font-family:Caveat,cursive;font-size:1.5rem;color:#fff;line-height:1.25}
+.arrivage .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.arrivage .tags span{background:rgba(255,255,255,.14);border-radius:999px;padding:.3rem .8rem;font-size:.85rem}
+.arrivage img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid rgba(255,255,255,.25)}
+
+/* avis */
+.avis{background:var(--kraft2)}
+.avis .wrap{text-align:center}
+.note{display:inline-flex;align-items:center;gap:.6rem;background:#fff;border-radius:999px;padding:.4rem 1rem;font-weight:700;margin-bottom:2rem}
+.note .et{color:var(--soleil);letter-spacing:.1em}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;text-align:left}
+.carte{background:#fff;border-radius:20px;padding:1.6rem;position:relative}
+.carte::before{content:"“";position:absolute;top:-.3rem;right:1rem;font-family:Fraunces,serif;font-size:5rem;color:var(--rose);line-height:1}
+.carte p{font-family:Fraunces,serif;font-style:italic;font-size:1.08rem;margin-bottom:.9rem;position:relative}
+.carte small{color:var(--doux);font-size:.82rem}
+
+/* noël */
+.noel{background:radial-gradient(110% 80% at 50% 0%,#7d1240 0%,#4a0f2a 75%);color:#fbe7ef;overflow:hidden}
+.noel .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.noel h2{color:#fff}
+.noel .eyebrow{color:var(--soleil)}
+.noel p{color:#f3d3df;margin-bottom:1.2rem}
+.noel ul{list-style:none;margin:0 0 1.8rem}
+.noel li{padding:.45rem 0 .45rem 1.8rem;position:relative;border-bottom:1px dashed rgba(255,255,255,.18)}
+.noel li::before{content:"✦";position:absolute;left:0;color:var(--soleil)}
+.noel .btn-main{background:#fff;color:var(--magenta)}
+.noel .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.noel .visu{position:relative}
+.noel .visu img{border-radius:26px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 70px -30px #000}
+.noel .etiquette{position:absolute;bottom:-1rem;left:-1rem;background:var(--creme);color:var(--encre);border-radius:14px;padding:.8rem 1.1rem;font-family:Caveat,cursive;font-size:1.4rem;transform:rotate(-4deg);box-shadow:0 14px 30px -14px #000;max-width:80%}
+.noel .etiquette::before{content:"";position:absolute;top:50%;left:-7px;width:14px;height:14px;border-radius:50%;background:#4a0f2a;transform:translateY(-50%)}
+.noel .leg{font-size:.78rem;opacity:.7}
+
+/* infos */
+.infos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.bloc{background:#fff;border-radius:24px;padding:2rem;box-shadow:0 20px 50px -36px rgba(58,31,43,.6)}
+.bloc h3{font-size:1.5rem;margin-bottom:1rem}
+.horaires{width:100%;border-collapse:collapse;font-size:.97rem}
+.horaires td{padding:.5rem 0;border-bottom:1px solid #f1e3e9}
+.horaires td:last-child{text-align:right;font-weight:600}
+.horaires tr.auj td{color:var(--magenta)}
+.horaires tr.week td:last-child{color:var(--feuille)}
+.petit-titre{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--doux);margin:1.4rem 0 .4rem}
+.livr{font-size:.9rem;color:var(--doux)}
+dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;padding:.6rem 0;border-bottom:1px solid #f1e3e9}
+dt{color:var(--doux);font-size:.88rem}
+dd a{text-decoration:none;font-weight:600;color:var(--magenta)}
+.bloc .ctas{margin-top:1.5rem}
+.carto{margin-top:1.2rem;border-radius:16px;overflow:hidden;height:180px;background:linear-gradient(135deg,var(--feuille2),var(--poudre));display:grid;place-items:center;text-align:center;text-decoration:none;color:var(--encre);font-weight:600;border:1px solid #eedde5}
+.carto span{display:block;font-family:Caveat,cursive;font-size:1.4rem;color:var(--magenta);font-weight:500}
+
+footer{background:var(--encre);color:#e9cfda;text-align:center;padding:2.4rem 1.2rem 1.6rem;font-size:.85rem;line-height:1.6}
+footer b{color:#fff;font-family:Fraunces,serif;font-weight:600}
+.atma-credit a{color:inherit}
+
+.flottant{position:fixed;right:1rem;bottom:1rem;z-index:45;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.45)}
+.flottant svg{width:30px;height:30px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:900px){
+ nav ul{display:none}
+ .hero .wrap,.boutique .wrap,.noel .wrap,.infos .wrap{grid-template-columns:1fr}
+ .hero-visu{height:auto;min-height:0;aspect-ratio:1/1.05;max-width:520px;width:100%;margin:0 auto}
+ .occasions .grille{grid-template-columns:1fr 1fr}
+ .cartes{grid-template-columns:1fr}
+ .duo img:last-child{margin-bottom:0}
+}
+@media (max-width:560px){
+ body{font-size:16px}
+ .occasions .grille{grid-template-columns:1fr}
+ .arrivage{grid-template-columns:1fr;text-align:center;padding:1.6rem 1.3rem}
+ .arrivage img{margin:0 auto}
+ .arrivage .tags{justify-content:center}
+ .hero-visu .tampon{width:92px;height:92px;font-size:1.1rem}
+ .hero-visu .tampon b{font-size:1.5rem}
+ .galerie{columns:2 140px;column-gap:.7rem}
+ .galerie figure{margin-bottom:.7rem}
+ .galerie figcaption{position:static;background:#fff;border-radius:0;font-size:.8rem;padding:.5rem .6rem}
+ .galerie figcaption i{font-size:1rem}
+ dl div{grid-template-columns:1fr;gap:.1rem}
+ .bloc{padding:1.5rem 1.2rem}
+ .noel .etiquette{left:.5rem}
+ .logo{font-size:1rem}
+ nav .btn-sm{padding:.5rem .8rem;font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="petales" aria-hidden="true"></canvas>
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour le Marché de Linda</div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Marché de Linda<small>Le Coin des Fleurs</small></a>
+    <ul>
+      <li><a href="#boutique">La boutique</a></li>
+      <li><a href="#creations">Créations</a></li>
+      <li><a href="#occasions">Occasions</a></li>
+      <li><a href="#noel">Noël</a></li>
+      <li><a href="#infos">Horaires</a></li>
+    </ul>
+    <a class="btn btn-main btn-sm" href="https://wa.me/262692983976?text=Bonjour%20le%20Marché%20de%20Linda%2C%20je%20voudrais%20commander%20un%20bouquet">Commander</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Fleuriste au Port · La Réunion</span>
+      <h1>Des fleurs <em>pleines de couleurs</em>, au coin du boulevard de Verdun</h1>
+      <p class="bio">« Le fleuriste Marché de Linda est ravi de vous accueillir 7j/7 en toute confiance »</p>
+      <p class="lead">Bouquets ronds, compositions en pot, orchidées, rosiers et plantes fleuries : chaque création est préparée à la boutique, pour un anniversaire, une fête ou simplement pour faire plaisir.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="https://wa.me/262692983976?text=Bonjour%20le%20Marché%20de%20Linda%2C%20je%20voudrais%20commander%20un%20bouquet"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.2 1.4z"/></svg>Commander sur WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+262692983976"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0692 98 39 76</a>
+      </div>
+      <div class="puces">
+        <span><b>7j/7</b> · dimanche matin aussi</span>
+        <span><b>Livraison</b> possible</span>
+        <span><b>4,5/5</b> sur Google</span>
+      </div>
+    </div>
+    <div class="hero-visu rv">
+      <img class="grand" src="img/composition-lys-roses.webp" alt="Composition de lys, roses rouges et gerbera préparée par le Marché de Linda" width="619" height="1100">
+      <img class="petit" src="img/devanture.webp" alt="La devanture rose du Coin des Fleurs, 51 boulevard de Verdun au Port" width="1024" height="1024">
+      <div class="tampon"><span><b>7j/7</b>au Port</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="bandeau" aria-hidden="true">
+  <div class="piste">
+    <span>Bouquets ronds</span><span>Compositions en pot</span><span>Orchidées</span><span>Rosiers</span><span>Gerberas</span><span>Lisianthus</span><span>Dahlias</span><span>Plantes fleuries</span><span>Livraison</span>
+    <span>Bouquets ronds</span><span>Compositions en pot</span><span>Orchidées</span><span>Rosiers</span><span>Gerberas</span><span>Lisianthus</span><span>Dahlias</span><span>Plantes fleuries</span><span>Livraison</span>
+  </div>
+</div>
+
+<section class="boutique" id="boutique">
+  <div class="wrap">
+    <div class="duo rv">
+      <img src="img/devanture.webp" alt="Façade du Coin des Fleurs avec ses plantes devant l'entrée" loading="lazy" width="1024" height="1024">
+      <img src="img/auvent-fleuri.webp" alt="Fleurs suspendues sous l'auvent rouge de la boutique" loading="lazy" width="1024" height="1024">
+    </div>
+    <div class="rv">
+      <span class="eyebrow">La boutique</span>
+      <h2>Le Coin des Fleurs, tout en rose</h2>
+      <p>On la repère de loin : une façade rose, un auvent rouge où pendent des fleurs, et une ribambelle de pots alignés devant la porte. Le Marché de Linda accueille ses clients au cœur du Port, sur le boulevard de Verdun.</p>
+      <p>À l'intérieur, les orchidées se rangent par couleur et chaque bouquet se compose à la demande, avec un accueil chaleureux que les clients aiment souligner.</p>
+      <div class="adresse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><b>Local 9001, 51 boulevard de Verdun</b><br>97420 Le Port, La Réunion</div>
+      </div>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=March%C3%A9%20de%20Linda%20Le%20Coin%20Des%20Fleurs%2051%20Bd%20de%20Verdun%20Le%20Port">Voir l'itinéraire</a>
+    </div>
+  </div>
+</section>
+
+<section class="creations" id="creations">
+  <div class="wrap">
+    <div class="tete rv">
+      <div>
+        <span class="eyebrow">Fait à la boutique</span>
+        <h2>Nos créations</h2>
+        <p class="lead">Un aperçu des bouquets et compositions partagés sur notre page : des couleurs franches, du volume et beaucoup de cœur.</p>
+      </div>
+      <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=100079540058034">Toutes nos photos sur Facebook</a>
+    </div>
+    <div class="galerie">
+      <figure class="rv"><img src="img/bouquet-vase.webp" alt="Grand bouquet de lys et roses en vase" loading="lazy" width="619" height="1100"><figcaption><i>Le grand bouquet</i>Lys, roses et feuillages généreux</figcaption></figure>
+      <figure class="rv"><img src="img/compositions-bois.webp" alt="Deux compositions de gerberas et marguerites" loading="lazy" width="825" height="1100"><figcaption><i>Compositions fleuries</i>Gerberas, marguerites et petites fleurs jaunes</figcaption></figure>
+      <figure class="rv"><img src="img/pot-amaryllis.webp" alt="Composition en pot kraft aux fleurs rouges et blanches" loading="lazy" width="619" height="1100"><figcaption><i>En pot kraft</i>Une composition prête à offrir</figcaption></figure>
+      <figure class="rv"><img src="img/orchidees.webp" alt="Orchidées blanches, roses et jaunes rangées par couleur" loading="lazy" width="618" height="1100"><figcaption><i>Les orchidées</i>Blanches, roses, jaunes ou mauves</figcaption></figure>
+      <figure class="rv"><img src="img/bouquet-gerberas.webp" alt="Bouquet de gerberas roses, rouges et blancs" loading="lazy" width="825" height="1100"><figcaption><i>Bouquet rond</i>« Pour une cliente très satisfaite »</figcaption></figure>
+      <figure class="rv"><img src="img/vase-gerberas.webp" alt="Bouquet coloré de gerberas en vase transparent" loading="lazy" width="619" height="1100"><figcaption><i>En vase</i>Gerberas et orchidées mêlées</figcaption></figure>
+      <figure class="rv"><img src="img/guirlande-florale.webp" alt="Guirlande de petits bouquets sur une poutre en bois" loading="lazy" width="825" height="1100"><figcaption><i>Pour une décoration</i>Une guirlande de petits bouquets</figcaption></figure>
+      <figure class="rv"><img src="img/pots-duo.webp" alt="Deux compositions identiques en pots kraft" loading="lazy" width="619" height="1100"><figcaption><i>En duo</i>Compositions assorties en pots kraft</figcaption></figure>
+      <figure class="rv"><img src="img/bouquet-multicolore.webp" alt="Bouquet multicolore de gerberas et lys" loading="lazy" width="825" height="1100"><figcaption><i>Tout en couleurs</i>Gerberas orange, jaunes et blancs</figcaption></figure>
+      <figure class="rv"><img src="img/composition-rose-blanc.webp" alt="Composition de fleurs roses et blanches" loading="lazy" width="618" height="1100"><figcaption><i>Rose et blanc</i>Une composition toute en douceur</figcaption></figure>
+      <figure class="rv"><img src="img/etal-oeillets.webp" alt="Pots d'œillets roses et rouges devant la boutique" loading="lazy" width="618" height="1100"><figcaption><i>Devant la porte</i>Œillets et plantes fleuries en pot</figcaption></figure>
+      <figure class="rv"><img src="img/oncidium-jaune.webp" alt="Orchidée oncidium aux petites fleurs jaunes" loading="lazy" width="720" height="960"><figcaption><i>Pluie dorée</i>Une orchidée oncidium en pleine floraison</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="occasions" id="occasions">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Pour toutes les occasions</span>
+      <h2>Une fleur pour chaque moment</h2>
+      <p class="lead">Dites-nous l'occasion, la personne et vos couleurs préférées : on compose le bouquet qui lui ressemble.</p>
+    </div>
+    <div class="grille">
+      <div class="occ rv"><div class="ico">🎂</div><h3>Anniversaires</h3><p>Comme ce bouquet de 24 roses pour les 24 ans d'une cliente : un clin d'œil qui fait toujours son effet.</p></div>
+      <div class="occ rv"><div class="ico">💐</div><h3>Fête des mères</h3><p>Le grand rendez-vous de l'année, avec un arrivage spécial et des compositions saluées par nos clientes.</p></div>
+      <div class="occ rv"><div class="ico">❤️</div><h3>Dire je t'aime</h3><p>Boîte en cœur garnie de roses, bouquet rond ou composition en pot : de quoi faire battre un cœur.</p></div>
+      <div class="occ rv"><div class="ico">🪴</div><h3>Plantes & orchidées</h3><p>Orchidées, rosiers, chrysanthèmes et plantes fleuries pour embellir la maison durablement.</p></div>
+    </div>
+    <div class="arrivage rv">
+      <img src="img/etal-oeillets.webp" alt="Plantes fleuries en pot" loading="lazy" width="618" height="1100">
+      <div>
+        <p class="cit">« Nouvel arrivage spécial fête des mères »</p>
+        <div class="tags"><span>Pots de gerbera</span><span>Grands rosiers</span><span>Petits rosiers</span><span>Aromates</span><span>Chrysanthèmes</span><span>Lisianthus</span><span>Dahlias</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap">
+    <span class="eyebrow rv">Ils en parlent</span>
+    <h2 class="rv">Des sourires à la caisse</h2>
+    <div class="note rv"><span class="et">★★★★★</span> 4,5 / 5 · avis Google</div>
+    <div class="cartes">
+      <div class="carte rv"><p>De superbes compositions pour la fête des mères 🌺 ❤️ superbe accueil. Merci pour vos sourires, mesdames.</p><small>Pascale P. · juin 2026</small></div>
+      <div class="carte rv"><p>Très accueillant et patron sympathique.</p><small>Joachim A. · novembre 2023</small></div>
+      <div class="carte rv"><p>On trouve des produits bio et locaux.</p><small>Edie S. · août 2021</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Offrir pour Noël</span>
+      <h2>Des fleurs au pied du sapin</h2>
+      <p>Un bouquet préparé pour le jour J, une orchidée qui fleurit longtemps, une composition pour la table du réveillon : réservez dès maintenant votre création des fêtes.</p>
+      <ul>
+        <li>Bouquet à offrir, dans les couleurs de votre choix</li>
+        <li>Orchidée ou plante fleurie, un cadeau qui dure</li>
+        <li>Composition pour décorer la table des fêtes</li>
+        <li>Livraison possible : demandez-nous les créneaux</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-main" href="https://wa.me/262692983976?text=Bonjour%20le%20Marché%20de%20Linda%2C%20je%20voudrais%20réserver%20des%20fleurs%20pour%20Noël">Réserver sur WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+262692983976">Appeler la boutique</a>
+      </div>
+    </div>
+    <div class="visu rv">
+      <img src="img/composition-lys-roses.webp" alt="Composition de lys et roses rouges" loading="lazy" width="619" height="1100">
+      <div class="etiquette">Joyeuses fêtes, avec tout notre cœur</div>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div class="bloc rv">
+      <h3>Horaires de la boutique</h3>
+      <table class="horaires" id="tab-h">
+        <tr data-j="1"><td>Lundi</td><td>8h30 – 18h00</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>8h30 – 18h00</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>8h30 – 18h00</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>8h30 – 18h00</td></tr>
+        <tr data-j="5" class="week"><td>Vendredi</td><td>7h00 – 19h00</td></tr>
+        <tr data-j="6" class="week"><td>Samedi</td><td>7h00 – 19h00</td></tr>
+        <tr data-j="0" class="week"><td>Dimanche</td><td>7h00 – 12h00</td></tr>
+      </table>
+      <p class="petit-titre">Livraison</p>
+      <p class="livr">Du lundi au samedi de 9h à 16h (dès 8h30 le mardi), le dimanche de 9h à 12h.</p>
+    </div>
+    <div class="bloc rv">
+      <h3>Nous trouver</h3>
+      <dl>
+        <div><dt>Adresse</dt><dd>Local 9001, 51 boulevard de Verdun<br>97420 Le Port</dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:+262692983976">0692 98 39 76</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/262692983976">Écrire à la boutique</a></dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100079540058034">Marché de Linda</a></dd></div>
+        <div><dt>Paiement</dt><dd>Cartes bancaires et paiement sans contact</dd></div>
+        <div><dt>Accès</dt><dd>Entrée et parking accessibles en fauteuil roulant</dd></div>
+      </dl>
+      <a class="carto" href="https://www.google.com/maps/search/?api=1&amp;query=March%C3%A9%20de%20Linda%20Le%20Coin%20Des%20Fleurs%2051%20Bd%20de%20Verdun%20Le%20Port"><div><span>Boulevard de Verdun</span>Ouvrir l'itinéraire dans Google Maps →</div></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>Marché de Linda ~ Le Coin des Fleurs</b> · Fleuriste · Le Port, La Réunion<br>
+  Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications du Marché de Linda.
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<a class="flottant" href="https://wa.me/262692983976?text=Bonjour%20le%20Marché%20de%20Linda" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.2 1.4z"/></svg></a>
+
+<script>
+(function(){
+var d=new Date().getDay();var tr=document.querySelector('#tab-h tr[data-j="'+d+'"]');if(tr)tr.classList.add('auj');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+if(reduce){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('vu')});return}
+/* quelques pétales roses qui tombent doucement, comme devant la boutique */
+var c=document.getElementById('petales'),x=c.getContext('2d'),W,H,P=[],run=true,dpr=Math.min(devicePixelRatio||1,2);
+var cols=['#f7c6d6','#e7739f','#f2b705','#ffffff','#d6337a'];
+function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+function mk(init){return{x:Math.random()*W,y:init?Math.random()*H:-20,s:5+Math.random()*7,vy:.35+Math.random()*.6,ph:Math.random()*6.28,r:Math.random()*6.28,vr:(Math.random()-.5)*.03,c:cols[Math.floor(Math.random()*cols.length)],a:.35+Math.random()*.35}}
+var n=W<600?9:16;for(var i=0;i<n;i++)P.push(mk(true));
+document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(tick)});
+function tick(t){if(!run)return;x.clearRect(0,0,W,H);
+for(var i=0;i<P.length;i++){var p=P[i];p.y+=p.vy;p.x+=Math.sin(t/1300+p.ph)*.6;p.r+=p.vr;
+if(p.y>H+20){P[i]=mk(false);continue}
+x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=p.a;x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.s,p.s*.55,0,0,6.283);x.fill();x.restore()}
+requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Marché de Linda" defer></script>
+</body>
+</html>
