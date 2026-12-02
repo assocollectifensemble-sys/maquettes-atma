@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Food Truck Ambulant Zac 2000 · Burgers et salades au Port</title>
+<meta name="description" content="Le food truck de la ZAC 2000 au Port : burgers du moment, salades du Foodtruck, Cheddar Bowls. Du lundi au vendredi, 11h-14h. Commandes au 0692 77 60 86.">
+<meta property="og:title" content="Food Truck Ambulant Zac 2000 · Le Port">
+<meta property="og:description" content="Bun's doré graines de sésame, plancha et salades du Foodtruck : commandez au 0692 77 60 86.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/food-truck-ambulant-zac-2000-le-port/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/food-truck-ambulant-zac-2000-le-port/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --turquoise:#2fa9b1;--turquoise-clair:#8fd3d6;--ardoise:#2c3140;--nuit:#1d212c;
+  --tomate:#e4472f;--moutarde:#f4b43a;--creme:#fff6e6;--kraft:#c9a274;--texte:#2a2a2e;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0 0 .6rem;letter-spacing:.01em}
+h2{font-size:clamp(1.7rem,6vw,2.6rem)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.2rem}
+.main{font-family:Caveat,cursive;font-weight:700}
+.eyebrow{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tomate);margin-bottom:.5rem}
+section{padding:4.2rem 0;position:relative}
+
+/* ruban */
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--nuit);color:#e8eef0;text-align:center;font-size:.76rem;padding:.42rem .8rem;line-height:1.35;border-bottom:2px solid var(--turquoise)}
+.ribbon b{color:var(--moutarde)}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,860px);padding:6.5rem 0 3rem;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--nuit)}
+.hero-bg{position:absolute;inset:0;background:url(img/double-burgers.webp) center 55%/cover;animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,33,44,.35) 0%,rgba(29,33,44,.15) 35%,rgba(29,33,44,.86) 78%,var(--nuit) 100%)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1.5%)}}
+#sesame{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.badge{display:inline-flex;align-items:center;gap:.45rem;background:var(--turquoise);color:#fff;border-radius:999px;padding:.32rem .9rem;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 20px rgba(47,169,177,.35)}
+.hero h1{font-size:clamp(2.3rem,10vw,4.8rem);margin:.9rem 0 .5rem;text-shadow:0 4px 24px rgba(0,0,0,.45);opacity:0;transform:translateY(18px);animation:up 1.1s .25s forwards}
+.hero h1 span{color:var(--moutarde)}
+.hero .lead{font-size:1.12rem;max-width:36rem;opacity:0;animation:up 1.1s .55s forwards;transform:translateY(18px)}
+.hero .lead em{font-family:Caveat,cursive;font-style:normal;font-size:1.45rem;color:var(--turquoise-clair)}
+@keyframes up{to{opacity:1;transform:none}}
+.ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem;opacity:0;animation:up 1s .85s forwards}
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:800;border-radius:999px;padding:.85rem 1.35rem;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-tomate{background:var(--tomate);color:#fff;box-shadow:0 8px 24px rgba(228,71,47,.4);animation:breathe 3.2s ease-in-out infinite}
+.btn-clair{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.btn-turq{background:var(--turquoise);color:#fff}
+@keyframes breathe{0%,100%{box-shadow:0 8px 24px rgba(228,71,47,.35)}50%{box-shadow:0 8px 34px rgba(228,71,47,.7)}}
+.infos-hero{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:1.4rem;font-size:.92rem;color:#dfe7ea;opacity:0;animation:up 1s 1.05s forwards}
+
+/* bandeau défilant */
+.marquee{background:var(--moutarde);color:var(--nuit);overflow:hidden;white-space:nowrap;padding:.75rem 0;font-family:"Bowlby One",sans-serif;font-size:1.05rem;border-top:3px solid var(--nuit);border-bottom:3px solid var(--nuit)}
+.marquee .track{display:inline-block;animation:defile 32s linear infinite}
+.marquee span{margin:0 1.4rem}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* burger du moment */
+.moment{background:var(--creme)}
+.moment .grid{display:grid;gap:2rem;align-items:center}
+.photo-card{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px rgba(44,49,64,.22);transform:rotate(-1.5deg)}
+.photo-card img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.prix{position:absolute;right:14px;bottom:14px;background:var(--tomate);color:#fff;font-family:"Bowlby One",sans-serif;font-size:1.5rem;padding:.4rem .9rem;border-radius:14px;transform:rotate(-4deg);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ingredients{list-style:none;padding:0;margin:1rem 0 1.2rem;display:flex;flex-wrap:wrap;gap:.45rem}
+.ingredients li{background:#fff;border:2px solid var(--ardoise);border-radius:999px;padding:.28rem .8rem;font-weight:700;font-size:.9rem}
+.note-main{font-family:Caveat,cursive;font-size:1.45rem;color:var(--turquoise);line-height:1.2}
+.passes{display:grid;gap:1rem;margin-top:2.6rem}
+.passe{background:#fff;border-radius:var(--r);padding:1.2rem 1.3rem;border-left:6px solid var(--turquoise);box-shadow:0 8px 22px rgba(44,49,64,.08);transition:transform .25s}
+.passe:hover{transform:translateY(-3px)}
+.passe h3{font-size:1.2rem;margin-bottom:.3rem}
+.passe p{margin:0;font-size:.95rem}
+.passe .p{font-weight:800;color:var(--tomate)}
+
+/* vague */
+.vague{display:block;width:100%;height:46px}
+
+/* salades & bowls */
+.ardoise{background:var(--ardoise);color:#eef3f4}
+.ardoise h2{color:#fff}
+.ardoise .eyebrow{color:var(--moutarde)}
+.cols{display:grid;gap:1.4rem}
+.tableau{background:rgba(255,255,255,.05);border:2px dashed rgba(143,211,214,.45);border-radius:var(--r);padding:1.5rem 1.4rem}
+.tableau h3{color:var(--turquoise-clair);font-size:1.4rem}
+.tableau ul{list-style:none;padding:0;margin:.6rem 0 0}
+.tableau li{padding:.38rem 0;border-bottom:1px dotted rgba(255,255,255,.18);display:flex;gap:.6rem;align-items:baseline}
+.tableau li::before{content:"✦";color:var(--moutarde);font-size:.8rem}
+.tableau .gros{font-family:"Bowlby One",sans-serif;font-size:1.7rem;color:var(--moutarde)}
+.tableau small{color:#b9c6c9}
+
+/* galerie */
+.galerie{background:var(--creme);padding-bottom:3rem}
+.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem 1.2rem 1.2rem;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.rail figure{flex:0 0 78%;max-width:380px;margin:0;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(44,49,64,.14);transition:transform .3s}
+.rail figure:hover{transform:translateY(-4px) rotate(-.6deg)}
+.rail img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.rail figcaption{padding:.7rem 1rem;font-weight:700;font-size:.92rem}
+.hint{text-align:center;font-family:Caveat,cursive;font-size:1.3rem;color:var(--turquoise);margin:0}
+
+/* carte */
+.carte{background:linear-gradient(180deg,var(--turquoise) 0%,#2795a0 100%);color:#fff}
+.carte .grid{display:grid;gap:2rem;align-items:center}
+.carte img{border-radius:var(--r);box-shadow:0 20px 44px rgba(0,0,0,.3);border:6px solid #fff;transform:rotate(1.2deg)}
+.rubriques{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.4rem}
+.rubriques span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.3rem .85rem;font-weight:800;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+.carte .eyebrow{color:var(--nuit)}
+
+/* commander */
+.commande .cards{display:grid;gap:1rem;margin-top:1.6rem}
+.cardc{background:#fff;border-radius:var(--r);padding:1.4rem;box-shadow:0 10px 26px rgba(44,49,64,.1);border-top:6px solid var(--moutarde)}
+.cardc:nth-child(2){border-top-color:var(--turquoise)}
+.cardc:nth-child(3){border-top-color:var(--tomate)}
+.cardc .ico{font-size:1.8rem}
+.cardc h3{font-size:1.15rem;margin:.4rem 0}
+.cardc p{margin:0}
+.kraft{margin-top:1.4rem;display:flex;gap:.9rem;align-items:center;background:#f3e6d1;border:2px dashed var(--kraft);border-radius:var(--r);padding:1rem 1.2rem}
+.kraft img{width:84px;height:84px;object-fit:cover;border-radius:12px;flex:none}
+
+/* histoire & avis */
+.histoire{background:#fff}
+.histoire .grid{display:grid;gap:2rem;align-items:center}
+.citation{font-family:Caveat,cursive;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.2;color:var(--ardoise);margin:0 0 1rem}
+.citation::before{content:"« ";color:var(--tomate)}
+.citation::after{content:" »";color:var(--tomate)}
+.histoire .photo-card{transform:rotate(1.5deg)}
+.histoire .photo-card img{aspect-ratio:3/4}
+.avis{margin-top:1.6rem;display:grid;gap:1rem}
+.avis blockquote{margin:0;background:var(--creme);border-radius:var(--r);padding:1.1rem 1.2rem;border-left:5px solid var(--moutarde)}
+.avis cite{display:block;font-style:normal;font-size:.85rem;color:#6a6a72;margin-top:.3rem}
+.score{display:inline-flex;align-items:baseline;gap:.5rem;background:var(--nuit);color:#fff;border-radius:14px;padding:.6rem 1rem}
+.score b{font-family:"Bowlby One",sans-serif;font-size:1.8rem;color:var(--moutarde)}
+
+/* événements */
+.event{background:var(--nuit);color:#e9eef0;overflow:hidden}
+.event .grid{display:grid;gap:1.6rem;align-items:center}
+.event img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.event h2{color:#fff}
+.event .eyebrow{color:var(--turquoise-clair)}
+.damier{height:16px;background:repeating-linear-gradient(90deg,#fff 0 16px,var(--nuit) 16px 32px);opacity:.85}
+
+/* Noël */
+.noel{background:radial-gradient(120% 90% at 50% 0%,#c23a26 0%,#8f2316 60%,#5e170f 100%);color:#fff;text-align:center;overflow:hidden}
+.noel .wrap{position:relative;z-index:1;max-width:760px}
+.noel h2{color:#fff}
+.noel .eyebrow{color:var(--moutarde)}
+.noel p{color:#ffe9df}
+.noel .guirlande{position:absolute;left:0;right:0;top:0;height:28px;background:radial-gradient(circle at 12px 6px,var(--moutarde) 0 5px,transparent 6px) 0 0/48px 28px,radial-gradient(circle at 36px 14px,var(--turquoise-clair) 0 5px,transparent 6px) 0 0/48px 28px;opacity:.9;animation:scint 2.6s ease-in-out infinite}
+@keyframes scint{50%{opacity:.45}}
+.noel .btn{margin-top:.6rem;background:#fff;color:#8f2316}
+.noel .petit{font-size:.85rem;color:#ffd2c4;margin-top:1rem}
+
+/* contact */
+.contact{background:var(--creme)}
+.contact .grid{display:grid;gap:1.4rem}
+.bloc{background:#fff;border-radius:var(--r);padding:1.4rem;box-shadow:0 10px 26px rgba(44,49,64,.08)}
+.bloc h3{font-size:1.2rem}
+.bloc p{margin:.2rem 0}
+.bloc a{font-weight:800;color:var(--ardoise)}
+.horaires{width:100%;border-collapse:collapse;margin-top:.4rem}
+.horaires td{padding:.35rem 0;border-bottom:1px dotted #ddd}
+.horaires td:last-child{text-align:right;font-weight:800}
+.ctas.dark{opacity:1;animation:none}
+
+footer{background:var(--nuit);color:#b8c2c6;text-align:center;padding:2.2rem 1.2rem 1.6rem;font-size:.88rem}
+footer b{color:#fff}
+
+/* apparitions */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.vu{opacity:1;transform:none}
+
+@media(min-width:820px){
+  section{padding:5.5rem 0}
+  .moment .grid,.carte .grid,.histoire .grid,.event .grid{grid-template-columns:1fr 1fr}
+  .moment .photo-card{order:2}
+  .passes{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr 1fr}
+  .commande .cards{grid-template-columns:repeat(3,1fr)}
+  .contact .grid{grid-template-columns:1fr 1fr}
+  .rail{justify-content:center;flex-wrap:nowrap}
+  .rail figure{flex:0 0 250px}
+  .avis{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1,.hero .lead,.ctas,.infos-hero{opacity:1;transform:none}
+  .rv{opacity:1;transform:none}
+  #sesame{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Food Truck Ambulant Zac 2000</div>
+
+<header class="hero">
+  <div class="hero-bg" role="img" aria-label="Deux burgers au bun doré graines de sésame, bacon de dinde et salade"></div>
+  <canvas id="sesame" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="badge">🚚 ZAC 2000 · Le Port</span>
+    <h1>Food Truck <span>Ambulant</span><br>Zac 2000</h1>
+    <p class="lead">« De retour dans notre île natale après une longue absence, nous revenons avec notre Food-truck vous faire découvrir notre cuisine ! »<br><em>Hello mes Foodtruckiens !</em></p>
+    <div class="ctas">
+      <a class="btn btn-tomate" href="tel:+262692776086">☎️ Commander : 0692 77 60 86</a>
+      <a class="btn btn-clair" href="sms:+262692776086">📲 Commander par SMS</a>
+    </div>
+    <div class="infos-hero"><span>🕚 Lundi au vendredi, 11h – 14h</span><span>📍 4 rue Charles Darwin, Le Port</span></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Bun's doré graines de sésame</span><span>🍔</span><span>Plancha</span><span>🥗</span><span>Salades du Foodtruck</span><span>🧀</span><span>Cheddar Bowls</span><span>🍟</span><span>Bon App 😘</span><span>🍔</span>
+  <span>Bun's doré graines de sésame</span><span>🍔</span><span>Plancha</span><span>🥗</span><span>Salades du Foodtruck</span><span>🧀</span><span>Cheddar Bowls</span><span>🍟</span><span>Bon App 😘</span><span>🍔</span>
+</div></div>
+
+<section class="moment" id="moment">
+  <div class="wrap">
+    <div class="grid">
+      <div class="photo-card rv"><img src="img/zucchini-burger.webp" alt="Le burger Zucchini : courgettes grillées, gouda fondant, salade et tomate" loading="eager"><span class="prix">11€50</span></div>
+      <div class="rv">
+        <span class="eyebrow">Le burger du moment</span>
+        <h2>Le ZUCCHINI</h2>
+        <p>Le petit nouveau de la carte, avec ses courgettes fraîches grillées à la plancha et son gouda fondant.</p>
+        <ul class="ingredients">
+          <li>Bun's doré graines de sésames</li><li>Bacon de dinde grillé à la plancha</li><li>Gouda fondant</li><li>Courgettes fraîches grillées à la plancha</li><li>Salade du moment</li><li>Tomates fraîches</li><li>Sauce Mayo</li><li>Bœuf ou poulet</li>
+        </ul>
+        <p class="note-main">« Hello mes FOODTRUCKIENS, la carte est en photo ! »</p>
+      </div>
+    </div>
+    <div class="passes">
+      <article class="passe rv">
+        <h3>🍔 Le DOUBLE</h3>
+        <p>Bun's doré graines de sésame, double cheddar, double bacon de dinde grillé à la plancha, cornichons doux, salade du moment, tomates fraîches, sauce, pommes frites. Bœuf ou poulet. <span class="p">11€50</span></p>
+      </article>
+      <article class="passe rv">
+        <h3>🧀 Le RACLETTE</h3>
+        <p>Bun's doré graines de sésame, cornichons doux, raclette fondue, bacon de dinde, galette de pomme de terre, salade du moment, tomates fraîches, sauce Biggie. Bœuf ou poulet. <span class="p">11€50</span></p>
+      </article>
+    </div>
+    <p class="hint rv" style="margin-top:1.4rem">Les burgers du moment changent : suivez la page pour découvrir le prochain !</p>
+  </div>
+</section>
+
+<svg class="vague" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--creme)"><path d="M0 46V20c120-18 240-18 360 0s240 18 360 0 240-18 360 0 240 18 360 0v26z" fill="#2c3140"/></svg>
+<section class="ardoise" id="salades" style="padding-top:2.6rem">
+  <div class="wrap">
+    <span class="eyebrow rv">Fraîcheur & gourmandise</span>
+    <h2 class="rv">Les Salades du Foodtruck<br>et les Cheddar Bowls</h2>
+    <div class="cols" style="margin-top:1.6rem">
+      <div class="tableau rv">
+        <h3>🥗 Les Salades du Foodtruck</h3>
+        <p>Choisissez votre accompagnement et votre protéine (voir la carte en photo). Ces jours-ci : <b>thon</b> ; en novembre, c'était du <b>marlin</b>.</p>
+        <p style="margin-top:.8rem"><b>Vinaigrettes au choix :</b></p>
+        <ul>
+          <li>Balsamique blanc moutarde</li><li>Agrumes passion</li><li>Gingembre miel</li><li>Citron ail basilic</li><li>César</li><li>Goyavier</li>
+        </ul>
+      </div>
+      <div class="tableau rv">
+        <h3>🧀 Cheddar Bowls</h3>
+        <p><span class="gros">7€50</span> <small>(poutine revisitée)</small></p>
+        <ul>
+          <li>Cordon bleu de dinde</li><li>Tenders poulet</li><li>Calamars</li><li>Onions rings</li><li>Veggie</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="vague" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--creme)"><path d="M0 0v26c120 18 240 18 360 0s240-18 360 0 240 18 360 0 240-18 360 0V0z" fill="#2c3140"/></svg>
+
+<section class="galerie" id="galerie">
+  <div class="wrap"><span class="eyebrow rv">Tout droit sorti du camion</span><h2 class="rv">Ça se passe à la plancha</h2></div>
+  <div class="rail">
+    <figure class="rv"><img src="img/double-burgers.webp" alt="Burgers au bun graines de sésame, bacon de dinde et salade" loading="lazy"><figcaption>Bun's doré graines de sésame</figcaption></figure>
+    <figure class="rv"><img src="img/courgettes-plancha.webp" alt="Courgettes fraîches grillées à la plancha" loading="lazy"><figcaption>Courgettes fraîches grillées à la plancha</figcaption></figure>
+    <figure class="rv"><img src="img/burger-sauce.webp" alt="Burger généreusement nappé de sauce" loading="lazy"><figcaption>Sauce généreuse</figcaption></figure>
+    <figure class="rv"><img src="img/burger-courgette.webp" alt="Burger bœuf, courgette grillée et gouda" loading="lazy"><figcaption>Bœuf ou poulet, au choix</figcaption></figure>
+    <figure class="rv"><img src="img/barquettes-kraft.webp" alt="Trois barquettes kraft garnies, vues de dessus" loading="lazy"><figcaption>Les barquettes, prêtes à emporter</figcaption></figure>
+  </div>
+  <p class="hint">← faites glisser →</p>
+</section>
+
+<section class="carte" id="carte">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <span class="eyebrow">La carte est en photo !</span>
+        <h2>Toute la carte du camion</h2>
+        <p>Au tableau : de quoi se régaler chaque midi de la semaine, des barquettes aux desserts.</p>
+        <div class="rubriques"><span>Barquettes</span><span>Burgers</span><span>Salades</span><span>Frites</span><span>Boissons</span><span>Desserts</span></div>
+        <a class="btn btn-tomate" href="tel:+262692776086">☎️ Je commande</a>
+      </div>
+      <img class="rv" src="img/carte.webp" alt="La carte du Food Truck : horaires, barquettes, burgers, salades, frites, boissons et desserts" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="commande" id="commander">
+  <div class="wrap">
+    <span class="eyebrow rv">Gagnez du temps</span>
+    <h2 class="rv">Commandez, on vous prépare tout</h2>
+    <div class="cards">
+      <div class="cardc rv"><div class="ico">☎️</div><h3>Par téléphone</h3><p>De <b>9h30 à 13h30</b> au <a href="tel:+262692776086"><b>0692 776 086</b></a>.</p></div>
+      <div class="cardc rv"><div class="ico">📲</div><h3>Par SMS</h3><p>Jusqu'à <b>11h</b>, pour un déjeuner prêt à l'heure.</p></div>
+      <div class="cardc rv"><div class="ico">🕚</div><h3>Au camion</h3><p>Du <b>lundi au vendredi</b>, de <b>11h à 14h</b>.</p></div>
+    </div>
+    <p class="rv" style="margin-top:1.2rem"><b>💳 Paiement :</b> CB, cartes Resto, cartes Swile, tickets restaurant et espèces.</p>
+    <div class="kraft rv"><img src="img/barquettes-kraft.webp" alt="" aria-hidden="true"><p style="margin:0"><b>Nos sacs kraft sont à 0,20 €</b> : pratique pour emporter tout le repas d'un coup.</p></div>
+  </div>
+</section>
+
+<section class="histoire" id="histoire">
+  <div class="wrap">
+    <div class="grid">
+      <div class="photo-card rv"><img src="img/parasols.webp" alt="Parasols rouge et jaune sous le ciel bleu" loading="lazy"></div>
+      <div class="rv">
+        <span class="eyebrow">Notre histoire</span>
+        <p class="citation">De retour dans notre île natale, nous revenons avec notre Food-truck vous faire découvrir notre cuisine !</p>
+        <p>Le camion a ouvert ses portes le <b>7 octobre 2019</b>. Depuis, les <b>Foodtruckiens</b> de la ZAC 2000 retrouvent chaque midi les burgers du moment, les salades et les Cheddar Bowls.</p>
+        <div class="score"><b>94 %</b><span>recommandent le Food Truck<br><small>(9 avis Facebook)</small></span></div>
+        <div class="avis">
+          <blockquote>« Excellent à tout point de vue 👌 »<cite>Romain P., recommandation Facebook</cite></blockquote>
+          <blockquote>« pinaise on est déjà vendredi, une sacré avancée spatio temporelle »<cite>Un Foodtruckien, en commentaire du burger du moment</cite></blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="damier" aria-hidden="true"></div>
+<section class="event" id="evenements">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <span class="eyebrow">Sur la route</span>
+        <h2>Le camion part aussi en balade</h2>
+        <p>On croise le Food Truck sur les beaux rendez-vous de l'île : le 29 novembre 2026, il était à Cambaie (Saint-Paul) pour la <b>finale du Super Motard</b>.</p>
+        <p class="note-main" style="color:var(--moutarde)">« Allez c reparti ! On vous attend pour vous régaler ! »</p>
+        <p style="font-size:.95rem;color:#b9c6c9">Les jours de sortie, le camion l'annonce sur sa page : un coup d'œil avant de venir, et vous saurez où le retrouver.</p>
+      </div>
+      <img class="rv" src="img/zucchini-burger.webp" alt="Burger Zucchini vu de près" loading="lazy">
+    </div>
+  </div>
+</section>
+<div class="damier" aria-hidden="true"></div>
+
+<section class="noel" id="noel">
+  <div class="guirlande" aria-hidden="true"></div>
+  <div class="wrap rv">
+    <span class="eyebrow">Pour les fêtes</span>
+    <h2>Un déjeuner de fin d'année entre collègues ?</h2>
+    <p>Régalez toute l'équipe avant les fêtes : burgers, salades, Cheddar Bowls… Passez votre commande groupée à l'avance, le Food Truck vous prépare tout ça avec le sourire.</p>
+    <a class="btn" href="https://wa.me/262692776086?text=Bonjour%2C%20je%20voudrais%20passer%20une%20commande%20group%C3%A9e%20pour%20un%20d%C3%A9jeuner%20de%20fin%20d'ann%C3%A9e%20entre%20coll%C3%A8gues" target="_blank" rel="noopener">💬 Préparer notre commande des fêtes</a>
+    <p class="petit">Écrivez au Food Truck sur WhatsApp au 0692 77 60 86.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow rv">On vous attend</span>
+    <h2 class="rv">Où trouver le camion</h2>
+    <div class="grid" style="margin-top:1.4rem">
+      <div class="bloc rv">
+        <h3>📍 Adresse</h3>
+        <p>4 rue Charles Darwin<br>97420 Le Port (ZAC 2000), La Réunion</p>
+        <p style="margin-top:.8rem"><a href="https://www.google.com/maps/search/?api=1&query=4+rue+Charles+Darwin+97420+Le+Port" target="_blank" rel="noopener">→ Itinéraire</a></p>
+        <h3 style="margin-top:1.2rem">🕚 Horaires</h3>
+        <table class="horaires"><tr><td>Lundi au vendredi</td><td>11h – 14h</td></tr><tr><td>Commandes par téléphone</td><td>9h30 – 13h30</td></tr><tr><td>Commandes par SMS</td><td>jusqu'à 11h</td></tr></table>
+      </div>
+      <div class="bloc rv">
+        <h3>☎️ Contact</h3>
+        <p>Téléphone : <a href="tel:+262692776086">0692 77 60 86</a></p>
+        <p>E-mail : <a href="mailto:foodtrucktibout@gmail.com">foodtrucktibout@gmail.com</a></p>
+        <p>Facebook : <a href="https://www.facebook.com/108059213932607" target="_blank" rel="noopener">Food Truck Ambulant Zac 2000</a></p>
+        <div class="ctas dark" style="margin-top:1.2rem">
+          <a class="btn btn-tomate" href="tel:+262692776086">☎️ Appeler</a>
+          <a class="btn btn-turq" href="sms:+262692776086">📲 SMS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><b>Food Truck Ambulant Zac 2000</b> · Burgers, salades & Cheddar Bowls · Le Port, La Réunion<br>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Food Truck Ambulant Zac 2000.
+<p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></footer>
+
+<script>
+(function(){
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('vu')});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.getElementById('sesame');if(!c)return;var x=c.getContext('2d'),W,H,P=[],run=true,dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function mk(s){var steam=Math.random()<.3;return{x:Math.random()*W,y:s?Math.random()*H:H+20,v:.25+Math.random()*.5,r:steam?18+Math.random()*26:2.2+Math.random()*1.6,a:Math.random()*6.28,da:(Math.random()-.5)*.02,steam:steam,o:steam?.05+Math.random()*.05:.35+Math.random()*.35}}
+  size();for(var i=0;i<30;i++)P.push(mk(true));
+  addEventListener('resize',size);
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)loop()});
+  function loop(){if(!run)return;x.clearRect(0,0,W,H);
+    P.forEach(function(p,i){p.y-=p.v;p.a+=p.da;p.x+=Math.sin(p.a)*.3;
+      if(p.y<-40){P[i]=mk(false);return}
+      x.save();x.globalAlpha=p.o;
+      if(p.steam){var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill()}
+      else{x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle='#fbe7b8';x.beginPath();x.ellipse(0,0,p.r*1.7,p.r,0,0,6.29);x.fill()}
+      x.restore()});
+    requestAnimationFrame(loop)}
+  loop();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Food Truck Ambulant Zac 2000" defer></script>
+</body>
+</html>
