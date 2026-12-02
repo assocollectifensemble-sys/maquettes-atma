@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Villa les 7 Horizons · Villa avec piscine chauffée et vue panoramique à Saint-Leu, La Réunion</title>
+<meta name="description" content="Villa les 7 Horizons, 677 chemin Dubuisson à Saint-Leu : 80 m², 2 chambres, jusqu'à 6 personnes, piscine privative chauffée de juin à octobre et vue panoramique de la Pointe au Sel à la Pointe des Châteaux.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Villa les 7 Horizons · Saint-Leu">
+<meta property="og:description" content="Vue panoramique, piscine privative chauffée et beaux couchers de soleil de la côte ouest, dans un endroit calme et reposant.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/villa-les-7-horizons-saint-leu/img/og-villa-les-7-horizons.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/villa-les-7-horizons-saint-leu/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0f2a3a; --ocean:#1e5a7a; --lagon:#4fa3c0; --ciel:#cfe8f1;
+  --soleil:#f08a3c; --braise:#d9572b; --or:#e8b36b; --sable:#f6efe4; --creme:#fffaf3;
+  --bois:#8b6f47; --encre:#1b2730; --gris:#5c6a72;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.65;overflow-x:hidden;font-weight:400}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;font-weight:600}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.eyebrow{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--braise)}
+.titre{font-size:clamp(2rem,6vw,3.3rem);margin:.4rem 0 1rem}
+.lead{font-size:1.08rem;color:var(--gris);max-width:40rem}
+section{padding:clamp(3.5rem,9vw,6.5rem) 0;position:relative}
+
+/* ruban */
+.ruban{background:var(--nuit);color:#e9dccb;font-size:.8rem;text-align:center;padding:.55rem 1rem;position:relative;z-index:5}
+.ruban b{color:#fff;font-weight:600}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.98rem;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-soleil{background:linear-gradient(135deg,var(--soleil),var(--braise));color:#fff;box-shadow:0 10px 26px -10px rgba(217,87,43,.75)}
+.btn-clair{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.btn-ocean{background:var(--ocean);color:#fff}
+.btn svg{width:19px;height:19px;flex:none}
+
+/* hero */
+.hero{min-height:min(92svh,860px);display:flex;align-items:flex-end;color:#fff;padding:0;overflow:hidden;background:var(--nuit)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;transform:scale(1.06);animation:respire 18s ease-in-out infinite alternate}
+@keyframes respire{to{transform:scale(1.14) translateY(-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,58,.35) 0%,rgba(15,42,58,0) 30%,rgba(15,42,58,.25) 55%,rgba(15,42,58,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 clamp(2.5rem,7vw,5rem)}
+.hero .eyebrow{color:var(--or)}
+.hero h1{font-size:clamp(3rem,12vw,6.6rem);font-weight:600;letter-spacing:-.01em;margin:.3rem 0 .6rem}
+.hero h1 em{font-style:italic;color:var(--or);font-weight:500}
+.hero p{max-width:34rem;font-size:1.08rem;color:#f1e6d8;font-weight:300}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 1.6rem}
+.badges span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:.38rem .85rem;border-radius:999px;font-size:.86rem;backdrop-filter:blur(4px)}
+.ctas{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* bandeau avis */
+.note{background:var(--nuit);color:#fff;padding:1.6rem 0}
+.note .wrap{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;align-items:center;justify-content:center;text-align:center}
+.note .gros{font-family:"Cormorant Garamond",serif;font-size:2.6rem;line-height:1;color:var(--or)}
+.note small{display:block;font-size:.8rem;color:#b9c9d2;letter-spacing:.05em}
+.etoiles{color:var(--or);letter-spacing:.15em}
+
+/* défilé des horizons */
+.defile{background:linear-gradient(90deg,var(--soleil),var(--braise));color:#fff;overflow:hidden;padding:.95rem 0;white-space:nowrap}
+.defile-piste{display:inline-flex;gap:2.4rem;animation:defile 38s linear infinite;font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-style:italic}
+.defile-piste span::after{content:"✦";font-style:normal;font-size:.8rem;margin-left:2.4rem;opacity:.8;vertical-align:middle}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* terrasse */
+.split{display:grid;gap:2.2rem;align-items:center}
+.cadre{border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,42,58,.55);position:relative}
+.cadre img{width:100%;height:100%;object-fit:cover}
+.legende{position:absolute;left:.8rem;bottom:.8rem;background:rgba(15,42,58,.72);color:#fff;font-size:.74rem;padding:.25rem .65rem;border-radius:999px;letter-spacing:.03em}
+.citation{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.45rem,4.2vw,1.9rem);line-height:1.3;color:var(--ocean);border-left:3px solid var(--soleil);padding:.2rem 0 .2rem 1.1rem;margin:1.4rem 0}
+.citation small{display:block;font-family:Outfit,sans-serif;font-style:normal;font-size:.78rem;color:var(--gris);margin-top:.5rem;letter-spacing:.04em}
+.duo{display:grid;grid-template-columns:1.3fr 1fr;gap:.8rem}
+.duo .cadre{aspect-ratio:4/5}
+.duo .cadre:first-child{aspect-ratio:auto}
+
+/* piscine / coucher de soleil */
+.soir{background:radial-gradient(120% 80% at 80% 0%,#2b5b74 0%,var(--nuit) 60%);color:#fff;overflow:hidden}
+.soir .eyebrow{color:var(--or)}
+.soir .lead{color:#c8d7df}
+.soir-grid{display:grid;gap:2rem;align-items:center}
+.soir .cadre{aspect-ratio:4/3}
+.soleil-deco{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(240,138,60,.45),rgba(240,138,60,0) 65%);right:-140px;top:-120px;pointer-events:none}
+.points{list-style:none;display:grid;gap:.75rem;margin-top:1.4rem}
+.points li{display:flex;gap:.8rem;align-items:flex-start}
+.points li::before{content:"";flex:none;width:10px;height:10px;margin-top:.55rem;border-radius:50%;background:var(--soleil);box-shadow:0 0 0 4px rgba(240,138,60,.22)}
+
+/* maison */
+.maison{background:var(--sable)}
+.chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:1.8rem 0 2.4rem}
+.chiffre{background:#fff;border-radius:16px;padding:1.1rem 1rem;text-align:center;box-shadow:0 10px 30px -22px rgba(15,42,58,.5)}
+.chiffre b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.3rem;line-height:1;color:var(--ocean)}
+.chiffre span{font-size:.86rem;color:var(--gris)}
+.galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.galerie figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#e6ddd0}
+.galerie figure.large{grid-column:span 2;aspect-ratio:4/3}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .65rem;font-size:.84rem;color:#fff;background:linear-gradient(0deg,rgba(15,42,58,.78),rgba(15,42,58,0))}
+.equip{display:grid;gap:.6rem;margin-top:2rem;grid-template-columns:1fr}
+.equip div{background:#fff;border-radius:14px;padding:.9rem 1rem;display:flex;gap:.8rem;align-items:center;font-size:.95rem}
+.equip svg{width:24px;height:24px;flex:none;color:var(--braise)}
+
+/* autour */
+.horizons{display:grid;gap:.8rem;counter-reset:h;margin-top:2rem}
+.horizon{display:flex;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid #e5dccd}
+.horizon::before{counter-increment:h;content:counter(h);font-family:"Cormorant Garamond",serif;font-size:2.2rem;line-height:1;color:var(--soleil);min-width:2rem}
+.horizon h3{font-size:1.45rem}
+.horizon p{color:var(--gris);font-size:.94rem}
+.baskets{margin-top:2.2rem;background:var(--ciel);border-radius:var(--r);padding:1.4rem 1.4rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;color:var(--nuit)}
+.baskets small{display:block;font-family:Outfit,sans-serif;font-style:normal;font-size:.78rem;color:var(--gris);margin-top:.4rem}
+
+/* avis */
+.avis{background:var(--creme)}
+.carte-avis{background:#fff;border-radius:var(--r);padding:clamp(1.6rem,5vw,2.8rem);box-shadow:0 30px 60px -40px rgba(15,42,58,.55);position:relative;max-width:50rem;margin:2rem auto 0}
+.carte-avis::before{content:"“";position:absolute;top:-.3rem;left:1.2rem;font-family:"Cormorant Garamond",serif;font-size:6rem;line-height:1;color:var(--or);opacity:.55}
+.carte-avis p{font-family:"Cormorant Garamond",serif;font-size:clamp(1.3rem,3.8vw,1.65rem);line-height:1.4;position:relative}
+.carte-avis footer{margin-top:1rem;font-size:.86rem;color:var(--gris)}
+.plateformes{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.8rem}
+.plateformes span{background:var(--sable);border-radius:999px;padding:.45rem 1rem;font-size:.88rem}
+.plateformes b{color:var(--ocean)}
+
+/* tarifs + planning */
+.tarifs{background:var(--sable)}
+.tarifs-grid{display:grid;gap:1.4rem;margin-top:2rem}
+.prix{background:#fff;border-radius:var(--r);padding:1.6rem;box-shadow:0 20px 40px -32px rgba(15,42,58,.6)}
+.prix h3{font-size:1.6rem;margin-bottom:.8rem}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-bottom:1px dashed #e2d7c6}
+.ligne b{font-family:"Cormorant Garamond",serif;font-size:1.9rem;color:var(--braise);font-weight:600;white-space:nowrap}
+.prix .mini{font-size:.84rem;color:var(--gris);margin-top:.9rem}
+.cal-tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.cal-tete strong{font-family:"Cormorant Garamond",serif;font-size:1.5rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.8rem}
+.cal .j{color:var(--gris);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding-bottom:.2rem}
+.cal .d{padding:.45rem 0;border-radius:8px;background:#eaf5f9;color:var(--ocean);font-weight:600}
+.cal .d.pris{background:#f3e3d4;color:#b9a48e;text-decoration:line-through;font-weight:400}
+.cal .d.vide{background:none}
+.cal-leg{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--gris);margin-top:.8rem}
+.cal-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:.35rem}
+.sync{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.sync span{font-size:.75rem;background:var(--ciel);color:var(--nuit);padding:.25rem .6rem;border-radius:999px}
+
+/* noël */
+.noel{background:radial-gradient(110% 90% at 15% 0%,#5a2a1c 0%,#2a1a24 55%,var(--nuit) 100%);color:#fff;overflow:hidden}
+.noel .eyebrow{color:var(--or)}
+.noel-grid{display:grid;gap:2rem;align-items:center}
+.noel p{color:#eadbd0;max-width:36rem}
+.noel ul{list-style:none;margin:1.3rem 0 1.6rem;display:grid;gap:.55rem}
+.noel li::before{content:"✦";color:var(--or);margin-right:.65rem}
+.bon{background:linear-gradient(145deg,#fff8ee,#f6e6cf);color:var(--encre);border-radius:22px;padding:1.8rem 1.6rem;position:relative;box-shadow:0 40px 70px -35px rgba(0,0,0,.7);transform:rotate(-1.5deg)}
+.bon::after{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(139,111,71,.5);border-radius:16px;pointer-events:none}
+.bon .eti{position:absolute;top:-14px;right:22px;background:var(--braise);color:#fff;font-size:.78rem;font-weight:600;padding:.3rem .85rem;border-radius:999px}
+.bon h3{font-size:2rem;color:var(--ocean)}
+.bon p{color:var(--gris);font-size:.95rem;margin:.6rem 0 1rem}
+.bon .sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;color:var(--bois)}
+.flocon{position:absolute;color:rgba(255,255,255,.35);font-size:1rem;animation:tombe linear infinite;top:-20px}
+@keyframes tombe{to{transform:translateY(900px) rotate(200deg)}}
+
+/* contact */
+.contact{background:var(--creme)}
+.contact-grid{display:grid;gap:1.6rem;margin-top:2rem}
+.bloc{background:#fff;border-radius:var(--r);padding:1.5rem;box-shadow:0 20px 40px -34px rgba(15,42,58,.6)}
+.bloc h3{font-size:1.5rem;margin-bottom:.5rem}
+.bloc p{color:var(--gris);font-size:.95rem}
+.bloc a.lien{color:var(--ocean);font-weight:600;text-decoration:none;word-break:break-word}
+.hotes{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--bois);margin-top:.4rem}
+.contact .ctas{margin-top:1rem}
+
+footer.pied{background:var(--nuit);color:#b9c9d2;text-align:center;padding:2.4rem 1rem 1.6rem;font-size:.86rem}
+footer.pied b{color:#fff;font-weight:600}
+footer.pied .marque{font-family:"Cormorant Garamond",serif;font-size:1.8rem;color:#fff;margin-bottom:.3rem}
+
+/* bouton flottant */
+.flottant{position:fixed;right:16px;bottom:16px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);transition:transform .25s}
+.flottant:hover{transform:scale(1.07)}
+.flottant svg{width:30px;height:30px;color:#fff}
+
+/* apparition */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:759px){
+  .hero{display:block;min-height:0}
+  .hero-img{position:relative;height:min(62svh,520px);object-position:center 70%}
+  .hero::after{display:none}
+  .hero .wrap{margin-top:-110px;padding-top:110px;background:linear-gradient(180deg,rgba(15,42,58,0) 0,var(--nuit) 105px)}
+}
+@media (min-width:760px){
+  .split{grid-template-columns:1fr 1.1fr;gap:3.5rem}
+  .soir-grid{grid-template-columns:1.15fr 1fr;gap:3.5rem}
+  .chiffres{grid-template-columns:repeat(4,1fr)}
+  .galerie{grid-template-columns:repeat(4,1fr)}
+  .galerie figure.large{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .equip{grid-template-columns:repeat(3,1fr)}
+  .horizons{grid-template-columns:1fr 1fr;gap:0 3rem}
+  .tarifs-grid{grid-template-columns:1fr 1fr}
+  .noel-grid{grid-template-columns:1.2fr 1fr;gap:3.5rem}
+  .contact-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Villa les 7 Horizons</div>
+
+<header class="hero">
+  <img class="hero-img" src="img/coucher-de-soleil-piscine.webp" alt="La piscine éclairée de la Villa les 7 Horizons au coucher du soleil, ciel orangé sur la côte ouest">
+  <div class="wrap">
+    <span class="eyebrow">Saint-Leu · côte ouest de La Réunion</span>
+    <h1>Villa les <em>7&nbsp;Horizons</em></h1>
+    <p>Une vue panoramique, une piscine privative chauffée et les beaux couchers de soleil de la côte ouest, dans un endroit calme et reposant.</p>
+    <div class="badges">
+      <span>Jusqu'à 6 personnes</span><span>80 m²</span><span>2 chambres</span><span>Piscine chauffée de juin à octobre</span>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-soleil" href="https://wa.me/262692284110?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20s%C3%A9jour%20%C3%A0%20la%20Villa%20les%207%20Horizons." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>
+        Réserver par WhatsApp</a>
+      <a class="btn btn-clair" href="tel:+262692284110">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        0692 28 41 10</a>
+    </div>
+  </div>
+</header>
+
+<div class="note">
+  <div class="wrap">
+    <div><span class="gros">5,0</span><small><span class="etoiles">★★★★★</span> sur Airbnb</small></div>
+    <div><span class="gros">67</span><small>commentaires de voyageurs</small></div>
+    <div><span class="gros">♥</span><small>« Coup de cœur voyageurs »</small></div>
+  </div>
+</div>
+
+<div class="defile" aria-hidden="true">
+  <div class="defile-piste">
+    <span>la Pointe au Sel</span><span>la Pointe des Châteaux</span><span>les plages de Saint-Leu</span><span>le Maïdo</span><span>le Cap Noir</span><span>le Cap Lahoussaye</span><span>le cirque de Mafate</span>
+    <span>la Pointe au Sel</span><span>la Pointe des Châteaux</span><span>les plages de Saint-Leu</span><span>le Maïdo</span><span>le Cap Noir</span><span>le Cap Lahoussaye</span><span>le cirque de Mafate</span>
+  </div>
+</div>
+
+<section class="terrasse" id="terrasse">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">La terrasse</span>
+      <h2 class="titre">Toute la baie de Saint-Leu au petit-déjeuner</h2>
+      <p class="lead">Au calme, la villa ouvre sa terrasse sur l'océan et sur les plages de Saint-Leu. Un hamac, des fauteuils à l'ombre de la pergola, et l'horizon à perte de vue.</p>
+      <p class="citation">« La terrasse extérieure offre une vue magnifique sur les plages de Saint-Leu, de la pointe au sel à la pointe des châteaux. Que du bonheur pour les petits-déjeuners ensoleillés. »<small>— vos mots, sur la fiche de l'Office de Tourisme de l'Ouest</small></p>
+    </div>
+    <div class="duo rv">
+      <div class="cadre"><img src="img/terrasse-piscine-vue.webp" alt="Terrasse en bois avec hamac et piscine, vue sur la côte de Saint-Leu et les montagnes" loading="lazy"><span class="legende">La terrasse et la piscine</span></div>
+      <div class="cadre"><img src="img/baie-vitree-golden-hour.webp" alt="Baie vitrée ouverte sur la terrasse et l'océan à l'heure dorée" loading="lazy"><span class="legende">Depuis la chambre</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="soir" id="piscine">
+  <div class="soleil-deco"></div>
+  <div class="wrap soir-grid">
+    <div class="cadre rv"><img src="img/terrasse-couverte.webp" alt="Salon de terrasse couvert sous la pergola, la piscine et les montagnes en arrière-plan" loading="lazy"><span class="legende">Le salon de terrasse, sous la pergola</span></div>
+    <div class="rv">
+      <span class="eyebrow">La piscine privative</span>
+      <h2 class="titre">Un plongeon, puis le soleil qui se couche dans l'océan</h2>
+      <p class="lead">La piscine est toute à vous, chauffée de juin à octobre pour profiter de l'eau toute la saison fraîche. Le soir, elle s'illumine pendant que le ciel de la côte ouest passe à l'orange.</p>
+      <ul class="points">
+        <li>Piscine privative, chauffée de juin à octobre</li>
+        <li>Terrasse face aux couchers de soleil de la côte ouest</li>
+        <li>Barbecue pour les soirées dehors</li>
+        <li>Parking privé, wifi gratuit</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="maison" id="maison">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">La maison</span>
+      <h2 class="titre">80 m² pensés pour se poser en famille ou entre amis</h2>
+      <p class="lead">Deux chambres avec lit double et dressing, une grande pièce à vivre avec coin salle à manger, un coin salon avec canapé convertible pour deux personnes de plus, et une cuisine entièrement équipée.</p>
+    </div>
+    <div class="chiffres rv">
+      <div class="chiffre"><b>6</b><span>personnes au maximum</span></div>
+      <div class="chiffre"><b>2</b><span>chambres avec dressing</span></div>
+      <div class="chiffre"><b>80</b><span>m² de maison</span></div>
+      <div class="chiffre"><b>1</b><span>piscine privative</span></div>
+    </div>
+    <div class="galerie rv">
+      <figure class="large"><img src="img/salle-a-manger.webp" alt="Salle à manger avec grande table grise et chaises noires" loading="lazy"><figcaption>La grande pièce à vivre et sa salle à manger</figcaption></figure>
+      <figure><img src="img/chambre-1.webp" alt="Chambre lumineuse avec lit double" loading="lazy"><figcaption>Chambre 1, lit double et dressing</figcaption></figure>
+      <figure><img src="img/chambre-2.webp" alt="Chambre avec lit double et fenêtres sur la verdure" loading="lazy"><figcaption>Chambre 2, ouverte sur la verdure</figcaption></figure>
+      <figure><img src="img/cuisine.webp" alt="Cuisine blanche entièrement équipée" loading="lazy"><figcaption>La cuisine entièrement équipée</figcaption></figure>
+      <figure><img src="img/salle-de-bain.webp" alt="Salle de bain avec baignoire et douche vitrée" loading="lazy"><figcaption>La salle de bain, baignoire et douche</figcaption></figure>
+    </div>
+    <div class="equip rv">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M10 7h.01"/></svg>Four, lave-vaisselle, micro-ondes, plaques et machine à laver</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 7v10M21 7v10M3 13h18M7 13V9h4v4"/></svg>Canapé convertible pour 2 personnes de plus</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg>TV écran plat et wifi gratuit</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v10H4zM4 11h16"/></svg>Linge de maison fourni, serviettes sur demande</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 6h4l4 8M12 6h5"/></svg>Lit bébé, chaise haute et poussette sur demande</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Ventilateurs dans la maison</div>
+    </div>
+  </div>
+</section>
+
+<section class="autour" id="autour">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Autour de la villa</span>
+      <h2 class="titre">Sept horizons à portée de regard</h2>
+      <p class="lead">Bienvenue sur la côte ouest, dans la belle commune de Saint-Leu : les plages et le centre-ville à quelques minutes, les restaurants, les balades, et des points de vue à couper le souffle.</p>
+    </div>
+    <div class="horizons rv">
+      <div class="horizon"><div><h3>Les plages de Saint-Leu</h3><p>Les plages sécurisées et le centre de Saint-Leu, à quelques minutes.</p></div></div>
+      <div class="horizon"><div><h3>La Pointe au Sel</h3><p>Le premier repère de la vue depuis la terrasse.</p></div></div>
+      <div class="horizon"><div><h3>La Pointe des Châteaux</h3><p>L'autre bout de la baie, dans le même regard.</p></div></div>
+      <div class="horizon"><div><h3>Le Maïdo</h3><p>Un point de vue à couper le souffle, à quelques minutes en voiture.</p></div></div>
+      <div class="horizon"><div><h3>Le Cap Noir</h3><p>Un autre point de vue sur les hauteurs de l'Ouest.</p></div></div>
+      <div class="horizon"><div><h3>Le Cap Lahoussaye</h3><p>Et son panorama, pour compléter la collection.</p></div></div>
+      <div class="horizon"><div><h3>Le cirque de Mafate</h3><p>Pour les lève-tôt : une randonnée dans le cœur vert de l'île.</p></div></div>
+    </div>
+    <p class="baskets rv">« Surtout n'oubliez pas vos baskets dans votre valise, car l'Ouest c'est aussi ses hauteurs, ses montagnes. »<small>— vos conseils, sur la fiche de l'Office de Tourisme de l'Ouest</small></p>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <span class="eyebrow">Ils sont venus, ils racontent</span>
+      <h2 class="titre">« Vue imprenable »</h2>
+    </div>
+    <blockquote class="carte-avis rv">
+      <p>Nous avons loué la Villa 7 Horizons 4 nuits au début du mois de décembre 2022. Propriétaires super sympa, gentils. Villa TOP. Bien équipée. Rien à redire. Piscine chauffée, Vue imprénable. Sans hésitation, nous conseillons la réservation yeux fermés</p>
+      <footer>Avis de LACAILLE, le 12/01/2023 · Office de Tourisme de l'Ouest</footer>
+    </blockquote>
+    <div class="plateformes rv">
+      <span><b>Airbnb</b> · 5/5 sur 67 commentaires</span>
+      <span><b>Airbnb</b> · Coup de cœur voyageurs</span>
+      <span><b>reunion.fr</b> · fiche du Comité Réunionnais du Tourisme</span>
+    </div>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Tarifs & disponibilités</span>
+      <h2 class="titre">Choisissez vos dates, on s'occupe du reste</h2>
+      <p class="lead">Des tarifs clairs et un planning à jour partout : sur votre site, sur Airbnb et sur la fiche de l'office de tourisme, les voyageurs voient les mêmes dates libres.</p>
+    </div>
+    <div class="tarifs-grid">
+      <div class="prix rv">
+        <h3>Tarifs 2026</h3>
+        <div class="ligne"><span>La semaine, pour 4 personnes</span><b>1 000 €</b></div>
+        <div class="ligne"><span>Le week-end</span><b>430 €</b></div>
+        <p class="mini">Tarifs 2026 publiés sur reunion.fr. Séjour de 2 nuitées minimum ; le canapé convertible accueille 2 personnes de plus.</p>
+        <div class="ctas" style="margin-top:1.2rem"><a class="btn btn-soleil" href="https://wa.me/262692284110?text=Bonjour%2C%20quelles%20sont%20vos%20disponibilit%C3%A9s%20%C3%A0%20la%20Villa%20les%207%20Horizons%20%3F" target="_blank" rel="noopener">Demander mes dates</a></div>
+      </div>
+      <div class="prix rv">
+        <div class="cal-tete"><strong id="mois">Janvier 2027</strong><span style="font-size:.8rem;color:var(--gris)">Exemple de planning</span></div>
+        <div class="cal" id="cal"></div>
+        <div class="cal-leg"><span><i style="background:#eaf5f9"></i>Libre</span><span><i style="background:#f3e3d4"></i>Réservé</span></div>
+        <div class="sync"><span>Site de la villa</span><span>Airbnb</span><span>Office de tourisme</span><span>reunion.fr</span></div>
+        <p class="mini" style="margin-top:.6rem;font-size:.78rem;color:var(--gris)">Illustration : dates fictives, pour montrer le calendrier synchronisé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="wrap noel-grid">
+    <div class="rv">
+      <span class="eyebrow">Pour les fêtes</span>
+      <h2 class="titre">Et si le cadeau, c'était un séjour face aux 7 Horizons ?</h2>
+      <p>Un week-end ou une semaine à Saint-Leu, la piscine, la terrasse et les couchers de soleil : un cadeau qui se vit ensemble, à offrir à ceux qu'on aime.</p>
+      <ul>
+        <li>Un bon cadeau pour un week-end à la villa</li>
+        <li>Une semaine en famille pour les vacances</li>
+        <li>Un séjour en amoureux, à la date de leur choix</li>
+      </ul>
+      <a class="btn btn-soleil" href="https://wa.me/262692284110?text=Bonjour%2C%20je%20souhaite%20offrir%20un%20s%C3%A9jour%20%C3%A0%20la%20Villa%20les%207%20Horizons." target="_blank" rel="noopener">Offrir un séjour</a>
+    </div>
+    <div class="bon rv">
+      <span class="eti">Bon cadeau</span>
+      <h3>Villa les 7 Horizons</h3>
+      <p>Valable pour un séjour à Saint-Leu, à réserver directement auprès de Jean Didier et Marie Larissa, aux dates de votre choix.</p>
+      <span class="sig">Belles fêtes, et beaux couchers de soleil !</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Venir aux 7 Horizons</span>
+      <h2 class="titre">On vous attend à Saint-Leu</h2>
+      <p class="hotes">Jean Didier et Marie Larissa, vos hôtes</p>
+    </div>
+    <div class="contact-grid">
+      <div class="bloc rv">
+        <h3>Réserver</h3>
+        <p>Par téléphone ou WhatsApp :<br><a class="lien" href="tel:+262692284110">0692 28 41 10</a></p>
+        <p style="margin-top:.6rem">Par e-mail :<br><a class="lien" href="mailto:les7horizons@yahoo.com">les7horizons@yahoo.com</a></p>
+      </div>
+      <div class="bloc rv">
+        <h3>L'adresse</h3>
+        <p>677 chemin Dubuisson<br>97436 Saint-Leu, La Réunion</p>
+        <div class="ctas"><a class="btn btn-ocean" href="https://www.google.com/maps/search/?api=1&query=677+chemin+Dubuisson+97436+Saint-Leu+La+R%C3%A9union" target="_blank" rel="noopener">Itinéraire</a></div>
+      </div>
+      <div class="bloc rv">
+        <h3>L'accès</h3>
+        <p>Route des Tamarins, sortie Colimaçons, direction centre-ville de Saint-Leu par la D12, puis la D22 direction Étang Saint-Leu, chemin Dubuisson : la villa est au n°677. En bus, lignes Kar'Ouest LGO, 31, 32, 40 et 42.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <p class="marque">Villa les 7 Horizons</p>
+  <p>677 chemin Dubuisson, 97436 Saint-Leu · <a href="tel:+262692284110">0692 28 41 10</a></p>
+  <p style="margin-top:1rem">Maquette privée imaginée par <b>Jonathan, ATMA Digital</b>, à partir des publications de Villa les 7 Horizons.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center;margin-top:.8rem">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<a class="flottant" href="https://wa.me/262692284110?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20s%C3%A9jour%20%C3%A0%20la%20Villa%20les%207%20Horizons." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>
+</a>
+
+<script>
+// Calendrier d'exemple (janvier 2027 commence un vendredi)
+(function(){
+  var c=document.getElementById('cal'); if(!c) return;
+  var jours=['L','M','M','J','V','S','D'], h='';
+  jours.forEach(function(j){h+='<div class="j">'+j+'</div>'});
+  for(var i=0;i<4;i++) h+='<div class="d vide"></div>';
+  var pris=[2,3,4,9,10,15,16,17,18,19,20,21,30,31];
+  for(var d=1;d<=31;d++) h+='<div class="d'+(pris.indexOf(d)>-1?' pris':'')+'">'+d+'</div>';
+  c.innerHTML=h;
+})();
+// Apparition douce au défilement
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+// Quelques flocons dans le bloc des fêtes
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var n=document.getElementById('noel'); if(!n) return;
+  for(var i=0;i<14;i++){var s=document.createElement('span');s.className='flocon';s.textContent='✦';s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.fontSize=(8+Math.random()*10)+'px';n.appendChild(s);}
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Villa les 7 Horizons" defer></script>
+</body>
+</html>
