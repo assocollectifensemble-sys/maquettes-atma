@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aparksa Montagne · Tunnels de lave, canyoning et randonnée à Cilaos</title>
+<meta name="description" content="Aparksa Montagne, guide de montagne à Cilaos : visites de tunnels de lave, canyoning, randonnée et trek, en petit groupe, avec Thomas.">
+<meta property="og:title" content="Aparksa Montagne · Tunnels de lave, canyoning et randonnée à Cilaos">
+<meta property="og:description" content="Une Réunion authentique, du cirque de Cilaos jusqu'au cœur des tunnels de lave, avec un guide passionné de volcanisme et de plantes endémiques.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/aparksa-montagne-cilaos/img/og-cirque.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/aparksa-montagne-cilaos/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --or:#E9A31B;          /* « APARKSA » du logo */
+  --orange:#D9661F;      /* accent orangé du logo */
+  --vert:#3F8A2E;        /* « Montagne » du logo */
+  --vert-fonce:#1F3A22;
+  --basalte:#1B1E1B;
+  --ocre:#B8642B;        /* terre des sentiers */
+  --creme:#F7F2E7;
+  --papier:#FFFCF5;
+  --texte:#2A2C28;
+  --doux:#5E625A;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--texte);background:var(--papier);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Bitter",Georgia,serif;line-height:1.15;color:var(--vert-fonce)}
+h2{font-size:clamp(1.7rem,5.5vw,2.6rem);margin-bottom:.6rem}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.kicker{font-family:"Caveat",cursive;font-size:1.5rem;color:var(--orange);display:block;margin-bottom:.2rem}
+.lead{color:var(--doux);max-width:60ch}
+
+/* Ruban maquette */
+.ribbon{background:var(--basalte);color:#f3ead6;font-size:13.5px;text-align:center;padding:8px 14px}
+.ribbon b{color:var(--or)}
+
+/* En-tête */
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,252,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid #ece4d2}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:44px;height:34px;flex:none}
+.brand .w{display:flex;flex-direction:column;line-height:1}
+.brand .w b{font-family:"Bitter",serif;font-weight:800;letter-spacing:.12em;color:var(--or);font-size:1.15rem;text-shadow:0 1px 0 #a86f05}
+.brand .w i{font-family:"Caveat",cursive;font-style:normal;color:var(--vert);font-size:1.25rem;margin-top:-2px}
+nav.menu{display:none;gap:22px;font-weight:600;font-size:.95rem}
+nav.menu a{text-decoration:none;color:var(--vert-fonce)}
+nav.menu a:hover{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--or);color:#231a05;box-shadow:0 6px 18px rgba(233,163,27,.35)}
+.btn-vert{background:var(--vert);color:#fff;box-shadow:0 6px 18px rgba(63,138,46,.3)}
+.btn-clair{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn-sm{padding:9px 15px;font-size:.92rem}
+.btn svg{width:18px;height:18px}
+
+/* Hero */
+.hero{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--basalte)}
+.hero .bg{position:absolute;inset:0;background:url(img/cirque-cilaos.webp) center/cover;animation:kb 26s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,20,.15) 0%,rgba(20,28,20,.35) 45%,rgba(17,22,17,.88) 100%)}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.13) translate(-1.5%,1%)}}
+.hero .wrap{position:relative;z-index:2;padding:110px 0 60px}
+.hero .tag{display:inline-block;background:rgba(233,163,27,.95);color:#231a05;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 14px;margin-bottom:16px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,7.4vw,4.2rem);max-width:15ch;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{max-width:52ch;margin:16px 0 26px;font-size:1.08rem;color:#f1eee6}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .note{margin-top:22px;display:flex;align-items:center;gap:10px;font-size:.95rem;color:#e9e4d6}
+.stars{color:var(--or);letter-spacing:2px}
+
+/* Bandeau défilant */
+.marquee{background:var(--vert-fonce);color:#f3ead6;overflow:hidden;white-space:nowrap;padding:13px 0;font-family:"Bitter",serif;font-weight:700;font-size:1.05rem}
+.marquee .track{display:inline-block;animation:defile 38s linear infinite}
+.marquee span{margin:0 18px}
+.marquee .dot{color:var(--or)}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+section{padding:80px 0}
+.mont{display:block;width:100%;height:60px;color:var(--creme)}
+
+/* Intro */
+.intro{display:grid;gap:36px;align-items:center}
+.intro .photo{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:0 20px 50px rgba(31,58,34,.18)}
+.intro .photo img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.intro blockquote{font-family:"Bitter",serif;font-size:1.25rem;color:var(--vert-fonce);border-left:4px solid var(--or);padding:4px 0 4px 18px;margin:22px 0}
+.intro blockquote small{display:block;font-family:"Nunito Sans",sans-serif;font-size:.85rem;color:var(--doux);margin-top:8px}
+.pastilles{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pastilles li{list-style:none;background:var(--creme);border:1px solid #e9dfc8;border-radius:999px;padding:7px 14px;font-weight:600;font-size:.92rem;color:var(--vert-fonce)}
+
+/* Activités */
+.activites{background:var(--creme)}
+.cards{display:grid;gap:22px;margin-top:34px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(31,58,34,.08);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(31,58,34,.14)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card .ill{aspect-ratio:16/10;background:linear-gradient(160deg,#2c5a2b,#1f3a22);display:flex;align-items:center;justify-content:center;position:relative}
+.card .ill svg{width:70%;height:auto}
+.card .ill small{position:absolute;bottom:8px;right:12px;color:#d8e6cf;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.card .c{padding:20px 22px 24px}
+.card h3{font-size:1.3rem;margin-bottom:6px}
+.card p{color:var(--doux);font-size:.98rem}
+.card .mot{display:inline-block;margin-top:12px;font-family:"Caveat",cursive;color:var(--orange);font-size:1.3rem}
+
+/* Formules */
+.formules{display:grid;gap:22px;margin-top:34px}
+.f{border-radius:var(--r);padding:28px 24px;background:#fff;border:1.5px solid #e9dfc8;position:relative}
+.f.vedette{background:var(--vert-fonce);color:#f3ead6;border-color:var(--vert-fonce)}
+.f.vedette h3{color:#fff}
+.f h3{font-size:1.35rem}
+.f .prix{font-family:"Bitter",serif;font-size:2.3rem;font-weight:800;color:var(--orange);margin:8px 0 2px}
+.f.vedette .prix{color:var(--or)}
+.f .prix small{font-size:1rem;font-weight:500;color:inherit;opacity:.8}
+.f ul{list-style:none;margin-top:14px}
+.f li{padding:6px 0 6px 28px;position:relative}
+.f li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:10px;background:var(--vert);clip-path:polygon(0 100%,35% 20%,55% 55%,75% 0,100% 100%)}
+.f.vedette li::before{background:var(--or)}
+.f .badge{position:absolute;top:-13px;right:20px;background:var(--or);color:#231a05;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:700}
+.petit{font-size:.85rem;color:var(--doux);margin-top:18px}
+
+/* Galerie */
+.galerie{background:var(--basalte);color:#efe9dc}
+.galerie h2{color:#fff}
+.galerie .lead{color:#cfc8b8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px}
+.grid figure{position:relative;overflow:hidden;border-radius:12px}
+.grid img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;transition:transform .6s}
+.grid figure:hover img{transform:scale(1.06)}
+.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:.85rem;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.grid .large{grid-column:span 2}
+.grid .large img{aspect-ratio:16/9}
+
+/* Avis */
+.note-globale{display:flex;align-items:center;gap:16px;margin:18px 0 30px;flex-wrap:wrap}
+.note-globale .n{font-family:"Bitter",serif;font-size:3rem;font-weight:800;color:var(--vert-fonce);line-height:1}
+.avis{display:grid;gap:18px}
+.avis figure{background:var(--creme);border-radius:var(--r);padding:24px;position:relative}
+.avis figure::before{content:"“";font-family:"Bitter",serif;font-size:4.5rem;color:var(--or);position:absolute;top:-8px;left:16px;line-height:1}
+.avis blockquote{padding-top:22px;font-size:1rem}
+.avis figcaption{margin-top:12px;font-weight:700;color:var(--vert-fonce);font-size:.92rem}
+.avis figcaption span{font-weight:400;color:var(--doux)}
+
+/* Noël */
+.noel{background:linear-gradient(135deg,#1f3a22 0%,#2c5a2b 100%);color:#f3ead6;position:relative;overflow:hidden}
+.noel h2{color:#fff}
+.noel .box{display:grid;gap:30px;align-items:center;position:relative;z-index:2}
+.noel .bon{background:var(--papier);color:var(--texte);border-radius:var(--r);padding:26px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25);position:relative;border:2px dashed var(--or)}
+.noel .bon h3{font-size:1.4rem;margin-bottom:6px}
+.noel .bon .ruban{position:absolute;top:-16px;right:22px;width:50px;height:50px}
+.noel ul{list-style:none;margin:16px 0 22px}
+.noel li{padding:6px 0 6px 26px;position:relative}
+.noel li::before{content:"✦";position:absolute;left:0;color:var(--or)}
+.flocons span{position:absolute;color:rgba(255,255,255,.35);animation:tombe linear infinite;top:-20px;font-size:14px}
+@keyframes tombe{to{transform:translateY(720px) rotate(200deg)}}
+
+/* Infos */
+.infos{display:grid;gap:22px;margin-top:30px}
+.info{background:#fff;border:1.5px solid #ece4d2;border-radius:var(--r);padding:24px}
+.info h3{font-size:1.15rem;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.info h3 svg{width:22px;height:22px;color:var(--orange);flex:none}
+.info p,.info li{color:var(--doux);font-size:.98rem}
+.info ul{list-style:none}
+.info a{color:var(--vert);font-weight:700;text-decoration:none;word-break:break-word}
+.map{margin-top:22px;border-radius:var(--r);overflow:hidden;border:1.5px solid #ece4d2}
+.map iframe{width:100%;height:300px;border:0;display:block}
+
+/* Footer */
+footer{background:var(--basalte);color:#cfc8b8;padding:50px 0 26px;text-align:center;font-size:.95rem}
+footer .brand{justify-content:center;margin-bottom:12px}
+footer .priv{margin-top:20px;font-size:.85rem;opacity:.8}
+footer .atma-credit{margin-top:10px}
+
+/* Bouton flottant */
+.flottant{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.flottant svg{width:26px;height:26px}
+
+/* Apparition */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.vu{opacity:1;transform:none}
+
+@media (min-width:760px){
+  nav.menu{display:flex}
+  .intro{grid-template-columns:1.05fr 1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .formules{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .grid .large{grid-column:span 2;grid-row:span 2}
+  .grid .large img{aspect-ratio:auto;height:100%}
+  .avis{grid-template-columns:repeat(2,1fr)}
+  .noel .box{grid-template-columns:1.1fr 1fr}
+  .infos{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1040px){.cards{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Aparksa Montagne</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil" aria-label="Aparksa Montagne, accueil">
+      <svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 32 L15 9 L22 20 L30 4 L42 32 Z" fill="#3F8A2E"/><path d="M30 4 L35 15 L31 13 L28 16 L26 12 Z" fill="#fff" opacity=".85"/><path d="M2 32 L15 9 L18 14 L8 32Z" fill="#D9661F" opacity=".9"/></svg>
+      <span class="w"><b>APARKSA</b><i>Montagne</i></span>
+    </a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#activites">Activités</a>
+      <a href="#formules">Sorties</a>
+      <a href="#avis">Avis</a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <a class="btn btn-or btn-sm" href="tel:+262692665009">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      Appeler
+    </a>
+  </div>
+</header>
+
+<main id="accueil">
+<section class="hero" aria-label="Présentation">
+  <div class="bg" role="img" aria-label="Vue sur un cirque montagneux verdoyant, randonneur de dos"></div>
+  <div class="wrap">
+    <span class="tag">Guide de montagne · Cilaos</span>
+    <h1>Une Réunion <em>authentique</em>, des sentiers au cœur des tunnels de lave</h1>
+    <p>Randonnée, canyoning, trek et spéléologie volcanique : Thomas vous emmène découvrir l'île sous toutes ses facettes, en petit groupe, à votre rythme.</p>
+    <div class="ctas">
+      <a class="btn btn-or" href="tel:+262692665009">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        0692 66 50 09
+      </a>
+      <a class="btn btn-clair" href="https://wa.me/262692665009?text=Bonjour%20Thomas%2C%20je%20souhaiterais%20r%C3%A9server%20une%20sortie%20avec%20Aparksa%20Montagne." target="_blank" rel="noopener">Réserver par WhatsApp</a>
+    </div>
+    <div class="note"><span class="stars" aria-hidden="true">★★★★★</span> 4,8/5 · 26 avis Google · Recommandé Petit Futé 2026</div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Tunnels de lave</span><span class="dot">▲</span><span>Canyoning Bras Rouge</span><span class="dot">▲</span><span>Randonnée pédestre</span><span class="dot">▲</span><span>Trek de plusieurs jours</span><span class="dot">▲</span><span>Plantes endémiques</span><span class="dot">▲</span><span>Volcanisme</span><span class="dot">▲</span><span>Pique-nique inclus à la journée</span><span class="dot">▲</span>
+  <span>Tunnels de lave</span><span class="dot">▲</span><span>Canyoning Bras Rouge</span><span class="dot">▲</span><span>Randonnée pédestre</span><span class="dot">▲</span><span>Trek de plusieurs jours</span><span class="dot">▲</span><span>Plantes endémiques</span><span class="dot">▲</span><span>Volcanisme</span><span class="dot">▲</span><span>Pique-nique inclus à la journée</span><span class="dot">▲</span>
+</div></div>
+
+<section>
+  <div class="wrap intro">
+    <div class="reveal">
+      <span class="kicker">À fond comme tranquille</span>
+      <h2>Votre guide, Thomas Percheron</h2>
+      <p class="lead">Passionné par le monde végétal, pratiquant assidu de ces sports et amoureux des paysages réunionnais, Thomas partage ce qu'il aime le plus : les plantes endémiques, le volcanisme et les plus beaux coins de l'île.</p>
+      <blockquote>« Je propose au plus grand nombre des sorties de canyoning, de spéléologie volcanique et en randonnée pédestre. A fond comme tranquille, j'adapte les sorties en fonction de vos attentes et de votre niveau. Découverte ou perfectionnement, que du bonheur ! »
+        <small>Thomas, Aparksa Montagne</small></blockquote>
+      <ul class="pastilles">
+        <li>Petits groupes</li><li>Véhicule 9 places tout confort</li><li>Pique-nique inclus à la journée</li><li>Départ de Cilaos</li>
+      </ul>
+    </div>
+    <div class="photo reveal"><img src="img/foret-sentier.webp" alt="Sentier en forêt de montagne, arbres couverts de mousse et de lichen" loading="lazy" width="1100" height="607"></div>
+  </div>
+</section>
+
+<svg class="mont" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L0 38 L120 20 L210 34 L330 8 L450 30 L560 16 L700 40 L820 12 L960 32 L1080 6 L1210 30 L1330 18 L1440 36 L1440 60Z" fill="currentColor"/></svg>
+<section class="activites" id="activites" style="padding-top:40px">
+  <div class="wrap">
+    <span class="kicker">Les sorties</span>
+    <h2 class="reveal">De la découverte à la pratique sportive</h2>
+    <p class="lead reveal">Demi-journée, journée ou plusieurs jours : chaque sortie se construit selon vos envies et votre niveau.</p>
+    <div class="cards">
+      <article class="card reveal">
+        <img src="img/tunnel-de-lave.webp" alt="Silhouettes de visiteurs dans un tunnel de lave, à contre-jour de l'ouverture" loading="lazy" width="1100" height="607">
+        <div class="c"><h3>Tunnels de lave</h3><p>Spéléologie volcanique au cœur des coulées : on comprend sur place comment la lave a creusé ces galeries.</p><span class="mot">un puits de science sur le volcanisme</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="ill" role="img" aria-label="Illustration d'une cascade dans un canyon">
+          <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 120 L0 20 Q30 10 50 30 L70 120Z" fill="#1a3320"/><path d="M200 120 L200 10 Q170 0 150 25 L132 120Z" fill="#1a3320"/><path d="M88 0 Q84 60 92 120 L108 120 Q116 60 112 0Z" fill="#cfe6ef" opacity=".9"/><path d="M95 0 Q93 60 98 120" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/><ellipse cx="100" cy="116" rx="44" ry="6" fill="#9fd0e0" opacity=".7"/><circle cx="40" cy="22" r="5" fill="#E9A31B"/></svg>
+          <small>Illustration</small>
+        </div>
+        <div class="c"><h3>Canyoning</h3><p>Bras Rouge, Fleurs Jaunes… toboggans, rappels et vasques, avec chaussons et lycra fournis.</p><span class="mot">des étoiles dans les yeux</span></div>
+      </article>
+      <article class="card reveal">
+        <img src="img/cirque-cilaos.webp" alt="Randonneur de dos face à un cirque montagneux" loading="lazy" width="1100" height="607">
+        <div class="c"><h3>Randonnée &amp; trek</h3><p>Sentiers de randonnée et de grande randonnée, à la demi-journée, à la journée ou en trek sur plusieurs jours.</p><span class="mot">une Réunion « authentique »</span></div>
+      </article>
+      <article class="card reveal">
+        <img src="img/coulee-vegetation.webp" alt="Coulée de lave colonisée par une végétation jaune-vert" loading="lazy" width="1100" height="607">
+        <div class="c"><h3>Plantes &amp; volcanisme</h3><p>Initiez-vous aux plantes endémiques et au volcanisme de l'île, à chaque pas.</p><span class="mot">on se couche moins bête</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="formules">
+  <div class="wrap">
+    <span class="kicker">Formules</span>
+    <h2 class="reveal">Choisissez votre aventure</h2>
+    <p class="lead reveal">Transport en véhicule 9 places tout confort jusqu'aux lieux d'activité. Rendez-vous à la Maison du Tourisme de Cilaos.</p>
+    <div class="formules">
+      <div class="f reveal">
+        <h3>Demi-journée</h3>
+        <div class="prix">35 € <small>/ pers.</small></div>
+        <ul><li>Visite de tunnel de lave ou balade guidée</li><li>Explications sur le volcanisme et la flore</li><li>Idéal pour une première découverte</li></ul>
+      </div>
+      <div class="f vedette reveal">
+        <span class="badge">Le plus complet</span>
+        <h3>Journée</h3>
+        <div class="prix">70 € <small>/ pers.</small></div>
+        <ul><li>Canyoning, randonnée ou exploration</li><li>Pique-nique inclus</li><li>Transport en véhicule 9 places</li></ul>
+      </div>
+      <div class="f reveal">
+        <h3>Plusieurs jours</h3>
+        <div class="prix" style="font-size:1.6rem">Sur mesure</div>
+        <ul><li>Trek à travers les paysages de l'île</li><li>Itinéraire construit avec vous</li><li>Tarif à voir ensemble par téléphone</li></ul>
+      </div>
+    </div>
+    <p class="petit">Tarifs indicatifs publiés sur la fiche Aparksa Montagne de reunion.fr ; le détail de chaque sortie se confirme avec Thomas au 0692 66 50 09.</p>
+  </div>
+</section>
+
+<section class="galerie">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--or)">Sur le terrain</span>
+    <h2 class="reveal">Les paysages des sorties</h2>
+    <p class="lead reveal">Forêts de mousse, remparts volcaniques, terres ocre et galeries de lave : un aperçu de ce qui vous attend.</p>
+    <div class="grid">
+      <figure class="large reveal"><img src="img/tunnel-de-lave.webp" alt="Intérieur d'un tunnel de lave éclairé par une ouverture naturelle" loading="lazy"><figcaption>Au cœur d'un tunnel de lave</figcaption></figure>
+      <figure class="reveal"><img src="img/rempart-volcan.webp" alt="Rempart volcanique et terrain de cendres" loading="lazy"><figcaption>Remparts volcaniques</figcaption></figure>
+      <figure class="reveal"><img src="img/sentier-ocre.webp" alt="Ombres de deux randonneurs sur une terre ocre" loading="lazy"><figcaption>Terres ocre</figcaption></figure>
+      <figure class="reveal"><img src="img/case-ruine.webp" alt="Ancienne case en bois envahie par la végétation" loading="lazy"><figcaption>Traces d'antan sur le sentier</figcaption></figure>
+      <figure class="reveal"><img src="img/foret-sentier.webp" alt="Forêt de montagne couverte de mousse" loading="lazy"><figcaption>Forêt de mousse</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <span class="kicker">Ils en parlent</span>
+    <h2 class="reveal">Un guide passionné et passionnant</h2>
+    <div class="note-globale reveal"><span class="n">4,8</span><div><span class="stars" aria-hidden="true">★★★★★</span><br><span style="color:var(--doux)">26 avis Google · Recommandé Petit Futé 2026</span></div></div>
+    <div class="avis">
+      <figure class="reveal"><blockquote>Un guide investi, qui connait les tunnels de laves, la Réunion mais surtout qui les aime, avec Thomas vous êtes entre de bonnes mains, vous découvrirez pleins de choses, tout en étant en sécurité, respectueux du cadre et en plus... Vous vous coucherez moins bête.</blockquote><figcaption>Devillis <span>· avis Google, septembre 2026</span></figcaption></figure>
+      <figure class="reveal"><blockquote>Thomas le guide est un puits de science sur le volcanisme et il nous a transmis sa passion tout au long de la visite du tunnel de lave. Les deux heures de visite se sont transformées en quatre que nous n’avons pas vu passer. Superbe expérience</blockquote><figcaption>Coline R. <span>· avis Google, juillet 2025</span></figcaption></figure>
+      <figure class="reveal"><blockquote>Journée canyoning incroyable avec Thomas ! Les paysages sont magiques et Thomas nous apporte tout son savoir faire et ses connaissances ! On s'est vraiment senti en sécurité et on a bien rigolé ! On repart les étoiles dans les yeux, merci beaucoup Thomas et vivement la prochaine !</blockquote><figcaption>Romane J. <span>· avis Google, avril 2023</span></figcaption></figure>
+      <figure class="reveal"><blockquote>Incroyable journée avec Thomas, il nous a appris plein de choses. En plus d’être professionnel, il est passionné. Une expérience folle qui nous laissera beaucoup de souvenirs !!</blockquote><figcaption>Alphonse L. <span>· avis Google, avril 2026</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="flocons" aria-hidden="true"><span style="left:8%;animation-duration:14s">✦</span><span style="left:22%;animation-duration:18s;animation-delay:-6s">✦</span><span style="left:41%;animation-duration:16s;animation-delay:-3s">✦</span><span style="left:63%;animation-duration:20s;animation-delay:-9s">✦</span><span style="left:79%;animation-duration:15s;animation-delay:-4s">✦</span><span style="left:92%;animation-duration:19s;animation-delay:-12s">✦</span></div>
+  <div class="wrap box">
+    <div class="reveal">
+      <span class="kicker" style="color:var(--or)">Pour les fêtes</span>
+      <h2>Offrez une aventure à Noël</h2>
+      <p style="max-width:52ch">Un cadeau qui se vit et se raconte longtemps : une descente en canyon, une plongée dans un tunnel de lave ou une journée de randonnée dans le cirque de Cilaos. Les vacances de fin d'année sont aussi le moment idéal pour partir en famille ou entre amis.</p>
+    </div>
+    <div class="bon reveal">
+      <svg class="ruban" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 18c-6-10-16-8-14-2 2 5 10 3 14 2zm0 0c6-10 16-8 14-2-2 5-10 3-14 2z" fill="#D9661F"/><path d="M20 18l-6 24 9-6 9 6-6-24" fill="#b6531a"/><circle cx="23" cy="18" r="3.5" fill="#E9A31B"/></svg>
+      <h3>Bon cadeau Aparksa Montagne</h3>
+      <p style="color:var(--doux)">À offrir pour la sortie de votre choix :</p>
+      <ul style="color:var(--texte)">
+        <li>Visite d'un tunnel de lave</li>
+        <li>Journée canyoning, pique-nique inclus</li>
+        <li>Randonnée ou trek sur mesure</li>
+      </ul>
+      <a class="btn btn-vert" href="https://wa.me/262692665009?text=Bonjour%20Thomas%2C%20je%20voudrais%20offrir%20une%20sortie%20Aparksa%20Montagne%20pour%20No%C3%ABl." target="_blank" rel="noopener">Demander un bon cadeau</a>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="wrap">
+    <span class="kicker">Infos pratiques</span>
+    <h2 class="reveal">Rendez-vous à Cilaos</h2>
+    <p class="lead reveal">Prenez la direction de Saint-Louis puis de Cilaos, traversez le centre-ville jusqu'à la Maison du Tourisme : c'est là que Thomas vous retrouve.</p>
+    <div class="infos">
+      <div class="info reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Adresse</h3>
+        <p>Aparksa Montagne<br>1 bis, passage des Pâquerettes<br>97413 Cilaos, La Réunion</p>
+        <p style="margin-top:8px">Point de départ des sorties : Maison du Tourisme de Cilaos</p>
+      </div>
+      <div class="info reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horaires</h3>
+        <p>Tous les jours<br><strong style="color:var(--vert-fonce)">6h30 – 20h</strong></p>
+        <p style="margin-top:8px">Sorties à la demi-journée, à la journée ou sur plusieurs jours.</p>
+      </div>
+      <div class="info reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>Contact</h3>
+        <ul>
+          <li>Mobile : <a href="tel:+262692665009">0692 66 50 09</a></li>
+          <li>Fixe : <a href="tel:+262262317330">0262 31 73 30</a></li>
+          <li>E-mail : <a href="mailto:thomperch@yahoo.fr">thomperch@yahoo.fr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="map reveal"><iframe title="Carte : Cilaos" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=55.455%2C-21.15%2C55.49%2C-21.12&amp;layer=mapnik&amp;marker=-21.1355%2C55.4718"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#accueil" aria-label="Aparksa Montagne">
+      <svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 32 L15 9 L22 20 L30 4 L42 32 Z" fill="#3F8A2E"/><path d="M30 4 L35 15 L31 13 L28 16 L26 12 Z" fill="#fff" opacity=".85"/><path d="M2 32 L15 9 L18 14 L8 32Z" fill="#D9661F" opacity=".9"/></svg>
+      <span class="w"><b>APARKSA</b><i>Montagne</i></span>
+    </a>
+    <p>Randonnée · Canyoning · Trek · Tunnels de lave — Cilaos, La Réunion</p>
+    <p style="margin-top:6px"><a href="tel:+262692665009" style="color:var(--or);text-decoration:none;font-weight:700">0692 66 50 09</a></p>
+    <p class="priv">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications d'Aparksa Montagne.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<a class="flottant" href="tel:+262692665009" aria-label="Appeler Aparksa Montagne">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+</a>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('vu');io.unobserve(en.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Aparksa Montagne" defer></script>
+</body>
+</html>

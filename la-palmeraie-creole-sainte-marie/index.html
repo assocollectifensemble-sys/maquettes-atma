@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La Palmeraie Créole · Location saisonnière à Sainte-Marie 974</title>
+<meta name="description" content="Chambre familiale avec cuisine d'été, piscine chauffée et jardin de palmiers à Sainte-Marie, La Réunion. Navette aéroport gratuite.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Palmeraie Créole · Sainte-Marie 974">
+<meta property="og:description" content="Votre chambre familiale avec cuisine extérieure et piscine vous attend à Sainte-Marie. Bienvenue zot tout !">
+<meta property="og:image" content="https://maquettes.atma-digital.re/la-palmeraie-creole-sainte-marie/img/og-la-palmeraie-creole.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/la-palmeraie-creole-sainte-marie/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito+Sans:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --case:#7fb6d9;      /* bleu ciel de la case */
+  --lagon:#1f86b8;     /* eau de la piscine */
+  --nuit:#173246;      /* bleu nuit */
+  --palme:#2f6b3a;     /* feuillage */
+  --soleil:#f2c230;    /* la table jaune de la varangue */
+  --orchidee:#c2257a;  /* l'orchidée du jardin */
+  --creme:#fbf6ec;
+  --sable:#efe4cf;
+  --texte:#243240;
+  --doux:#5b6b78;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;color:var(--nuit)}
+h2{font-size:clamp(1.7rem,5.5vw,2.6rem);margin-bottom:.8rem}
+.main{font-family:"Caveat",cursive;color:var(--orchidee);font-size:1.45rem;display:block;margin-bottom:.2rem}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:4.2rem 0}
+
+/* ruban */
+.ruban{background:var(--nuit);color:#d9e7f1;font-size:.8rem;text-align:center;padding:.55rem 1rem;position:relative;z-index:5}
+.ruban b{color:#fff;font-weight:700}
+
+/* hero */
+.hero{position:relative;min-height:clamp(560px,92vh,860px);display:flex;align-items:flex-end;color:#fff;padding:0;overflow:hidden}
+.hero .fond{position:absolute;inset:0;background:url(img/case-piscine.jpg) center 60%/cover;transform:scale(1.06);animation:respire 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,50,70,.15) 0%,rgba(23,50,70,.05) 35%,rgba(23,50,70,.82) 100%)}
+.hero .contenu{position:relative;z-index:2;padding:0 0 3.2rem}
+.hero .bienvenue{font-family:"Caveat",cursive;font-size:clamp(1.7rem,6vw,2.4rem);color:var(--soleil)}
+.hero h1{color:#fff;font-size:clamp(2.5rem,10vw,5rem);margin:.1rem 0 .6rem}
+.hero p.accroche{font-size:1.1rem;max-width:34rem;opacity:.95}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 1.4rem}
+.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);padding:.3rem .75rem;border-radius:99px;font-size:.85rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:700;padding:.85rem 1.35rem;border-radius:99px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.btn-wa{background:#25a35a;color:#fff}
+.btn-clair{background:#fff;color:var(--nuit)}
+.btn-ligne{border:2px solid currentColor;color:var(--nuit)}
+.btn svg{width:20px;height:20px;flex:none}
+@keyframes respire{from{transform:scale(1.06)}to{transform:scale(1.12) translateY(-1%)}}
+
+/* bandeau défilant */
+.bandeau{background:var(--soleil);color:var(--nuit);overflow:hidden;white-space:nowrap;padding:.75rem 0;font-weight:700;letter-spacing:.02em}
+.bandeau .piste{display:inline-block;animation:defile 32s linear infinite}
+.bandeau span{margin:0 1.1rem}
+.bandeau i{font-style:normal;color:var(--orchidee)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* intro */
+.intro{background:var(--creme)}
+.intro .grille{display:grid;gap:2.2rem;align-items:center}
+.intro p{color:var(--doux);margin-bottom:1rem;font-size:1.05rem}
+.intro blockquote{font-family:"Fraunces",serif;font-style:italic;font-size:1.2rem;color:var(--nuit);border-left:4px solid var(--case);padding:.3rem 0 .3rem 1rem;margin:1.2rem 0}
+.intro blockquote small{display:block;font-family:"Nunito Sans",sans-serif;font-style:normal;font-size:.8rem;color:var(--doux);margin-top:.3rem}
+.duo{position:relative}
+.duo img{border-radius:22px;box-shadow:0 18px 40px rgba(23,50,70,.18)}
+.duo .petite{position:absolute;width:44%;right:-4%;bottom:-8%;border:6px solid var(--creme)}
+.duo figcaption{display:none}
+
+/* chambre */
+.chambre{background:#fff}
+.atouts{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:1.6rem 0 2rem}
+.atout{background:var(--creme);border-radius:16px;padding:1rem;border:1px solid var(--sable)}
+.atout b{display:block;font-family:"Fraunces",serif;color:var(--lagon);font-size:1.25rem}
+.atout span{font-size:.9rem;color:var(--doux)}
+.galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.galerie figure{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:1/1}
+.galerie figure.haute{grid-row:span 2;aspect-ratio:auto}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:.6rem;bottom:.6rem;background:rgba(255,255,255,.9);color:var(--nuit);font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:99px}
+.note-chambre{margin-top:1.4rem;color:var(--doux);font-size:.95rem}
+
+/* cuisine d'été */
+.ete{background:linear-gradient(180deg,var(--case) 0%,#a9d0e8 100%);position:relative;overflow:hidden}
+.ete h2,.ete .main{color:var(--nuit)}
+.ete .grille{display:grid;gap:2rem;align-items:center}
+.ete p{color:#1d3b50;margin-bottom:.9rem}
+.ete ul{list-style:none;margin:1rem 0}
+.ete li{padding:.35rem 0 .35rem 1.8rem;position:relative}
+.ete li::before{content:"";position:absolute;left:0;top:.75rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--soleil);box-shadow:0 0 0 3px rgba(255,255,255,.6)}
+.ete .photos{display:grid;grid-template-columns:1.2fr 1fr;gap:.7rem}
+.ete .photos img{border-radius:18px;height:100%;object-fit:cover}
+.ete .photos img:first-child{grid-row:span 2}
+
+/* team apéro */
+.apero{background:var(--nuit);color:#e7f0f6;text-align:center}
+.apero h2{color:#fff}
+.apero .main{color:var(--soleil)}
+.apero p.sous{max-width:36rem;margin:0 auto 1.8rem;opacity:.9}
+.choix{display:flex;justify-content:center;gap:.6rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.choix button{font:inherit;font-weight:700;border:2px solid var(--soleil);background:transparent;color:var(--soleil);padding:.65rem 1.2rem;border-radius:99px;cursor:pointer;transition:.25s}
+.choix button.actif{background:var(--soleil);color:var(--nuit)}
+.scene{position:relative;max-width:720px;margin:0 auto;border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.scene img.vu{opacity:1}
+.scene .leg{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .9rem;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-weight:600;text-align:left}
+
+/* jardin */
+.jardin{background:var(--creme)}
+.mosaique{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.6rem}
+.mosaique img{border-radius:14px;width:100%;aspect-ratio:3/4;object-fit:cover}
+
+/* avis */
+.avis{background:#fff}
+.notes{display:flex;gap:1rem;flex-wrap:wrap;margin:1.2rem 0 2rem}
+.note{flex:1 1 140px;background:var(--creme);border-radius:18px;padding:1rem 1.2rem;border:1px solid var(--sable)}
+.note b{font-family:"Fraunces",serif;font-size:2rem;color:var(--lagon);display:block;line-height:1}
+.note span{font-size:.85rem;color:var(--doux)}
+.cartes{display:grid;gap:1rem}
+.carte{background:var(--creme);border-radius:18px;padding:1.3rem 1.3rem 1.1rem;position:relative;border-top:5px solid var(--case)}
+.carte:nth-child(2){border-top-color:var(--soleil)}
+.carte:nth-child(3){border-top-color:var(--orchidee)}
+.carte p{font-style:italic;margin-bottom:.7rem}
+.carte cite{font-style:normal;font-size:.82rem;color:var(--doux);font-weight:600}
+
+/* noël */
+.noel{background:radial-gradient(circle at 20% 10%,#2c5a3a 0%,#1d3f2a 60%);color:#f3efe2;position:relative;overflow:hidden}
+.noel h2{color:#fff}
+.noel .main{color:var(--soleil)}
+.noel .grille{display:grid;gap:2rem;align-items:center;position:relative;z-index:2}
+.noel p{opacity:.92;margin-bottom:1rem}
+.noel .idees{display:grid;gap:.7rem;margin:1.2rem 0 1.6rem}
+.noel .idee{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.85rem 1rem}
+.noel .idee b{color:var(--soleil)}
+.noel img{border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.etoiles{position:absolute;inset:0;pointer-events:none;z-index:1}
+.etoiles i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--soleil);opacity:.0;animation:scintille 4s ease-in-out infinite}
+@keyframes scintille{50%{opacity:.85;transform:scale(1.4)}}
+
+/* infos */
+.infos{background:var(--sable)}
+.infos .grille{display:grid;gap:1.2rem;margin-top:1.4rem}
+.bloc{background:#fff;border-radius:18px;padding:1.3rem}
+.bloc h3{font-size:1.15rem;margin-bottom:.5rem}
+.bloc p,.bloc li{color:var(--doux);font-size:.97rem}
+.bloc ul{list-style:none}
+.bloc li{padding:.2rem 0}
+.bloc a{color:var(--lagon);font-weight:700}
+
+/* contact */
+.contact{background:linear-gradient(135deg,var(--lagon),var(--nuit));color:#fff;text-align:center}
+.contact h2{color:#fff}
+.contact p{max-width:34rem;margin:0 auto 1.6rem;opacity:.92}
+.contact .btns{justify-content:center}
+.contact .liens{margin-top:1.4rem;font-size:.92rem;opacity:.9}
+.contact .liens a{margin:0 .4rem}
+
+footer{background:var(--nuit);color:#b9cbd8;text-align:center;padding:2.2rem 1.2rem;font-size:.85rem}
+footer b{color:#fff}
+
+/* barre mobile */
+.barre{position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:20;display:flex;gap:.5rem;transform:translateY(140%);transition:transform .4s}
+.barre.vue{transform:none}
+.barre a{flex:1;justify-content:center;padding:.8rem .6rem;font-size:.95rem;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+
+/* apparitions */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (min-width:760px){
+  .intro .grille,.ete .grille,.noel .grille{grid-template-columns:1fr 1fr;gap:3.5rem}
+  .atouts{grid-template-columns:repeat(4,1fr)}
+  .galerie{grid-template-columns:repeat(4,1fr)}
+  .cartes{grid-template-columns:repeat(3,1fr)}
+  .infos .grille{grid-template-columns:repeat(3,1fr)}
+  .barre{display:none}
+  .mosaique{gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour La Palmeraie Créole</div>
+
+<header class="hero">
+  <div class="fond" role="img" aria-label="La case bleue, sa piscine et ses palmiers"></div>
+  <div class="wrap contenu">
+    <span class="bienvenue">Bienvenue zot tout !</span>
+    <h1>La Palmeraie Créole</h1>
+    <p class="accroche">Venez profiter d'un moment de détente dans notre jolie case à Sainte-Marie 974.</p>
+    <div class="badges">
+      <span>Piscine chauffée</span><span>Cuisine d'été</span><span>Navette aéroport gratuite</span>
+    </div>
+    <div class="btns">
+      <a class="btn btn-wa" href="https://wa.me/262693655930?text=Bonjour%20La%20Palmeraie%20Cr%C3%A9ole%2C%20je%20souhaite%20conna%C3%AEtre%20vos%20disponibilit%C3%A9s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>Réserver par WhatsApp</a>
+      <a class="btn btn-clair" href="tel:+262693655930">Appeler le 0693 65 59 30</a>
+    </div>
+  </div>
+</header>
+
+<div class="bandeau" aria-hidden="true"><div class="piste">
+  <span>Piscine chauffée</span><i>✿</i><span>Cuisine d'été sous les palmiers</span><i>✿</i><span>Navette aéroport gratuite</span><i>✿</i><span>Entrée privée</span><i>✿</i><span>Chambre familiale de 33 m²</span><i>✿</i><span>Sainte-Marie 974</span><i>✿</i>
+  <span>Piscine chauffée</span><i>✿</i><span>Cuisine d'été sous les palmiers</span><i>✿</i><span>Navette aéroport gratuite</span><i>✿</i><span>Entrée privée</span><i>✿</i><span>Chambre familiale de 33 m²</span><i>✿</i><span>Sainte-Marie 974</span><i>✿</i>
+</div></div>
+
+<section class="intro">
+  <div class="wrap grille">
+    <div class="rv">
+      <span class="main">notre ti bout de paradis</span>
+      <h2>Une case bleue, un jardin de palmiers, une piscine</h2>
+      <p>Sully et Mathilde vous accueillent au rez-de-chaussée de leur villa, sur les hauteurs calmes de Sainte-Marie, à 10 km de l'aéroport Roland Garros. Une entrée indépendante, une chambre neuve, une salle de bains spacieuse, et le jardin qui s'ouvre sur la piscine.</p>
+      <p>Besoin de vous ressourcer, de faire une pause ? Votre chambre familiale avec cuisine extérieure et piscine vous attend.</p>
+      <blockquote>« On est très heureux d'avoir pu vous accueillir et vous avoir fait découvrir notre ti bout de paradis 🌴 »<small>Sully et Mathilde, bilan après un mois d'ouverture, mai 2026</small></blockquote>
+    </div>
+    <figure class="duo rv">
+      <img src="img/cuisine-exterieure.jpg" alt="La case bleue avec sa cuisine d'été ouverte sur la pelouse" loading="lazy">
+      <img class="petite" src="img/orchidee.jpg" alt="Une orchidée du jardin" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="chambre" id="chambre">
+  <div class="wrap">
+    <div class="rv">
+      <span class="main">Tropical House Paradise</span>
+      <h2>La chambre familiale</h2>
+      <p style="color:var(--doux);max-width:40rem">Une grande chambre avec un lit de 160 cm qualité hôtel, sa salle de bains privative et sa terrasse avec vue sur la piscine. Pour les familles : deux lits d'appoint pour les enfants et un lit bébé sur demande.</p>
+    </div>
+    <div class="atouts rv">
+      <div class="atout"><b>33 m²</b><span>chambre et salle de bains privative</span></div>
+      <div class="atout"><b>2 + 2</b><span>2 adultes et 2 enfants</span></div>
+      <div class="atout"><b>Clim</b><span>climatisation, TV écran plat, Wi-Fi offert</span></div>
+      <div class="atout"><b>Parking</b><span>privé et gratuit sur place</span></div>
+    </div>
+    <div class="galerie rv">
+      <figure class="haute"><img src="img/chambre.jpg" alt="La chambre et sa tête de lit graphique" loading="lazy"><figcaption>La chambre</figcaption></figure>
+      <figure><img src="img/chambre-2.jpg" alt="Coin chambre lumineux, mobilier en bois" loading="lazy"></figure>
+      <figure><img src="img/salle-de-bains.jpg" alt="Salle de bains avec vasque en bois" loading="lazy"><figcaption>Salle de bains</figcaption></figure>
+      <figure><img src="img/interieur.jpg" alt="Espace intérieur avec bar et luminaire" loading="lazy"></figure>
+      <figure><img src="img/baie-vitree.jpg" alt="Baie vitrée ouverte sur le jardin" loading="lazy"><figcaption>Entrée privée</figcaption></figure>
+    </div>
+    <p class="note-chambre rv">Petit-déjeuner possible sur place, sur demande. Établissement entièrement non-fumeur. On vous accueille en français, en anglais et en espagnol.</p>
+  </div>
+</section>
+
+<section class="ete">
+  <div class="wrap grille">
+    <div class="photos rv">
+      <img src="img/coin-repas.jpg" alt="La cuisine d'été avec ses chaises colorées" loading="lazy">
+      <img src="img/table-varangue.jpg" alt="Plateau de sushis sur la table jaune, piscine en fond" loading="lazy">
+      <img src="img/jardin-piscine.jpg" alt="La piscine et le jardin tropical" loading="lazy">
+    </div>
+    <div class="rv">
+      <span class="main">au bord de l'eau</span>
+      <h2>La cuisine d'été, rien que pour vous</h2>
+      <p>Une cuisine extérieure équipée, réservée aux hôtes, face à la piscine et sous les palmiers. Le matin un café, le soir un repas en famille, et entre les deux une baignade.</p>
+      <ul>
+        <li>Cuisine extérieure équipée et lave-linge privatif</li>
+        <li>Piscine extérieure chauffée, douche extérieure</li>
+        <li>Jardin et terrasse, au calme sur les hauteurs</li>
+        <li>Navette aéroport gratuite</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="apero">
+  <div class="wrap">
+    <span class="main rv">APERO TIME</span>
+    <h2 class="rv">Plutôt TEAM Apéro dans l'eau… ou TEAM Apéro sous la varangue ?</h2>
+    <p class="sous rv">La question posée par la maison. À vous de choisir votre camp.</p>
+    <div class="choix rv" role="tablist">
+      <button class="actif" data-v="0" role="tab" aria-selected="true">TEAM dans l'eau</button>
+      <button data-v="1" role="tab" aria-selected="false">TEAM sous la varangue</button>
+    </div>
+    <div class="scene rv">
+      <img class="vu" src="img/plateau-flottant.jpg" alt="Plateau apéro flottant sur la piscine" loading="lazy">
+      <img src="img/cocktail-piscine.jpg" alt="Cocktail frais posé au bord de la piscine" loading="lazy">
+      <div class="leg" id="leg">Le plateau flotte, vous aussi.</div>
+    </div>
+  </div>
+</section>
+
+<section class="jardin">
+  <div class="wrap">
+    <div class="rv">
+      <span class="main">la palmeraie</span>
+      <h2>Un jardin qui porte bien son nom</h2>
+      <p style="color:var(--doux);max-width:40rem">Palmiers, fleurs, murets de pierre et pelouse : le décor de vos journées, entre deux escapades vers Salazie, le Trou de Fer ou le littoral de Sainte-Marie.</p>
+    </div>
+    <div class="mosaique rv">
+      <img src="img/palmiers.jpg" alt="Les palmiers du jardin" loading="lazy">
+      <img src="img/case-piscine.jpg" alt="La case et la piscine" loading="lazy">
+      <img src="img/orchidee.jpg" alt="Orchidée du jardin" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap">
+    <div class="rv">
+      <span class="main">ils en parlent</span>
+      <h2>Ce que disent les voyageurs</h2>
+    </div>
+    <div class="notes rv">
+      <div class="note"><b>9,4/10</b><span>« Fantastique » sur Booking</span></div>
+      <div class="note"><b>5,0/5</b><span>sur Airbnb</span></div>
+    </div>
+    <div class="cartes">
+      <div class="carte rv"><p>« Nous avons particulièrement adoré la cuisine d'été au bord de la piscine sous les palmiers, un vrai petit coin de détente. Mention spéciale aussi pour les délicieux petits-déjeuners et tous leurs bons conseils pour profiter pleinement de La Réunion »</p><cite>Avis voyageur en famille, Booking, mai 2026</cite></div>
+      <div class="carte rv"><p>« La réalité est identique aux photos. Tout est propre est bien décoré, la literie est de bonne qualité, nous avons très bien dormi ! Et nous avons été très bien accueillies. »</p><cite>Marie, Booking, 30 avril 2026</cite></div>
+      <div class="carte rv"><p>« Hôte très accueillant et discret 😍 Merci pour les cocktails de bienvenue très délicieux. Mon coup de cœur ,on se sent comme à la maison »</p><cite>Avis voyageur partagé par La Palmeraie Créole</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="etoiles" aria-hidden="true"></div>
+  <div class="wrap grille">
+    <div class="rv">
+      <span class="main">les fêtes à la palmeraie</span>
+      <h2>Offrez une pause sous les palmiers</h2>
+      <p>Pour Noël et le Nouvel An, une idée qui fait plaisir longtemps : quelques nuits au calme, la piscine chauffée et l'apéro sous la varangue.</p>
+      <div class="idees">
+        <div class="idee"><b>Un séjour à offrir</b> : demandez à Sully et Mathilde la formule qui vous convient.</div>
+        <div class="idee"><b>Les fêtes en famille</b> : réservez vos nuits de fin d'année à Sainte-Marie.</div>
+        <div class="idee"><b>Un réveillon au bord de l'eau</b> : la cuisine d'été est toute à vous.</div>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/262693655930?text=Bonjour%2C%20je%20pense%20%C3%A0%20offrir%20un%20s%C3%A9jour%20%C3%A0%20La%20Palmeraie%20Cr%C3%A9ole%20pour%20les%20f%C3%AAtes" target="_blank" rel="noopener">Préparer un séjour pour les fêtes</a>
+    </div>
+    <img class="rv" src="img/table-varangue.jpg" alt="Table jaune dressée au bord de la piscine" loading="lazy">
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <span class="main rv">pratique</span>
+    <h2 class="rv">Venir à La Palmeraie Créole</h2>
+    <div class="grille">
+      <div class="bloc rv"><h3>Adresse</h3><p>3 Route de Bellevue<br>97438 Sainte-Marie, La Réunion</p><p style="margin-top:.6rem"><a href="https://www.google.com/maps/search/?api=1&query=3+Route+de+Bellevue+97438+Sainte-Marie+La+R%C3%A9union" target="_blank" rel="noopener">Voir sur la carte</a></p></div>
+      <div class="bloc rv"><h3>Accès</h3><ul><li>Aéroport Roland Garros à 10 km</li><li>Navette aéroport gratuite</li><li>Cirque de Salazie à 36 km</li><li>Parking privé gratuit</li></ul></div>
+      <div class="bloc rv"><h3>Réserver</h3><ul><li><a href="tel:+262693655930">0693 65 59 30</a></li><li><a href="mailto:lapalmeraiecreole@gmail.com">lapalmeraiecreole@gmail.com</a></li><li>Aussi sur <a href="https://www.booking.com/Share-CjKIsz" target="_blank" rel="noopener">Booking</a> et <a href="https://www.airbnb.fr/rooms/1646786235554870631" target="_blank" rel="noopener">Airbnb</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap rv">
+    <span class="main" style="color:var(--soleil)">à très vite</span>
+    <h2>Réservez votre séjour</h2>
+    <p>Écrivez directement à Sully et Mathilde : réponse rapide, conseils pour découvrir l'île en prime.</p>
+    <div class="btns">
+      <a class="btn btn-wa" href="https://wa.me/262693655930" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-clair" href="tel:+262693655930">0693 65 59 30</a>
+    </div>
+    <p class="liens"><a href="https://www.facebook.com/p/La-Palmeraie-Cr%C3%A9ole-61578356763289/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/la_palmeraie_creole/" target="_blank" rel="noopener">Instagram @la_palmeraie_creole</a></p>
+  </div>
+</section>
+
+<footer>
+  <p><b>La Palmeraie Créole</b> · Location saisonnière · Sainte-Marie 974</p>
+  <p style="margin-top:1rem">Maquette privée imaginée par <b>Jonathan, ATMA Digital</b>, à partir des publications de La Palmeraie Créole.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<div class="barre" id="barre">
+  <a class="btn btn-wa" href="https://wa.me/262693655930" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-clair" href="tel:+262693655930">Appeler</a>
+</div>
+
+<script>
+(()=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const barre=document.getElementById('barre');
+  addEventListener('scroll',()=>barre.classList.toggle('vue',scrollY>innerHeight*.8),{passive:true});
+  const imgs=document.querySelectorAll('.scene img'),leg=document.getElementById('leg');
+  const txt=["Le plateau flotte, vous aussi.","Un verre frais, les pieds au sec, la piscine en vue."];
+  document.querySelectorAll('.choix button').forEach(b=>b.addEventListener('click',()=>{
+    const v=+b.dataset.v;
+    document.querySelectorAll('.choix button').forEach(x=>{x.classList.toggle('actif',x===b);x.setAttribute('aria-selected',x===b)});
+    imgs.forEach((im,i)=>im.classList.toggle('vu',i===v)); leg.textContent=txt[v];
+  }));
+  const et=document.querySelector('.etoiles');
+  for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';et.appendChild(s)}
+})();
+</script>
+<script src="/outils/cta.js" data-nom="La Palmeraie Créole" defer></script>
+</body>
+</html>
