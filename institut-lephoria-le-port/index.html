@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Institut de beauté Lephoria · Onglerie, épilation, soins du visage · Le Port</title>
+<meta name="description" content="Institut de beauté Lephoria au Port : onglerie (gel, semi-permanent, capsules, acrygel Poppit), épilation à la cire et soins du visage, sur rendez-vous.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Institut de beauté Lephoria · Le Port">
+<meta property="og:description" content="Onglerie, épilation à la cire et soins du visage, Allée Jankelevitch au Port. Sur rendez-vous.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/institut-lephoria-le-port/img/og-lephoria.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/institut-lephoria-le-port/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0f0e0d;
+  --encre:#1c1a18;
+  --or:#c9a961;
+  --or-clair:#e6d2a2;
+  --rose:#e0559e;
+  --rose-doux:#f6d9e7;
+  --creme:#f7f1e8;
+  --taupe:#a8a89c;
+  --texte:#2a2622;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300;color:var(--texte);background:var(--creme);line-height:1.65;overflow-x:hidden;padding-top:2.1rem}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1}
+h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:1rem}
+.eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:.6rem}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.3rem}
+section{padding:5rem 0}
+
+/* ruban */
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--noir);color:var(--or-clair);text-align:center;font-size:.74rem;padding:.45rem 1rem;letter-spacing:.03em;line-height:1.4;border-bottom:1px solid rgba(201,169,97,.4)}
+.ribbon b{color:var(--or);font-weight:500}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:center;background:var(--noir);color:var(--creme);overflow:hidden;padding:4rem 0 3rem}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 80% 20%,rgba(224,85,158,.22),transparent 70%),
+  radial-gradient(50% 50% at 10% 90%,rgba(201,169,97,.18),transparent 70%);pointer-events:none}
+.damas{position:absolute;inset:0;opacity:.07;pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:2.5rem;align-items:center;grid-template-columns:1fr}
+.hero .logo{width:min(260px,62vw);border-radius:50%;border:1px solid rgba(201,169,97,.55);box-shadow:0 0 0 10px rgba(201,169,97,.06),0 30px 80px -20px rgba(0,0,0,.9);margin:0 auto;animation:flotte 7s ease-in-out infinite}
+.hero h1{font-size:clamp(2.6rem,10vw,5rem);letter-spacing:.02em}
+.hero h1 .script{display:block;font-size:.62em;color:var(--or);margin-bottom:.2rem}
+.hero p.lead{font-size:1.08rem;color:#e7dccb;max-width:32rem;margin:1.1rem 0 1.8rem}
+.hero .lieu{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--taupe)}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem;letter-spacing:.02em;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:linear-gradient(135deg,var(--or-clair),var(--or));color:var(--noir);box-shadow:0 12px 30px -12px rgba(201,169,97,.7)}
+.btn-rose{background:var(--rose);color:#fff;box-shadow:0 12px 30px -12px rgba(224,85,158,.7)}
+.btn-ligne{border:1px solid rgba(201,169,97,.6);color:var(--or-clair)}
+.btn svg{width:18px;height:18px;flex:none}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero .logo{width:340px}}
+
+/* bandeau défilant */
+.marquee{background:var(--rose);color:#fff;overflow:hidden;white-space:nowrap;padding:.85rem 0;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic}
+.marquee .piste{display:inline-block;animation:defile 32s linear infinite}
+.marquee span{margin:0 1.4rem}
+.marquee span::after{content:"✦";margin-left:2.8rem;color:var(--or-clair);font-style:normal;font-size:.8rem}
+
+/* univers */
+.univers{text-align:center}
+.univers p.intro{max-width:38rem;margin:0 auto 2.8rem;font-size:1.05rem}
+.cartes{display:grid;gap:1.2rem;grid-template-columns:1fr}
+.carte{background:#fff;border-radius:22px;padding:2rem 1.5rem;text-align:left;box-shadow:0 20px 50px -35px rgba(15,14,13,.5);border-top:3px solid var(--or);position:relative;overflow:hidden}
+.carte:nth-child(2){border-top-color:var(--rose)}
+.carte:nth-child(3){border-top-color:var(--taupe)}
+.carte h3{font-size:1.75rem;margin-bottom:.4rem}
+.carte .ic{width:44px;height:44px;margin-bottom:1rem;color:var(--or)}
+.carte ul{list-style:none;margin-top:.8rem}
+.carte li{padding:.28rem 0;border-bottom:1px dashed #e6ddd0;font-size:.95rem}
+.carte li:last-child{border:0}
+@media(min-width:760px){.cartes{grid-template-columns:repeat(3,1fr)}}
+
+/* galerie */
+.galerie{background:var(--noir);color:var(--creme)}
+.galerie .eyebrow{color:var(--or)}
+.galerie p.sous{color:#cfc4b4;max-width:36rem;margin-bottom:2.2rem}
+.grille{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;grid-auto-flow:dense}
+.grille figure{position:relative;border-radius:16px;overflow:hidden;background:#222}
+.grille figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;transition:transform .8s ease}
+.grille figure:hover img{transform:scale(1.05)}
+.grille figure.haut img{aspect-ratio:9/16}
+.grille figure.haut{grid-row:span 2}
+.grille figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .7rem;font-size:.8rem;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#f3e9da}
+@media(min-width:860px){.grille{grid-template-columns:repeat(4,1fr);gap:1rem}}
+
+/* avant après */
+.metamorphose{background:linear-gradient(180deg,var(--creme),var(--rose-doux))}
+.duo{display:grid;gap:1.4rem;grid-template-columns:1fr;margin-top:2rem}
+.duo figure{background:#fff;border-radius:22px;padding:.7rem;box-shadow:0 25px 60px -40px rgba(15,14,13,.6)}
+.duo img{border-radius:16px;width:100%}
+.duo figcaption{font-family:'Cormorant Garamond',serif;font-size:1.35rem;padding:.8rem .4rem .3rem;text-align:center}
+.duo figcaption small{display:block;font-family:Jost,sans-serif;font-size:.8rem;color:#7a6f63}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+
+/* tarifs */
+.tarifs{background:var(--noir);color:var(--creme);position:relative;overflow:hidden}
+.tarifs .eyebrow{color:var(--or)}
+.tarifs .note{color:#bfb3a2;font-size:.88rem;margin-bottom:2.4rem}
+.colonnes{display:grid;gap:2rem;grid-template-columns:1fr}
+.bloc h3{font-size:1.9rem;color:var(--or-clair);margin-bottom:.3rem}
+.bloc h4{font-family:'Great Vibes',cursive;font-weight:400;font-size:1.6rem;color:var(--rose);margin:1rem 0 .2rem}
+.ligne{display:flex;align-items:baseline;gap:.5rem;padding:.38rem 0;font-size:.93rem}
+.ligne .n{flex:0 1 auto}
+.ligne .pts{flex:1 1 auto;border-bottom:1px dotted rgba(201,169,97,.45);transform:translateY(-4px);min-width:1rem}
+.ligne .p{flex:none;color:var(--or-clair);font-weight:500}
+@media(min-width:860px){.colonnes{grid-template-columns:repeat(3,1fr)}}
+
+/* Noël */
+.noel{background:radial-gradient(120% 90% at 50% 0%,#3a1530 0%,var(--noir) 72%);color:var(--creme);text-align:center;overflow:hidden;position:relative}
+.noel .eyebrow{color:var(--or)}
+.noel h2 .script{color:var(--rose);font-size:1.15em}
+.noel p{max-width:36rem;margin:0 auto 1.8rem;color:#e6d8c7}
+.bon{position:relative;max-width:460px;margin:0 auto 2.2rem;background:linear-gradient(135deg,#191715,#2a2420);border:1px solid rgba(201,169,97,.6);border-radius:18px;padding:2rem 1.5rem 1.6rem;box-shadow:0 30px 70px -30px rgba(0,0,0,.9);transform:rotate(-1.2deg)}
+.bon::before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,169,97,.3);border-radius:12px;pointer-events:none}
+.bon .petit{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--taupe)}
+.bon b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-weight:500;color:var(--or-clair);line-height:1.1;margin:.4rem 0}
+.bon .script{font-size:1.7rem;color:var(--rose)}
+.bon .noeud{position:absolute;top:-16px;right:24px;width:52px;height:52px}
+.flocons{position:absolute;inset:0;pointer-events:none}
+.flocons i{position:absolute;top:-10px;color:rgba(230,210,162,.55);font-style:normal;animation:tombe linear infinite}
+.noel .ctas{justify-content:center}
+.noel .leg{font-size:.76rem;color:#a99b8a;margin-top:1rem}
+
+/* contact */
+.contact{background:var(--creme)}
+.infos{display:grid;gap:1.2rem;grid-template-columns:1fr;margin-top:1.6rem}
+.info{background:#fff;border-radius:20px;padding:1.5rem;box-shadow:0 20px 50px -38px rgba(15,14,13,.55)}
+.info h3{font-size:1.4rem;margin-bottom:.3rem}
+.info a{color:var(--rose);font-weight:500;text-decoration:none}
+.carte-map{border-radius:20px;overflow:hidden;min-height:280px;background:#ddd}
+.carte-map iframe{width:100%;height:100%;min-height:280px;border:0;display:block}
+@media(min-width:860px){.infos{grid-template-columns:1fr 1fr 1fr}.contact .bas{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:stretch}}
+.contact .bas{margin-top:2rem}
+.contact .bas .texte{padding:1rem 0}
+
+footer{background:var(--noir);color:#bfb3a2;text-align:center;padding:2.6rem 1.3rem 1.6rem;font-size:.86rem;line-height:1.7}
+footer b{color:var(--or-clair);font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500}
+footer .reseaux{margin:.8rem 0}
+footer .reseaux a{color:var(--or);margin:0 .5rem}
+
+/* bouton flottant */
+.flottant{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.55)}
+.flottant svg{width:30px;height:30px}
+
+/* animations */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.vu{opacity:1;transform:none}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tombe{to{transform:translateY(110vh) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour l'Institut de beauté Lephoria</div>
+
+<header class="hero">
+  <svg class="damas" aria-hidden="true" width="100%" height="100%"><defs><pattern id="d" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M45 8c10 14 22 18 22 32S56 62 45 82C34 62 23 54 23 40S35 22 45 8z" fill="none" stroke="#c9a961" stroke-width="1.2"/><circle cx="45" cy="45" r="4" fill="#c9a961"/><path d="M0 45c8-4 14-4 22 0M68 45c8-4 14-4 22 0" stroke="#c9a961" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#d)"/></svg>
+  <div class="wrap">
+    <div>
+      <p class="lieu rv">Institut de beauté · Le Port, La Réunion</p>
+      <h1 class="rv"><span class="script">Institut de beauté</span>Lephoria</h1>
+      <p class="lead rv">Onglerie, épilation à la cire et soins du visage, Allée Jankelevitch au Port. Des mains soignées, de la pose de gel au vernis semi-permanent, sur rendez-vous.</p>
+      <div class="ctas rv">
+        <a class="btn btn-or" href="tel:+262693047084"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>0693 04 70 84</a>
+        <a class="btn btn-ligne" href="https://wa.me/262693047084?text=Bonjour%20Lephoria%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      </div>
+    </div>
+    <img class="logo rv" src="img/logo-lephoria.jpg" alt="Logo Lephoria, couronne de laurier dorée sur fond damassé noir" width="340" height="340">
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="piste">
+  <span>Vernis semi-permanent</span><span>Pose de gel</span><span>Rallongement au gel</span><span>Acrygel Poppit</span><span>Capsules américaines</span><span>Épilation à la cire</span><span>Soins du visage</span><span>Sourcils + teinture</span>
+  <span>Vernis semi-permanent</span><span>Pose de gel</span><span>Rallongement au gel</span><span>Acrygel Poppit</span><span>Capsules américaines</span><span>Épilation à la cire</span><span>Soins du visage</span><span>Sourcils + teinture</span>
+</div></div>
+
+<section class="univers" id="univers">
+  <div class="wrap">
+    <p class="eyebrow rv">L'institut</p>
+    <h2 class="rv">Trois savoir-faire, <em>un même soin du détail</em></h2>
+    <p class="intro rv">« L'institut de beauté Lephoria vous propose des soins du visage, épilations à la cire, beauté. » Et côté mains, une vraie passion pour l'onglerie, à découvrir juste en dessous.</p>
+    <div class="cartes">
+      <article class="carte rv">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 44V22c0-4 3-7 7-7s7 3 7 7v22"/><path d="M19 15c0-6 2-11 5-11s5 5 5 11"/><path d="M20 30h8"/></svg>
+        <h3>Onglerie</h3>
+        <p>Du vernis simple au rallongement au gel, pour des ongles qui tiennent et qui brillent.</p>
+        <ul><li>Vernis semi-permanent</li><li>Pose de gel, sur ongles naturels ou avec rallongement</li><li>Capsules américaines</li><li>Acrygel Poppit</li></ul>
+      </article>
+      <article class="carte rv">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 34c6-10 22-10 28 0"/><path d="M14 26c4-12 16-12 20 0"/><circle cx="24" cy="12" r="4"/></svg>
+        <h3>Épilation à la cire</h3>
+        <p>Visage et corps, à la zone ou en forfait complet.</p>
+        <ul><li>Sourcils, lèvres, visage entier</li><li>Aisselles, maillot, jambes</li><li>Forfaits jambes + maillot + aisselles</li></ul>
+      </article>
+      <article class="carte rv">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 6c8 8 12 14 12 21a12 12 0 01-24 0c0-7 4-13 12-21z"/><path d="M18 28c1 4 4 6 6 6"/></svg>
+        <h3>Soins du visage</h3>
+        <p>Un moment de détente pour la peau, et une teinture de sourcils pour un regard bien dessiné.</p>
+        <ul><li>Soins du visage</li><li>Sourcils + teinture</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" id="realisations">
+  <div class="wrap">
+    <p class="eyebrow rv">Réalisations</p>
+    <h2 class="rv">Les mains qui passent <span class="script" style="color:var(--rose)">chez Lephoria</span></h2>
+    <p class="sous rv">Paillettes dorées, fleurs blanches sur turquoise, french rose : quelques poses publiées par l'institut sur sa page.</p>
+    <div class="grille">
+      <figure class="rv"><img src="img/ongles-paillettes-dorees.jpg" alt="Ongles nude aux paillettes dorées" loading="lazy" width="900" height="900"><figcaption>Paillettes dorées</figcaption></figure>
+      <figure class="haut rv"><img src="img/gel-rose-uv.jpg" alt="Pose de gel rose sous la lampe UV" loading="lazy" width="540" height="960"><figcaption>Sous la lampe, la pose de gel</figcaption></figure>
+      <figure class="rv"><img src="img/ongles-turquoise-fleurs.jpg" alt="Ongles turquoise décorés de fleurs blanches" loading="lazy" width="1100" height="1100"><figcaption>Fleurs sur turquoise</figcaption></figure>
+      <figure class="rv"><img src="img/semi-permanent-by-meli.jpg" alt="Pose de vernis semi-permanent, by Meli" loading="lazy" width="880" height="1100"><figcaption>Semi-permanent « by Meli »</figcaption></figure>
+      <figure class="rv"><img src="img/ongles-blanc-turquoise.jpg" alt="Ongles blancs et turquoise au motif graphique" loading="lazy" width="1100" height="1100"><figcaption>Graphique, blanc et turquoise</figcaption></figure>
+      <figure class="haut rv"><img src="img/french-rose.jpg" alt="French manucure rose" loading="lazy" width="540" height="960"><figcaption>French tout en rose</figcaption></figure>
+      <figure class="rv"><img src="img/pose-ongles-ronges-by-meli.jpg" alt="Pose sur ongles rongés, by Meli" loading="lazy" width="826" height="1100"><figcaption>Pose sur ongles rongés</figcaption></figure>
+      <figure class="haut rv"><img src="img/ongles-blanc-turquoise-2.jpg" alt="Ongles blancs aux touches turquoise" loading="lazy" width="540" height="960"><figcaption>Fraîcheur d'été</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="metamorphose" id="avant-apres">
+  <div class="wrap">
+    <p class="eyebrow rv">Avant · Après</p>
+    <h2 class="rv">Des ongles rongés à des mains <span class="script" style="color:var(--rose)">qui font sourire</span></h2>
+    <p class="rv" style="max-width:36rem">Le gel redonne forme et longueur, même aux ongles les plus courts. Deux transformations publiées par l'institut.</p>
+    <div class="duo">
+      <figure class="rv"><img src="img/gel-ongles-ronges-avant-apres.jpg" alt="Avant et après : gel sur ongles rongés" loading="lazy" width="1080" height="1074"><figcaption>Gel sur ongles rongés<small>Avant / après</small></figcaption></figure>
+      <figure class="rv"><img src="img/rallongement-gel-avant-apres.jpg" alt="Avant et après : rallongement au gel" loading="lazy" width="1057" height="1071"><figcaption>Rallongement au gel<small>Avant / après</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="wrap">
+    <p class="eyebrow rv">La carte</p>
+    <h2 class="rv">Tarifs</h2>
+    <p class="note rv">Carte publiée par l'institut le 29 octobre 2026.</p>
+    <div class="colonnes">
+      <div class="bloc rv">
+        <h3>Onglerie</h3>
+        <div class="ligne"><span class="n">Vernis simple</span><span class="pts"></span><span class="p">15 €</span></div>
+        <div class="ligne"><span class="n">Vernis semi-permanent</span><span class="pts"></span><span class="p">25 €</span></div>
+        <div class="ligne"><span class="n">Pose de capsules américaine</span><span class="pts"></span><span class="p">35 €</span></div>
+        <div class="ligne"><span class="n">Gel sur ongles naturels</span><span class="pts"></span><span class="p">40 €</span></div>
+        <div class="ligne"><span class="n">Gel avec rallongement</span><span class="pts"></span><span class="p">50 €</span></div>
+        <div class="ligne"><span class="n">Gel sur capsule</span><span class="pts"></span><span class="p">40 €</span></div>
+        <div class="ligne"><span class="n">Acrygel Poppit</span><span class="pts"></span><span class="p">50 €</span></div>
+        <h4>Dépose</h4>
+        <div class="ligne"><span class="n">Dépose semi-permanent</span><span class="pts"></span><span class="p">20 €</span></div>
+        <div class="ligne"><span class="n">Dépose gel</span><span class="pts"></span><span class="p">30 €</span></div>
+      </div>
+      <div class="bloc rv">
+        <h3>Épilation à la cire</h3>
+        <h4>Visage</h4>
+        <div class="ligne"><span class="n">Sourcils</span><span class="pts"></span><span class="p">10 €</span></div>
+        <div class="ligne"><span class="n">Lèvres (1 zone visage)</span><span class="pts"></span><span class="p">8 €</span></div>
+        <div class="ligne"><span class="n">Visage entier</span><span class="pts"></span><span class="p">20 €</span></div>
+        <h4>Corps</h4>
+        <div class="ligne"><span class="n">Aisselles</span><span class="pts"></span><span class="p">20 €</span></div>
+        <div class="ligne"><span class="n">Maillot simple</span><span class="pts"></span><span class="p">20 €</span></div>
+        <div class="ligne"><span class="n">Maillot semi à intégral</span><span class="pts"></span><span class="p">30 €</span></div>
+        <div class="ligne"><span class="n">1/2 jambes</span><span class="pts"></span><span class="p">20 €</span></div>
+        <div class="ligne"><span class="n">Cuisses</span><span class="pts"></span><span class="p">20 €</span></div>
+        <div class="ligne"><span class="n">Jambes entières</span><span class="pts"></span><span class="p">30 €</span></div>
+      </div>
+      <div class="bloc rv">
+        <h3>Forfaits</h3>
+        <div class="ligne"><span class="n">Sourcils + lèvres</span><span class="pts"></span><span class="p">12 €</span></div>
+        <div class="ligne"><span class="n">Sourcils + teinture</span><span class="pts"></span><span class="p">20 €</span></div>
+        <h4>Aisselles + 1/2 jambes</h4>
+        <div class="ligne"><span class="n">+ maillot simple</span><span class="pts"></span><span class="p">45 €</span></div>
+        <div class="ligne"><span class="n">+ maillot brésilien</span><span class="pts"></span><span class="p">50 €</span></div>
+        <div class="ligne"><span class="n">+ maillot intégral</span><span class="pts"></span><span class="p">55 €</span></div>
+        <h4>Aisselles + jambes entières</h4>
+        <div class="ligne"><span class="n">+ maillot simple</span><span class="pts"></span><span class="p">55 €</span></div>
+        <div class="ligne"><span class="n">+ maillot brésilien</span><span class="pts"></span><span class="p">60 €</span></div>
+        <div class="ligne"><span class="n">+ maillot intégral</span><span class="pts"></span><span class="p">65 €</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="flocons" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <p class="eyebrow rv">Offrir pour les fêtes</p>
+    <h2 class="rv">Un <span class="script">bon cadeau</span> beauté sous le sapin</h2>
+    <p class="rv">Une pose de semi-permanent, un rallongement au gel ou un moment d'épilation en douceur : de quoi faire plaisir à une maman, une sœur ou une amie. Et pour vous, des mains toutes prêtes pour les repas de fin d'année.</p>
+    <div class="bon rv">
+      <svg class="noeud" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 20c-7-11-18-9-16-2 2 6 11 3 16 2zm0 0c7-11 18-9 16-2-2 6-11 3-16 2z" fill="#e0559e"/><path d="M22 20l-6 26 10-7 10 7-6-26" fill="#b83e7f"/><circle cx="26" cy="20" r="4" fill="#c9a961"/></svg>
+      <span class="petit">Bon cadeau</span>
+      <b>Lephoria</b>
+      <span class="script">La prestation de votre choix</span>
+    </div>
+    <div class="ctas rv">
+      <a class="btn btn-rose" href="https://wa.me/262693047084?text=Bonjour%20Lephoria%2C%20je%20souhaite%20offrir%20un%20bon%20cadeau%20pour%20les%20f%C3%AAtes" target="_blank" rel="noopener">Demander un bon cadeau</a>
+      <a class="btn btn-ligne" href="tel:+262693047084">Réserver pour les fêtes</a>
+    </div>
+    <p class="leg rv">Bons cadeaux et créneaux des fêtes : à voir directement avec l'institut.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv">Prendre rendez-vous</p>
+    <h2 class="rv">À très vite au Port</h2>
+    <div class="infos">
+      <div class="info rv"><h3>Téléphone & WhatsApp</h3><p><a href="tel:+262693047084">0693 04 70 84</a></p><p style="font-size:.88rem;margin-top:.3rem">Soins sur rendez-vous.</p></div>
+      <div class="info rv"><h3>Adresse</h3><p>Allée Jankelevitch<br>97420 Le Port, La Réunion</p></div>
+      <div class="info rv"><h3>Suivre l'institut</h3><p><a href="https://www.facebook.com/profile.php?id=100063771893745" target="_blank" rel="noopener">Page Facebook Lephoria</a></p><p style="font-size:.88rem;margin-top:.3rem">Nouvelles poses et offres du moment.</p></div>
+    </div>
+    <div class="bas">
+      <div class="texte rv">
+        <p>Un appel ou un message WhatsApp suffit pour réserver votre créneau : onglerie, épilation ou soin du visage.</p>
+        <div class="ctas" style="margin-top:1.2rem">
+          <a class="btn btn-rose" href="tel:+262693047084">Appeler l'institut</a>
+          <a class="btn btn-or" href="https://wa.me/262693047084?text=Bonjour%20Lephoria%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="carte-map rv"><iframe title="Allée Jankelevitch, Le Port" loading="lazy" src="https://www.google.com/maps?q=All%C3%A9e%20Jankelevitch%2C%2097420%20Le%20Port%2C%20La%20R%C3%A9union&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Institut de beauté Lephoria</b><br>
+  Onglerie · Épilation à la cire · Soins du visage<br>Allée Jankelevitch, 97420 Le Port · <a href="tel:+262693047084" style="color:var(--or-clair)">0693 04 70 84</a>
+  <div class="reseaux"><a href="https://www.facebook.com/profile.php?id=100063771893745" target="_blank" rel="noopener">Facebook</a></div>
+  Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de l'Institut de beauté Lephoria.
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<a class="flottant" href="https://wa.me/262693047084?text=Bonjour%20Lephoria%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener" aria-label="Écrire à Lephoria sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var f=document.querySelector('.flocons');
+    for(var i=0;i<18;i++){var s=document.createElement('i');s.textContent='✦';s.style.left=(Math.random()*100)+'%';s.style.fontSize=(6+Math.random()*10)+'px';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';f.appendChild(s);}
+  }
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Institut de beauté Lephoria" defer></script>
+</body>
+</html>
