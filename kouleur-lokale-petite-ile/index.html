@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a1d14">
+<title>Kouleur Lokale · Teinture végétale &amp; ecoprint aux plantes de l'île · Petite-Île</title>
+<meta name="description" content="Maquette : Kouleur Lokale, éco-marque péi de textiles teints à la main avec les plantes de La Réunion. Foulards en soie, écharpes mérinos, étoles en lin, sacs, tops en coton bio. Atelier à Petite-Île.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kouleur Lokale · Empreintes du moment">
+<meta property="og:description" content="Textiles teints à la main avec les plantes de l'île, confectionnés avec amour dans l'atelier de Petite-Île.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/kouleur-lokale-petite-ile/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/kouleur-lokale-petite-ile/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lin:#f4ecdf;        /* lin écru des étoles */
+  --lin-2:#eadfcb;
+  --rouille:#b5562a;    /* empreintes rouille des fleurs */
+  --terre:#c8703f;
+  --ocre:#d4a35a;       /* feuilles dorées */
+  --sauge:#7d8660;      /* vert sauge de leurs affiches */
+  --sauge-2:#a9b28f;
+  --brun:#5a3a24;       /* brun des écharpes */
+  --encre:#2a1d14;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+  --main:'Caveat',cursive;
+  --bar:62px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:1.05rem;line-height:1.65;color:var(--encre);background:var(--lin);overflow-x:hidden;padding-bottom:var(--bar)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rouille);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2.1rem,6vw,3.4rem);margin-bottom:.6rem}
+p{text-wrap:pretty}
+.sur{font-family:var(--sans);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rouille);font-weight:600;margin-bottom:.7rem;display:block}
+.main{font-family:var(--main);font-weight:500}
+section{padding:clamp(3.5rem,9vw,6.5rem) 0}
+
+/* grain de lin */
+.grain{background-color:var(--lin);background-image:
+  repeating-linear-gradient(0deg,rgba(90,58,36,.035) 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(90deg,rgba(90,58,36,.03) 0 1px,transparent 1px 5px)}
+
+.ruban{background:var(--encre);color:#e9dcc6;font-size:.8rem;line-height:1.35;text-align:center;padding:.55rem 1rem}
+.ruban b{color:var(--ocre)}
+
+/* en-tête */
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,236,223,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(90,58,36,.12)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:58px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.45rem;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:.45rem}
+.logo svg{width:26px;height:26px}
+nav.liens{display:none;gap:1.4rem;font-size:.92rem}
+nav.liens a{text-decoration:none;opacity:.85}
+nav.liens a:hover{color:var(--rouille);opacity:1}
+@media(min-width:860px){nav.liens{display:flex}}
+
+/* héro */
+.hero{position:relative;padding:clamp(2rem,6vw,4.5rem) 0 clamp(3rem,7vw,5rem);overflow:hidden}
+.hero .wrap{display:grid;gap:2.2rem;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(3.2rem,13vw,6.2rem);font-weight:700;letter-spacing:-.01em}
+.hero h1 em{display:block;font-family:var(--main);font-style:normal;font-weight:500;font-size:.48em;color:var(--rouille);letter-spacing:0;margin-top:.35rem;transform:rotate(-2deg);transform-origin:left}
+.hero .accroche{font-size:1.15rem;margin:1.2rem 0 1.6rem;max-width:34ch}
+.hero .citation{font-family:var(--serif);font-style:italic;font-size:1.25rem;border-left:3px solid var(--sauge);padding-left:1rem;margin-bottom:1.8rem;color:var(--brun)}
+.hero .citation small{display:block;font-family:var(--sans);font-style:normal;font-size:.75rem;letter-spacing:.06em;opacity:.7;margin-top:.3rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.35rem;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.plein{background:var(--rouille);color:#fff8ef}
+.btn.plein:hover{background:var(--brun)}
+.btn.ligne{border:1.5px solid var(--brun);color:var(--brun)}
+.hero figure{position:relative;margin-inline:auto;max-width:460px;width:100%}
+.hero figure img{border-radius:220px 220px 14px 14px;box-shadow:0 30px 60px -25px rgba(42,29,20,.45);aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero figcaption{position:absolute;left:-.6rem;bottom:1.4rem;background:var(--lin);padding:.5rem .9rem;border-radius:10px;font-family:var(--main);font-size:1.35rem;color:var(--brun);box-shadow:0 8px 20px -10px rgba(0,0,0,.35);transform:rotate(-3deg);max-width:85%}
+.feuille{position:absolute;pointer-events:none;opacity:.5;color:var(--sauge)}
+.feuille.f1{width:120px;top:2rem;right:-30px;animation:flotte 9s ease-in-out infinite}
+.feuille.f2{width:80px;bottom:1rem;left:-20px;color:var(--ocre);animation:flotte 11s ease-in-out infinite reverse}
+@keyframes flotte{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(6deg) translateY(-14px)}}
+
+/* bandeau défilant */
+.defile{background:var(--sauge);color:#f6f1e4;overflow:hidden;white-space:nowrap;padding:.85rem 0;font-family:var(--serif);font-size:1.25rem;font-style:italic}
+.defile .piste{display:inline-flex;gap:2.2rem;animation:defile 38s linear infinite;padding-left:2.2rem}
+.defile span::after{content:"✿";margin-left:2.2rem;font-style:normal;color:var(--ocre)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* fêtes */
+.fetes{background:var(--encre);color:#f2e7d4;position:relative;overflow:hidden}
+.fetes .sur{color:var(--ocre)}
+.fetes h2 em{font-family:var(--main);font-style:normal;color:var(--ocre);font-weight:500}
+.fetes .intro{max-width:56ch;opacity:.9;margin-bottom:2.2rem}
+.cadeaux{display:grid;gap:1.2rem}
+@media(min-width:760px){.cadeaux{grid-template-columns:repeat(3,1fr)}}
+.cadeau{background:rgba(244,236,223,.06);border:1px solid rgba(212,163,90,.25);border-radius:16px;overflow:hidden}
+.cadeau img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.cadeau div{padding:1.1rem 1.2rem 1.3rem}
+.cadeau h3{font-size:1.55rem;color:#fff6e8;margin-bottom:.3rem}
+.cadeau p{font-size:.95rem;opacity:.85}
+.cadeau q{font-family:var(--serif);font-style:italic;font-size:1.08rem;display:block;margin-top:.5rem;color:var(--ocre)}
+.fetes .note{margin-top:2rem;display:grid;gap:1rem;background:rgba(125,134,96,.18);border-radius:16px;padding:1.4rem 1.4rem}
+@media(min-width:760px){.fetes .note{grid-template-columns:1fr auto;align-items:center}}
+.fetes .note p{font-size:1rem}
+.fetes .note strong{color:var(--ocre)}
+.etoiles{position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(circle at 12% 18%,var(--ocre) 0 1.5px,transparent 2px),radial-gradient(circle at 82% 12%,var(--ocre) 0 1px,transparent 2px),radial-gradient(circle at 66% 78%,var(--ocre) 0 1.5px,transparent 2px),radial-gradient(circle at 28% 88%,var(--ocre) 0 1px,transparent 2px),radial-gradient(circle at 92% 52%,var(--ocre) 0 1px,transparent 2px)}
+
+/* geste */
+.geste .grille{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:860px){.geste .grille{grid-template-columns:1fr 1fr}}
+.geste blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,3.6vw,1.75rem);line-height:1.35;color:var(--brun);margin:1.3rem 0;position:relative;padding-left:1.2rem;border-left:3px solid var(--rouille)}
+.geste blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:.78rem;letter-spacing:.05em;margin-top:.5rem;color:var(--encre);opacity:.65}
+.etapes{list-style:none;display:grid;gap:1rem;margin-top:1.6rem;counter-reset:e}
+.etapes li{display:grid;grid-template-columns:2.6rem 1fr;gap:.8rem;align-items:start}
+.etapes li::before{counter-increment:e;content:counter(e);width:2.6rem;height:2.6rem;border-radius:50%;background:var(--sauge);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem;font-weight:700}
+.etapes b{display:block;font-family:var(--serif);font-size:1.25rem}
+.mosaique{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.mosaique figure{position:relative;border-radius:14px;overflow:hidden}
+.mosaique figure:first-child{grid-row:span 2}
+.mosaique img{width:100%;height:100%;object-fit:cover}
+.mosaique figcaption,.galerie figcaption{position:absolute;left:.6rem;bottom:.6rem;background:rgba(42,29,20,.72);color:#f6eedf;font-size:.75rem;padding:.25rem .6rem;border-radius:999px}
+
+/* collections */
+.collections{background:var(--lin-2)}
+.collections .tete{max-width:60ch;margin-bottom:2.4rem}
+.gamme{display:grid;gap:1.4rem}
+@media(min-width:640px){.gamme{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.gamme{grid-template-columns:repeat(3,1fr)}}
+.piece{background:var(--lin);border-radius:18px;overflow:hidden;box-shadow:0 18px 36px -28px rgba(42,29,20,.6);transition:transform .35s}
+.piece:hover{transform:translateY(-4px)}
+.piece img{aspect-ratio:4/5;object-fit:cover;width:100%;transition:transform 1.2s}
+.piece:hover img{transform:scale(1.04)}
+.piece .ph{overflow:hidden}
+.piece div.t{padding:1.1rem 1.2rem 1.4rem}
+.piece h3{font-size:1.6rem;margin-bottom:.3rem}
+.piece .mat{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sauge);font-weight:600}
+.piece q{display:block;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--brun);margin-top:.5rem}
+.piece small{display:block;font-size:.75rem;opacity:.6;margin-top:.4rem}
+.matieres{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.2rem}
+.matieres span{border:1px solid var(--brun);border-radius:999px;padding:.4rem .95rem;font-size:.9rem}
+
+/* galerie */
+.galerie .g{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+@media(min-width:760px){.galerie .g{grid-template-columns:repeat(3,1fr)}}
+.galerie figure{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1/1}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.galerie figure:hover img{transform:scale(1.05)}
+.slogan{font-family:var(--main);font-size:clamp(1.9rem,7vw,3.4rem);line-height:1.2;color:var(--rouille);text-align:center;margin-top:2.2rem;padding:0 .6rem;transform:rotate(-1.5deg)}
+
+/* avis */
+.avis{background:var(--sauge);color:#f8f3e7;text-align:center}
+.avis .sur{color:#f3dcb4}
+.avis blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,4.6vw,2.2rem);line-height:1.3;max-width:30ch;margin:1rem auto}
+.avis cite{font-style:normal;font-size:.85rem;opacity:.85}
+.avis .merci{max-width:52ch;margin:2.4rem auto 0;font-size:1rem;opacity:.95;border-top:1px solid rgba(255,255,255,.25);padding-top:1.6rem}
+.avis .merci q{font-family:var(--serif);font-style:italic;font-size:1.2rem}
+
+/* points de vente */
+.ou .grille{display:grid;gap:2rem}
+@media(min-width:860px){.ou .grille{grid-template-columns:1.1fr .9fr}}
+.lieux{list-style:none;display:grid;gap:.15rem;margin-top:1rem}
+.lieux li{display:grid;grid-template-columns:8.2rem 1fr;gap:.8rem;padding:.75rem 0;border-bottom:1px dashed rgba(90,58,36,.3)}
+.lieux li b{font-family:var(--serif);font-size:1.15rem;color:var(--rouille)}
+.lieux small{display:block;font-size:.8rem;opacity:.65}
+.carte-contact{background:var(--encre);color:#f2e7d4;border-radius:20px;padding:1.8rem 1.6rem}
+.carte-contact h3{font-size:1.9rem;margin-bottom:.4rem}
+.carte-contact p{opacity:.85;margin-bottom:1.2rem}
+.carte-contact ul{list-style:none;display:grid;gap:.7rem}
+.carte-contact a{text-decoration:none;display:flex;gap:.7rem;align-items:center;padding:.7rem .9rem;border-radius:12px;background:rgba(244,236,223,.07);word-break:break-word}
+.carte-contact a:hover{background:rgba(212,163,90,.2)}
+.carte-contact svg{width:20px;height:20px;flex:none;color:var(--ocre)}
+
+footer{background:#1d140e;color:#cdbda3;padding:2.6rem 0 1.6rem;font-size:.9rem;text-align:center}
+footer .logo{justify-content:center;color:#f2e7d4;margin-bottom:.6rem}
+footer p{margin:.4rem auto;max-width:60ch}
+
+/* barre mobile */
+.barre{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:var(--encre);border-top:1px solid rgba(212,163,90,.3)}
+.barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;color:#f2e7d4;text-decoration:none;font-size:.75rem}
+.barre svg{width:20px;height:20px;color:var(--ocre)}
+@media(min-width:860px){.barre{display:none}body{padding-bottom:0}}
+
+/* apparitions */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Kouleur Lokale</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut" aria-label="Kouleur Lokale, retour en haut">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C7 22 6 11 16 3c10 8 9 19 0 26Z" fill="#7d8660"/><path d="M16 29V8M16 14l-5-4M16 19l6-5M16 24l-6-4" stroke="#f4ecdf" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      Kouleur Lokale
+    </a>
+    <nav class="liens" aria-label="Sections">
+      <a href="#fetes">Pour offrir</a>
+      <a href="#geste">L'ecoprint</a>
+      <a href="#collections">Créations</a>
+      <a href="#ou">Où les trouver</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+
+<section class="hero grain">
+  <svg class="feuille f1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 95C15 70 10 30 50 5c40 25 35 65 0 90Z" fill="currentColor"/><path d="M50 95V15M50 35l-14-10M50 50l16-12M50 65l-16-10M50 80l14-9" stroke="#f4ecdf" stroke-width="2" fill="none"/></svg>
+  <svg class="feuille f2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 95C15 70 10 30 50 5c40 25 35 65 0 90Z" fill="currentColor"/></svg>
+  <div class="wrap">
+    <div class="rv">
+      <span class="sur">Teinture végétale &amp; ecoprint · Petite-Île</span>
+      <h1>Kouleur Lokale<em>Empreintes du moment</em></h1>
+      <p class="accroche">Des foulards, écharpes, étoles et sacs teints à la main avec les plantes et les fleurs de La Réunion, sur de belles matières naturelles.</p>
+      <p class="citation">« "Eco-marque" péi, éthique et durable offrant des textiles teints à la main avec les plantes de l'île. »<small>— la devise de Kouleur Lokale</small></p>
+      <div class="btns">
+        <a class="btn plein" href="#collections">Découvrir les créations</a>
+        <a class="btn ligne" href="mailto:kouleurlokale@gmail.com">Écrire à l'atelier</a>
+      </div>
+    </div>
+    <figure class="rv">
+      <img src="img/piece-maitresse.jpg" width="1000" height="1250" alt="Écharpe Pièce Maîtresse aux empreintes de fleurs rouille et feuilles dorées, présentée sur un buste de couture" fetchpriority="high">
+      <figcaption>« Pièce Maîtresse »</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="defile" aria-hidden="true">
+  <div class="piste">
+    <span>teinture 100 % végétale</span><span>100 % péi</span><span>confection à la main à Petite-Île</span><span>foulards en soie</span><span>écharpes mérinos</span><span>étoles en lin</span><span>sacs</span><span>tops en coton bio</span>
+    <span>teinture 100 % végétale</span><span>100 % péi</span><span>confection à la main à Petite-Île</span><span>foulards en soie</span><span>écharpes mérinos</span><span>étoles en lin</span><span>sacs</span><span>tops en coton bio</span>
+  </div>
+</div>
+
+<!-- FÊTES -->
+<section class="fetes" id="fetes">
+  <div class="etoiles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="sur">Noël 2026 · idées cadeaux</span>
+      <h2>Offrir une <em>empreinte</em> de l'île</h2>
+      <p class="intro">Chaque empreinte est celle d'une vraie feuille, d'une vraie fleur : chaque pièce est unique. Un cadeau péi, doux à porter et respectueux de l'environnement, pour toutes les personnes qui vous sont chères.</p>
+    </div>
+    <div class="cadeaux">
+      <article class="cadeau rv">
+        <img src="img/foulard-ecru.jpg" width="1000" height="1000" alt="Foulard écru aux empreintes de fleurs ocre et de feuilles vertes" loading="lazy">
+        <div>
+          <h3>Le foulard en soie</h3>
+          <p>Pour celle qui aime l'élégance légère.</p>
+          <q>Le chic de la soie, en version carré, élégant et intemporel !</q>
+        </div>
+      </article>
+      <article class="cadeau rv">
+        <img src="img/chale.jpg" width="1000" height="1250" alt="Étole écrue aux empreintes de fleurs rouille drapée sur un buste" loading="lazy">
+        <div>
+          <h3>L'écharpe douce</h3>
+          <p>Mérinos ou lin, pour les soirées fraîches des Hauts.</p>
+          <q>La gamme d'écharpes aux empreintes végétales va vous réchauffer cet hiver !</q>
+        </div>
+      </article>
+      <article class="cadeau rv">
+        <img src="img/sacs-soleil.jpg" width="1000" height="1250" alt="Sacs en lin aux empreintes de feuilles suspendus au soleil" loading="lazy">
+        <div>
+          <h3>Le sac en lin</h3>
+          <p>Un compagnon de marché, de plage et de balade.</p>
+          <q>Modèle unique… teint et confectionné à la main avec amour.</q>
+        </div>
+      </article>
+    </div>
+    <div class="note rv">
+      <p><strong>Modèles uniques et quantités très limitées</strong> : pour être sûr·e de trouver la bonne pièce avant les fêtes, écrivez à Sonia, elle vous guide avec plaisir et vous indique la boutique la plus proche de chez vous.</p>
+      <div class="btns"><a class="btn plein" href="https://wa.me/262692484803?text=Bonjour%20Sonia%2C%20je%20cherche%20une%20id%C3%A9e%20cadeau%20Kouleur%20Lokale%20%F0%9F%8C%BF" target="_blank" rel="noopener">Une idée cadeau ? WhatsApp</a><a class="btn ligne" style="border-color:#d4a35a;color:#f2e7d4" href="tel:+262692484803">0692 48 48 03</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- GESTE -->
+<section class="geste grain" id="geste">
+  <div class="wrap grille">
+    <div class="rv">
+      <span class="sur">Le geste · l'ecoprint</span>
+      <h2>La plante laisse sa trace</h2>
+      <p>Feuilles, fleurs, bractées de bananier : tout vient de l'île. Posées sur la fibre puis teintes, elles y déposent leurs couleurs et leurs formes, jusqu'à la moindre nervure.</p>
+      <blockquote>« La vie de la plante apparaît au grand jour, avec ses nervures qui transportent la sève vitale, visible par contraste au cours du processus de teinture… magie de l'ecoprint ! »<cite>— Kouleur Lokale, sur Instagram</cite></blockquote>
+      <ol class="etapes">
+        <li><span><b>Des plantes de l'île</b>Une teinture 100 % végétale et 100 % péi.</span></li>
+        <li><span><b>Des matières naturelles</b>Soie, mérinos, lin épais, coton bio : des fibres toutes douces.</span></li>
+        <li><span><b>Une confection à la main</b>Teint et cousu « avec amour » dans l'atelier de Petite-Île.</span></li>
+      </ol>
+    </div>
+    <div class="mosaique rv">
+      <figure><img src="img/bractees-bananier.jpg" width="1000" height="1000" alt="Bractées de fleur de bananier tenues à la main, au soleil" loading="lazy"><figcaption>Bractées de bananier</figcaption></figure>
+      <figure><img src="img/nervures.jpg" width="1000" height="1250" alt="Gros plan sur une empreinte de feuille et ses nervures dans le tissu" loading="lazy"><figcaption>Les nervures</figcaption></figure>
+      <figure><img src="img/libellules.jpg" width="1000" height="1000" alt="Tissu écru aux empreintes de feuilles grises et vertes" loading="lazy"><figcaption>Empreintes de feuilles</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="wrap">
+    <div class="tete rv">
+      <span class="sur">Les créations</span>
+      <h2>Des pièces nées d'un jardin</h2>
+      <p>Chaque création est racontée avec les mots de Sonia, tels qu'elle les partage sur ses réseaux.</p>
+    </div>
+    <div class="gamme">
+      <article class="piece rv">
+        <div class="ph"><img src="img/piece-maitresse.jpg" width="1000" height="1250" alt="Écharpe Pièce Maîtresse sur buste de couture" loading="lazy"></div>
+        <div class="t"><span class="mat">Écharpe</span><h3>Pièce Maîtresse</h3><q>Écharpe épaisse et douce, teinture végétale « ecoprint ».</q></div>
+      </article>
+      <article class="piece rv">
+        <div class="ph"><img src="img/foulards-soie.jpg" width="1000" height="1250" alt="Foulards pur soie aux empreintes végétales" loading="lazy"></div>
+        <div class="t"><span class="mat">Pur soie</span><h3>Les foulards</h3><q>Légèreté des foulards pur soie… doux, soyeux, un grand classique élégant et indémodable.</q></div>
+      </article>
+      <article class="piece rv">
+        <div class="ph"><img src="img/sacs-soleil.jpg" width="1000" height="1250" alt="Sacs en lin aux empreintes de feuilles suspendus au soleil" loading="lazy"></div>
+        <div class="t"><span class="mat">Pur lin épais</span><h3>Le sac fétiche</h3><q>Issu du tissu précédemment teint, voici mon sac fétiche. Pur lin épais, teint et confectionné à la main.</q></div>
+      </article>
+      <article class="piece rv">
+        <div class="ph"><img src="img/sac-cabas.jpg" width="1000" height="1250" alt="Sac cabas en lin aux teintes grises et crème" loading="lazy"></div>
+        <div class="t"><span class="mat">Lin</span><h3>Le sac cabas</h3><q>Modèle unique pour ce sac cabas en lin, teint et confectionné à la main avec amour.</q></div>
+      </article>
+      <article class="piece rv">
+        <div class="ph"><img src="img/top-coton.jpg" width="1000" height="1250" alt="Top écru aux empreintes de feuilles dorées et fleurs rouges sur buste" loading="lazy"></div>
+        <div class="t"><span class="mat">Coton bio</span><h3>Les tops</h3><q>Produit local, fibres naturelles, respectueux de l'environnement.</q></div>
+      </article>
+      <article class="piece rv">
+        <div class="ph"><img src="img/stand-atelier.jpg" width="1000" height="1000" alt="Étoles et tissus aux empreintes végétales près d'un vase de fleurs séchées" loading="lazy"></div>
+        <div class="t"><span class="mat">Lin · mérinos</span><h3>Étoles &amp; écharpes</h3><q>En matières naturelles toutes douces.</q></div>
+      </article>
+    </div>
+    <div class="matieres rv" aria-label="Matières">
+      <span>Soie</span><span>Mérinos</span><span>Lin</span><span>Coton bio</span><span>Plantes &amp; fleurs de l'île</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie grain">
+  <div class="wrap">
+    <div class="rv">
+      <span class="sur">Carnet d'atelier</span>
+      <h2>Au fil des empreintes</h2>
+    </div>
+    <div class="g">
+      <figure class="rv"><img src="img/empreintes-du-moment.jpg" width="1000" height="1000" alt="Planche de détails textiles aux empreintes végétales signée Empreintes du moment" loading="lazy"></figure>
+      <figure class="rv"><img src="img/detail-fleurs.jpg" width="1000" height="1000" alt="Détail d'empreintes de fleurs rouges et orangées sur tissu écru" loading="lazy"></figure>
+      <figure class="rv"><img src="img/foulard-plie.jpg" width="1000" height="1000" alt="Foulard plié aux fleurs orangées et feuilles vertes" loading="lazy"></figure>
+      <figure class="rv"><img src="img/chale.jpg" width="1000" height="1250" alt="Étole écrue aux empreintes de fleurs rouille drapée sur un buste" loading="lazy"></figure>
+      <figure class="rv"><img src="img/feuilles-fleurs.jpg" width="1000" height="1000" alt="Empreintes de feuilles et de petites fleurs sur tissu écru" loading="lazy"></figure>
+      <figure class="rv"><img src="img/fleur-orange.jpg" width="1000" height="1000" alt="Gros plan sur une empreinte de fleur orange dans le tissu" loading="lazy"></figure>
+    </div>
+    <p class="slogan rv">Empreintes du moment</p>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="avis" id="avis">
+  <div class="wrap rv">
+    <span class="sur">Ils en parlent</span>
+    <blockquote>« Very trendy articles, hand made, well designed and… I can't wait to order one!!! »</blockquote>
+    <cite>Marion D. · recommandation sur la page Facebook Kouleur Lokale</cite>
+    <p class="merci">Après le Fait-Main, Sonia écrivait : <q>merci à tous mes chers clients et clientes, merci d'être passés, et merci de vos compliments ça fait chaud au cœur.</q></p>
+  </div>
+</section>
+
+<!-- OÙ -->
+<section class="ou grain" id="ou">
+  <div class="wrap grille">
+    <div class="rv">
+      <span class="sur">Points de vente</span>
+      <h2>Où trouver Kouleur Lokale</h2>
+      <p>Les créations voyagent dans les boutiques de créateurs de toute l'île :</p>
+      <ul class="lieux">
+        <li><b>Saint-Leu</b><span>Marché artisanal, boutique n° 1<small>Ilet Créateurs</small></span></li>
+        <li><b>Saint-Denis</b><span>Nanas Vanille · O Zartisans Kréateurs</span></li>
+        <li><b>Saint-Pierre</b><span>Nanas Vanille</span></li>
+        <li><b>Saint-André</b><span>Atelier Alexandra</span></li>
+        <li><b>Entre-Deux</b><span>Vavang'Art · Boutik Nout Zartisan</span></li>
+        <li><b>Plaine-des-Palmistes</b><span>Domaine des Tourelles</span></li>
+        <li><b>Cilaos</b><span>Archipel des métiers d'art</span></li>
+        <li><b>Le Tampon</b><span>Natur'Run</span></li>
+      </ul>
+      <p style="margin-top:1.2rem;font-size:.95rem;opacity:.8">On la retrouve aussi sur les marchés de créateurs, comme le Fait-Main 974 et le marché de l'Éperon.</p>
+    </div>
+    <aside class="carte-contact rv">
+      <h3>L'atelier de Petite-Île</h3>
+      <p>Une question, une couleur préférée, une pièce à réserver ? Sonia vous répond.</p>
+      <ul>
+        <li><a href="tel:+262692484803"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>0692 48 48 03</a></li>
+        <li><a href="mailto:kouleurlokale@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>kouleurlokale@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/kouleur_lokale/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kouleur_lokale</a></li>
+        <li><a href="https://www.facebook.com/people/Kouleur-Lokale/100054617371715/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Kouleur Lokale sur Facebook</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#haut">Kouleur Lokale</a>
+    <p>Teinture végétale et ecoprint aux plantes de l'île · atelier à Petite-Île, La Réunion</p>
+    <p style="opacity:.7;font-size:.82rem;margin-top:1rem">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Kouleur Lokale.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Contact rapide">
+  <a href="tel:+262692484803"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>Appeler</a>
+  <a href="mailto:kouleurlokale@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Écrire</a>
+  <a href="#ou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Boutiques</a>
+</nav>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Kouleur Lokale" defer></script>
+</body>
+</html>
