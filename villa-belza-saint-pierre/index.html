@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Villa Belza · Chambres d'hôtes 4 épis à Bassin Plat, Saint-Pierre</title>
-<meta name="description" content="Villa Belza, maison d'hôte 4 épis et restaurant à Bassin Plat, Saint-Pierre (La Réunion) : 5 chambres, jacuzzi et piscine au milieu des bananiers. 15 A chemin Bassin Martin.">
+<title>Villa Belza · Chambres d'hôtes 4 épis à Bassin Plat, Saint-Pierre (La Réunion)</title>
+<meta name="description" content="Villa Belza, maison d'hôte 4 épis à Bassin Plat, Saint-Pierre (La Réunion) : 5 chambres dès 95 € avec petit déjeuner et séance de jacuzzi offerte, piscine au milieu des bananiers. Arrivée de 16h à 20h.">
 <meta property="og:title" content="Villa Belza · Chambres d'hôtes à Saint-Pierre">
-<meta property="og:description" content="Maison d'hôte 4 épis et restaurant : 5 chambres, jacuzzi et piscine, à Bassin Plat.">
-<meta property="og:image" content="https://maquettes.atma-digital.re/villa-belza-saint-pierre/img/piscine-terrasse.webp">
+<meta property="og:description" content="Maison d'hôte 4 épis : 5 chambres dès 95 €, petit déjeuner et jacuzzi offert, à Bassin Plat.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/villa-belza-saint-pierre/img/piscine-1.webp">
 <meta property="og:url" content="https://maquettes.atma-digital.re/villa-belza-saint-pierre/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -138,19 +138,47 @@ footer .script{font-size:2.4rem;color:#fff;display:block;margin-bottom:.4rem}
  .carte-cadeau{max-width:360px;margin:1rem auto 0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.apparait{opacity:1;transform:none}}
+
+/* v2 */
+.grille5{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem;margin-top:2.2rem}
+.ch .prix{display:flex;align-items:baseline;gap:.5rem;margin:.9rem 0 .2rem;font-family:'Cormorant Garamond',serif}
+.ch .prix b{font-size:2.3rem;font-weight:500;color:var(--nuit);line-height:1}
+.ch .prix span{font-size:.95rem;color:var(--doux);font-family:Jost}
+.ch ul.inclus{list-style:none;margin:.5rem 0 1rem;font-size:.92rem;display:grid;gap:.2rem}
+.ch ul.inclus li::before{content:"✓";color:var(--c);font-weight:500;margin-right:.5rem}
+.ch .btn{margin-top:auto;font-size:.82rem;min-height:44px}
+.ch .corps{display:flex;flex-direction:column;flex:1}
+.ch .visu .pastille{position:absolute;right:.7rem;top:.7rem;background:rgba(250,247,241,.95);border-radius:999px;padding:.25rem .8rem;font-size:.74rem;font-weight:500;color:var(--nuit)}
+.pratique{background:var(--sable)}
+.pratique-in{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.8rem}
+.pratique-in div{background:#fff;border-radius:22px;padding:1.4rem 1.5rem;box-shadow:0 18px 40px -32px rgba(29,41,64,.6)}
+.pratique-in h3{font-size:1.5rem;margin-bottom:.4rem}
+.pratique-in b{color:var(--nuit);font-weight:500}
+.resa{background:linear-gradient(180deg,var(--creme),var(--ecume))}
+.resa-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,4rem);align-items:start}
+form.resa-form{background:#fff;border-radius:28px;padding:clamp(1.3rem,3.5vw,2.2rem);box-shadow:0 40px 80px -50px rgba(29,41,64,.7);display:grid;gap:1rem}
+.resa-form .l2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.resa-form label{display:grid;gap:.3rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);font-weight:500}
+.resa-form input,.resa-form select,.resa-form textarea{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--txt);padding:.75rem .9rem;border:1px solid #cfd6e2;border-radius:14px;background:var(--creme);min-height:48px;width:100%}
+.resa-form input:focus,.resa-form select:focus,.resa-form textarea:focus{outline:2px solid var(--lagon);border-color:var(--lagon)}
+.total{background:var(--ecume);border-radius:18px;padding:1rem 1.2rem;font-size:.95rem;color:var(--ardoise);min-height:4.6rem}
+.total strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--nuit);font-weight:500;line-height:1.1}
+.resa-form .note{font-size:.82rem;color:var(--doux)}
+.resa-form .ctas .btn{flex:1;border:0;cursor:pointer;font-family:inherit}
+@media (max-width:820px){.pratique-in,.resa-in{grid-template-columns:1fr}.resa-form .l2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Villa Belza Chambres D'hôtes, Guest House</div>
+<div class="ribbon">Première version préparée par <b>Jonathan · ATMA Digital</b> pour la Villa Belza — adresse prévue : <b>villabelza974.re</b></div>
 <canvas id="bulles" aria-hidden="true"></canvas>
 <main>
 
 <header class="hero">
-  <div class="fond"><img src="img/piscine-terrasse.webp" alt="La piscine et la terrasse de la Villa Belza, entre bananiers et vacoas, sous le ciel bleu de Bassin Plat"></div>
+  <div class="fond"><img src="img/piscine-1.webp" alt="La piscine de la Villa Belza, ses transats et ses bananiers sous le ciel bleu de Bassin Plat"></div>
   <div class="wrap hero-in">
     <p class="pre apparait">Chambres d'hôtes · Saint-Pierre</p>
     <h1 class="apparait d2">Villa Belza</h1>
-    <p class="sous apparait d3">Maison d'hôte et restaurant : cinq chambres, un jacuzzi et une piscine, au calme de Bassin Plat.</p>
+    <p class="sous apparait d3">Cinq chambres colorées, un petit déjeuner servi chaque matin, une séance de jacuzzi offerte et une piscine, au calme de Bassin Plat.</p>
     <div class="epis apparait d3" aria-label="Classée 4 épis">
       <svg viewBox="0 0 15 24"><path d="M7.5 1c3 4 3 8 0 11-3-3-3-7 0-11zM7.5 11v12M7.5 15c-2-1-4-1-5.5-3M7.5 18c2-1 4-1 5.5-3" fill="none" stroke="#d7b06a" stroke-width="1.4"/></svg>
       <svg viewBox="0 0 15 24"><path d="M7.5 1c3 4 3 8 0 11-3-3-3-7 0-11zM7.5 11v12M7.5 15c-2-1-4-1-5.5-3M7.5 18c2-1 4-1 5.5-3" fill="none" stroke="#d7b06a" stroke-width="1.4"/></svg>
@@ -159,15 +187,15 @@ footer .script{font-size:2.4rem;color:#fff;display:block;margin-bottom:.4rem}
       &nbsp;Maison d'hôte 4 épis
     </div>
     <div class="ctas apparait d4">
-      <a class="btn btn-main" href="https://wa.me/262692292743?text=Bonjour%20la%20Villa%20Belza%2C%20je%20voudrais%20r%C3%A9server%20une%20chambre">Réserver une chambre</a>
+      <a class="btn btn-main" href="#reserver">Demander une réservation</a>
       <a class="btn btn-line" href="tel:+262692292743">0692 29 27 43</a>
     </div>
   </div>
 </header>
 
 <div class="bande" aria-hidden="true"><div class="track">
-  <span>5 chambres</span><span>Jacuzzi</span><span>Piscine</span><span>Restaurant</span><span>4 épis</span><span>Bassin Plat</span><span>Coco · Santal · Shalimar</span>
-  <span>5 chambres</span><span>Jacuzzi</span><span>Piscine</span><span>Restaurant</span><span>4 épis</span><span>Bassin Plat</span><span>Coco · Santal · Shalimar</span>
+  <span>5 chambres</span><span>Petit déjeuner inclus</span><span>Jacuzzi offert</span><span>Piscine</span><span>4 épis</span><span>Bassin Plat</span><span>Coco · Shalimar · Santal · Vétyver · Victoria</span>
+  <span>5 chambres</span><span>Petit déjeuner inclus</span><span>Jacuzzi offert</span><span>Piscine</span><span>4 épis</span><span>Bassin Plat</span><span>Coco · Shalimar · Santal · Vétyver · Victoria</span>
 </div></div>
 
 <section class="maison">
@@ -176,41 +204,80 @@ footer .script{font-size:2.4rem;color:#fff;display:block;margin-bottom:.4rem}
       <p class="eyebrow">La maison</p>
       <h2>Une villa blanche au milieu des bananiers</h2>
       <p>À Bassin Plat, sur la commune de Saint-Pierre, la Villa Belza ouvre ses chambres autour d'un jardin tropical : pelouse, vacoas, bananiers, une piscine turquoise et des transats pour savourer le soleil du Sud.</p>
-      <p class="bio">« Maison d'hôte 4 épis et restaurant. Comprenant 5 chambres, jacuzzi et piscine. Situé à Bassin Plat. »<small>La présentation de la Villa Belza sur sa page Facebook</small></p>
+      <p class="bio">Cinq chambres, chacune à sa couleur, un petit déjeuner pour bien commencer la journée et une séance de jacuzzi offerte à chaque séjour.<small>Anita et Sylvain, vos hôtes à Bassin Plat</small></p>
       <div class="atouts">
         <div><b>5</b><span>chambres</span></div>
         <div><b>4 épis</b><span>maison d'hôte</span></div>
-        <div><b>Jacuzzi</b><span>& piscine</span></div>
-        <div><b>Restaurant</b><span>sur place</span></div>
+        <div><b>Jacuzzi</b><span>séance offerte & piscine</span></div>
+        <div><b>Petit déjeuner</b><span>inclus dans chaque chambre</span></div>
       </div>
     </div>
-    <figure class="photo rv"><img src="img/villa-jardin.webp" alt="La façade de la Villa Belza, sa piscine et son jardin de bananiers" loading="lazy"><figcaption>Le jardin et la piscine</figcaption></figure>
+    <figure class="photo rv"><img src="img/facade-piscine.webp" alt="La façade blanche de la Villa Belza, sa piscine et son jardin tropical" loading="lazy"><figcaption>Le jardin et la piscine</figcaption></figure>
   </div>
 </section>
 
 <svg class="vague" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C240 60 480 0 720 26 S1200 58 1440 22 V60 H0Z" fill="#e6f6f5"/></svg>
-<section class="chambres" style="padding-top:2.5rem">
+<section class="chambres" id="chambres" style="padding-top:2.5rem">
   <div class="wrap">
     <div class="intro rv">
       <p class="eyebrow">Les chambres</p>
       <h2>Chaque chambre a son nom, sa couleur</h2>
-      <p>Linge blanc rayé, coussin brodé « Villa Belza », serviettes roulées et une fleur posée sur le lit pour vous accueillir : voici trois des cinq chambres de la maison.</p>
+      <p>Cinq chambres au linge soigné, avec une fleur posée sur le lit pour vous accueillir. Le tarif comprend le petit déjeuner et une séance de jacuzzi offerte.</p>
     </div>
-    <div class="trio">
-      <article class="ch rv" style="--c:var(--aubergine)">
-        <div class="visu"><img src="img/chambre-coco.webp" alt="La chambre Coco : lit à baldaquin en bambou, voilages blancs et linge violet brodé Villa Belza" loading="lazy"></div>
-        <div class="corps"><h3>Coco</h3><p>Baldaquin en bambou, voilages blancs et touches violettes, avec une fleur de nénuphar posée sur les serviettes.</p><span class="ton"><i></i>violet Belza</span></div>
+    <div class="grille5">
+      <article class="ch rv" id="coco" style="--c:#5d2b6e">
+        <div class="visu"><img src="img/chambre-coco-2.webp" alt="La chambre Coco, chambre violette" loading="lazy"><span class="pastille">2 personnes</span></div>
+        <div class="corps"><h3>Coco</h3><p>Baldaquin en bambou, voilages blancs et touches violettes : la chambre romantique de la villa.</p>
+          <div class="prix"><b>130 €</b><span>la nuit pour 2 personnes</span></div>
+          <ul class="inclus"><li>Petit déjeuner inclus</li><li>Une séance de jacuzzi offerte</li></ul>
+          <a class="btn btn-main" href="#reserver" data-chambre="Coco" style="background:var(--c)">Réserver Coco</a>
+        </div>
       </article>
-      <article class="ch rv" style="--c:var(--lagon)">
-        <div class="visu"><img src="img/chambre-santal.webp" alt="La chambre Santal : lit à baldaquin en bambou, linge turquoise et méridienne bleue" loading="lazy"></div>
-        <div class="corps"><h3>Santal</h3><p>Grand baldaquin en bambou, voilages légers, linge couleur lagon et une méridienne pour paresser.</p><span class="ton"><i></i>turquoise lagon</span></div>
+      <article class="ch rv" id="shalimar" style="--c:#5f9e8f">
+        <div class="visu"><img src="img/chambre-shalimar.webp" style="object-position:center 60%" alt="La chambre Shalimar, chambre vert clair" loading="lazy"><span class="pastille">2 personnes</span></div>
+        <div class="corps"><h3>Shalimar</h3><p>Bois clair, tête de lit graphique et vagues vert d'eau pour une chambre fraîche et lumineuse.</p>
+          <div class="prix"><b>130 €</b><span>la nuit pour 2 personnes</span></div>
+          <ul class="inclus"><li>Petit déjeuner inclus</li><li>Une séance de jacuzzi offerte</li></ul>
+          <a class="btn btn-main" href="#reserver" data-chambre="Shalimar" style="background:var(--c)">Réserver Shalimar</a>
+        </div>
       </article>
-      <article class="ch rv" style="--c:#5f9e8f">
-        <div class="visu"><img src="img/chambre-shalimar.webp" style="object-position:center 60%" alt="La chambre Shalimar : lit en bois clair, linge à vagues vert d'eau et fleur d'anthurium" loading="lazy"></div>
-        <div class="corps"><h3>Shalimar</h3><p>Bois clair, tête de lit graphique, vagues vert d'eau et une fleur d'anthurium sur les serviettes.</p><span class="ton"><i></i>vert d'eau</span></div>
+      <article class="ch rv" id="santal" style="--c:#2f7fd0">
+        <div class="visu"><img src="img/chambre-santal-2.webp" alt="La chambre Santal, chambre bleue" loading="lazy"><span class="pastille">2 personnes</span></div>
+        <div class="corps"><h3>Santal</h3><p>Grand baldaquin en bambou, voilages légers et linge bleu lagon : une chambre pensée pour paresser.</p>
+          <div class="prix"><b>120 €</b><span>la nuit pour 2 personnes</span></div>
+          <ul class="inclus"><li>Petit déjeuner inclus</li><li>Une séance de jacuzzi offerte</li></ul>
+          <a class="btn btn-main" href="#reserver" data-chambre="Santal" style="background:var(--c)">Réserver Santal</a>
+        </div>
+      </article>
+      <article class="ch rv" id="vetyver" style="--c:#b3342f">
+        <div class="visu"><img src="img/chambre-vetyver.webp" alt="La chambre Vétyver, chambre rouge" loading="lazy"><span class="pastille">2 personnes</span></div>
+        <div class="corps"><h3>Vétyver</h3><p>Tons rouges et blancs, lit en bois sombre et climatisation pour une chambre chaleureuse.</p>
+          <div class="prix"><b>95 €</b><span>la nuit pour 2 personnes</span></div>
+          <ul class="inclus"><li>Petit déjeuner inclus</li><li>Une séance de jacuzzi offerte</li></ul>
+          <a class="btn btn-main" href="#reserver" data-chambre="Vétyver" style="background:var(--c)">Réserver Vétyver</a>
+        </div>
+      </article>
+      <article class="ch rv" id="victoria" style="--c:#e0a02c">
+        <div class="visu"><img src="img/chambre-victoria.webp" alt="La chambre Victoria, chambre jaune orangé" loading="lazy"><span class="pastille">2 personnes</span></div>
+        <div class="corps"><h3>Victoria</h3><p>Linge jaune et orangé, murs blancs et déco soignée : une chambre ensoleillée.</p>
+          <div class="prix"><b>95 €</b><span>la nuit pour 2 personnes</span></div>
+          <ul class="inclus"><li>Petit déjeuner inclus</li><li>Une séance de jacuzzi offerte</li></ul>
+          <a class="btn btn-main" href="#reserver" data-chambre="Victoria" style="background:var(--c)">Réserver Victoria</a>
+        </div>
       </article>
     </div>
-    <p class="note5 rv">Envie de connaître la chambre libre à vos dates ? Un message suffit : <a href="https://wa.me/262692292743?text=Bonjour%20la%20Villa%20Belza%2C%20quelles%20chambres%20sont%20libres%20%C3%A0%20mes%20dates%20%3F">demandez les disponibilités sur WhatsApp</a>.</p>
+    <p class="note5 rv">Envie de connaître la chambre libre à vos dates ? Choisissez vos dates dans <a href="#reserver">la demande de réservation</a>, ou <a href="https://wa.me/262692292743?text=Bonjour%20la%20Villa%20Belza%2C%20quelles%20chambres%20sont%20libres%20%C3%A0%20mes%20dates%20%3F">écrivez-nous sur WhatsApp</a>.</p>
+  </div>
+</section>
+
+<section class="pratique" id="infos">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">Bon à savoir</p><h2>Votre séjour en pratique</h2></div>
+    <div class="pratique-in">
+      <div class="rv"><h3>Horaires</h3><p>Arrivée entre <b>16h et 20h</b>.<br>Départ à <b>10h</b>.</p></div>
+      <div class="rv"><h3>Une maison au calme</h3><p>La villa accueille les voyageurs de <b>12 ans et plus</b>, pour des nuits reposantes dans un jardin tranquille.</p></div>
+      <div class="rv"><h3>Entre hôtes de la villa</h3><p>Les chambres sont réservées aux personnes qui dorment sur place, et chaque compagnon à quatre pattes profite de son panier à la maison.</p></div>
+    </div>
   </div>
 </section>
 <svg class="vague" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C240 60 480 0 720 26 S1200 58 1440 22 V60 H0Z" fill="#e6f6f5"/></svg>
@@ -218,12 +285,51 @@ footer .script{font-size:2.4rem;color:#fff;display:block;margin-bottom:.4rem}
 <section class="galerie">
   <div class="wrap rv"><p class="eyebrow">En images</p><h2>Un avant-goût du séjour</h2></div>
   <div class="rail">
-    <figure><img src="img/piscine-terrasse.webp" alt="Transats au bord de la piscine" loading="lazy"><figcaption class="cap">Les transats au bord de l'eau</figcaption></figure>
-    <figure><img src="img/chambre-santal.webp" alt="La chambre Santal et sa méridienne bleue" loading="lazy"><figcaption class="cap">Chambre Santal</figcaption></figure>
-    <figure><img src="img/villa-jardin.webp" style="object-position:center 70%" alt="La pelouse, les tables et la piscine de la villa" loading="lazy"><figcaption class="cap">Le jardin</figcaption></figure>
-    <figure><img src="img/chambre-coco.webp" alt="Le lit de la chambre Coco" loading="lazy"><figcaption class="cap">Chambre Coco</figcaption></figure>
+    <figure><img src="img/piscine-3.webp" alt="Le bassin turquoise et ses transats" loading="lazy"><figcaption class="cap">Le bassin turquoise et ses transats</figcaption></figure>
+    <figure><img src="img/chambre-santal-3.webp" alt="Chambre Santal" loading="lazy"><figcaption class="cap">Chambre Santal</figcaption></figure>
+    <figure><img src="img/jardin-tables.webp" alt="Le jardin et la terrasse" loading="lazy"><figcaption class="cap">Le jardin et la terrasse</figcaption></figure>
+    <figure><img src="img/chambre-coco.webp" alt="Chambre Coco" loading="lazy"><figcaption class="cap">Chambre Coco</figcaption></figure>
+    <figure><img src="img/piscine-haut.webp" alt="La piscine vue d'en haut" loading="lazy"><figcaption class="cap">La piscine vue d'en haut</figcaption></figure>
+    <figure><img src="img/chambre-vetyver-2.webp" alt="Chambre Vétyver" loading="lazy"><figcaption class="cap">Chambre Vétyver</figcaption></figure>
+    <figure><img src="img/salon.webp" alt="Le salon" loading="lazy"><figcaption class="cap">Le salon</figcaption></figure>
+    <figure><img src="img/entree.webp" alt="L'entrée de la villa" loading="lazy"><figcaption class="cap">L'entrée de la villa</figcaption></figure>
   </div>
   <p class="glisse">← glissez →</p>
+</section>
+
+<section class="resa" id="reserver">
+  <div class="wrap resa-in">
+    <div class="rv">
+      <p class="eyebrow">Réserver</p>
+      <h2>Votre demande de réservation</h2>
+      <p>Choisissez vos dates et votre chambre : le total de votre séjour s'affiche tout de suite. Anita et Sylvain confirment votre demande, et le règlement se fait sur place à votre arrivée.</p>
+      <p style="margin-top:1rem">Un e-mail de confirmation vous indique ensuite l'arrivée (16h à 20h) et le départ (10h).</p>
+    </div>
+    <form class="resa-form rv" id="resa" autocomplete="on">
+      <label>Chambre
+        <select id="rch" name="chambre">
+          <option value="Coco|130">Coco · 130 € la nuit</option>
+          <option value="Shalimar|130">Shalimar · 130 € la nuit</option>
+          <option value="Santal|120">Santal · 120 € la nuit</option>
+          <option value="Vétyver|95">Vétyver · 95 € la nuit</option>
+          <option value="Victoria|95">Victoria · 95 € la nuit</option>
+        </select>
+      </label>
+      <div class="l2">
+        <label>Arrivée<input type="date" id="rar" name="arrivee" required></label>
+        <label>Départ<input type="date" id="rde" name="depart" required></label>
+      </div>
+      <div class="l2">
+        <label>Voyageurs (12 ans et plus)<select id="rvo" name="voyageurs"><option>1</option><option selected>2</option></select></label>
+        <label>Téléphone<input type="tel" id="rte" name="tel" placeholder="0692 ..." required></label>
+      </div>
+      <label>Nom et prénom<input type="text" id="rno" name="nom" required></label>
+      <label>Précisions (facultatif)<textarea id="rms" name="msg" rows="2" placeholder="Occasion, heure d'arrivée prévue..."></textarea></label>
+      <div class="total" id="rto" aria-live="polite">Choisissez vos dates pour voir le total de votre séjour.</div>
+      <div class="ctas"><button class="btn btn-main" type="submit">Envoyer ma demande</button></div>
+      <p class="note">Votre demande part par e-mail à la Villa Belza, qui vous répond pour confirmer. Le calendrier de disponibilités se met à jour automatiquement avec Booking, Airbnb et vos autres plateformes dès la connexion de leurs agendas.</p>
+    </form>
+  </div>
 </section>
 
 <section class="noel" id="noel">
@@ -264,8 +370,9 @@ footer .script{font-size:2.4rem;color:#fff;display:block;margin-bottom:.4rem}
       <h2>On vous attend à Bassin Plat</h2>
       <p><b>Adresse</b> · 15 A chemin Bassin Martin, Bassin Plat, 97410 Saint-Pierre</p>
       <p><b>Téléphone</b> · <a href="tel:+262692292743">0692 29 27 43</a></p>
-      <p><b>E-mail</b> · <a href="mailto:ogeronmaorie@gmail.com">ogeronmaorie@gmail.com</a></p>
+      <p><b>E-mail</b> · <a href="mailto:85amaso@gmail.com">85amaso@gmail.com</a></p>
       <span class="reco">Recommandée par <b>100 %</b> des avis sur Facebook</span>
+      <p><b>Horaires</b> · arrivée de 16h à 20h, départ à 10h</p>
       <div class="ctas" style="margin-top:1.6rem">
         <a class="btn btn-main" href="https://wa.me/262692292743?text=Bonjour%20la%20Villa%20Belza%2C%20je%20voudrais%20r%C3%A9server%20une%20chambre">WhatsApp</a>
         <a class="btn btn-dark" href="tel:+262692292743">Appeler</a>
@@ -275,15 +382,30 @@ footer .script{font-size:2.4rem;color:#fff;display:block;margin-bottom:.4rem}
         <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=15%20A%20chemin%20Bassin%20Martin%2097410%20Saint-Pierre%20La%20R%C3%A9union">Itinéraire</a>
       </div>
     </div>
-    <figure class="plan rv"><img src="img/chambre-santal-detail.webp" alt="Serviettes roulées et fleur d'anthurium, chambre Santal" loading="lazy"></figure>
+    <figure class="plan rv"><img src="img/piscine-4.webp" alt="La piscine et la façade de la Villa Belza" loading="lazy"></figure>
   </div>
 </section>
 
-<footer><span class="script">Villa Belza</span>Chambres d'hôtes, Guest House · Maison d'hôte 4 épis et restaurant · Bassin Plat, Saint-Pierre, La Réunion<br>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Villa Belza Chambres D'hôtes, Guest House.</footer>
+<footer><span class="script">Villa Belza</span>Chambres d'hôtes, Guest House · Maison d'hôte 4 épis · Bassin Plat, Saint-Pierre, La Réunion<br>Site réalisé par Jonathan, ATMA Digital, avec les photos et les informations de la Villa Belza.</footer>
 </main>
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* demande de réservation */
+(()=>{const f=document.getElementById('resa'),ar=document.getElementById('rar'),de=document.getElementById('rde'),ch=document.getElementById('rch'),to=document.getElementById('rto');
+const iso=d=>d.toISOString().slice(0,10),today=new Date();ar.min=iso(today);
+const fr=s=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+function calc(){const [n,p]=ch.value.split('|');if(ar.value){const m=new Date(ar.value+'T12:00');m.setDate(m.getDate()+1);de.min=iso(m);if(de.value&&de.value<de.min)de.value=''}
+if(!ar.value||!de.value){to.textContent='Choisissez vos dates pour voir le total de votre séjour.';return null}
+const nu=Math.round((new Date(de.value)-new Date(ar.value))/864e5),t=nu*(+p);
+to.innerHTML='<strong>'+t+' €</strong>'+nu+' nuit'+(nu>1?'s':'')+' en chambre '+n+' ('+p+' € la nuit, petit déjeuner et séance de jacuzzi offerte inclus). Règlement sur place.';return {n,nu,t}}
+[ar,de,ch].forEach(e=>e.addEventListener('change',calc));
+document.querySelectorAll('[data-chambre]').forEach(a=>a.addEventListener('click',()=>{[...ch.options].forEach((o,i)=>{if(o.value.startsWith(a.dataset.chambre+'|'))ch.selectedIndex=i});calc()}));
+f.addEventListener('submit',e=>{e.preventDefault();const r=calc();if(!r){to.textContent='Merci de choisir une arrivée et un départ.';return}
+const L=['Bonjour la Villa Belza,','','Je souhaite réserver la chambre '+r.n+' :','Arrivée : '+fr(ar.value)+' (entre 16h et 20h)','Départ : '+fr(de.value)+' (10h)',r.nu+' nuit(s), '+document.getElementById('rvo').value+' voyageur(s), total '+r.t+' €','','Nom : '+document.getElementById('rno').value,'Téléphone : '+document.getElementById('rte').value];
+const m=document.getElementById('rms').value;if(m)L.push('','Précisions : '+m);
+location.href='mailto:85amaso@gmail.com?subject='+encodeURIComponent('Demande de réservation · chambre '+r.n)+'&body='+encodeURIComponent(L.join('\n'))})})();
 /* bulles du jacuzzi qui montent doucement */
 const c=document.getElementById('bulles'),x=c.getContext('2d');let W,H,B=[],run=true;
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
