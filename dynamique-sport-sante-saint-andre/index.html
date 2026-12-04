@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dynamique Sport Santé · Coach sportif à Saint-André · Sport adapté, natation, randonnée</title>
+<meta name="description" content="Dynamique Sport Santé, avec Thomas, coach sportif à Saint-André : sport adapté en individuel, en couple ou en collectif, sport sur ordonnance, natation dès 3 ans, course à pied, randonnées et yoga-danse dans l'Est.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dynamique Sport Santé · Saint-André">
+<meta property="og:description" content="Mets du sport dans ta vie : séances adaptées à tes objectifs, en extérieur, en piscine, en forêt, avec Thomas.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/dynamique-sport-sante-saint-andre/img/og-dss.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/dynamique-sport-sante-saint-andre/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#111a17;
+  --nuit:#18241f;
+  --soleil:#f4ad3d;
+  --corail:#ea6a3a;
+  --trefle:#2f8f5b;
+  --trefle-clair:#cfe8d6;
+  --ocean:#1d6f8a;
+  --creme:#f7f3ea;
+  --sable:#efe6d3;
+  --texte:#22302a;
+  --gris:#5f6c66;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.65;overflow-x:hidden;padding-top:2.2rem}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(2.2rem,8vw,3.6rem);margin-bottom:1rem}
+h2 em{font-style:italic;color:var(--corail)}
+.eyebrow{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--trefle);font-weight:700;margin-bottom:.7rem}
+.main{font-family:'Caveat',cursive;font-weight:600;text-transform:none;letter-spacing:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.8rem 0}
+
+/* ruban */
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--encre);color:#e9e3d4;text-align:center;font-size:.74rem;padding:.48rem 1rem;line-height:1.4;border-bottom:2px solid var(--soleil)}
+.ribbon b{color:var(--soleil);font-weight:700}
+
+/* hero */
+.hero{position:relative;min-height:min(94vh,880px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--encre)}
+.hero .fond{position:absolute;inset:0;background:url(img/course-plage-soleil.webp) center 40%/cover no-repeat;transform:scale(1.06);animation:respire 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,26,23,.15) 0%,rgba(17,26,23,.25) 40%,rgba(17,26,23,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:3.2rem;padding-top:6rem;width:100%}
+.hero .logo{width:96px;height:96px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);margin-bottom:1.3rem}
+.hero .logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.hero .bio{font-size:.95rem;letter-spacing:.06em;color:#ffe2ae;margin-bottom:.6rem}
+.hero h1,.hero .lead,.hero .bio{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero h1{font-size:clamp(3.1rem,14vw,7rem);font-weight:800;line-height:.9}
+.hero h1 span{display:block;color:var(--soleil)}
+.hero .lead{font-size:1.08rem;max-width:34rem;margin:1.2rem 0 1.7rem;color:#f1ede4}
+.hero .lieu{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:#d7d2c4;margin-top:1.4rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.92rem 1.45rem;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-soleil{background:var(--soleil);color:var(--encre);box-shadow:0 14px 30px -12px rgba(244,173,61,.8)}
+.btn-trefle{background:var(--trefle);color:#fff;box-shadow:0 14px 30px -12px rgba(47,143,91,.8)}
+.btn-ligne{border:2px solid rgba(255,255,255,.75);color:#fff}
+.btn-ligne-f{border:2px solid var(--encre);color:var(--encre)}
+
+/* bandeau */
+.bandeau{background:var(--soleil);color:var(--encre);overflow:hidden;white-space:nowrap;padding:.85rem 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em}
+.bandeau .piste{display:inline-block;animation:defile 38s linear infinite}
+.bandeau i{font-style:normal;color:var(--trefle);margin:0 .9rem}
+
+/* intro */
+.intro{background:var(--creme)}
+.intro .grille{display:grid;gap:2.4rem;align-items:center}
+.intro .citation{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.7rem,6vw,2.5rem);font-weight:600;line-height:1.12;text-transform:none;color:var(--encre)}
+.intro .citation b{color:var(--corail);font-weight:700}
+.intro p{margin-top:1rem;max-width:38rem}
+.intro .signe{font-family:'Caveat',cursive;font-size:1.9rem;color:var(--trefle);margin-top:.8rem}
+.intro .duo{position:relative;min-height:340px}
+.intro .duo img{position:absolute;border-radius:18px;object-fit:cover;box-shadow:0 24px 50px -22px rgba(17,26,23,.55)}
+.intro .duo .a{width:70%;height:300px;left:0;top:0}
+.intro .duo .b{width:52%;height:220px;right:0;bottom:-10px;border:6px solid var(--creme)}
+.puces{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.puces span{background:#fff;border:1px solid #e3dccb;border-radius:999px;padding:.38rem .9rem;font-size:.86rem;font-weight:500}
+
+/* formules */
+.formules{background:var(--nuit);color:#eef0ea;position:relative;overflow:hidden}
+.formules h2{color:#fff}
+.formules .eyebrow{color:var(--soleil)}
+.formules .chapo{max-width:40rem;color:#c9d2cc}
+.cartes{display:grid;gap:1rem;margin-top:2.4rem}
+.carte{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.5rem 1.35rem;position:relative;transition:transform .3s,background .3s}
+.carte:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
+.carte .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:1rem;background:rgba(244,173,61,.14);color:var(--soleil)}
+.carte .ico svg{width:26px;height:26px}
+.carte h3{font-size:1.65rem;color:#fff;margin-bottom:.5rem}
+.carte p{font-size:.95rem;color:#c9d2cc}
+.carte .mot{display:block;margin-top:.8rem;font-size:.84rem;color:var(--soleil)}
+.carte.vert .ico{background:rgba(47,143,91,.2);color:#7fd3a0}
+.carte.bleu .ico{background:rgba(29,111,138,.28);color:#8fd0e6}
+
+/* ordonnance */
+.ordo{background:var(--sable)}
+.ordo .grille{display:grid;gap:2rem;align-items:start}
+.ordo .liste{display:grid;gap:.6rem;margin-top:1.3rem}
+.ordo .liste div{display:flex;gap:.8rem;align-items:center;background:#fff;border-radius:12px;padding:.8rem 1rem;font-weight:500}
+.ordo .liste div::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--trefle);flex:none}
+.ordo .encart{background:var(--encre);color:#eef0ea;border-radius:20px;padding:1.8rem 1.5rem}
+.ordo .encart h3{font-size:1.8rem;color:var(--soleil);margin-bottom:.6rem}
+.ordo .encart p{color:#cdd6d0;font-size:.96rem}
+.acces{display:flex;gap:1rem;margin:1.2rem 0 .4rem}
+.acces span{width:58px;height:58px;border-radius:14px;background:#2a6fd6;display:grid;place-items:center}
+.acces svg{width:34px;height:34px;color:#fff}
+.petit{font-size:.8rem;color:#9fb0a7;margin-top:.8rem}
+
+/* galerie */
+.galerie{background:var(--creme)}
+.mosaique{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:2rem}
+.mosaique figure{position:relative;overflow:hidden;border-radius:14px;background:#ddd}
+.mosaique img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.mosaique figure:hover img{transform:scale(1.05)}
+.mosaique figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem .8rem .7rem;font-size:.84rem;font-weight:500;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));line-height:1.3}
+.mosaique .h2{grid-row:span 2}
+.mosaique .l2{grid-column:span 2;aspect-ratio:16/8}
+.mosaique figure:not(.l2):not(.h2){aspect-ratio:1/1}
+
+/* rando */
+.rando{position:relative;color:#fff;overflow:hidden;background:var(--encre)}
+.rando .fond{position:absolute;inset:0;background:url(img/mafate-remparts.webp) center/cover no-repeat}
+.rando::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,26,23,.92) 0%,rgba(17,26,23,.75) 55%,rgba(17,26,23,.35) 100%)}
+.rando .wrap{position:relative;z-index:2}
+.rando .eyebrow{color:#8fe0ae}
+.rando h2{color:#fff}
+.etapes{display:grid;gap:1rem;margin-top:2rem;max-width:44rem}
+.etape{border-left:3px solid var(--soleil);padding:.2rem 0 .2rem 1.1rem}
+.etape b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em}
+.etape span{color:#d6ddd8;font-size:.95rem}
+.rando .promesse{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--soleil);margin-top:1.8rem;max-width:36rem;line-height:1.2}
+
+/* avis */
+.avis{background:var(--trefle);color:#fff}
+.avis .eyebrow{color:#ffe2ae}
+.avis h2{color:#fff}
+.avis .note{font-size:1rem;color:#e6f4eb}
+.avis-liste{display:grid;gap:1rem;margin-top:2rem}
+.avis blockquote{background:#fff;color:var(--texte);border-radius:18px;padding:1.6rem 1.4rem;position:relative}
+.avis blockquote::before{content:"“";position:absolute;top:-.2rem;right:1rem;font-family:Georgia,serif;font-size:5rem;color:var(--soleil);line-height:1}
+.avis blockquote p{font-size:1.02rem}
+.avis cite{display:block;margin-top:.9rem;font-style:normal;font-size:.84rem;color:var(--gris)}
+.etoiles{color:var(--corail);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+
+/* noel */
+.noel{background:radial-gradient(110% 80% at 50% 0%,#24453a 0%,var(--encre) 70%);color:#eef0ea;text-align:center;position:relative;overflow:hidden}
+.noel .eyebrow{color:var(--soleil)}
+.noel h2{color:#fff}
+.noel h2 .main{color:var(--soleil);font-size:1.1em;display:block}
+.noel p{max-width:38rem;margin:0 auto 1.6rem;color:#cfd8d2}
+.bon{max-width:400px;margin:0 auto 2rem;background:var(--creme);color:var(--encre);border-radius:18px;padding:1.6rem 1.4rem 1.4rem;position:relative;box-shadow:0 30px 60px -25px rgba(0,0,0,.8);transform:rotate(-1.5deg)}
+.bon::before,.bon::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--encre);transform:translateY(-50%)}
+.bon::before{left:-13px}.bon::after{right:-13px}
+.bon .ruban-bon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--corail);color:#fff;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .9rem;border-radius:999px;font-weight:700}
+.bon img{width:64px;height:64px;margin:.4rem auto .6rem;border-radius:50%}
+.bon b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:2rem;text-transform:uppercase}
+.bon .main{display:block;font-size:1.6rem;color:var(--trefle)}
+.bon .pointille{border-top:2px dashed #d8cfbb;margin:1rem 0 .7rem}
+.bon small{font-size:.82rem;color:var(--gris)}
+.noel .ctas{justify-content:center}
+.noel .leg{font-size:.78rem;color:#9fb0a7;margin-top:1rem}
+.flocons{position:absolute;inset:0;pointer-events:none}
+.flocons i{position:absolute;top:-20px;color:rgba(244,173,61,.55);font-style:normal;animation:tombe linear infinite}
+
+/* contact */
+.contact{background:var(--creme)}
+.infos{display:grid;gap:1rem;margin-top:2rem}
+.info{background:#fff;border-radius:16px;padding:1.3rem 1.3rem;border:1px solid #e6dfcf}
+.info h3{font-size:1.3rem;color:var(--trefle);margin-bottom:.4rem}
+.info p{font-size:.97rem}
+.info a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--soleil)}
+.secteur{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.secteur span{font-size:.8rem;background:var(--trefle-clair);color:#1d5a39;border-radius:999px;padding:.25rem .7rem;font-weight:500}
+.bas{display:grid;gap:1.5rem;margin-top:2rem;align-items:stretch}
+.carte-map{border-radius:16px;overflow:hidden;min-height:280px;border:1px solid #e6dfcf}
+.carte-map iframe{width:100%;height:100%;min-height:280px;border:0;display:block}
+
+footer{background:var(--encre);color:#b9c4be;text-align:center;padding:2.6rem 1.25rem 5.5rem;font-size:.86rem;line-height:1.8}
+footer b{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;text-transform:uppercase;letter-spacing:.04em}
+footer .reseaux{margin:.6rem 0 .9rem}
+footer .reseaux a{color:var(--soleil);font-weight:700;text-decoration:none}
+footer .mention{display:block;margin-top:.8rem;font-size:.8rem;color:#8d9a93}
+
+.flottant{position:fixed;right:16px;bottom:16px;z-index:55;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);animation:pulse 3s ease-in-out infinite}
+.flottant svg{width:30px;height:30px}
+
+/* apparitions */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv.vu{opacity:1;transform:none}
+
+@keyframes respire{from{transform:scale(1.06)}to{transform:scale(1.14) translateY(-1.5%)}}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tombe{to{transform:translateY(110vh) rotate(160deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 12px 30px -8px rgba(0,0,0,.5),0 0 0 0 rgba(37,211,102,.45)}50%{box-shadow:0 12px 30px -8px rgba(0,0,0,.5),0 0 0 12px rgba(37,211,102,0)}}
+
+@media (min-width:760px){
+  .intro .grille{grid-template-columns:1.1fr 1fr}
+  .intro .duo{min-height:420px}
+  .intro .duo .a{height:380px}
+  .intro .duo .b{height:260px}
+  .cartes{grid-template-columns:repeat(2,1fr)}
+  .ordo .grille{grid-template-columns:1.2fr 1fr}
+  .mosaique{grid-template-columns:repeat(4,1fr)}
+  .mosaique .l2{grid-column:1/-1;aspect-ratio:42/10}
+  .avis-liste{grid-template-columns:repeat(2,1fr)}
+  .infos{grid-template-columns:repeat(3,1fr)}
+  .bas{grid-template-columns:1fr 1.3fr}
+  .etapes{grid-template-columns:repeat(3,1fr);max-width:none}
+}
+@media (min-width:1000px){.cartes{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Dynamique Sport Santé</div>
+
+<header class="hero">
+  <div class="fond" role="img" aria-label="Coureur en silhouette sur la plage au soleil couchant, visuel publié par Dynamique Sport Santé"></div>
+  <div class="wrap">
+    <div class="logo"><img src="img/logo-dss.webp" alt="Logo DSS Dynamique Sport Santé"></div>
+    <p class="bio">Bien Être ☀️ Forme 🍀</p>
+    <h1>Dynamique<span>Sport Santé</span></h1>
+    <p class="lead">Mets du sport dans ta vie ! Avec Thomas, coach sportif agréé, des séances adaptées à tes objectifs : seul, en couple ou en collectif, à domicile, en extérieur, en piscine ou en forêt.</p>
+    <div class="ctas">
+      <a class="btn btn-soleil" href="tel:+262692196111"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Appeler Thomas</a>
+      <a class="btn btn-ligne" href="https://wa.me/262692196111?text=Bonjour%20Thomas%2C%20je%20souhaite%20mettre%20du%20sport%20dans%20ma%20vie%20avec%20Dynamique%20Sport%20Sant%C3%A9" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+    </div>
+    <p class="lieu">Saint-André · Champ Borne · Secteur Est</p>
+  </div>
+</header>
+
+<div class="bandeau" aria-hidden="true"><div class="piste">
+  <span>Sport adapté</span><i>✦</i><span>Renforcement musculaire</span><i>✦</i><span>Cardio boxe</span><i>✦</i><span>Natation</span><i>✦</i><span>Randonnée</span><i>✦</i><span>Course à pied</span><i>✦</i><span>Yoga-Danse</span><i>✦</i><span>Paddle</span><i>✦</i><span>Sport sur ordonnance</span><i>✦</i>
+  <span>Sport adapté</span><i>✦</i><span>Renforcement musculaire</span><i>✦</i><span>Cardio boxe</span><i>✦</i><span>Natation</span><i>✦</i><span>Randonnée</span><i>✦</i><span>Course à pied</span><i>✦</i><span>Yoga-Danse</span><i>✦</i><span>Paddle</span><i>✦</i><span>Sport sur ordonnance</span><i>✦</i>
+</div></div>
+
+<section class="intro" id="thomas">
+  <div class="wrap grille">
+    <div>
+      <p class="eyebrow rv">Le coach</p>
+      <p class="citation rv">« Le sport est un levier à ma bonne santé ! <b>Et pour toi…</b> »</p>
+      <p class="rv">Thomas prend le temps de t'écouter, organise un programme de sport sur plusieurs séances et te conseille sur ta nutrition et ton repos. Que tu veuilles te remettre en forme, gagner une compétition ou retrouver ton chemin vers la santé et le bien-être, on se fixe ensemble des objectifs, et on les atteint.</p>
+      <div class="puces rv"><span>Full body</span><span>Ventre plat</span><span>Cuisses fessiers</span><span>Dos</span><span>Prise de masse musculaire</span><span>Perte de poids</span></div>
+      <p class="signe rv">Sportivement, Thomas</p>
+    </div>
+    <div class="duo rv">
+      <img class="a" src="img/coucher-soleil-ocean.webp" alt="Coucher de soleil sur l'océan, photo publiée par Dynamique Sport Santé">
+      <img class="b" src="img/silhouette-plage.webp" alt="Silhouette en plein effort sur la plage, visuel publié par Dynamique Sport Santé">
+    </div>
+  </div>
+</section>
+
+<section class="formules" id="seances">
+  <div class="wrap">
+    <p class="eyebrow rv">Les séances</p>
+    <h2 class="rv">À chacun <em>son objectif</em></h2>
+    <p class="chapo rv">Sport adapté, en collectif, en couple ou en individuel. Des séances adaptées, un suivi, un programme, et des résultats.</p>
+    <div class="cartes">
+      <article class="carte rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></div>
+        <h3>Remise en forme</h3>
+        <p>Renforcement musculaire, cardio, abdos fessiers, perte de poids : une ceinture abdominale solide, un dos renforcé et musclé, une posture équilibrée.</p>
+        <span class="mot">« Mets du sport dans ta vie »</span>
+      </article>
+      <article class="carte vert rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 15.5c.8-.4 1.6-.5 2.5-.5 2.2 0 4 1.8 4 4"/></svg></div>
+        <h3>60 ans et plus</h3>
+        <p>Homme ou femme, seul ou en couple, en individuel ou en collectif : des séances adaptées, un suivi et un programme pour garder la forme à tout âge.</p>
+        <span class="mot">« Rejoins Dynamique Sport Santé »</span>
+      </article>
+      <article class="carte bleu rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="15" cy="6" r="2"/><path d="M5 13l4-4 3 2 3-2"/></svg></div>
+        <h3>Natation</h3>
+        <p>Apprendre à nager dès 3 ans et jusqu'au grand âge, en piscine. Un apprentissage ludique, dans une relation de confiance entre l'enfant et l'adulte.</p>
+        <span class="mot">Séances en piscine</span>
+      </article>
+      <article class="carte rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2v4M10 9l3-2 3 3 3 1M7 12l3-3"/></svg></div>
+        <h3>Course à pied</h3>
+        <p>Envie de courir accompagné, avec des conseils et des techniques de pro ? Un accompagnement, un programme à faire ensemble, des objectifs fixés à deux.</p>
+        <span class="mot">« Nous réussirons »</span>
+      </article>
+      <article class="carte vert rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="5" r="2"/></svg></div>
+        <h3>Randonnées</h3>
+        <p>Des sorties matinales dans l'Est et au-delà, en toute sécurité : Takamaka, Mafate par le col des Bœufs, Sainte-Rose jusqu'à l'Anse des Cascades.</p>
+        <span class="mot">Une marche prévue chaque mois</span>
+      </article>
+      <article class="carte bleu rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M6 11c2 1 4 1.5 6 1.5s4-.5 6-1.5M8 21l4-7 4 7"/></svg></div>
+        <h3>Yoga-Danse</h3>
+        <p>Avec Reima Danse Libre &amp; Intuitive, un cycle autour des 5 éléments : Terre, Eau, Feu, Air, Éther. Postures, respirations, méditation guidée, puis danse libre.</p>
+        <span class="mot">Ateliers dans l'Est</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ordo" id="ordonnance">
+  <div class="wrap grille">
+    <div>
+      <p class="eyebrow rv">Sport santé</p>
+      <h2 class="rv">Sport sur <em>ordonnance</em></h2>
+      <p class="rv">Formé au « Sport sur Ordonnance », Thomas accompagne les personnes en Affection Longue Durée avec une prise en charge adaptée, un cadre sécurisé, un programme et des objectifs clairs.</p>
+      <div class="liste">
+        <div class="rv">AVC</div>
+        <div class="rv">BPCO</div>
+        <div class="rv">Obésité</div>
+        <div class="rv">Sevrage : alcool, cocaïne, tabac, médicament</div>
+        <div class="rv">Diabète de type 1 et 2</div>
+      </div>
+    </div>
+    <aside class="encart rv">
+      <h3>Le sport pour tous</h3>
+      <p>Des séances individuelles d'activité physique adaptée pour les personnes sourdes ou malvoyantes, à Cambuston.</p><p style="margin-top:.7rem">« Le sport accessible à tous à Saint-André. À chacun son objectif. »</p>
+      <div class="acces" aria-hidden="true">
+        <span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="11" cy="4" r="2"/><path d="M10 7h2l1 5 3 1v2l-4-1-1-2-1 4 2 2v5h-2v-4l-2-2-1 6H5l2-9zM16 15l4 8h-1.2l-3.8-7.6z"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9a5 5 0 0110 0c0 3-3 4-3 7a3 3 0 01-6 0"/><path d="M10 9a2 2 0 014 0M4 4l16 16"/></svg></span>
+      </div>
+      <p class="petit">Présent à la « Journée en faveur du sport pour Tous » et aux journées de Vivre Mieux Tout Simplement avec la Ville de Saint-André, aux côtés de Massages et soins 974.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="galerie" id="photos">
+  <div class="wrap">
+    <p class="eyebrow rv">En images</p>
+    <h2 class="rv">En pleine <em>nature</em></h2>
+    <p class="rv" style="max-width:40rem">Dynamique Sport Santé vous plonge en pleine nature, en pleine conscience : « zéro déchet », on ramène tout dans son sac.</p>
+    <div class="mosaique">
+      <figure class="h2 rv"><img src="img/col-des-boeufs.webp" alt="Panneau du col des Bœufs, altitude 2011 m, direction La Nouvelle" loading="lazy"><figcaption>Col des Bœufs, en route pour La Nouvelle</figcaption></figure>
+      <figure class="rv"><img src="img/manger-sainement.webp" alt="Panier de fruits et légumes frais" loading="lazy"><figcaption>Manger sainement</figcaption></figure>
+      <figure class="rv"><img src="img/nature-feuillage.webp" alt="Feuillage vert à contre-jour" loading="lazy"><figcaption>Pleine conscience</figcaption></figure>
+      <figure class="h2 rv"><img src="img/coucher-soleil-ocean.webp" alt="Coucher de soleil sur l'océan" loading="lazy"><figcaption>Renforcement, cardio boxe, paddle</figcaption></figure>
+      <figure class="rv"><img src="img/silhouette-plage.webp" alt="Silhouette en plein effort au bord de l'océan" loading="lazy"><figcaption>Préparez-vous !</figcaption></figure>
+      <figure class="rv"><img src="img/logo-dss.webp" alt="Logo DSS" loading="lazy" style="object-fit:contain;background:#fff;padding:12%"><figcaption>DSS</figcaption></figure>
+      <figure class="l2 rv"><img src="img/cadre-champ-borne.webp" alt="Le cadre des séances, terrasse en bois et verdure à Champ Borne" loading="lazy"><figcaption>Le cadre des séances, Champ Borne</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rando" id="randos">
+  <div class="fond" role="img" aria-label="Remparts verdoyants de Mafate"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Les randos DSS</p>
+    <h2 class="rv">Viens te <em>ressourcer</em></h2>
+    <p class="rv" style="max-width:36rem;color:#dfe6e1">Des sorties pour se dépasser et partager, avec un coach qui veille sur chacun. Covoiturage au départ de l'église de Cambuston.</p>
+    <div class="etapes">
+      <div class="etape rv"><b>Takamaka</b><span>Randonnée matinale avec l'association Culture Santé Bien Être 974, et la forêt de Bébour en ligne de mire.</span></div>
+      <div class="etape rv"><b>Mafate · La Nouvelle</b><span>Par le col des Bœufs, depuis Salazie, avec un repas partagé sur place.</span></div>
+      <div class="etape rv"><b>Sainte-Rose</b><span>De l'église jusqu'à l'Anse des Cascades, au bord de l'océan.</span></div>
+    </div>
+    <p class="promesse rv">« Je veillerai à la sécurité de toutes et tous dans une pure bienveillance. »</p>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap">
+    <p class="eyebrow rv">Ils en parlent</p>
+    <h2 class="rv">Recommandé à 100 %</h2>
+    <p class="note rv">5 avis sur Facebook, tous positifs, et une note de 5/5 sur Google.</p>
+    <div class="avis-liste">
+      <blockquote class="rv"><div class="etoiles">♥ recommande</div><p>Un coach qualifié, sympa et dynamique, le cadre est très sympa. Tout est réuni pour atteindre nos objectifs. Je recommande vivement</p><cite>Martin R., recommandation Facebook</cite></blockquote>
+      <blockquote class="rv"><div class="etoiles">♥ recommande</div><p>coaching de qualité adapté à la personne. Thomas est dynamique à l'écoute et très professionnel. A recommander++++++</p><cite>Paule Nathalie S., recommandation Facebook</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="flocons" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <p class="eyebrow rv">Pour les fêtes</p>
+    <h2 class="rv">Offrez du sport <span class="main">et du bien-être</span></h2>
+    <p class="rv">Des séances de coaching pour une maman qui veut se remettre en forme, une rando partagée pour un ami marcheur, des cours de natation pour un enfant : un cadeau qui fait du bien toute l'année, dès janvier.</p>
+    <div class="bon rv">
+      <span class="ruban-bon">Bon cadeau</span>
+      <img src="img/logo-dss.webp" alt="">
+      <b>Dynamique Sport Santé</b>
+      <span class="main">Mets du sport dans ta vie</span>
+      <div class="pointille"></div>
+      <small>Coaching · Natation · Randonnée · Yoga-Danse</small>
+    </div>
+    <div class="ctas rv">
+      <a class="btn btn-soleil" href="https://wa.me/262692196111?text=Bonjour%20Thomas%2C%20je%20souhaite%20offrir%20un%20bon%20cadeau%20Dynamique%20Sport%20Sant%C3%A9%20pour%20les%20f%C3%AAtes" target="_blank" rel="noopener">Demander un bon cadeau</a>
+      <a class="btn btn-ligne" href="tel:+262692196111">Appeler Thomas</a>
+    </div>
+    <p class="leg rv">Formules cadeaux et séances des fêtes : à voir directement avec Thomas.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv">On s'y met ?</p>
+    <h2 class="rv">C'est le moment <em>de te prendre en main</em></h2>
+    <div class="infos">
+      <div class="info rv"><h3>Téléphone &amp; WhatsApp</h3><p><a href="tel:+262692196111">0692 19 61 11</a></p><p style="font-size:.88rem;margin-top:.35rem">Séances sur rendez-vous, Thomas répond à toutes tes questions.</p></div>
+      <div class="info rv"><h3>Saint-André</h3><p>864 ruelle des Orchidées<br>97440 Saint-André, La Réunion</p><p style="font-size:.88rem;margin-top:.35rem">Séances aussi à domicile, en extérieur, en piscine et en forêt.</p></div>
+      <div class="info rv"><h3>Secteur Est</h3><div class="secteur"><span>Sainte-Marie</span><span>Sainte-Suzanne</span><span>Cambuston</span><span>Saint-André</span><span>Bras-Panon</span><span>Saint-Benoît</span></div></div>
+    </div>
+    <div class="bas">
+      <div class="rv">
+        <p>Un appel ou un message WhatsApp, et Thomas te propose un programme à ton rythme : seul, en couple ou en groupe.</p>
+        <div class="ctas" style="margin-top:1.2rem">
+          <a class="btn btn-trefle" href="tel:+262692196111">Appeler Thomas</a>
+          <a class="btn btn-ligne-f" href="https://wa.me/262692196111?text=Bonjour%20Thomas%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p style="margin-top:1.3rem;font-size:.92rem">Toutes les nouvelles séances et randos sur la <a href="https://www.facebook.com/106546154411240" target="_blank" rel="noopener" style="font-weight:700">page Facebook Dynamique Sport Santé</a>.</p>
+      </div>
+      <div class="carte-map rv"><iframe title="Dynamique Sport Santé, Saint-André" loading="lazy" src="https://www.google.com/maps?q=864%20ruelle%20des%20Orchid%C3%A9es%2C%2097440%20Saint-Andr%C3%A9%2C%20La%20R%C3%A9union&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Dynamique Sport Santé</b><br>
+  Bien Être ☀️ Forme 🍀 · Coach sportif à Saint-André<br>
+  864 ruelle des Orchidées, 97440 Saint-André · <a href="tel:+262692196111" style="color:var(--soleil)">0692 19 61 11</a>
+  <div class="reseaux"><a href="https://www.facebook.com/106546154411240" target="_blank" rel="noopener">Facebook</a></div>
+  <span class="mention">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Dynamique Sport Santé.</span>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<a class="flottant" href="https://wa.me/262692196111?text=Bonjour%20Thomas%2C%20je%20souhaite%20prendre%20rendez-vous" target="_blank" rel="noopener" aria-label="Écrire à Thomas sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var f=document.querySelector('.flocons');
+    for(var i=0;i<16;i++){var s=document.createElement('i');s.textContent=i%3?'✦':'☀';s.style.left=(Math.random()*100)+'%';s.style.fontSize=(7+Math.random()*10)+'px';s.style.animationDuration=(10+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';f.appendChild(s);}
+  }
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Dynamique Sport Santé" defer></script>
+</body>
+</html>
