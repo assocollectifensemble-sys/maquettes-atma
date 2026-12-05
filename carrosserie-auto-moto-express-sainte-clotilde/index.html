@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Carrosserie Auto/Moto Express (C.A.M.E.) · Carrosserie & peinture à Sainte-Clotilde</title>
+<meta name="description" content="Carrosserie et peinture auto et moto à Sainte-Clotilde, Saint-Denis : retouches, peinture complète, changement de couleur. Devis gratuit sur simple photo au 0692 87 41 01.">
+<meta property="og:title" content="Carrosserie Auto/Moto Express · Sainte-Clotilde">
+<meta property="og:description" content="Carrosserie et peinture auto & moto, ZAC Foucherolles. Devis gratuit sur photo, 4,9/5 sur 33 avis Google.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/carrosserie-auto-moto-express-sainte-clotilde/img/golf-rouge-avant.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/carrosserie-auto-moto-express-sainte-clotilde/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asphalte:#111316; --carbone:#1b1e23; --acier:#2a2e35; --chrome:#c9ced6;
+  --rouge:#d81f2e; --rouge-vif:#ff3b47; --blanc:#f6f7f9; --gris:#9aa1ab;
+  --rayon:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--asphalte);color:var(--blanc);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.logo,.btn,.tag{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.02em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Ruban */
+.ruban{background:var(--rouge);color:#fff;text-align:center;font-size:13px;padding:8px 14px;position:relative;z-index:5}
+
+/* En-tête */
+header.top{position:sticky;top:0;z-index:20;background:rgba(17,19,22,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;line-height:1}
+.logo svg{flex:none}
+.logo small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:11px;color:var(--gris);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.top nav{display:flex;gap:22px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--chrome)}
+.top nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:18px;text-transform:uppercase;text-decoration:none;border-radius:999px;padding:13px 24px;transition:transform .25s,box-shadow .25s,background .25s;border:0;cursor:pointer}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:0 8px 26px rgba(216,31,46,.35)}
+.btn-rouge:hover{background:var(--rouge-vif);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff;transform:translateY(-2px)}
+.btn-sm{font-size:15px;padding:9px 16px}
+.respire{animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 8px 34px rgba(255,59,71,.6)}}
+
+/* Hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .fond{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:60% 55%;animation:kenburns 22s ease-in-out infinite alternate;transform-origin:65% 60%}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,19,22,.25) 0%,rgba(17,19,22,.35) 40%,rgba(17,19,22,.94) 88%,var(--asphalte) 100%)}
+#brume{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding:120px 0 64px}
+.tag{display:inline-block;background:rgba(216,31,46,.18);border:1px solid rgba(255,59,71,.55);color:#ffd5d8;font-weight:600;font-size:15px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(44px,9vw,92px);line-height:.95;font-weight:800;text-transform:uppercase;max-width:14ch}
+.lustre{background:linear-gradient(100deg,#fff 0%,#fff 40%,#ffb3b9 48%,#fff 56%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lustre 6s ease-in-out infinite}
+@keyframes lustre{0%{background-position:100% 0}60%,100%{background-position:-60% 0}}
+.hero p.lead{font-size:clamp(17px,2.4vw,20px);color:#e4e7eb;max-width:560px;margin:18px 0 28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.note-google{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:var(--chrome)}
+.etoiles{color:#ffc93c;letter-spacing:2px;font-size:16px}
+.apparait{opacity:0;transform:translateY(22px);animation:apparait 1s .2s cubic-bezier(.2,.7,.2,1) forwards}
+.apparait.d2{animation-delay:.45s}.apparait.d3{animation-delay:.7s}.apparait.d4{animation-delay:.95s}
+@keyframes apparait{to{opacity:1;transform:none}}
+
+/* Bandeau */
+.bandeau{background:var(--rouge);overflow:hidden;white-space:nowrap;transform:skewY(-2deg);margin:10px 0 40px;border-block:2px solid #ff6a73}
+.bandeau .piste{display:inline-flex;gap:38px;padding:14px 0;animation:defile 28s linear infinite;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;transform:skewY(2deg)}
+.bandeau span::after{content:"✦";margin-left:38px;opacity:.6}
+@keyframes defile{to{transform:skewY(2deg) translateX(-50%)}}
+
+section{padding:70px 0}
+.titre-sec{font-size:clamp(34px,6vw,54px);line-height:1;text-transform:uppercase;font-weight:800;margin-bottom:14px}
+.titre-sec em{font-style:normal;color:var(--rouge-vif)}
+.chapo{color:#cfd3d9;max-width:640px;font-size:17px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.vu{opacity:1;transform:none}
+
+/* Atelier */
+.atelier{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+.atelier .photo{position:relative;border-radius:var(--rayon);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.atelier .photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.atelier .photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(17,19,22,.78);padding:6px 12px;border-radius:999px;font-size:13px}
+.citation-eux{border-left:4px solid var(--rouge);padding:6px 0 6px 18px;margin:22px 0;font-size:19px;color:#fff;font-weight:500}
+.chiffres{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.chiffres div{min-width:110px}
+.chiffres b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:44px;line-height:1;color:var(--rouge-vif)}
+.chiffres span{font-size:13px;color:var(--gris);text-transform:uppercase;letter-spacing:.06em}
+
+/* Prestations */
+.cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.carte{background:linear-gradient(160deg,var(--carbone),#15171b);border:1px solid rgba(255,255,255,.07);border-radius:var(--rayon);padding:26px 22px;transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
+.carte::before{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 45%,rgba(255,255,255,.08) 50%,transparent 55%);transform:translateX(-60%);transition:transform .9s}
+.carte:hover{transform:translateY(-6px);border-color:rgba(255,59,71,.5);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.carte:hover::before{transform:translateX(60%)}
+.carte .ico{width:46px;height:46px;border-radius:12px;background:rgba(216,31,46,.15);display:grid;place-items:center;margin-bottom:16px}
+.carte h3{font-size:24px;text-transform:uppercase;margin-bottom:8px}
+.carte p{font-size:15px;color:#c3c8cf}
+
+/* Relooking */
+.relooking{background:linear-gradient(180deg,var(--asphalte),#181015 50%,var(--asphalte))}
+.relook-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:34px}
+.relook-grid figure{border-radius:var(--rayon);overflow:hidden;position:relative}
+.relook-grid figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.relook-grid figure:hover img{transform:scale(1.05)}
+.relook-grid .grand{grid-row:span 2}
+.relook-grid .grand img{aspect-ratio:auto;min-height:100%}
+.etapes-couleur{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.pastille{display:flex;align-items:center;gap:10px;font-weight:600}
+.pastille i{width:30px;height:30px;border-radius:50%;display:block;box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),0 0 0 2px rgba(255,255,255,.2)}
+.fleche{color:var(--gris);font-size:22px}
+.source-post{font-size:13px;color:var(--gris);margin-top:14px}
+
+/* Galerie */
+.galerie{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 22px;margin-top:30px;scrollbar-width:thin;scrollbar-color:var(--rouge) transparent}
+.galerie figure{flex:0 0 min(300px,78vw);scroll-snap-align:center;border-radius:var(--rayon);overflow:hidden;position:relative;background:var(--carbone)}
+.galerie img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .8s}
+.galerie figure:hover img{transform:scale(1.06)}
+.galerie figcaption{position:absolute;inset:auto 0 0 0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:14px}
+.astuce{font-size:13px;color:var(--gris);text-align:center}
+
+/* Devis */
+.devis{background:var(--carbone);border-block:1px solid rgba(255,255,255,.06)}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px;counter-reset:e}
+.etape{position:relative;padding:26px 22px 24px;border-radius:var(--rayon);background:var(--asphalte);border:1px solid rgba(255,255,255,.07)}
+.etape::before{counter-increment:e;content:"0" counter(e);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:56px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--rouge-vif);display:block;margin-bottom:8px}
+.etape h3{font-size:24px;text-transform:uppercase}
+.etape p{color:#c3c8cf;font-size:15px}
+.devis .ctas{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* Avis */
+.avis-grid{columns:3 300px;column-gap:18px;margin-top:34px}
+.avis{break-inside:avoid;background:var(--carbone);border-radius:var(--rayon);padding:22px;margin-bottom:18px;border:1px solid rgba(255,255,255,.06)}
+.avis p{font-size:15.5px;color:#e6e8eb}
+.avis footer{margin-top:12px;font-size:13px;color:var(--gris)}
+.avis footer b{color:#fff;font-weight:600}
+
+/* Fêtes */
+.fetes{position:relative;overflow:hidden;border-radius:28px;margin:0 auto;padding:54px 40px;background:radial-gradient(120% 140% at 100% 0%,rgba(216,31,46,.55),transparent 55%),linear-gradient(140deg,#20242b,#121418);border:1px solid rgba(255,255,255,.08)}
+.fetes .eclats{position:absolute;inset:0;pointer-events:none}
+.fetes .eclats i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd9a0;box-shadow:0 0 12px #ffcf7a;opacity:.0;animation:scintille 4s ease-in-out infinite}
+@keyframes scintille{50%{opacity:.9}}
+.fetes .contenu{position:relative;max-width:620px}
+.fetes h2{font-size:clamp(32px,5.6vw,50px);line-height:1.02;text-transform:uppercase;margin:6px 0 14px}
+.fetes p{color:#dfe2e6;margin-bottom:24px}
+.fetes .ruban-cadeau{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-weight:700;color:#ffd9a0;letter-spacing:.08em}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.bloc{background:var(--carbone);border-radius:var(--rayon);padding:28px;border:1px solid rgba(255,255,255,.07)}
+.bloc h3{font-size:24px;text-transform:uppercase;margin-bottom:14px}
+.ligne{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.ligne:last-child{border-bottom:0}
+.ligne svg{flex:none;margin-top:3px}
+.ligne a{text-decoration:none;font-weight:600}
+.ligne a:hover{color:var(--rouge-vif)}
+.ligne small{display:block;color:var(--gris);font-size:13px}
+.carte-plan{position:relative;border-radius:var(--rayon);overflow:hidden;min-height:260px;background:
+ repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 46px),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 46px),
+ linear-gradient(150deg,#22262d,#15171b);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid rgba(255,255,255,.07)}
+.carte-plan .pin{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%)}
+.carte-plan .pin::after{content:"";position:absolute;left:50%;top:100%;width:60px;height:18px;transform:translate(-50%,-6px);border-radius:50%;background:radial-gradient(rgba(216,31,46,.5),transparent 70%);animation:onde 2.4s ease-out infinite}
+@keyframes onde{from{transform:translate(-50%,-6px) scale(.4);opacity:1}to{transform:translate(-50%,-6px) scale(1.8);opacity:0}}
+
+footer.pied{padding:44px 0 30px;text-align:center;color:var(--gris);font-size:14px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
+footer.pied .logo{justify-content:center;margin-bottom:12px;color:#fff}
+footer.pied p{margin:6px 0}
+
+/* barre d'appel mobile */
+.barre-mobile{display:none}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .atelier,.contact-grid{grid-template-columns:1fr}
+  .cartes{grid-template-columns:1fr 1fr}
+  .etapes{grid-template-columns:1fr}
+  .relook-grid{grid-template-columns:1fr 1fr}
+  .relook-grid .grand{grid-column:span 2;grid-row:auto}
+  .relook-grid .grand img{aspect-ratio:16/10}
+}
+@media (max-width:560px){
+  section{padding:56px 0}
+  .wrap{width:calc(100% - 32px)}
+  .hero{min-height:min(88vh,780px)}
+  .hero .wrap{padding:90px 0 44px}
+  .cartes{grid-template-columns:1fr}
+  .relook-grid{grid-template-columns:1fr}
+  .relook-grid .grand{grid-column:auto}
+  .relook-grid img{aspect-ratio:16/10}
+  .fetes{padding:40px 22px;border-radius:22px}
+  .top .btn-sm{display:none}
+  .bandeau .piste{font-size:18px}
+  .barre-mobile{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}
+  .barre-mobile .btn{font-size:15px;padding:12px 6px;white-space:nowrap}
+  footer.pied{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.apparait{opacity:1;transform:none}
+  #brume{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Carrosserie Auto/Moto Express</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Carrosserie Auto/Moto Express, accueil">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#d81f2e"/><path d="M7 25c2-5 6-8 13-8s11 3 13 8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="13" cy="26.5" r="3" fill="#fff"/><circle cx="27" cy="26.5" r="3" fill="#fff"/><path d="M26 9l3 3m-1-5l1 2m3 0l-2 1" stroke="#ffd2d5" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>C.A.M.E.<small>Carrosserie Auto/Moto Express</small></span>
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#atelier">L'atelier</a><a href="#prestations">Prestations</a><a href="#realisations">Réalisations</a><a href="#avis">Avis</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-rouge btn-sm" href="tel:+262692874101">0692 87 41 01</a>
+  </div>
+</header>
+
+<main id="accueil">
+<section class="hero" style="padding:0">
+  <div class="fond"><img src="img/golf-rouge-avant.jpg" alt="Golf 6 repeinte en rouge par Carrosserie Auto/Moto Express" fetchpriority="high"></div>
+  <canvas id="brume" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="tag apparait">Sainte-Clotilde · ZAC Foucherolles</span>
+    <h1 class="apparait d2"><span class="lustre">Carrosserie<br>&amp; peinture</span><br>auto · moto</h1>
+    <p class="lead apparait d3">Retouches, peinture complète, changement de couleur : votre voiture ou votre moto repart comme neuve, avec un devis rapide sur simple photo.</p>
+    <div class="ctas apparait d4">
+      <a class="btn btn-rouge respire" href="https://wa.me/262692874101?text=Bonjour%2C%20je%20voudrais%20un%20devis%20carrosserie%20%2F%20peinture.%20Je%20vous%20envoie%20une%20photo%20de%20mon%20v%C3%A9hicule." target="_blank" rel="noopener">Devis sur photo</a>
+      <a class="btn btn-ghost" href="tel:+262692874101">Appeler l'atelier</a>
+    </div>
+    <div class="note-google apparait d4"><span class="etoiles" aria-hidden="true">★★★★★</span><span><b style="color:#fff">4,9/5</b> · 33 avis Google</span></div>
+  </div>
+</section>
+
+<div class="bandeau" aria-hidden="true"><div class="piste">
+  <span>Carrosserie</span><span>Peinture auto</span><span>Peinture moto</span><span>Retouches</span><span>Changement de couleur</span><span>Devis gratuit</span><span>Saint-Denis</span>
+  <span>Carrosserie</span><span>Peinture auto</span><span>Peinture moto</span><span>Retouches</span><span>Changement de couleur</span><span>Devis gratuit</span><span>Saint-Denis</span>
+</div></div>
+
+<section id="atelier">
+  <div class="wrap atelier">
+    <div class="reveal">
+      <h2 class="titre-sec">Un atelier <em>spécialisé</em><br>au cœur de Saint-Denis</h2>
+      <p class="chapo">Garage spécialisé dans la carrosserie peinture sur St-Denis, plus précisément au 1F rue de la Guadeloupe, ZAC Foucherolles. Voitures, motos, utilitaires : chaque véhicule passe entre les mains d'une équipe qui aime le travail soigné.</p>
+      <p class="citation-eux">« Pour toutes vos retouches et peinture carrosserie, une seule adresse : Carrosserie Autos Motos Express. »</p>
+      <div class="chiffres">
+        <div><b>4,9</b><span>sur 33 avis Google</span></div>
+        <div><b>1,3 K</b><span>abonnés Facebook</span></div>
+        <div><b>Auto</b><span>&amp; moto</span></div>
+      </div>
+    </div>
+    <figure class="photo reveal">
+      <img src="img/cabine-peinture.jpg" alt="Mise en peinture d'une berline bleue en cabine, véhicule protégé" loading="lazy">
+      <figcaption>En cabine de peinture</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="prestations" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="titre-sec reveal">Ce qu'on fait <em>pour vous</em></h2>
+    <p class="chapo reveal">Des travaux rapides et de qualité, avec des techniques et des matériaux de pointe pour que votre véhicule retrouve son état d'origine.</p>
+    <div class="cartes">
+      <article class="carte reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff3b47" stroke-width="2" stroke-linecap="round"><path d="M3 15l2-5a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2l2 5v3H3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <h3>Carrosserie</h3><p>Chocs, accrochages, éléments enfoncés : redressage et remise en forme pour une ligne impeccable.</p>
+      </article>
+      <article class="carte reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff3b47" stroke-width="2" stroke-linecap="round"><path d="M14 4h5v5h-5z"/><path d="M14 6.5H8a3 3 0 0 0-3 3V20h6v-8"/><path d="M20 3l2-1M20.5 6.5H23M20 10l2 1"/></svg></div>
+        <h3>Peinture auto</h3><p>Retouches localisées ou peinture complète en cabine, teinte assortie et finition brillante.</p>
+      </article>
+      <article class="carte reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff3b47" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17l4-7h5l5 7M9 10l-1-3H6M14 10l2-3h3"/></svg></div>
+        <h3>Peinture moto</h3><p>Carénages et éléments de moto repeints avec soin, pour les passionnés de deux-roues.</p>
+      </article>
+      <article class="carte reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff3b47" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M12 3c-3 3-3 15 0 18"/></svg></div>
+        <h3>Changement de couleur</h3><p>Envie d'un nouveau look ? Relooking complet de votre véhicule dans la teinte de votre choix.</p>
+      </article>
+    </div>
+    <p class="chapo reveal" style="margin-top:26px;font-size:15px">Voiture de location abîmée pendant votre séjour ? L'équipe intervient rapidement pour une remise en état soignée dans un délai restreint.</p>
+  </div>
+</section>
+
+<section class="relooking" id="realisations">
+  <div class="wrap">
+    <h2 class="titre-sec reveal">Relooking <em>terminé</em></h2>
+    <p class="chapo reveal">Peinture complète et changement de couleur sur une Golf 6 : blanche à l'origine, une nouvelle peinture rouge pour elle.</p>
+    <div class="etapes-couleur reveal">
+      <span class="pastille"><i style="background:#f4f4f2"></i>Blanc d'origine</span>
+      <span class="fleche" aria-hidden="true">→</span>
+      <span class="pastille"><i style="background:#d81f2e"></i>Rouge éclatant</span>
+    </div>
+    <div class="relook-grid">
+      <figure class="grand reveal"><img src="img/golf-rouge-profil.jpg" alt="Golf 6 rouge de profil après peinture complète" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/golf-rouge-avant.jpg" alt="Golf 6 rouge vue de trois quarts avant" loading="lazy" style="aspect-ratio:16/10"></figure>
+      <figure class="reveal"><img src="img/golf-rouge-arriere.jpg" alt="Golf 6 rouge vue de trois quarts arrière" loading="lazy" style="aspect-ratio:16/10"></figure>
+    </div>
+    <p class="source-post reveal">D'après la publication Facebook de l'atelier : « peinture complète changement de couleur sur une golf 6 blanche à l'origine, nouvelle peinture rouge pour elle ! relooking terminé !! »</p>
+
+    <h3 class="titre-sec reveal" style="font-size:clamp(28px,4.6vw,40px);margin-top:60px">Sorties d'atelier</h3>
+  </div>
+  <div class="galerie" tabindex="0" aria-label="Galerie de réalisations, faites défiler">
+    <figure><img src="img/finition-bleue.jpg" alt="SUV bleu brillant après travaux" loading="lazy"><figcaption>Reflets retrouvés</figcaption></figure>
+    <figure><img src="img/jante.jpg" alt="Jante alliage noire et argent" loading="lazy"><figcaption>Jante noir &amp; argent</figcaption></figure>
+    <figure><img src="img/utilitaire-blanc.jpg" alt="Utilitaire blanc remis en état dans l'atelier" loading="lazy"><figcaption>Utilitaires aussi</figcaption></figure>
+    <figure><img src="img/jante-detail.jpg" alt="Détail d'une jante alliage" loading="lazy"><figcaption>Le souci du détail</figcaption></figure>
+    <figure><img src="img/cabine-peinture.jpg" alt="Véhicule bleu en cabine de peinture" loading="lazy" style="object-position:30% 50%"><figcaption>En cabine</figcaption></figure>
+  </div>
+  <p class="astuce">Faites glisser pour voir plus →</p>
+</section>
+
+<section class="devis">
+  <div class="wrap">
+    <h2 class="titre-sec reveal">Devis gratuit <em>sur photo</em></h2>
+    <p class="chapo reveal">Envoyez une photo de votre véhicule, l'atelier vous répond dans les plus brefs délais.</p>
+    <div class="etapes">
+      <div class="etape reveal"><h3>Une photo</h3><p>Photographiez la zone à reprendre et envoyez-la par WhatsApp ou par message.</p></div>
+      <div class="etape reveal"><h3>Un devis rapide</h3><p>Vous recevez un devis clair, gratuit, avec les explications sur les travaux.</p></div>
+      <div class="etape reveal"><h3>Comme neuve</h3><p>Rendez-vous à l'atelier, et vous récupérez un véhicule en parfait état.</p></div>
+    </div>
+    <div class="ctas reveal">
+      <a class="btn btn-rouge" href="https://wa.me/262692874101?text=Bonjour%2C%20je%20voudrais%20un%20devis%20carrosserie%20%2F%20peinture.%20Je%20vous%20envoie%20une%20photo%20de%20mon%20v%C3%A9hicule." target="_blank" rel="noopener">Envoyer ma photo</a>
+      <a class="btn btn-ghost" href="mailto:rpcame@sfr.fr?subject=Demande%20de%20devis">Par e-mail</a>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <h2 class="titre-sec reveal">Ils en <em>parlent</em></h2>
+    <p class="chapo reveal"><span class="etoiles">★★★★★</span> 4,9/5 sur 33 avis Google, et des recommandations sur Facebook.</p>
+    <div class="avis-grid">
+      <blockquote class="avis reveal"><p>« Monsieur Robert et toute l’équipe se sont occupés de ma voiture plusieurs fois. Le service est rapide, efficace, avec un bon rapport qualité/prix. Nous avons toujours a faire des personnes serviables, à l’écoute et super disponible. »</p><footer><b>Audrey P.</b> · avis Google, 2026</footer></blockquote>
+      <blockquote class="avis reveal"><p>« Excellent travail de Carroserie et peinture sur ma moto. Un travail irréprochable. Je recommande ce professionnel. »</p><footer><b>Michel P.</b> · recommandation Facebook</footer></blockquote>
+      <blockquote class="avis reveal"><p>« De très bons professionnels ! Une prise en charge rapide et un résultat impeccable et soigné. Que demander de plus ?! Ma voiture est comme neuve. »</p><footer><b>Océane I.</b> · avis Google, 2025</footer></blockquote>
+      <blockquote class="avis reveal"><p>« Je recommande cette carrosserie également les yeux fermés. De très bons professionnels qui m ont livré mon véhicule comme neuf dans le temps imparti. »</p><footer><b>Benoit P.</b> · avis Google</footer></blockquote>
+      <blockquote class="avis reveal"><p>« Prestation impeccable : devis rapide, rendez-vous pris sans délai, et réparations effectuées dans un temps record. Le tout avec un excellent rapport qualité-prix. »</p><footer><b>Sandra B.</b> · avis Google, 2025</footer></blockquote>
+      <blockquote class="avis reveal"><p>« Accueil agreable, entreprise sérieuse et patron d'une grande gentillesse. Les travaux de peinture et de carrosserie sur ma voiture ont été réalisés rapidement et j'en suis très satisfaite. »</p><footer><b>Haf L.</b> · avis Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="fetes" style="padding-top:20px">
+  <div class="wrap">
+    <div class="fetes reveal">
+      <div class="eclats" aria-hidden="true">
+        <i style="top:14%;left:72%;animation-delay:.2s"></i><i style="top:30%;left:88%;animation-delay:1.4s"></i><i style="top:66%;left:80%;animation-delay:2.2s"></i><i style="top:20%;left:58%;animation-delay:3s"></i><i style="top:80%;left:92%;animation-delay:.9s"></i><i style="top:48%;left:68%;animation-delay:2.7s"></i>
+      </div>
+      <div class="contenu">
+        <span class="ruban-cadeau">✦ Pour les fêtes</span>
+        <h2>Une voiture qui brille pour les fêtes</h2>
+        <p>Une rayure, un pare-chocs marqué, une moto à remettre en beauté ? Profitez de la fin d'année pour lui offrir un coup d'éclat. Envoyez une photo pour votre devis gratuit et réservez votre passage à l'atelier.</p>
+        <a class="btn btn-rouge respire" href="https://wa.me/262692874101?text=Bonjour%2C%20je%20voudrais%20faire%20reprendre%20mon%20v%C3%A9hicule%20avant%20les%20f%C3%AAtes.%20Je%20vous%20envoie%20une%20photo%20pour%20le%20devis." target="_blank" rel="noopener">Réserver avant les fêtes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="titre-sec reveal">Passez à <em>l'atelier</em></h2>
+    <div class="contact-grid">
+      <div class="bloc reveal">
+        <h3>Coordonnées</h3>
+        <div class="ligne"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff3b47" stroke-width="2"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><a href="https://www.google.com/maps/place?q=place_id:ChIJs81ZciiAeCERwoobi6pxp2w" target="_blank" rel="noopener">1F rue de la Guadeloupe<br>ZAC Foucherolles, 97400 Saint-Denis</a><small>Sainte-Clotilde, La Réunion</small></div></div>
+        <div class="ligne"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff3b47" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><a href="tel:+262692874101">0692 87 41 01</a><small>Appel ou WhatsApp</small></div></div>
+        <div class="ligne"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff3b47" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><a href="mailto:rpcame@sfr.fr">rpcame@sfr.fr</a><small>Demandes de devis</small></div></div>
+        <div class="ligne"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ff3b47"><path d="M14 9V7c0-.8.5-1 1-1h2V3h-3c-3 0-4 2-4 4v2H8v3h2v9h4v-9h3l.5-3z"/></svg><div><a href="https://www.facebook.com/p/Carrosserie-automoto-express-100054368657399" target="_blank" rel="noopener">Carrosserie auto/moto express</a><small>1,3 K abonnés sur Facebook</small></div></div>
+      </div>
+      <div class="carte-plan reveal">
+        <svg class="pin" width="46" height="58" viewBox="0 0 46 58" aria-hidden="true"><path d="M23 57S44 34 44 21A21 21 0 0 0 2 21c0 13 21 36 21 36z" fill="#d81f2e"/><circle cx="23" cy="21" r="8" fill="#fff"/></svg>
+        <p style="font-family:'Barlow Condensed',sans-serif;font-size:26px;text-transform:uppercase;font-weight:700;line-height:1.1">ZAC Foucherolles<br><span style="color:var(--gris);font-size:18px">Sainte-Clotilde · Saint-Denis</span></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <a class="btn btn-rouge btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Carrosserie%20Autos%20Motos%20Express%2C%201%20Rue%20de%20la%20Guadeloupe%2C%20Sainte-Clotilde" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn btn-ghost btn-sm" href="tel:+262692874101">Appeler</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="logo"><span>C.A.M.E.</span></div>
+    <p>Carrosserie Auto/Moto Express · 1F rue de la Guadeloupe, ZAC Foucherolles, Sainte-Clotilde · <a href="tel:+262692874101">0692 87 41 01</a></p>
+    <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Carrosserie Auto/Moto Express.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="btn btn-ghost" style="background:rgba(17,19,22,.92)" href="tel:+262692874101">Appeler</a>
+  <a class="btn btn-rouge" href="https://wa.me/262692874101?text=Bonjour%2C%20je%20voudrais%20un%20devis%20carrosserie%20%2F%20peinture." target="_blank" rel="noopener">Devis photo</a>
+</div>
+
+<script>
+(()=>{
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // apparitions au scroll
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>reduit?el.classList.add('vu'):io.observe(el));
+  if(reduit) return;
+  // brume de peinture : fines gouttelettes qui dérivent dans le hero
+  const c=document.getElementById('brume'), x=c.getContext('2d');
+  let W,H,dpr=Math.min(devicePixelRatio||1,2),pts=[],run=true;
+  const teintes=['255,59,71','255,255,255','201,206,214'];
+  function taille(){const r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function neuf(init){return{x:Math.random()*W,y:init?Math.random()*H:H+10,r:Math.random()*2.2+.5,vx:(Math.random()-.3)*.35,vy:-(Math.random()*.45+.12),a:Math.random()*.45+.12,t:teintes[Math.random()<.55?0:(Math.random()<.5?1:2)],ph:Math.random()*6.28}}
+  taille(); const n=W<600?22:36; for(let i=0;i<n;i++)pts.push(neuf(true));
+  addEventListener('resize',taille);
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(f)});
+  function f(){if(!run)return;x.clearRect(0,0,W,H);
+    for(const p of pts){p.ph+=.02;p.x+=p.vx+Math.sin(p.ph)*.15;p.y+=p.vy;
+      if(p.y<-10||p.x<-10||p.x>W+10)Object.assign(p,neuf(false));
+      const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);g.addColorStop(0,`rgba(${p.t},${p.a})`);g.addColorStop(1,`rgba(${p.t},0)`);
+      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*3,0,6.283);x.fill()}
+    requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Carrosserie Auto/Moto Express (C.A.M.E.)" defer></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Galettes de Marie-Antoinette · Crêperie ambulante à Saint-Paul</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Une jolie petite crêperie ambulante qui sillonne les plages et les festivals de La Réunion : complètes croustillantes et crêpes au beurre, les pieds dans le sable.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les Galettes de Marie-Antoinette · Une douceur au beurre, les pieds dans le sable">
+<meta property="og:description" content="La petite crêperie ambulante rouge de Saint-Paul : complètes, crêpes au beurre, galettes et crêpes natures à emporter. Plages et festivals de l'île.">
+<meta property="og:url" content="https://maquettes.atma-digital.re/les-galettes-de-marie-antoinette-saint-paul/">
+<meta property="og:image" content="https://maquettes.atma-digital.re/les-galettes-de-marie-antoinette-saint-paul/img/og-galettes.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rouge:#b8242c;      /* le chariot */
+  --bordeaux:#72373b;   /* les ardoises du menu */
+  --soleil:#f3c235;     /* les parasols jaunes */
+  --sable:#f6ecd9;
+  --creme:#fffaf1;
+  --lagon:#2f8fb3;
+  --encre:#2b1d1b;
+  --doux:#6d5b55;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--encre);color:#f8e9d6;text-align:center;font-size:.74rem;padding:.42rem 1rem;line-height:1.4}
+.ribbon b{color:var(--soleil);font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.kicker{display:inline-block;font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rouge)}
+section{padding:72px 0}
+h2{font-size:clamp(1.8rem,6vw,2.7rem);margin:.35rem 0 1rem}
+.lead{color:var(--doux);font-size:1.05rem;max-width:60ch}
+
+/* boutons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:800;border-radius:999px;padding:.85rem 1.35rem;font-size:.98rem;transition:transform .2s,box-shadow .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:#1fa855;color:#fff;box-shadow:0 8px 22px rgba(31,168,85,.3)}
+.btn-tel{background:#fff;color:var(--rouge);border:2px solid var(--rouge)}
+.btn-soleil{background:var(--soleil);color:var(--encre);box-shadow:0 8px 22px rgba(243,194,53,.35)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:120px 0 64px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/chariot-plage.jpg) center 40%/cover;transform:scale(1.06);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,29,27,.15) 0%,rgba(43,29,27,.15) 35%,rgba(90,20,24,.82) 78%,rgba(70,14,18,.94) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.35rem .9rem;font-size:.8rem;font-weight:700;margin-bottom:1rem}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--soleil);box-shadow:0 0 0 0 rgba(243,194,53,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(243,194,53,0)}100%{box-shadow:0 0 0 0 rgba(243,194,53,0)}}
+.hero h1{font-size:clamp(1.1rem,4vw,1.4rem);font-family:'Nunito',sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--soleil)}
+.hero .nom{font-family:'Great Vibes',cursive;font-size:clamp(3.1rem,13vw,6.4rem);line-height:1;margin:.25rem 0 .9rem;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.hero p.accroche{font-size:clamp(1.05rem,3.6vw,1.3rem);max-width:34ch;margin-bottom:1.6rem}
+.hero .btn-tel{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+
+/* bandeau défilant */
+.marquee{background:var(--rouge);color:#fff;overflow:hidden;white-space:nowrap;border-top:4px solid var(--soleil)}
+.marquee div{display:inline-block;padding:.9rem 0;font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;animation:defile 38s linear infinite}
+.marquee span{margin:0 1.4rem}
+.marquee span::after{content:"✦";margin-left:2.8rem;color:var(--soleil);font-style:normal}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* histoire */
+.histoire{background:var(--creme)}
+.histoire .grid{display:grid;gap:34px;align-items:center}
+.histoire blockquote{font-family:'Fraunces',serif;font-size:clamp(1.25rem,4.4vw,1.6rem);line-height:1.4;border-left:4px solid var(--soleil);padding-left:1rem;margin:1.2rem 0}
+.histoire blockquote small{display:block;font-family:'Nunito',sans-serif;font-size:.8rem;color:var(--doux);margin-top:.5rem}
+.photo-duo{position:relative;min-height:420px}
+.photo-duo figure{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:0 20px 50px rgba(43,29,27,.22)}
+.photo-duo figure:first-child{inset:0 22% 14% 0}
+.photo-duo figure:last-child{inset:42% 0 0 46%;border:6px solid var(--creme)}
+.photo-duo img{width:100%;height:100%;object-fit:cover}
+.chiffres{display:flex;flex-wrap:wrap;gap:14px;margin-top:1.4rem}
+.chiffre{background:#fff;border-radius:16px;padding:.8rem 1.1rem;box-shadow:0 6px 18px rgba(43,29,27,.07)}
+.chiffre b{display:block;font-family:'Fraunces',serif;font-size:1.6rem;color:var(--rouge);line-height:1.1}
+.chiffre span{font-size:.82rem;color:var(--doux)}
+
+/* carte */
+.carte{background:var(--bordeaux);color:#fdf1e6;position:relative;overflow:hidden}
+.carte .kicker{color:var(--soleil)}
+.carte .lead{color:#f0d9cf}
+.ardoises{display:grid;gap:18px;margin-top:2rem}
+.ardoise{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:1.5rem 1.4rem}
+.ardoise h3{font-size:1.4rem;color:#fff;display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.ardoise h3 svg{width:34px;height:34px;flex:none}
+.ardoise p{color:#f0d9cf;font-size:.97rem}
+.ardoise .mot{font-family:'Fraunces',serif;font-style:italic;color:var(--soleil)}
+.carte .note{margin-top:1.6rem;font-size:.9rem;color:#e6c9bd}
+.deco-crepe{position:absolute;right:-60px;top:-60px;width:240px;opacity:.12;animation:tourne 60s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+/* galerie */
+.galerie .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1.6rem}
+.galerie figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--sable)}
+.galerie figure.large{grid-column:span 2;aspect-ratio:16/10}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,250,241,.92);color:var(--encre);font-size:.78rem;font-weight:700;padding:.25rem .65rem;border-radius:999px}
+
+/* avis */
+.avis{background:var(--sable)}
+.avis-list{display:grid;gap:16px;margin-top:1.6rem}
+.avi{background:#fff;border-radius:var(--r);padding:1.4rem 1.3rem;box-shadow:0 8px 24px rgba(43,29,27,.06);position:relative}
+.avi::before{content:"“";position:absolute;top:-.2rem;right:1rem;font-family:'Fraunces',serif;font-size:4.2rem;color:var(--soleil);line-height:1}
+.etoiles{color:var(--soleil);letter-spacing:2px;font-size:1rem}
+.avi p{margin:.5rem 0 .7rem;font-size:.98rem}
+.avi cite{font-style:normal;font-size:.82rem;color:var(--doux);font-weight:700}
+.note-globale{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.note-globale b{font-family:'Fraunces',serif;font-size:3rem;color:var(--rouge);line-height:1}
+
+/* où nous trouver */
+.trouver .grid{display:grid;gap:26px}
+.carte-lieu{background:#fff;border-radius:var(--r);padding:1.6rem;box-shadow:0 10px 30px rgba(43,29,27,.08)}
+.carte-lieu h3{font-size:1.35rem;margin-bottom:.6rem}
+table.horaires{width:100%;border-collapse:collapse;font-size:.95rem;margin:.6rem 0 1rem}
+table.horaires td{padding:.42rem 0;border-bottom:1px dashed #e8dccb}
+table.horaires td:last-child{text-align:right;font-weight:700}
+.petit{font-size:.84rem;color:var(--doux)}
+.evenements{list-style:none;display:grid;gap:10px;margin-top:.8rem}
+.evenements li{display:flex;gap:12px;align-items:flex-start;background:var(--creme);border-radius:14px;padding:.75rem .9rem;font-size:.93rem}
+.evenements li b{color:var(--rouge)}
+.evenements .pastille{flex:none;width:12px;height:12px;border-radius:50%;background:var(--soleil);margin-top:.4rem}
+.a-laffiche{background:linear-gradient(135deg,var(--rouge),#8f1a21);color:#fff;border-radius:var(--r);padding:1.6rem}
+.a-laffiche .kicker{color:var(--soleil)}
+.a-laffiche h3{font-size:1.5rem;margin:.3rem 0 .5rem}
+
+/* coeur */
+.coeur{text-align:center}
+.coeur .lead{margin:0 auto}
+.assos{display:grid;gap:14px;margin-top:1.6rem;text-align:left}
+.asso{border:2px solid var(--sable);border-radius:var(--r);padding:1.2rem 1.3rem;background:#fff}
+.asso b{color:var(--rouge)}
+
+/* noël */
+.noel{background:radial-gradient(circle at 20% 10%,#c53a3f 0%,var(--rouge) 40%,#7d161c 100%);color:#fff;position:relative;overflow:hidden}
+.noel .kicker{color:var(--soleil)}
+.noel h2 .script{font-size:1.3em;color:var(--soleil)}
+.noel .lead{color:#fde3dc}
+.idees{display:grid;gap:14px;margin:1.8rem 0}
+.idee{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:1.2rem 1.3rem}
+.idee h3{font-size:1.15rem;margin-bottom:.3rem}
+.idee p{color:#fde3dc;font-size:.94rem}
+.flocon{position:absolute;color:rgba(255,255,255,.5);animation:tombe linear infinite;top:-20px;font-size:14px}
+@keyframes tombe{to{transform:translateY(900px) rotate(200deg)}}
+
+/* contact */
+.contact{text-align:center;background:var(--creme)}
+.contact .btns{justify-content:center;margin-top:1.4rem}
+.reseaux{margin-top:1.4rem;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-weight:700}
+.reseaux a{color:var(--rouge)}
+
+footer{background:var(--encre);color:#d9c9c2;padding:40px 0 90px;text-align:center;font-size:.9rem}
+footer .script{font-size:2.2rem;color:var(--soleil);display:block;margin-bottom:.4rem}
+footer p{margin:.4rem 0}
+
+.flottant{position:fixed;right:16px;bottom:16px;z-index:50;width:58px;height:58px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.flottant svg{width:30px;height:30px}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.vu{opacity:1;transform:none}
+
+@media (min-width:820px){
+  section{padding:100px 0}
+  .histoire .grid{grid-template-columns:1.05fr 1fr}
+  .photo-duo{min-height:520px}
+  .ardoises{grid-template-columns:repeat(3,1fr)}
+  .galerie .grid{grid-template-columns:repeat(4,1fr)}
+  .galerie figure.large{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .avis-list{grid-template-columns:repeat(3,1fr)}
+  .trouver .grid{grid-template-columns:1fr 1fr}
+  .assos{grid-template-columns:1fr 1fr}
+  .idees{grid-template-columns:repeat(3,1fr)}
+  .hero{align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .flocon{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Les Galettes de Marie-Antoinette</div>
+
+<header class="hero">
+  <div class="hero-bg" role="img" aria-label="Le chariot rouge des Galettes de Marie-Antoinette sous les filaos, face au lagon"></div>
+  <div class="wrap">
+    <span class="badge"><i></i>Plages &amp; festivals · Saint-Paul, La Réunion</span>
+    <h1>Crêperie ambulante</h1>
+    <p class="nom">Les Galettes de Marie-Antoinette</p>
+    <p class="accroche">Une jolie petite crêperie qui sillonne les plages et les festivals, avec ses délicieuses complètes et ses fabuleuses crêpes au beurre&nbsp;!</p>
+    <div class="btns">
+      <a class="btn btn-wa" href="https://wa.me/262692604142?text=Bonjour%20%21%20O%C3%B9%20est%20le%20chariot%20aujourd%27hui%20%3F%20%F0%9F%A5%9E"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Où est le chariot ?</a>
+      <a class="btn btn-tel" href="tel:+262692604142"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>0692 60 41 42</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Une petite douceur au beurre</span><span>Les pieds dans le sable</span><span>Complètes croustillantes</span><span>Crêpes au beurre</span><span>Farine de sarrasin bio</span><span>Lagon de l'Ermitage</span><span>Festivals de l'île</span>
+  <span>Une petite douceur au beurre</span><span>Les pieds dans le sable</span><span>Complètes croustillantes</span><span>Crêpes au beurre</span><span>Farine de sarrasin bio</span><span>Lagon de l'Ermitage</span><span>Festivals de l'île</span>
+</div></div>
+
+<section class="histoire" id="histoire">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Le petit chariot rouge</span>
+      <h2>Une crêperie qui vient à vous, au bord du lagon</h2>
+      <p class="lead">Un chariot rouge, des parasols jaunes, l'ombre des filaos et le bruit des vagues&nbsp;: les Galettes de Marie-Antoinette installent leur billig là où l'île vit, sur la plage de l'Ermitage comme dans les plus beaux festivals de La Réunion.</p>
+      <blockquote>« Pourquoi aller au resto quand y'a autant les pieds dans le sable&nbsp;! WoW&nbsp;! »<small>Avis Google</small></blockquote>
+      <p class="lead">Galettes et crêpes sont servies découpées en petits carrés, toutes prêtes à déguster sur la serviette, entre deux baignades.</p>
+      <div class="chiffres">
+        <div class="chiffre"><b>4,9/5</b><span>37 avis Google</span></div>
+        <div class="chiffre"><b>100 %</b><span>recommandé sur Facebook</span></div>
+        <div class="chiffre"><b>7j/7</b><span>selon la fiche Google</span></div>
+      </div>
+    </div>
+    <div class="photo-duo reveal">
+      <figure><img src="img/chariot-coucher-soleil.jpg" alt="Le chariot rouge et jaune sur le sable, en fin de journée, face à l'océan" loading="lazy"></figure>
+      <figure><img src="img/chariot-bananes.jpg" alt="Le chariot des Galettes de Marie-Antoinette et ses régimes de bananes" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <svg class="deco-crepe" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#f3c235" stroke-width="6"/><circle cx="100" cy="100" r="64" fill="none" stroke="#f3c235" stroke-width="3" stroke-dasharray="6 10"/><circle cx="100" cy="100" r="34" fill="none" stroke="#f3c235" stroke-width="3"/></svg>
+  <div class="wrap">
+    <span class="kicker">Sur la billig</span>
+    <h2>Galettes, crêpes &amp; douceurs au beurre</h2>
+    <p class="lead">Une carte courte et généreuse, préparée minute devant vous avec une bonne farine de sarrasin bio.</p>
+    <div class="ardoises">
+      <article class="ardoise reveal">
+        <h3><svg viewBox="0 0 40 40" fill="none" stroke="#f3c235" stroke-width="2.2"><rect x="6" y="6" width="28" height="28" rx="3"/><circle cx="20" cy="20" r="5" fill="#f3c235"/></svg>Les galettes</h3>
+        <p>La <span class="mot">complète</span> super croustillante, la galette du jour, et les garnitures maison qui font parler d'elles&nbsp;: <span class="mot">oignon confit</span>, <span class="mot">pesto</span>, et la fameuse <span class="mot">Pesto Miel</span>.</p>
+      </article>
+      <article class="ardoise reveal">
+        <h3><svg viewBox="0 0 40 40" fill="none" stroke="#f3c235" stroke-width="2.2"><path d="M6 26c4-12 24-12 28 0"/><path d="M10 26h20"/><path d="M14 18c2-3 10-3 12 0"/></svg>Les crêpes</h3>
+        <p>Les <span class="mot">fabuleuses crêpes au beurre</span>, légères et raffinées, pour une petite douceur après la baignade.</p>
+      </article>
+      <article class="ardoise reveal">
+        <h3><svg viewBox="0 0 40 40" fill="none" stroke="#f3c235" stroke-width="2.2"><path d="M9 14h22l-2 20H11z"/><path d="M15 14v-4a5 5 0 0 1 10 0v4"/></svg>À emporter</h3>
+        <p>Des <span class="mot">crêpes et galettes natures</span> à emporter, pour les garnir à la maison comme on aime.</p>
+      </article>
+    </div>
+    <p class="note">Boissons et café au chariot. La carte du jour est affichée sur les ardoises&nbsp;: un petit message WhatsApp et on vous dit tout.</p>
+  </div>
+</section>
+
+<section class="galerie" id="galerie">
+  <div class="wrap">
+    <span class="kicker">Le chariot en balade</span>
+    <h2>De la plage aux festivals</h2>
+    <div class="grid">
+      <figure class="large reveal"><img src="img/chariot-plage.jpg" alt="Le chariot rouge sous les parasols jaunes, face au lagon" loading="lazy"><figcaption>Face au lagon</figcaption></figure>
+      <figure class="reveal"><img src="img/chariot-parasol-jaune.jpg" alt="Le chariot et son parasol jaune, tables à l'ombre des grands arbres" loading="lazy"><figcaption>Sous les grands arbres</figcaption></figure>
+      <figure class="reveal"><img src="img/chariot-festival.jpg" alt="Le chariot installé sous les parasols jaunes un jour de fête" loading="lazy"><figcaption>Jour de fête</figcaption></figure>
+      <figure class="reveal"><img src="img/chariot-sous-les-arbres.jpg" alt="Le stand rouge à l'ombre des troncs noueux" loading="lazy"><figcaption>À l'ombre</figcaption></figure>
+      <figure class="reveal"><img src="img/chariot-parasols.jpg" alt="Le chariot rouge et ses parasols, en extérieur" loading="lazy"><figcaption>Prêt à servir</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap">
+    <span class="kicker">Ils en parlent</span>
+    <div class="note-globale"><b>4,9</b><div><span class="etoiles">★★★★★</span><br><span class="petit">37 avis Google · recommandé par 100 % sur Facebook</span></div></div>
+    <div class="avis-list">
+      <figure class="avi reveal"><span class="etoiles">★★★★★</span><p>« Des galettes super croustillantes j'ai pris une complète avec de l'oignon confit maison. Un vrai délice à profiter en bord de plage. »</p><cite>Delphine · Google, septembre 2026</cite></figure>
+      <figure class="avi reveal"><span class="etoiles">★★★★★</span><p>« Clairement les meilleures crêpes et galettes de l'île&nbsp;!! Une vraie régalade après une baignade&nbsp;! La pâte est délicieuse, les crêpes et galettes sont légères et raffinées. »</p><cite>Avis Google</cite></figure>
+      <figure class="avi reveal"><span class="etoiles">★★★★★</span><p>« Les galettes complètes de Marie-Antoinette sont tout simplement excellentes&nbsp;! Crêpes de grande qualité, prix très corrects et toujours servies avec le sourire. »</p><cite>Florian G. · Google, octobre 2025</cite></figure>
+      <figure class="avi reveal"><span class="etoiles">★★★★★</span><p>« Petit détail bien pensé&nbsp;: tout est déjà découpé en petits carrés, ce qui est bien pratique quand on mange les pieds dans le sable&nbsp;! »</p><cite>Avis Google · plage de l'Ermitage</cite></figure>
+      <figure class="avi reveal"><span class="etoiles">★★★★★</span><p>« Produits frais et de bonne qualité. Dédicace à la Pesto Miel +++ Allez y les yeux fermés mais la bouche ouverte 😂 »</p><cite>Avis Google</cite></figure>
+      <figure class="avi reveal"><span class="etoiles">★★★★★</span><p>« Les meilleurs crêpes et galettes de l'ouest le tout dans un cadre idyllique les pieds dans l'eau. »</p><cite>Avis Google</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="trouver" id="trouver">
+  <div class="wrap">
+    <span class="kicker">Où trouver le chariot</span>
+    <h2>Au lagon, ou là où ça fait la fête</h2>
+    <div class="grid">
+      <div class="carte-lieu reveal">
+        <h3>Plage de l'Ermitage · Saint-Paul</h3>
+        <table class="horaires">
+          <tr><td>Lundi → vendredi</td><td>10 h 30 – 17 h</td></tr>
+          <tr><td>Samedi</td><td>10 h 30 – 18 h</td></tr>
+          <tr><td>Dimanche</td><td>10 h – 17 h</td></tr>
+        </table>
+        <p class="petit">Horaires de la fiche Google. Les jours de festival, le chariot part en voyage&nbsp;: la page Facebook annonce chaque rendez-vous.</p>
+        <div class="btns" style="margin-top:1rem">
+          <a class="btn btn-soleil" href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.0807492,55.2230841">Itinéraire</a>
+          <a class="btn btn-tel" href="https://facebook.com/104299280936211">Les rendez-vous</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="a-laffiche">
+          <span class="kicker">En ce moment</span>
+          <h3>Fait-Main 974 · Chaussée Royale</h3>
+          <p>Les 4, 5 et 6 décembre, de 9 h à 19 h, à Saint-Paul, au milieu des artisans et créateurs. On se retrouve là-bas pour une douceur au beurre&nbsp;!</p>
+        </div>
+        <ul class="evenements">
+          <li><span class="pastille"></span><span><b>Leu Air Festival</b> · « Merci pour cette édition de folie&nbsp;! »</span></li>
+          <li><span class="pastille"></span><span><b>Festival Kromali</b> · Saint-Paul</span></li>
+          <li><span class="pastille"></span><span><b>L'Eden des Créateurs</b> · Jardin d'Eden</span></li>
+          <li><span class="pastille"></span><span><b>Boccaz</b> · Saint-Gilles-les-Bains</span></li>
+          <li><span class="pastille"></span><span><b>Journée Sport Santé</b> · front de mer de Saint-Paul</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coeur" id="coeur">
+  <div class="wrap">
+    <span class="kicker">Avec le cœur</span>
+    <h2>Des crêpes qui soutiennent de belles causes</h2>
+    <p class="lead">Le chariot aime aussi se mettre au service des associations de l'île.</p>
+    <div class="assos">
+      <div class="asso reveal"><b>Trail des Sables · Étang-Salé</b><br>« Courir pour un sourire » avec Éclats de l'île, les clowns à l'hôpital, « car rire à l'hôpital c'est vital&nbsp;!! »</div>
+      <div class="asso reveal"><b>Mon P'tit Loup · Kabardock, Le Port</b><br>« Ensemble venons danser et lutter contre les violences sexuelles faites aux enfants, tout en mangeant une douceur au beurre&nbsp;! »</div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <span class="flocon" style="left:8%;animation-duration:14s">✦</span>
+  <span class="flocon" style="left:30%;animation-duration:19s;animation-delay:-6s">✦</span>
+  <span class="flocon" style="left:55%;animation-duration:16s;animation-delay:-3s">✦</span>
+  <span class="flocon" style="left:78%;animation-duration:21s;animation-delay:-9s">✦</span>
+  <span class="flocon" style="left:92%;animation-duration:17s;animation-delay:-12s">✦</span>
+  <div class="wrap">
+    <span class="kicker">Pour les fêtes</span>
+    <h2>Un Noël <span class="script">tout en douceur</span></h2>
+    <p class="lead">Les fêtes approchent, et les crêpes ont toute leur place sur la table et sous le sapin.</p>
+    <div class="idees">
+      <div class="idee reveal"><h3>Crêpes &amp; galettes à emporter</h3><p>Des crêpes et galettes natures pour vos repas de famille et vos goûters de vacances&nbsp;: passez commande à l'avance par WhatsApp.</p></div>
+      <div class="idee reveal"><h3>Le chariot à votre fête</h3><p>Un anniversaire, une fête d'entreprise, un réveillon au bord de l'eau&nbsp;? Parlons-en ensemble.</p></div>
+      <div class="idee reveal"><h3>Un moment à offrir</h3><p>Offrez une pause gourmande les pieds dans le sable, au lagon de l'Ermitage.</p></div>
+    </div>
+    <a class="btn btn-soleil" href="https://wa.me/262692604142?text=Bonjour%20%21%20Je%20voudrais%20des%20cr%C3%AApes%20pour%20les%20f%C3%AAtes%20%F0%9F%8E%84">Préparer mes fêtes sur WhatsApp</a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="kicker">On se retrouve&nbsp;?</span>
+    <h2>N'hésitez pas à me contacter&nbsp;!</h2>
+    <p class="lead" style="margin:0 auto">Pour savoir où est le chariot, commander des crêpes natures ou inviter les Galettes de Marie-Antoinette à votre événement.</p>
+    <div class="btns">
+      <a class="btn btn-wa" href="https://wa.me/262692604142?text=Bonjour%20%21%20%F0%9F%A5%9E">WhatsApp</a>
+      <a class="btn btn-tel" href="tel:+262692604142">0692 60 41 42</a>
+    </div>
+    <div class="reseaux">
+      <a href="mailto:lesgalettesdemarieantoinette@gmail.com">lesgalettesdemarieantoinette@gmail.com</a>
+      <a href="https://facebook.com/104299280936211">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="script">Les Galettes de Marie-Antoinette</span>
+    <p>Crêperie ambulante · Saint-Paul, La Réunion</p>
+    <p class="petit" style="color:#bfaea6;margin-top:1rem">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Les Galettes de Marie-Antoinette.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<a class="flottant" href="https://wa.me/262692604142?text=Bonjour%20%21%20%F0%9F%A5%9E" aria-label="Écrire aux Galettes de Marie-Antoinette sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Les Galettes de Marie-Antoinette" defer></script>
+</body>
+</html>
