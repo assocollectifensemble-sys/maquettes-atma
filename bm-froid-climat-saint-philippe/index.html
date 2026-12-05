@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BM Froid Climat · Froid & climatisation au Baril, Saint-Philippe</title>
+<meta name="description" content="Réparation, entretien et installation : froid commercial, climatisation, équipements CHR, équipements aérauliques et pompes à chaleur, depuis Le Baril à Saint-Philippe.">
+<meta property="og:title" content="BM Froid Climat · Réparation, entretien, installation">
+<meta property="og:description" content="Froid commercial, climatisation, équipements CHR, équipements aérauliques et pompes à chaleur, depuis Le Baril à Saint-Philippe.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/bm-froid-climat-saint-philippe/img/clim-toit-vue.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/bm-froid-climat-saint-philippe/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#08307f;      /* bleu marine de l'affiche */
+  --bleu:#144aa3;      /* bleu profond du logo */
+  --ciel:#368cbf;      /* bleu ciel du dégradé */
+  --givre:#4ac0e1;     /* cyan du tourbillon */
+  --rouge:#e3263f;     /* le rouge du « AT » et du téléphone */
+  --glace:#f1f7fc;
+  --encre:#0b1a33;
+  --gris:#5b6b84;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--encre);background:var(--glace);line-height:1.6;overflow-x:hidden;padding-top:34px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;letter-spacing:-.01em}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.eyebrow{font-family:Sora,sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ciel)}
+h2{font-size:clamp(1.7rem,5.2vw,2.6rem);color:var(--nuit);margin:.4rem 0 1rem}
+.lead{color:var(--gris);max-width:38rem}
+
+/* ruban */
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--encre);color:#cfe2f3;text-align:center;font-size:.74rem;padding:.48rem 1rem;line-height:1.35}
+.ribbon b{color:#fff;font-weight:700}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.9rem 1.35rem;font-size:1rem;transition:transform .25s,box-shadow .25s,background .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:0 10px 24px -10px rgba(227,38,63,.7)}
+.btn-rouge:hover{transform:translateY(-2px)}
+.btn-clair{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+.btn-clair:hover{background:rgba(255,255,255,.24)}
+.btn-bleu{background:var(--nuit);color:#fff}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url(img/clim-toit-vue.jpg) center 40%/cover;transform:scale(1.08);animation:lent 22s ease-in-out infinite alternate}
+@keyframes lent{to{transform:scale(1.0) translateY(-1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,48,127,.15) 0%,rgba(8,48,127,.55) 45%,rgba(6,28,74,.96) 100%)}
+.hero .wrap{padding:6rem 0 3.2rem}
+.marque{display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem}
+.marque img{width:64px;height:64px;border-radius:16px;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.7)}
+.marque span{font-family:Sora,sans-serif;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+.hero h1{font-size:clamp(2.6rem,11vw,5.4rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--givre)}
+.gestes{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(.95rem,3.6vw,1.2rem);letter-spacing:.08em;margin:.7rem 0 1rem;color:#dff3fb}
+.gestes i{font-style:normal;color:var(--rouge);padding:0 .35rem}
+.hero p.sous{max-width:34rem;font-size:1.05rem;opacity:.95}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.note{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;font-size:.9rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:.4rem .85rem;border-radius:999px}
+.note b{color:#ffd166;letter-spacing:.1em}
+
+/* bandeau défilant */
+.bandeau{background:var(--nuit);color:#fff;overflow:hidden;white-space:nowrap;border-block:3px solid var(--givre)}
+.bandeau-in{display:inline-flex;gap:2.2rem;padding:.85rem 0;animation:defile 32s linear infinite;font-family:Sora,sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.06em}
+.bandeau-in span::after{content:"❄";color:var(--givre);margin-left:2.2rem}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* trois gestes */
+section{padding:4.5rem 0}
+.trois{display:grid;gap:1rem;margin-top:2rem}
+.carte{background:#fff;border-radius:var(--r);padding:1.6rem 1.4rem;box-shadow:0 14px 40px -24px rgba(8,48,127,.45);position:relative;overflow:hidden}
+.carte .num{font-family:Sora,sans-serif;font-weight:800;font-size:3rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--givre);position:absolute;right:1rem;top:.8rem;opacity:.7}
+.carte h3{font-size:1.25rem;color:var(--nuit);margin-bottom:.4rem}
+.carte p{color:var(--gris);font-size:.97rem}
+.carte::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--bleu),var(--givre));transform:scaleX(.25);transform-origin:left;transition:transform .6s}
+.carte:hover::after,.carte.vu::after{transform:scaleX(1)}
+
+/* domaines */
+.domaines{background:linear-gradient(160deg,var(--nuit) 0%,var(--bleu) 55%,var(--ciel) 120%);color:#fff;position:relative;overflow:hidden}
+.domaines h2{color:#fff}
+.domaines .lead{color:#d6e8f6}
+.tourbillon{position:absolute;right:-120px;top:-80px;width:420px;opacity:.13;animation:tourne 60s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.dom-grille{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:2rem}
+.dom{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:1.2rem 1rem;backdrop-filter:blur(4px)}
+.dom svg{width:34px;height:34px;color:var(--givre);margin-bottom:.6rem}
+.dom h3{font-size:1rem;font-weight:600}
+.dom:last-child{grid-column:1/-1}
+.affiche{margin-top:2rem;display:grid;gap:1.2rem;align-items:center}
+.affiche img{border-radius:var(--r);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.affiche figcaption{font-size:.85rem;color:#cfe2f3}
+
+/* carnet */
+.carnet-grille{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:2rem}
+.carnet-grille figure{position:relative;border-radius:14px;overflow:hidden;background:#dfeaf5}
+.carnet-grille img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;transition:transform .7s}
+.carnet-grille figure:hover img{transform:scale(1.05)}
+.carnet-grille .large{grid-column:1/-1}
+.carnet-grille .large img{aspect-ratio:16/9}
+.carnet-grille .haute img{aspect-ratio:3/4.4}
+.carnet-grille figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .65rem;color:#fff;font-size:.8rem;line-height:1.3;background:linear-gradient(transparent,rgba(6,28,74,.88))}
+.carnet-grille figcaption small{display:block;opacity:.75;font-size:.7rem;margin-top:.15rem}
+
+/* avis */
+.avis{background:#fff}
+.avis-grille{display:grid;gap:1rem;margin-top:2rem}
+blockquote{background:var(--glace);border-radius:var(--r);padding:1.5rem 1.4rem 1.3rem;position:relative;border-left:4px solid var(--givre)}
+blockquote::before{content:"“";font-family:Sora,sans-serif;font-size:4rem;line-height:1;color:var(--givre);opacity:.35;position:absolute;right:1rem;top:.3rem}
+blockquote p{font-size:1.02rem}
+blockquote footer{margin-top:.8rem;font-size:.85rem;color:var(--gris)}
+blockquote footer b{color:var(--nuit)}
+.etoiles{color:#f4b400;letter-spacing:.12em;font-size:.9rem}
+.reponse{margin-top:1.6rem;background:linear-gradient(135deg,var(--nuit),var(--bleu));color:#fff;border-radius:var(--r);padding:1.4rem}
+.reponse p{font-style:italic}
+.reponse small{display:block;margin-top:.6rem;opacity:.75}
+
+/* noël */
+.noel{background:radial-gradient(circle at 80% 0%,rgba(74,192,225,.35),transparent 55%),linear-gradient(165deg,#061c4a,#0d3b8c);color:#fff;position:relative;overflow:hidden}
+.noel h2{color:#fff}
+.noel .lead{color:#d6e8f6}
+.flocons span{position:absolute;top:-20px;color:#fff;opacity:.55;animation:tombe linear infinite;font-size:14px}
+@keyframes tombe{to{transform:translateY(560px) rotate(200deg);opacity:0}}
+.noel-grille{display:grid;gap:1rem;margin-top:2rem;position:relative}
+.noel-carte{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:1.5rem 1.3rem}
+.noel-carte h3{font-size:1.15rem;margin-bottom:.4rem}
+.noel-carte h3 span{color:var(--rouge);background:#fff;border-radius:8px;padding:0 .4rem;margin-right:.4rem;font-size:.95rem}
+.noel-carte p{color:#e0eef9;font-size:.97rem}
+.noel .ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;position:relative}
+
+/* infos */
+.infos-grille{display:grid;gap:1rem;margin-top:2rem}
+.info{background:#fff;border-radius:var(--r);padding:1.4rem;box-shadow:0 14px 40px -26px rgba(8,48,127,.5)}
+.info h3{font-size:1rem;color:var(--nuit);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.info h3 svg{width:20px;height:20px;color:var(--ciel)}
+.info p,.info li{color:var(--gris);font-size:.97rem}
+.info a{color:var(--bleu);font-weight:700;text-decoration:none;word-break:break-word}
+.horaires{list-style:none}
+.horaires li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;border-bottom:1px dashed #d8e4f0}
+.horaires li:last-child{border:0}
+.horaires b{color:var(--encre);font-weight:500}
+.chip{display:inline-block;background:var(--glace);color:var(--nuit);border-radius:999px;padding:.2rem .7rem;font-size:.82rem;margin:.2rem .25rem 0 0}
+
+footer.pied{background:var(--encre);color:#9fb3cc;text-align:center;padding:2.4rem 1.2rem 1.6rem;font-size:.88rem}
+footer.pied .nom{font-family:Sora,sans-serif;color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
+footer.pied p{margin:.35rem 0}
+
+/* barre d'appel mobile */
+.appel{position:fixed;right:1rem;bottom:1rem;z-index:50;background:var(--rouge);color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(227,38,63,.8);animation:pulse 2.6s ease-in-out infinite}
+.appel svg{width:26px;height:26px}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(227,38,63,0),0 12px 26px -8px rgba(227,38,63,.8)}}
+
+/* révélation */
+.rev{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rev.vu{opacity:1;transform:none}
+
+@media (min-width:760px){
+  .trois{grid-template-columns:repeat(3,1fr)}
+  .dom-grille{grid-template-columns:repeat(5,1fr)}
+  .dom:last-child{grid-column:auto}
+  .affiche{grid-template-columns:1.1fr 1fr}
+  .carnet-grille{grid-template-columns:repeat(4,1fr)}
+  .carnet-grille .large{grid-column:span 2}
+  .carnet-grille .haute{grid-row:span 2}
+  .carnet-grille .haute img{aspect-ratio:auto;height:100%}
+  .avis-grille{grid-template-columns:repeat(2,1fr)}
+  .noel-grille{grid-template-columns:1fr 1fr}
+  .infos-grille{grid-template-columns:repeat(3,1fr)}
+  .appel{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rev{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour BM Froid Climat</div>
+
+<header class="hero" id="haut">
+  <div class="hero-bg" role="img" aria-label="Deux unités extérieures de climatisation posées sur un toit, vue sur la ville et les montagnes"></div>
+  <div class="wrap">
+    <div class="marque rev"><img src="img/logo-bm-froid-climat.jpg" alt="Logo BM Froid Climat"><span>Le Baril · Saint-Philippe</span></div>
+    <h1 class="rev">BM Froid <em>Climat</em></h1>
+    <p class="gestes rev">RÉPARATION<i>·</i>ENTRETIEN<i>·</i>INSTALLATION</p>
+    <p class="sous rev">Froid commercial, climatisation, équipements CHR, équipements aérauliques et pompes à chaleur : votre fraîcheur entre de bonnes mains, depuis le Sud sauvage.</p>
+    <div class="ctas rev">
+      <a class="btn btn-rouge" href="tel:+262693043737"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>0693 04 37 37</a>
+      <a class="btn btn-clair" href="mailto:boyermichel.bm@gmail.com?subject=Demande%20d%27intervention"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Écrire un mail</a>
+    </div>
+    <a class="note rev" href="https://www.google.com/maps/place/BM+FROID+CLIMAT/@-21.3680978,55.7376112,17z" target="_blank" rel="noopener"><b>★★★★★</b> 5,0 sur Google · 7 avis</a>
+  </div>
+</header>
+
+<div class="bandeau" aria-hidden="true"><div class="bandeau-in">
+  <span>Froid commercial</span><span>Climatisation</span><span>Équipements CHR</span><span>Équipements aérauliques</span><span>Pompes à chaleur</span><span>Réparation</span><span>Entretien</span><span>Installation</span>
+  <span>Froid commercial</span><span>Climatisation</span><span>Équipements CHR</span><span>Équipements aérauliques</span><span>Pompes à chaleur</span><span>Réparation</span><span>Entretien</span><span>Installation</span>
+</div></div>
+
+<section id="savoir-faire">
+  <div class="wrap">
+    <p class="eyebrow rev">Trois gestes, un même soin</p>
+    <h2 class="rev">Du premier raccord au dernier coup de chiffon</h2>
+    <p class="lead rev">Une clim qui souffle juste, un groupe de froid qui tient sa température, un compresseur qui repart : chez BM Froid Climat, chaque intervention se termine sur une installation nette et un client rassuré.</p>
+    <div class="trois">
+      <article class="carte rev"><span class="num">01</span><h3>Réparation</h3><p>Diagnostic et remise en route de vos équipements de froid et de climatisation, jusqu'au cœur du circuit, le compresseur.</p></article>
+      <article class="carte rev"><span class="num">02</span><h3>Entretien</h3><p>Des appareils suivis et bien réglés gardent toute leur fraîcheur, saison après saison, sous le soleil de La Réunion.</p></article>
+      <article class="carte rev"><span class="num">03</span><h3>Installation</h3><p>Splits, cassettes, groupes extérieurs et liaisons cuivre : une pose soignée, et un chantier rendu propre.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="domaines" id="domaines">
+  <svg class="tourbillon" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" aria-hidden="true"><path d="M100 20a80 80 0 1 1-56.6 23.4"/><path d="M100 48a52 52 0 1 1-36.8 15.2"/><path d="M100 76a24 24 0 1 1-17 7"/></svg>
+  <div class="wrap">
+    <p class="eyebrow rev" style="color:var(--givre)">Les domaines</p>
+    <h2 class="rev">Le froid et l'air, sous toutes leurs formes</h2>
+    <p class="lead rev">Pour les particuliers comme pour les professionnels : commerces, cuisines, hôtels, restaurants et locaux d'activité.</p>
+    <div class="dom-grille">
+      <div class="dom rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M4.9 6l14.2 12M4.9 18 19.1 6"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></svg><h3>Froid commercial</h3></div>
+      <div class="dom rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="8" rx="2"/><path d="M6 10h12M7 16c0 2-1 3-2 4M12 16v4M17 16c0 2 1 3 2 4"/></svg><h3>Climatisation</h3></div>
+      <div class="dom rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 13h12v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M4 13h16M9 9c0-2 1-2 1-4M14 9c0-2 1-2 1-4"/></svg><h3>Équipements CHR</h3></div>
+      <div class="dom rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg><h3>Équipements aérauliques</h3></div>
+      <div class="dom rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="2.5"/></svg><h3>Pompes à chaleur</h3></div>
+    </div>
+    <figure class="affiche">
+      <img class="rev" src="img/affiche-bm-froid-climat.jpg" alt="Affiche BM Froid Climat : réparation, entretien, installation" loading="lazy" width="960" height="633">
+      <figcaption class="rev">L'affiche de la maison, publiée sur la page Facebook de BM Froid Climat : <i>« Réparation – Entretien – Installation. Froid commercial – Climatisation – Équipements CHR. Équipements aérauliques – Pompes à chaleur. »</i></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="chantiers">
+  <div class="wrap">
+    <p class="eyebrow rev">Carnet de chantiers</p>
+    <h2 class="rev">Sur le terrain, du toit au local technique</h2>
+    <p class="lead rev">Quelques interventions partagées par BM Froid Climat sur sa page.</p>
+    <div class="carnet-grille">
+      <figure class="large rev"><img src="img/clim-gree-toit.jpg" alt="Deux unités extérieures de climatisation installées sur un toit" loading="lazy"><figcaption>Deux groupes extérieurs posés en toiture<small>octobre 2022</small></figcaption></figure>
+      <figure class="haute rev"><img src="img/groupe-frigorifique.jpg" alt="Groupe frigorifique avec compresseur, condenseur et tuyauteries cuivre" loading="lazy"><figcaption>Un groupe frigorifique au complet<small>octobre 2023</small></figcaption></figure>
+      <figure class="rev"><img src="img/chantier-condenseurs.jpg" alt="Matériel frigorifique prêt à poser devant un fourgon d'intervention" loading="lazy"><figcaption>Matériel prêt à poser<small>décembre 2022</small></figcaption></figure>
+      <figure class="rev"><img src="img/compresseur.jpg" alt="Compresseur et tuyauteries dans un local technique" loading="lazy"><figcaption>Au cœur du circuit : le compresseur<small>avril 2022</small></figcaption></figure>
+      <figure class="haute rev"><img src="img/cuivre-raccords.jpg" alt="Gros plan sur des tubes de cuivre et leurs raccords" loading="lazy"><figcaption>Liaisons cuivre, raccord après raccord<small>octobre 2023</small></figcaption></figure>
+      <figure class="large rev"><img src="img/chantier-local-commercial.jpg" alt="Grand local commercial en travaux avec cassette de climatisation au plafond" loading="lazy"><figcaption>Climatisation d'un local professionnel<small>octobre 2021</small></figcaption></figure>
+      <figure class="rev"><img src="img/cassette-plafond.jpg" alt="Climatiseur cassette encastré dans un faux plafond" loading="lazy"><figcaption>Cassette encastrée au plafond<small>octobre 2021</small></figcaption></figure>
+      <figure class="rev"><img src="img/unite-exterieure-fenetre.jpg" alt="Unité extérieure de climatisation vue depuis une ouverture, palmier au loin" loading="lazy"><figcaption>Une unité extérieure bien calée<small>octobre 2021</small></figcaption></figure>
+      <figure class="large rev"><img src="img/groupe-sous-abri.jpg" alt="Installation frigorifique sous un abri en tôle" loading="lazy"><figcaption>Installation frigorifique sous abri<small>octobre 2023</small></figcaption></figure>
+      <figure class="large rev"><img src="img/tuyauteries-couleurs.jpg" alt="Tuyauteries et raccords colorés d'une installation de froid" loading="lazy" style="aspect-ratio:16/9;object-position:center 35%"><figcaption>Le détail qui compte<small>photo publiée sur la page Facebook</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap">
+    <p class="eyebrow rev">Ils en parlent</p>
+    <h2 class="rev">5,0 sur 5, et des mots qui font chaud au cœur</h2>
+    <div class="avis-grille">
+      <blockquote class="rev"><span class="etoiles">★★★★★</span><p>Un accueil très chaleureux et un professionnalisme au top. Très ponctuel à l'écoute, explique très bien. Installation nickel le petit plus qui fais plaisir nettoyage impeccable après l'installation.</p><footer><b>Sophie R.</b> · avis Google, décembre 2022</footer></blockquote>
+      <blockquote class="rev"><span class="etoiles">★★★★★</span><p>Produit et travail de grande qualité. Mr B. est un professionnel très sérieux et très sympathique. Je recommande à 100%.</p><footer><b>Laurence C.</b> · avis Google, avril 2025</footer></blockquote>
+      <blockquote class="rev"><span class="etoiles">★★★★★</span><p>Entreprise sérieuse, travaille propre, contacte facile, personnels agréable, je recommande.</p><footer><b>Jerome C.</b> · avis Google, juin 2026</footer></blockquote>
+      <blockquote class="rev"><span class="etoiles">★★★★★</span><p>Très réactif, délais plus que raisonnable, travail bien fait, conseils sur le matériel au top👍 je recommande 👍</p><footer><b>Recommandation</b> · page Facebook BM Froid Climat</footer></blockquote>
+    </div>
+    <div class="reponse rev"><p>« Toute l'équipe de BM Froid Climat vous remercie et reste à votre disposition pour vos futurs besoins. À bientôt ! »</p><small>La réponse de BM Froid Climat à un client, sur Google</small></div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="flocons" aria-hidden="true"><span style="left:8%;animation-duration:9s">❄</span><span style="left:26%;animation-duration:12s;animation-delay:2s">❄</span><span style="left:47%;animation-duration:10s;animation-delay:4s">❄</span><span style="left:68%;animation-duration:13s;animation-delay:1s">❄</span><span style="left:88%;animation-duration:11s;animation-delay:3s">❄</span></div>
+  <div class="wrap">
+    <p class="eyebrow rev" style="color:var(--givre)">Les fêtes, au frais</p>
+    <h2 class="rev">Noël en plein été austral : gardez la fraîcheur de votre côté</h2>
+    <p class="lead rev">À La Réunion, les fêtes tombent au cœur de la saison chaude. Le bon moment pour faire le point sur vos appareils, avant que les cuisines tournent à plein et que la famille se réunisse.</p>
+    <div class="noel-grille">
+      <div class="noel-carte rev"><h3><span>01</span>Une révision avant les fêtes</h3><p>Clim de la maison, froid du restaurant ou du commerce : un contrôle en décembre, et vous recevez l'esprit léger. Appelez pour caler un créneau.</p></div>
+      <div class="noel-carte rev"><h3><span>02</span>Offrir de la fraîcheur</h3><p>Une idée cadeau qui sort de l'ordinaire : l'entretien d'une climatisation pour un parent ou un proche. Parlez-en à BM Froid Climat, qui vous dira ce qu'il est possible d'imaginer ensemble.</p></div>
+    </div>
+    <div class="ctas rev">
+      <a class="btn btn-rouge" href="tel:+262693043737"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Réserver un passage</a>
+      <a class="btn btn-clair" href="mailto:boyermichel.bm@gmail.com?subject=Une%20id%C3%A9e%20pour%20les%20f%C3%AAtes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4.5 9 8 12 8zm0 0s2-5 4.5-3.5S15 8 12 8z"/></svg>Demander pour un cadeau</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow rev">Infos pratiques</p>
+    <h2 class="rev">On vous répond au Baril</h2>
+    <div class="infos-grille">
+      <div class="info rev">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Adresse</h3>
+        <p>111 RN2, Le Baril<br>97442 Saint-Philippe, La Réunion</p>
+        <p style="margin-top:.7rem"><a href="https://www.google.com/maps/place/BM+FROID+CLIMAT/@-21.3680978,55.7376112,17z" target="_blank" rel="noopener">Itinéraire Google Maps →</a></p>
+      </div>
+      <div class="info rev">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horaires</h3>
+        <ul class="horaires">
+          <li><b>Lundi</b><span>8 h – 12 h · 14 h – 17 h</span></li>
+          <li><b>Mardi</b><span>8 h – 12 h · 14 h – 17 h</span></li>
+          <li><b>Mercredi</b><span>8 h – 12 h · 14 h – 17 h</span></li>
+          <li><b>Jeudi</b><span>8 h – 12 h · 14 h – 17 h</span></li>
+          <li><b>Vendredi</b><span>8 h – 12 h</span></li>
+          <li><b>Samedi, dimanche</b><span>repos</span></li>
+        </ul>
+      </div>
+      <div class="info rev">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Contact</h3>
+        <p>Téléphone<br><a href="tel:+262693043737">0693 04 37 37</a></p>
+        <p style="margin-top:.6rem">E-mail<br><a href="mailto:boyermichel.bm@gmail.com">boyermichel.bm@gmail.com</a></p>
+        <p style="margin-top:.6rem">Facebook<br><a href="https://www.facebook.com/BM.FROID.CLIMAT/" target="_blank" rel="noopener">BM Froid Climat</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <p class="nom">BM Froid Climat</p>
+  <p>Réparation · Entretien · Installation — Le Baril, Saint-Philippe</p>
+  <p style="margin-top:1rem">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de BM Froid Climat.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<a class="appel" href="tel:+262693043737" aria-label="Appeler BM Froid Climat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
+<script>
+(()=>{const els=document.querySelectorAll('.rev,.carte');
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('vu'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+els.forEach(e=>io.observe(e));})();
+</script>
+<script src="/outils/cta.js" data-nom="BM Froid Climat" defer></script>
+</body>
+</html>
