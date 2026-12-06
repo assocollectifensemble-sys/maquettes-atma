@@ -1,0 +1,424 @@
+<!-- Croc Parc · Bloc « Animations & nourrissages » · V2 « Chaque animal a son heure » (cartes qui se retournent + onglets période) -->
+<section id="nrs-v2" class="nrs-v2" aria-labelledby="nrs-v2-title">
+<style>
+#nrs-v2{--g1:#395902;--g2:#4d7a06;--g3:#2c4a02;--y:#f5c236;--yt:#16290a;--cream:#f7f3ea;--ink:#1f2b14;--mut:#45533a;--mask:url("https://croc-parc.re/wp-content/uploads/2024/12/15.png");
+  position:relative;background:var(--g3);color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5;padding:70px 20px 120px;isolation:isolate;overflow:visible}
+#nrs-v2 *,#nrs-v2 *::before,#nrs-v2 *::after{box-sizing:border-box}
+#nrs-v2::before{content:"";position:absolute;inset:0;overflow:hidden;background:url("https://croc-parc.re/wp-content/uploads/2024/12/bg_pattern.png") center top/1600px auto repeat;opacity:.07;z-index:-1;pointer-events:none}
+#nrs-v2 .nrs-v2__edge{position:absolute;left:0;right:0;bottom:-1px;height:100px;background:#f2efeb;-webkit-mask:url("https://croc-parc.re/wp-content/uploads/2024/12/img_1-flip.png") repeat-x 0 100%/auto 100px;mask:url("https://croc-parc.re/wp-content/uploads/2024/12/img_1-flip.png") repeat-x 0 100%/auto 100px;pointer-events:none;z-index:1}
+#nrs-v2 .nrs-v2__top{position:absolute;left:0;right:0;top:-99px;height:100px;background:var(--g3);-webkit-mask:url("https://croc-parc.re/wp-content/uploads/2024/12/img_1-flip.png") repeat-x 0 100%/auto 100px;mask:url("https://croc-parc.re/wp-content/uploads/2024/12/img_1-flip.png") repeat-x 0 100%/auto 100px;pointer-events:none;z-index:1}
+#nrs-v2 .nrs-v2__wrap{max-width:1180px;margin:0 auto}
+#nrs-v2 .nrs-v2__head{text-align:center;max-width:780px;margin:0 auto 26px}
+#nrs-v2 .nrs-v2__kicker{margin:0 0 6px;font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:15px;color:#dfe9c8}
+#nrs-v2 .nrs-v2__title{margin:0;font-family:"Bryndan Write Regular",Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(36px,6.4vw,64px);line-height:1.05;color:var(--y);text-shadow:0 3px 0 rgba(0,0,0,.18)}
+#nrs-v2 .nrs-v2__lead{margin:12px 0 0;font-size:17px;color:#eef3e4}
+#nrs-v2 button{font:inherit;color:inherit;cursor:pointer}
+#nrs-v2 button:focus-visible,#nrs-v2 a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+/* Onglets */
+#nrs-v2 .nrs-v2__tabs{display:flex;justify-content:center;gap:8px;margin:0 auto 30px;padding:6px;border-radius:999px;background:rgba(0,0,0,.22);width:max-content;max-width:100%}
+#nrs-v2 .nrs-v2__tab{border:0;background:transparent;border-radius:999px;padding:10px 22px;font-weight:700;font-size:16px;line-height:1.2;color:#fff;text-align:center;transition:background .25s,color .25s}
+#nrs-v2 .nrs-v2__tab small{display:block;font-weight:500;font-size:14px}
+#nrs-v2 .nrs-v2__tab[aria-selected="true"]{background:var(--y);color:var(--yt);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+/* Grille */
+#nrs-v2 .nrs-v2__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#nrs-v2 .nrs-v2__card{position:relative;perspective:1400px;min-width:0}
+#nrs-v2 .nrs-v2__card--croc{grid-column:span 2}
+#nrs-v2 .nrs-v2__inner{display:grid;height:100%;transition:transform .7s cubic-bezier(.2,.75,.25,1.1);transform-style:preserve-3d}
+#nrs-v2 .nrs-v2__card.is-flipped .nrs-v2__inner{transform:rotateY(180deg)}
+#nrs-v2 .nrs-v2__face{grid-area:1/1;border-radius:26px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+#nrs-v2 .nrs-v2__front{background:var(--cream);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+#nrs-v2 .nrs-v2__back{transform:rotateY(180deg);background:var(--g1);color:#fff;padding:26px;box-shadow:0 14px 30px rgba(0,0,0,.25);border:2px solid rgba(245,194,54,.5)}
+#nrs-v2 .nrs-v2__media{position:relative;padding:14px 14px 0}
+#nrs-v2 .nrs-v2__img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;-webkit-mask:var(--mask) center/100% 100% no-repeat;mask:var(--mask) center/100% 100% no-repeat;transition:transform .5s}
+#nrs-v2 .nrs-v2__card:hover .nrs-v2__img{transform:scale(1.03)}
+#nrs-v2 .nrs-v2__duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#nrs-v2 .nrs-v2__duo .nrs-v2__img{aspect-ratio:4/5}
+#nrs-v2 .nrs-v2__time{position:absolute;right:16px;bottom:-26px;min-width:88px;height:88px;padding:0 12px;border-radius:999px;display:grid;place-items:center;background:var(--y);color:var(--yt);font-family:"Bryndan Write Regular",Georgia,serif;font-weight:700;font-size:34px;line-height:1;box-shadow:0 8px 18px rgba(0,0,0,.22),0 0 0 5px var(--cream);transform:rotate(-4deg)}
+#nrs-v2 .nrs-v2__body{padding:16px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+#nrs-v2 .nrs-v2__name{margin:0;padding-right:96px;font-family:"Bryndan Write Regular",Georgia,serif;font-weight:700;font-size:28px;line-height:1.1;color:var(--g1)}
+#nrs-v2 .nrs-v2__what{margin:0;font-weight:600;color:var(--ink)}
+#nrs-v2 .nrs-v2__days{margin:2px 0 0;display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+#nrs-v2 .nrs-v2__days li{font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;background:#e6edd6;color:var(--g3)}
+#nrs-v2 .nrs-v2__today{align-self:flex-start;display:none;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--g1);color:#fff}
+#nrs-v2 .nrs-v2__card.is-today .nrs-v2__today{display:inline-flex;gap:6px;align-items:center}
+#nrs-v2 .nrs-v2__card.is-today .nrs-v2__today::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y);animation:nrsV2blink 1.6s ease-in-out infinite}
+@keyframes nrsV2blink{50%{opacity:.25}}
+#nrs-v2 .nrs-v2__flip{margin-top:auto;align-self:flex-start;border:2px solid var(--g1);background:transparent;color:var(--g1);border-radius:6px;padding:8px 16px;font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:16px;display:inline-flex;gap:8px;align-items:center;transition:background .2s,color .2s}
+#nrs-v2 .nrs-v2__flip:hover{background:var(--g1);color:#fff}
+#nrs-v2 .nrs-v2__flip:focus-visible{outline-color:var(--g1)}
+#nrs-v2 .nrs-v2__flip svg{width:18px;height:18px}
+#nrs-v2 .nrs-v2__back h4{margin:0;font-family:"Bryndan Write Regular",Georgia,serif;font-size:28px;line-height:1.1;color:var(--y)}
+#nrs-v2 .nrs-v2__back dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:baseline}
+#nrs-v2 .nrs-v2__back dt{font-family:"Bryndan Write Regular",Georgia,serif;font-weight:700;font-size:24px;color:var(--y);white-space:nowrap}
+#nrs-v2 .nrs-v2__back dd{margin:0;font-size:16px}
+#nrs-v2 .nrs-v2__back p{margin:14px 0 0;font-size:16px;color:#eef3e4}
+#nrs-v2 .nrs-v2__back .nrs-v2__flip{border-color:var(--y);color:var(--y);margin-top:18px}
+#nrs-v2 .nrs-v2__back .nrs-v2__flip:hover{background:var(--y);color:var(--yt)}
+#nrs-v2 .nrs-v2__back .nrs-v2__flip:focus-visible{outline-color:#fff}
+/* Carte crocodiles mise en avant */
+#nrs-v2 .nrs-v2__card--croc .nrs-v2__front{flex-direction:row;background:#fff6dc}
+#nrs-v2 .nrs-v2__card--croc .nrs-v2__media{flex:1.15;padding:16px 0 16px 16px;display:flex}
+#nrs-v2 .nrs-v2__card--croc .nrs-v2__img{aspect-ratio:auto;height:100%;min-height:260px}
+#nrs-v2 .nrs-v2__card--croc .nrs-v2__time{right:-30px;bottom:auto;top:22px;box-shadow:0 8px 18px rgba(0,0,0,.22),0 0 0 5px #fff6dc}
+#nrs-v2 .nrs-v2__card--croc .nrs-v2__body{flex:1;padding:26px 26px 24px 48px;justify-content:center}
+#nrs-v2 .nrs-v2__card--croc .nrs-v2__name{font-size:34px;padding-right:0}
+#nrs-v2 .nrs-v2__star{align-self:flex-start;font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;background:var(--g1);color:#fff;border-radius:6px;padding:3px 10px}
+#nrs-v2 .nrs-v2__card--croc .nrs-v2__days li{background:var(--y);color:var(--yt);font-size:15px}
+/* Carte du jour */
+#nrs-v2 .nrs-v2__now{background:var(--y);color:var(--yt);border-radius:26px;padding:24px 24px 22px;box-shadow:0 14px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;position:relative;overflow:hidden}
+#nrs-v2 .nrs-v2__now::after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.25)}
+#nrs-v2 .nrs-v2__now h3{margin:0;font-family:"Bryndan Write Regular",Georgia,serif;font-size:28px;line-height:1.1;color:var(--yt)}
+#nrs-v2 .nrs-v2__now .nrs-v2__date{margin:2px 0 12px;font-weight:600;font-size:15px}
+#nrs-v2 .nrs-v2__now ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;position:relative;z-index:1}
+#nrs-v2 .nrs-v2__now li{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:baseline;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.4);font-size:15px;line-height:1.3}
+#nrs-v2 .nrs-v2__now li b{font-family:"Bryndan Write Regular",Georgia,serif;font-size:20px}
+#nrs-v2 .nrs-v2__now li.is-next{background:var(--g3);color:#fff}
+#nrs-v2 .nrs-v2__now li.is-past{background:rgba(255,255,255,.18)}
+#nrs-v2 .nrs-v2__now .nrs-v2__nowmsg{margin:12px 0 0;font-size:14px;font-weight:600;position:relative;z-index:1}
+/* Vacances */
+#nrs-v2 .nrs-v2__extra{margin-top:40px}
+#nrs-v2 .nrs-v2__extra h3{margin:0 0 16px;text-align:center;font-family:"Bryndan Write Regular",Georgia,serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);color:var(--y)}
+#nrs-v2 .nrs-v2__xgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#nrs-v2 .nrs-v2__x{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:12px;transition:transform .25s,background .25s}
+#nrs-v2 .nrs-v2__x:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
+#nrs-v2 .nrs-v2__xph{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--y)}
+#nrs-v2 .nrs-v2__xph--icon{display:grid;place-items:center;background:var(--y);color:var(--yt)}
+#nrs-v2 .nrs-v2__xph--icon svg{width:32px;height:32px}
+#nrs-v2 .nrs-v2__x b{display:block;font-family:"Bryndan Write Regular",Georgia,serif;font-size:22px;line-height:1.1;color:var(--y)}
+#nrs-v2 .nrs-v2__x span{font-size:15px;line-height:1.3}
+#nrs-v2 .nrs-v2__teaser{margin:34px auto 0;max-width:820px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center;text-align:center;font-size:16px;color:#eef3e4}
+#nrs-v2 .nrs-v2__teaser button{border:2px solid var(--y);background:transparent;color:var(--y);border-radius:6px;padding:8px 16px;font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:16px}
+#nrs-v2 .nrs-v2__teaser button:hover{background:var(--y);color:var(--yt)}
+/* Pied */
+#nrs-v2 .nrs-v2__foot{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:center;text-align:center}
+#nrs-v2 .nrs-v2__hours{margin:0;font-size:15px;color:#eef3e4;max-width:620px}
+#nrs-v2 .nrs-v2__hours strong{color:#fff}
+#nrs-v2 .nrs-v2__cta{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:6px;background:var(--y);color:var(--yt);font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .2s}
+#nrs-v2 .nrs-v2__cta:hover{transform:translateY(-2px)}
+#nrs-v2 [hidden]{display:none!important}
+@media (max-width:1023px){
+  #nrs-v2 .nrs-v2__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #nrs-v2 .nrs-v2__xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:719px){
+  #nrs-v2{padding:56px 16px 96px}
+  #nrs-v2 .nrs-v2__top{top:-69px;height:70px;-webkit-mask-size:auto 70px;mask-size:auto 70px}
+  #nrs-v2 .nrs-v2__edge{height:70px;-webkit-mask-size:auto 70px;mask-size:auto 70px}
+  #nrs-v2 .nrs-v2__lead{font-size:16px}
+  #nrs-v2 .nrs-v2__tabs{width:100%}
+  #nrs-v2 .nrs-v2__tab{flex:1;padding:10px 8px;font-size:15px}
+  #nrs-v2 .nrs-v2__grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  #nrs-v2 .nrs-v2__card--croc{grid-column:auto}
+  #nrs-v2 .nrs-v2__now{order:-2}
+  #nrs-v2 .nrs-v2__card--croc{order:-1}
+  #nrs-v2 .nrs-v2__card--croc .nrs-v2__front{flex-direction:column}
+  #nrs-v2 .nrs-v2__card--croc .nrs-v2__media{padding:14px 14px 0;display:block}
+  #nrs-v2 .nrs-v2__card--croc .nrs-v2__img{aspect-ratio:16/10;min-height:0;height:auto}
+  #nrs-v2 .nrs-v2__card--croc .nrs-v2__time{right:16px;top:auto;bottom:-26px}
+  #nrs-v2 .nrs-v2__card--croc .nrs-v2__body{padding:16px 22px 22px}
+  #nrs-v2 .nrs-v2__card--croc .nrs-v2__name{font-size:30px;padding-right:96px}
+  #nrs-v2 .nrs-v2__name{font-size:26px}
+  #nrs-v2 .nrs-v2__time{min-width:78px;height:78px;font-size:30px}
+  #nrs-v2 .nrs-v2__xgrid{grid-template-columns:minmax(0,1fr)}
+  #nrs-v2 .nrs-v2__back{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  #nrs-v2 *,#nrs-v2 *::before,#nrs-v2 *::after{animation:none!important;transition:none!important}
+  #nrs-v2 .nrs-v2__card.is-flipped .nrs-v2__inner{transform:none}
+  #nrs-v2 .nrs-v2__back{transform:none}
+  #nrs-v2 .nrs-v2__card .nrs-v2__back{visibility:hidden}
+  #nrs-v2 .nrs-v2__card.is-flipped .nrs-v2__back{visibility:visible}
+  #nrs-v2 .nrs-v2__card.is-flipped .nrs-v2__front{visibility:hidden}
+}
+</style>
+<div class="nrs-v2__top" aria-hidden="true"></div>
+<div class="nrs-v2__wrap">
+  <header class="nrs-v2__head">
+    <p class="nrs-v2__kicker">Les rendez-vous des animaux</p>
+    <h2 id="nrs-v2-title" class="nrs-v2__title">Animations &amp; nourrissages</h2>
+    <p class="nrs-v2__lead">Chaque animal a son heure. Retournez les cartes pour découvrir chaque rendez-vous.</p>
+  </header>
+
+  <div class="nrs-v2__tabs" role="tablist" aria-label="Période de votre visite">
+    <button type="button" role="tab" id="nrs-v2-tab-sco" class="nrs-v2__tab" aria-controls="nrs-v2-panel" aria-selected="true" data-period="sco">Période scolaire<small>du mardi au dimanche</small></button>
+    <button type="button" role="tab" id="nrs-v2-tab-vac" class="nrs-v2__tab" aria-controls="nrs-v2-panel" aria-selected="false" tabindex="-1" data-period="vac">Vacances scolaires<small>7 jours sur 7</small></button>
+  </div>
+
+  <div id="nrs-v2-panel" role="tabpanel" aria-labelledby="nrs-v2-tab-sco" tabindex="-1">
+    <div class="nrs-v2__grid">
+
+      <article class="nrs-v2__card nrs-v2__card--croc" data-k="crocos">
+        <div class="nrs-v2__inner">
+          <div class="nrs-v2__face nrs-v2__front">
+            <div class="nrs-v2__media"><img class="nrs-v2__img" src="https://croc-parc.re/wp-content/uploads/2026/09/portrait-of-a-large-nile-crocodile-crocodylu-opt-768x512.webp" alt="Crocodile du Nil à Croc Parc" decoding="async" width="768" height="512"><span class="nrs-v2__time" aria-hidden="true">15h</span></div>
+            <div class="nrs-v2__body">
+              <span class="nrs-v2__star">Le grand rendez-vous</span>
+              <h3 class="nrs-v2__name">Les crocodiles</h3>
+              <p class="nrs-v2__what">Nourrissage à <strong>15h</strong>, sous forme de training : les soigneurs les font sauter et courir.</p>
+              <ul class="nrs-v2__days" aria-label="Jours"><li>Mercredi</li><li>Dimanche</li></ul>
+              <span class="nrs-v2__today">Aujourd'hui à <span class="nrs-v2__th">15h</span></span>
+              <button type="button" class="nrs-v2__flip" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>Voir le détail</button>
+            </div>
+          </div>
+          <div class="nrs-v2__face nrs-v2__back" aria-hidden="true" inert>
+            <h4>Le training des crocodiles</h4>
+            <dl><dt>15h</dt><dd>le mercredi et le dimanche</dd></dl>
+            <p>Une trentaine de crocodiles du Nil vivent à Croc Parc. Pendant le nourrissage, les soigneurs les font sauter et courir : un spectacle impressionnant à vivre en famille.</p>
+            <button type="button" class="nrs-v2__flip">Retour à la carte</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="nrs-v2__card" data-k="chevres">
+        <div class="nrs-v2__inner">
+          <div class="nrs-v2__face nrs-v2__front">
+            <div class="nrs-v2__media"><img class="nrs-v2__img" src="https://croc-parc.re/wp-content/uploads/2026/09/mini-ferme-opt-768x575.webp" alt="Les mini-chèvres de la mini-ferme" decoding="async" width="768" height="575"><span class="nrs-v2__time" aria-hidden="true">11h</span></div>
+            <div class="nrs-v2__body">
+              <h3 class="nrs-v2__name">Les mini-chèvres</h3>
+              <p class="nrs-v2__what">Nourrissage à <strong>11h</strong></p>
+              <ul class="nrs-v2__days" aria-label="Jours"><li data-sco>Du mardi au dimanche</li><li data-vac hidden>Tous les jours</li></ul>
+              <span class="nrs-v2__today">Aujourd'hui à <span class="nrs-v2__th">11h</span></span>
+              <button type="button" class="nrs-v2__flip" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>Voir le détail</button>
+            </div>
+          </div>
+          <div class="nrs-v2__face nrs-v2__back" aria-hidden="true" inert>
+            <h4>Les mini-chèvres</h4>
+            <dl><dt>11h</dt><dd>nourrissage des mini-chèvres, chaque jour d'ouverture</dd></dl>
+            <p>Le premier rendez-vous de la journée, à la mini-ferme.</p>
+            <button type="button" class="nrs-v2__flip">Retour à la carte</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="nrs-v2__card" data-k="tortues">
+        <div class="nrs-v2__inner">
+          <div class="nrs-v2__face nrs-v2__front">
+            <div class="nrs-v2__media"><div class="nrs-v2__duo"><img class="nrs-v2__img" src="https://croc-parc.re/wp-content/uploads/2026/09/dsc02464-opt-768x444.webp" alt="Tortue étoilée" decoding="async" width="768" height="444"><img class="nrs-v2__img" src="https://croc-parc.re/wp-content/uploads/2026/09/peacock-opt-768x511.webp" alt="Paon bleu" decoding="async" width="768" height="511"></div><span class="nrs-v2__time" aria-hidden="true">14h30</span></div>
+            <div class="nrs-v2__body">
+              <h3 class="nrs-v2__name">Tortues &amp; paons</h3>
+              <p class="nrs-v2__what">Goûter et papouilles à <strong>14h30</strong></p>
+              <ul class="nrs-v2__days" aria-label="Jours"><li>14h le mercredi et le dimanche</li></ul>
+              <span class="nrs-v2__today">Aujourd'hui à <span class="nrs-v2__th">14h30</span></span>
+              <button type="button" class="nrs-v2__flip" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>Voir le détail</button>
+            </div>
+          </div>
+          <div class="nrs-v2__face nrs-v2__back" aria-hidden="true" inert>
+            <h4>Goûter &amp; papouilles</h4>
+            <dl><dt>14h30</dt><dd><span data-sco>mardi, jeudi, vendredi et samedi</span><span data-vac hidden>lundi, mardi, jeudi, vendredi et samedi</span></dd><dt>14h</dt><dd>le mercredi et le dimanche</dd></dl>
+            <p>Un goûter tout en douceur avec les tortues et les paons.</p>
+            <button type="button" class="nrs-v2__flip">Retour à la carte</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="nrs-v2__card" data-k="lemuriens">
+        <div class="nrs-v2__inner">
+          <div class="nrs-v2__face nrs-v2__front">
+            <div class="nrs-v2__media"><img class="nrs-v2__img" src="https://croc-parc.re/wp-content/uploads/2026/09/ring-tailed-maki-2023-11-27-05-09-04-utc-opt-768x512.webp" alt="Maki catta" decoding="async" width="768" height="512"><span class="nrs-v2__time" aria-hidden="true">15h</span></div>
+            <div class="nrs-v2__body">
+              <h3 class="nrs-v2__name">Les lémuriens</h3>
+              <p class="nrs-v2__what">Nourrissage à <strong>15h</strong></p>
+              <ul class="nrs-v2__days" aria-label="Jours"><li data-vac hidden>Lun.</li><li>Mar.</li><li>Jeu.</li><li>Ven.</li><li>Sam.</li></ul>
+              <span class="nrs-v2__today">Aujourd'hui à <span class="nrs-v2__th">15h</span></span>
+              <button type="button" class="nrs-v2__flip" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>Voir le détail</button>
+            </div>
+          </div>
+          <div class="nrs-v2__face nrs-v2__back" aria-hidden="true" inert>
+            <h4>Les makis cattas</h4>
+            <dl><dt>15h</dt><dd><span data-sco>mardi, jeudi, vendredi et samedi</span><span data-vac hidden>lundi, mardi, jeudi, vendredi et samedi</span></dd></dl>
+            <p>Le mercredi et le dimanche, le rendez-vous de 15h est celui des crocodiles.</p>
+            <button type="button" class="nrs-v2__flip">Retour à la carte</button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="nrs-v2__now" aria-live="polite">
+        <h3>Aujourd'hui au parc</h3>
+        <p class="nrs-v2__date"></p>
+        <ol></ol>
+        <p class="nrs-v2__nowmsg"></p>
+      </aside>
+    </div>
+
+    <div class="nrs-v2__extra" data-vac hidden>
+      <h3>En plus pendant les vacances</h3>
+      <ul class="nrs-v2__xgrid">
+        <li class="nrs-v2__x"><span class="nrs-v2__xph nrs-v2__xph--icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a6 6 0 0 0-6 6c0 3.6 2.7 6.8 5 7.8V17h-1.5a.5.5 0 0 0 0 1H11v1.5c0 1.4-1 2.5-2.5 2.5a.5.5 0 0 0 0 1C10.4 23 12 21.4 12 19.5V18h1.5a.5.5 0 0 0 0-1H13v-1.2c2.3-1 5-4.2 5-7.8a6 6 0 0 0-6-6z"/></svg></span><div><b>11h30 – 12h</b><span>Animations enfants</span></div></li>
+        <li class="nrs-v2__x"><span class="nrs-v2__xph nrs-v2__xph--icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3.2v11.3a3.5 3.5 0 1 1-1.5-2.9V7.4L9.5 9v7.5A3.5 3.5 0 1 1 8 13.6V5.6a1 1 0 0 1 .8-1l9-1.9a1 1 0 0 1 1.2 1z"/></svg></span><div><b>12h30 – 13h30</b><span>Animation parents : blind test et karaoké</span></div></li>
+        <li class="nrs-v2__x"><img class="nrs-v2__xph" src="https://croc-parc.re/wp-content/uploads/2026/10/spectacle-cirque-magique-croc-parc-576x1024.jpg" alt="" decoding="async" width="64" height="64" style="object-position:50% 35%"><div><b>14h30</b><span>Spectacle de cirque de Christophe</span></div></li>
+        <li class="nrs-v2__x"><img class="nrs-v2__xph" src="https://croc-parc.re/wp-content/uploads/2024/12/animations-ludiques-chasse-au-tresor-768x575.jpg" alt="" decoding="async" width="64" height="64"><div><b>15h30</b><span>Grande chasse au trésor</span></div></li>
+      </ul>
+    </div>
+    <div class="nrs-v2__teaser" data-sco>
+      <span>Pendant les vacances scolaires, le parc vous accueille 7 jours sur 7 avec encore plus d'animations : cirque, karaoké, chasse au trésor…</span>
+      <button type="button" data-goto="vac">Voir le programme des vacances</button>
+    </div>
+  </div>
+
+  <div class="nrs-v2__foot">
+    <p class="nrs-v2__hours"><strong>Ouvert du mardi au dimanche de 10h à 17h</strong>, et tous les jours pendant les vacances scolaires et les jours fériés. Les horaires peuvent varier selon la météo et le rythme des animaux.</p>
+    <a class="nrs-v2__cta" href="/le-village-vacances-de-croc-parc/">Voir le programme d'animations en détail <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+<div class="nrs-v2__edge" aria-hidden="true"></div>
+<script>
+(function () {
+  var root = document.getElementById("nrs-v2");
+  if (!root || root.dataset.ready) return; root.dataset.ready = "1";
+  /* ---- Données officielles Croc Parc (à mettre à jour chaque année scolaire) ---- */
+  var IMG = "https://croc-parc.re/wp-content/uploads/";
+  var PH = {
+    chevres: IMG + "2026/09/mini-ferme-opt-768x575.webp",
+    tortues: IMG + "2026/09/dsc02464-opt-768x444.webp",
+    paons: IMG + "2026/09/peacock-opt-768x511.webp",
+    lemuriens: IMG + "2026/09/ring-tailed-maki-2023-11-27-05-09-04-utc-opt-768x512.webp",
+    crocos: IMG + "2026/09/portrait-of-a-large-nile-crocodile-crocodylu-opt-768x512.webp",
+    cirque: IMG + "2026/10/spectacle-cirque-magique-croc-parc-576x1024.jpg",
+    tresor: IMG + "2024/12/animations-ludiques-chasse-au-tresor-768x575.jpg"
+  };
+  /* Vacances scolaires de La Réunion (académie, arrêté du 17/12/2025) : premier et dernier jour inclus */
+  var VAC = [
+    ["2026-10-10", "2026-10-25"], ["2026-12-19", "2027-01-31"], ["2027-03-16", "2027-03-29"],
+    ["2027-05-05", "2027-05-18"], ["2027-07-03", "2027-08-16"]
+  ];
+  /* Jours fériés à La Réunion (le parc accueille aussi le lundi férié) */
+  var FERIES = ["2026-11-01", "2026-11-11", "2026-12-20", "2026-12-25", "2027-01-01", "2027-03-29",
+    "2027-05-01", "2027-05-06", "2027-05-08", "2027-05-17", "2027-07-14", "2027-08-15", "2027-11-01", "2027-11-11"];
+  var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  var JC = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var ICON = {
+    enfants: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a6 6 0 0 0-6 6c0 3.6 2.7 6.8 5 7.8V17h-1.5a.5.5 0 0 0 0 1H11v1.5c0 1.4-1 2.5-2.5 2.5a.5.5 0 0 0 0 1C10.4 23 12 21.4 12 19.5V18h1.5a.5.5 0 0 0 0-1H13v-1.2c2.3-1 5-4.2 5-7.8a6 6 0 0 0-6-6zm-2.5 4.2a.6.6 0 0 1-.4 1A2.4 2.4 0 0 0 8 9.3a.6.6 0 0 1-1.2 0 3.6 3.6 0 0 1 1.9-3.2.6.6 0 0 1 .8.1z"/></svg>',
+    parents: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3.2v11.3a3.5 3.5 0 1 1-1.5-2.9V7.4L9.5 9v7.5A3.5 3.5 0 1 1 8 13.6V5.6a1 1 0 0 1 .8-1l9-1.9a1 1 0 0 1 1.2 1z"/></svg>'
+  };
+
+  /* Heure de La Réunion (UTC+4). Pour tester : ajouter ?nrsdate=2026-12-20T14:10 à l'adresse. */
+  function reunionNow() {
+    var m = /[?&]nrsdate=(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(location.search);
+    if (m) { var di = dayInfo(m[1]); di.min = (+m[2]) * 60 + (+m[3]); return di; }
+    var t = new Date(Date.now() + 144e5);
+    var r = dayInfo(t.toISOString().slice(0, 10));
+    r.min = t.getUTCHours() * 60 + t.getUTCMinutes();
+    return r;
+  }
+  function dayInfo(iso) {
+    var t = new Date(iso + "T00:00:00Z");
+    return { iso: iso, dow: t.getUTCDay(), d: t.getUTCDate(), m: t.getUTCMonth() };
+  }
+  function addDays(iso, n) {
+    var t = new Date(iso + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n);
+    return dayInfo(t.toISOString().slice(0, 10));
+  }
+  function isVac(iso) { for (var i = 0; i < VAC.length; i++) { if (iso >= VAC[i][0] && iso <= VAC[i][1]) return true; } return false; }
+  function isOpen(di) { return isVac(di.iso) || FERIES.indexOf(di.iso) > -1 || di.dow !== 1; }
+  function fmt(min) { var h = Math.floor(min / 60), mm = min % 60; return h + "h" + (mm ? (mm < 10 ? "0" : "") + mm : ""); }
+  function dateLong(di) { return JOURS[di.dow] + " " + (di.d === 1 ? "1er" : di.d) + " " + MOIS[di.m]; }
+
+  /* Programme d'une journée : vac = vacances scolaires, dow = jour (0 = dimanche) */
+  function prog(vac, dow) {
+    var ws = (dow === 3 || dow === 0);
+    var L = [
+      { t: 660, lab: "11h", title: "Nourrissage des mini-chèvres", short: "Mini-chèvres", k: "chevres", animal: 1 },
+      { t: ws ? 840 : 870, lab: ws ? "14h" : "14h30", title: "Goûter et papouilles avec les tortues et les paons", short: "Tortues & paons", k: "tortues", animal: 1 },
+      ws ? { t: 900, lab: "15h", title: "Nourrissage des crocodiles", short: "Crocodiles", k: "crocos", animal: 1,
+             note: "Une trentaine de crocodiles du Nil, nourris en training : les soigneurs les font sauter et courir." }
+         : { t: 900, lab: "15h", title: "Nourrissage des lémuriens", short: "Lémuriens", k: "lemuriens", animal: 1 }
+    ];
+    if (vac) {
+      L.push(
+        { t: 690, end: 720, lab: "11h30 – 12h", title: "Animations enfants", short: "Animations enfants", k: "enfants" },
+        { t: 750, end: 810, lab: "12h30 – 13h30", title: "Animation parents : blind test et karaoké", short: "Blind test & karaoké", k: "parents" },
+        { t: 870, lab: "14h30", title: "Spectacle de cirque de Christophe", short: "Cirque de Christophe", k: "cirque" },
+        { t: 930, lab: "15h30", title: "Grande chasse au trésor", short: "Chasse au trésor", k: "tresor" }
+      );
+    }
+    return L.sort(function (a, b) { return a.t - b.t || (b.animal || 0) - (a.animal || 0); });
+  }
+  /* Statut d'un rendez-vous par rapport à l'heure actuelle (si c'est aujourd'hui) */
+  function status(e, min) {
+    if (e.end && min >= e.t && min < e.end) return "live";
+    if ((e.end || e.t + 1) <= min) return "past";
+    return "next";
+  }
+  /* Prochain rendez-vous à partir de maintenant (jusqu'à 10 jours) */
+  function nextRdv(now) {
+    for (var i = 0; i < 10; i++) {
+      var di = i ? addDays(now.iso, i) : now;
+      if (!isOpen(di)) continue;
+      var L = prog(isVac(di.iso), di.dow);
+      for (var k = 0; k < L.length; k++) {
+        if (i > 0 || status(L[k], now.min) !== "past") return { e: L[k], i: i, di: di, list: L, idx: k };
+      }
+    }
+    return null;
+  }
+  function visual(e, cls) {
+    if (PH[e.k]) return '<img class="' + cls + '" src="' + PH[e.k] + '" alt="" decoding="async" width="160" height="160">';
+    return '<span class="' + cls + ' ' + cls + '--icon">' + ICON[e.k] + '</span>';
+  }
+  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var tabs = [].slice.call(root.querySelectorAll('[role="tab"]')), panel = root.querySelector('[role="tabpanel"]');
+  var S = { vac: false };
+
+  function setPeriod(vac, focus) {
+    S.vac = vac;
+    tabs.forEach(function (t) { var on = (t.dataset.period === "vac") === vac; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; if (on) { panel.setAttribute("aria-labelledby", t.id); if (focus) t.focus(); } });
+    root.querySelectorAll("[data-vac]").forEach(function (el) { el.hidden = !vac; });
+    root.querySelectorAll("[data-sco]").forEach(function (el) { el.hidden = vac; });
+    renderToday();
+  }
+  root.querySelector('[role="tablist"]').addEventListener("click", function (ev) { var t = ev.target.closest('[role="tab"]'); if (t) setPeriod(t.dataset.period === "vac"); });
+  root.querySelector('[role="tablist"]').addEventListener("keydown", function (ev) {
+    var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    var j = ev.key === "ArrowRight" ? (i + 1) % tabs.length : ev.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : ev.key === "Home" ? 0 : ev.key === "End" ? tabs.length - 1 : -1;
+    if (j > -1) { ev.preventDefault(); setPeriod(tabs[j].dataset.period === "vac", true); }
+  });
+  root.querySelector("[data-goto]").addEventListener("click", function () { setPeriod(true, true); });
+
+  /* Cartes qui se retournent */
+  root.querySelectorAll(".nrs-v2__card").forEach(function (card) {
+    var front = card.querySelector(".nrs-v2__front"), back = card.querySelector(".nrs-v2__back");
+    var openBtn = front.querySelector(".nrs-v2__flip"), closeBtn = back.querySelector(".nrs-v2__flip");
+    function flip(on) {
+      card.classList.toggle("is-flipped", on);
+      openBtn.setAttribute("aria-expanded", String(on));
+      back.toggleAttribute("inert", !on); back.setAttribute("aria-hidden", String(!on));
+      front.toggleAttribute("inert", on); front.setAttribute("aria-hidden", String(on));
+      setTimeout(function () { (on ? closeBtn : openBtn).focus({ preventScroll: true }); }, RM ? 0 : 350);
+    }
+    openBtn.addEventListener("click", function () { flip(true); });
+    closeBtn.addEventListener("click", function () { flip(false); });
+    card.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && card.classList.contains("is-flipped")) flip(false); });
+  });
+
+  /* Carte « Aujourd'hui » + pastilles sur les cartes du jour */
+  function renderToday() {
+    var n = reunionNow(), open = isOpen(n), vacToday = isVac(n.iso), box = root.querySelector(".nrs-v2__now");
+    var di = n, off = 0;
+    while (!isOpen(di) && off < 7) di = addDays(n.iso, ++off);
+    var L = prog(isVac(di.iso), di.dow);
+    box.querySelector("h3").textContent = off === 0 ? "Aujourd’hui au parc" : (off === 1 ? "Demain au parc" : "Prochaine journée au parc");
+    box.querySelector(".nrs-v2__date").textContent = dateLong(di).replace(/^./, function (c) { return c.toUpperCase(); }) + (isVac(di.iso) ? " · vacances scolaires" : "");
+    var nx = -1;
+    if (off === 0) { for (var k = 0; k < L.length; k++) { if (status(L[k], n.min) !== "past") { nx = k; break; } } }
+    box.querySelector("ol").innerHTML = L.map(function (e, i) {
+      var cls = off === 0 && i < nx || (off === 0 && nx < 0) ? "is-past" : (i === nx ? "is-next" : "");
+      return '<li class="' + cls + '"><b>' + e.lab.replace(" – ", "–") + '</b><span>' + e.title + '</span></li>';
+    }).join("");
+    var msg = off ? "Le parc vous accueille du mardi au dimanche, et tous les jours pendant les vacances." :
+      (nx > -1 ? "Prochain rendez-vous : " + L[nx].lab + ". Il est " + fmt(n.min) + " à La Réunion." : (function () { var r = nextRdv(n); return r ? "La journée se termine en beauté. Prochain rendez-vous : " + (r.i === 1 ? "demain" : JOURS[r.di.dow]) + " à " + r.e.lab + "." : ""; })());
+    box.querySelector(".nrs-v2__nowmsg").textContent = msg;
+    /* pastilles « Aujourd'hui » si l'onglet affiché correspond au jour réel */
+    root.querySelectorAll(".nrs-v2__card").forEach(function (card) {
+      var ev = null;
+      if (open && S.vac === vacToday) L.forEach(function (e) { if (e.k === card.dataset.k && off === 0) ev = e; });
+      card.classList.toggle("is-today", !!ev);
+      if (ev) card.querySelector(".nrs-v2__th").textContent = ev.lab;
+    });
+  }
+  setPeriod(isVac(reunionNow().iso));
+  setInterval(renderToday, 60000);
+})();
+</script>
+</section>

@@ -1,0 +1,365 @@
+<!-- Croc Parc · Bloc « Animations & nourrissages » · V1 « La journée au parc » (frise horaire interactive) -->
+<section id="nrs-v1" class="nrs-v1" aria-labelledby="nrs-v1-title">
+<style>
+#nrs-v1{--g1:#395902;--g2:#4d7a06;--g3:#2c4a02;--y:#f5c236;--yt:#16290a;--cream:#f2efeb;--ink:#1f2b14;--mut:#45533a;--mask:url("https://croc-parc.re/wp-content/uploads/2024/12/15.png");
+  position:relative;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5;padding:72px 20px 72px;isolation:isolate}
+#nrs-v1 *,#nrs-v1 *::before,#nrs-v1 *::after{box-sizing:border-box}
+#nrs-v1 .nrs-v1__edge{position:absolute;left:0;right:0;top:-99px;height:100px;background:#fff;-webkit-mask:url("https://croc-parc.re/wp-content/uploads/2024/12/img_1-flip.png") repeat-x 0 100%/auto 100px;mask:url("https://croc-parc.re/wp-content/uploads/2024/12/img_1-flip.png") repeat-x 0 100%/auto 100px;pointer-events:none;z-index:1}
+#nrs-v1 .nrs-v1__wrap{max-width:1180px;margin:0 auto}
+#nrs-v1 .nrs-v1__head{text-align:center;max-width:760px;margin:0 auto 28px}
+#nrs-v1 .nrs-v1__kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 6px;font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--g2)}
+#nrs-v1 .nrs-v1__kicker::before,#nrs-v1 .nrs-v1__kicker::after{content:"";width:28px;height:2px;background:var(--y);border-radius:2px}
+#nrs-v1 .nrs-v1__title{margin:0;font-family:"Bryndan Write Regular",Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(34px,6vw,60px);line-height:1.05;color:var(--g1)}
+#nrs-v1 .nrs-v1__lead{margin:12px 0 0;font-size:17px;color:var(--mut)}
+#nrs-v1 button{font:inherit;color:inherit;cursor:pointer}
+#nrs-v1 button:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+#nrs-v1 .nrs-v1__controls{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:center;margin-bottom:14px}
+#nrs-v1 .nrs-v1__period{display:inline-flex;background:var(--cream);border-radius:999px;padding:5px;gap:4px;box-shadow:inset 0 0 0 1px rgba(57,89,2,.12)}
+#nrs-v1 .nrs-v1__period button{border:0;background:transparent;border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;line-height:1.2;text-align:center;color:var(--g3);transition:background .25s,color .25s}
+#nrs-v1 .nrs-v1__period small{display:block;font-weight:500;font-size:14px}
+#nrs-v1 .nrs-v1__period button[aria-pressed="true"]{background:var(--g1);color:#fff;box-shadow:0 4px 12px rgba(44,74,2,.25)}
+#nrs-v1 .nrs-v1__days{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#nrs-v1 .nrs-v1__day{position:relative;min-width:50px;height:46px;padding:0 10px;border-radius:14px;border:2px solid rgba(57,89,2,.18);background:#fff;font-weight:700;font-size:15px;color:var(--g3);transition:transform .2s,background .2s,border-color .2s}
+#nrs-v1 .nrs-v1__day:hover{border-color:var(--g2);transform:translateY(-2px)}
+#nrs-v1 .nrs-v1__day[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:var(--yt)}
+#nrs-v1 .nrs-v1__day.is-croc::after{content:"";position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 2px #fff}
+#nrs-v1 .nrs-v1__day.is-today{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--g1)}
+#nrs-v1 .nrs-v1__day.is-today::before{content:"";position:absolute;left:50%;bottom:5px;width:16px;height:3px;margin-left:-8px;border-radius:3px;background:currentColor}
+#nrs-v1 .nrs-v1__today{border:0;border-radius:999px;padding:11px 18px;background:var(--g3);color:#fff;font-weight:700;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:transform .2s}
+#nrs-v1 .nrs-v1__today:hover{transform:translateY(-2px)}
+#nrs-v1 .nrs-v1__today svg{width:18px;height:18px}
+#nrs-v1 .nrs-v1__legend{text-align:center;font-size:14px;color:var(--mut);margin:0 0 6px}
+#nrs-v1 .nrs-v1__legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g2);margin-right:6px;vertical-align:middle}
+#nrs-v1 .nrs-v1__status{text-align:center;margin:10px auto 0;font-size:16px;color:var(--ink);min-height:24px}
+#nrs-v1 .nrs-v1__status strong{color:var(--g1)}
+/* Frise (ordinateur) */
+#nrs-v1 .nrs-v1__frise{position:relative;margin:22px 0 8px;padding:0 34px;background:linear-gradient(180deg,#fbfaf7,#f4f1ea);border-radius:28px;box-shadow:0 10px 30px rgba(31,43,20,.08);overflow:hidden}
+#nrs-v1 .nrs-v1__stage{position:relative;height:var(--h,420px);transition:height .35s}
+#nrs-v1 .nrs-v1__track{position:absolute;left:0;right:0;top:var(--ty,210px);height:8px;margin-top:-4px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--g2) 0 18px,var(--g1) 18px 36px);opacity:.9}
+#nrs-v1 .nrs-v1__tick{position:absolute;top:var(--ty,210px);left:var(--x);transform:translate(-50%,10px);font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:14px;color:var(--mut);pointer-events:none}
+#nrs-v1 .nrs-v1__tick::before{content:"";position:absolute;left:50%;top:-14px;width:2px;height:10px;background:rgba(57,89,2,.35)}
+#nrs-v1 .nrs-v1__now{position:absolute;top:0;bottom:0;left:var(--x);width:0;border-left:2px dashed #c2410c;z-index:2;pointer-events:none}
+#nrs-v1 .nrs-v1__now span{position:absolute;top:10px;left:0;transform:translateX(-50%);background:#c2410c;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:3px 9px;white-space:nowrap}
+#nrs-v1 .nrs-v1__events{list-style:none;margin:0;padding:0}
+#nrs-v1 .nrs-v1__pin{position:absolute;left:var(--x);width:13%;min-width:104px;transform:translateX(-50%);z-index:3}
+#nrs-v1 .nrs-v1__pin::after{content:"";position:absolute;left:50%;width:2px;margin-left:-1px;height:var(--stem);background:rgba(57,89,2,.45)}
+#nrs-v1 .nrs-v1__pin.is-top::after{top:100%}
+#nrs-v1 .nrs-v1__pin.is-bottom::after{bottom:100%}
+#nrs-v1 .nrs-v1__pin button{width:100%;border:0;background:transparent;padding:6px 4px;border-radius:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;transition:transform .25s,background .25s}
+#nrs-v1 .nrs-v1__pin button:hover{transform:translateY(-3px);background:rgba(255,255,255,.8)}
+#nrs-v1 .nrs-v1__ph{width:66px;height:66px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(57,89,2,.25),0 6px 14px rgba(0,0,0,.15);background:var(--cream);transition:box-shadow .25s}
+#nrs-v1 .nrs-v1__ph--icon{display:grid;place-items:center;color:var(--g1);background:#fff6d6}
+#nrs-v1 .nrs-v1__ph--icon svg{width:34px;height:34px}
+#nrs-v1 .nrs-v1__time{font-family:"Bryndan Write Regular",Georgia,serif;font-weight:700;font-size:22px;line-height:1.1;color:var(--g1)}
+#nrs-v1 .nrs-v1__name{font-size:14px;line-height:1.25;font-weight:600;color:var(--ink)}
+#nrs-v1 .nrs-v1__note{display:none}
+#nrs-v1 .nrs-v1__tag{display:none;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--y);color:var(--yt)}
+#nrs-v1 .is-next .nrs-v1__tag,#nrs-v1 .is-live .nrs-v1__tag{display:inline-block}
+#nrs-v1 .is-vac .nrs-v1__ph{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--y),0 6px 14px rgba(0,0,0,.15)}
+#nrs-v1 .is-past .nrs-v1__ph{filter:grayscale(.85);opacity:.7}
+#nrs-v1 .is-sel button{background:#fff;box-shadow:0 8px 22px rgba(31,43,20,.14)}
+#nrs-v1 .is-sel .nrs-v1__ph{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--g1),0 8px 18px rgba(0,0,0,.2)}
+#nrs-v1 .is-next .nrs-v1__ph{animation:nrsV1pulse 2.4s ease-out infinite}
+@keyframes nrsV1pulse{0%{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--y),0 0 0 5px rgba(245,194,54,.6)}70%{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--y),0 0 0 18px rgba(245,194,54,0)}100%{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--y),0 0 0 18px rgba(245,194,54,0)}}
+#nrs-v1 .nrs-v1__nowrow{display:none}
+/* Détail */
+#nrs-v1 .nrs-v1__detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:34px;align-items:center;margin-top:26px;padding:26px;border-radius:28px;background:var(--g3);color:#fff;box-shadow:0 14px 34px rgba(44,74,2,.28);position:relative;overflow:hidden}
+#nrs-v1 .nrs-v1__detail::before{content:"";position:absolute;inset:0;background:url("https://croc-parc.re/wp-content/uploads/2024/12/bg_pattern.png") center/900px auto;opacity:.06;pointer-events:none}
+#nrs-v1 .nrs-v1__dimg{position:relative;width:100%;aspect-ratio:16/10;object-fit:cover;-webkit-mask:var(--mask) center/100% 100% no-repeat;mask:var(--mask) center/100% 100% no-repeat;background:var(--g1)}
+#nrs-v1 .nrs-v1__dimg.nrs-v1__ph--icon{display:grid;place-items:center;color:var(--yt);background:var(--y)}
+#nrs-v1 .nrs-v1__dimg svg{width:30%;height:auto}
+#nrs-v1 .nrs-v1__dtext{position:relative}
+#nrs-v1 .nrs-v1__dwhen{margin:0;font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:var(--y)}
+#nrs-v1 .nrs-v1__dtime{margin:4px 0 0;font-family:"Bryndan Write Regular",Georgia,serif;font-weight:700;font-size:clamp(44px,6vw,76px);line-height:1;color:var(--y)}
+#nrs-v1 .nrs-v1__dtitle{margin:8px 0 0;font-family:"Bryndan Write Regular",Georgia,serif;font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:#fff}
+#nrs-v1 .nrs-v1__dnote{margin:12px 0 0;font-size:17px;color:#eef3e4}
+#nrs-v1 .nrs-v1__detail.is-swap .nrs-v1__dimg,#nrs-v1 .nrs-v1__detail.is-swap .nrs-v1__dtext{animation:nrsV1in .45s ease both}
+@keyframes nrsV1in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Repères + pied */
+#nrs-v1 .nrs-v1__recap{margin:30px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#nrs-v1 .nrs-v1__recap li{background:var(--cream);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--ink)}
+#nrs-v1 .nrs-v1__recap b{font-family:"Bryndan Write Regular",Georgia,serif;color:var(--g1);font-size:18px;margin-right:6px}
+#nrs-v1 .nrs-v1__foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:center;text-align:center}
+#nrs-v1 .nrs-v1__hours{margin:0;font-size:15px;color:var(--mut);max-width:620px}
+#nrs-v1 .nrs-v1__hours strong{color:var(--ink)}
+#nrs-v1 .nrs-v1__cta{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:6px;background:var(--y);color:var(--yt);font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 6px 16px rgba(245,194,54,.35);transition:transform .2s,box-shadow .2s}
+#nrs-v1 .nrs-v1__cta:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(245,194,54,.45)}
+#nrs-v1 .nrs-v1__cta:focus-visible{outline:3px solid var(--g1);outline-offset:3px}
+/* Mobile : frise verticale */
+@media (max-width:1023px){
+  #nrs-v1{padding:56px 16px 56px}
+  #nrs-v1 .nrs-v1__edge{top:-69px;height:70px;-webkit-mask-size:auto 70px;mask-size:auto 70px}
+  #nrs-v1 .nrs-v1__lead{font-size:16px}
+  #nrs-v1 .nrs-v1__period{width:100%}
+  #nrs-v1 .nrs-v1__period button{flex:1;padding:9px 8px}
+  #nrs-v1 .nrs-v1__days{gap:5px}
+  #nrs-v1 .nrs-v1__day{min-width:0;flex:1 1 0;padding:0 2px;height:46px}
+  #nrs-v1 .nrs-v1__frise{padding:18px 14px 18px 12px;border-radius:22px}
+  #nrs-v1 .nrs-v1__stage{height:auto!important}
+  #nrs-v1 .nrs-v1__track,#nrs-v1 .nrs-v1__tick,#nrs-v1 .nrs-v1__now{display:none}
+  #nrs-v1 .nrs-v1__events{position:relative;display:grid;gap:10px;padding-left:22px}
+  #nrs-v1 .nrs-v1__events::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:4px;border-radius:4px;background:repeating-linear-gradient(180deg,var(--g2) 0 14px,var(--g1) 14px 28px)}
+  #nrs-v1 .nrs-v1__pin{position:relative;left:auto!important;top:auto!important;bottom:auto!important;width:auto;min-width:0;transform:none}
+  #nrs-v1 .nrs-v1__pin::after{top:50%!important;bottom:auto!important;left:-17px;width:12px;height:12px;margin:-6px 0 0;border-radius:50%;background:#fff;border:3px solid var(--g1)}
+  #nrs-v1 .nrs-v1__pin.is-vac::after{border-color:#b58500}
+  #nrs-v1 .nrs-v1__pin button{display:grid;grid-template-columns:58px 1fr;grid-template-areas:"ph time" "ph name" "note note";column-gap:12px;row-gap:0;text-align:left;align-items:center;background:#fff;padding:10px 12px;box-shadow:0 3px 10px rgba(31,43,20,.07)}
+  #nrs-v1 .nrs-v1__ph{grid-area:ph;width:58px;height:58px}
+  #nrs-v1 .nrs-v1__time{grid-area:time;font-size:22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #nrs-v1 .nrs-v1__name{grid-area:name;font-size:15px}
+  #nrs-v1 .nrs-v1__note{grid-area:note;display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+  #nrs-v1 .nrs-v1__nowrow{display:flex;align-items:center;gap:8px;position:relative;font-weight:700;font-size:14px;color:#9a3412}
+  #nrs-v1 .nrs-v1__nowrow::before{content:"";position:absolute;left:-19px;width:16px;height:16px;border-radius:50%;background:#c2410c;box-shadow:0 0 0 4px rgba(194,65,12,.2)}
+  #nrs-v1 .nrs-v1__nowrow::after{content:"";flex:1;border-top:2px dashed #c2410c}
+  #nrs-v1 .nrs-v1__detail{display:none}
+  #nrs-v1 .nrs-v1__recap li{font-size:14px;width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  #nrs-v1 *,#nrs-v1 *::before,#nrs-v1 *::after{animation:none!important;transition:none!important}
+}
+</style>
+<div class="nrs-v1__edge" aria-hidden="true"></div>
+<div class="nrs-v1__wrap">
+  <header class="nrs-v1__head">
+    <p class="nrs-v1__kicker">Rendez-vous avec les animaux</p>
+    <h2 id="nrs-v1-title" class="nrs-v1__title">Animations &amp; nourrissages</h2>
+    <p class="nrs-v1__lead">Choisissez votre jour : la frise déroule chaque rendez-vous de la journée au parc, de 10h à 17h.</p>
+  </header>
+
+  <div class="nrs-v1__controls">
+    <div class="nrs-v1__period" role="group" aria-label="Période de votre visite">
+      <button type="button" data-period="sco" aria-pressed="true">Période scolaire<small>du mardi au dimanche</small></button>
+      <button type="button" data-period="vac" aria-pressed="false">Vacances scolaires<small>7 jours sur 7</small></button>
+    </div>
+    <div class="nrs-v1__days" role="group" aria-label="Jour de votre visite"></div>
+    <button type="button" class="nrs-v1__today"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6V6h-2v7.4l5 3 1-1.7z"/></svg>Aujourd'hui</button>
+  </div>
+  <p class="nrs-v1__legend"><i aria-hidden="true"></i>Le mercredi et le dimanche, place aux crocodiles à 15h</p>
+  <p class="nrs-v1__status" aria-live="polite"></p>
+
+  <div class="nrs-v1__frise">
+    <div class="nrs-v1__stage">
+      <div class="nrs-v1__track" aria-hidden="true"></div>
+      <div class="nrs-v1__ticks" aria-hidden="true"></div>
+      <ol class="nrs-v1__events" aria-label="Rendez-vous de la journée"></ol>
+    </div>
+  </div>
+
+  <div class="nrs-v1__detail" aria-live="polite"></div>
+
+  <ul class="nrs-v1__recap" aria-label="Les rendez-vous de la semaine">
+    <li><b>11h</b>Mini-chèvres</li>
+    <li><b>14h30</b>Tortues &amp; paons · 14h le mercredi et le dimanche</li>
+    <li><b>15h</b>Lémuriens · Crocodiles le mercredi et le dimanche</li>
+  </ul>
+
+  <div class="nrs-v1__foot">
+    <p class="nrs-v1__hours"><strong>Ouvert du mardi au dimanche de 10h à 17h</strong>, et tous les jours pendant les vacances scolaires et les jours fériés. Les horaires peuvent varier selon la météo et le rythme des animaux.</p>
+    <a class="nrs-v1__cta" href="/le-village-vacances-de-croc-parc/">Voir le programme d'animations en détail <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("nrs-v1");
+  if (!root || root.dataset.ready) return; root.dataset.ready = "1";
+  /* ---- Données officielles Croc Parc (à mettre à jour chaque année scolaire) ---- */
+  var IMG = "https://croc-parc.re/wp-content/uploads/";
+  var PH = {
+    chevres: IMG + "2026/09/mini-ferme-opt-768x575.webp",
+    tortues: IMG + "2026/09/dsc02464-opt-768x444.webp",
+    paons: IMG + "2026/09/peacock-opt-768x511.webp",
+    lemuriens: IMG + "2026/09/ring-tailed-maki-2023-11-27-05-09-04-utc-opt-768x512.webp",
+    crocos: IMG + "2026/09/portrait-of-a-large-nile-crocodile-crocodylu-opt-768x512.webp",
+    cirque: IMG + "2026/10/spectacle-cirque-magique-croc-parc-576x1024.jpg",
+    tresor: IMG + "2024/12/animations-ludiques-chasse-au-tresor-768x575.jpg"
+  };
+  /* Vacances scolaires de La Réunion (académie, arrêté du 17/12/2025) : premier et dernier jour inclus */
+  var VAC = [
+    ["2026-10-10", "2026-10-25"], ["2026-12-19", "2027-01-31"], ["2027-03-16", "2027-03-29"],
+    ["2027-05-05", "2027-05-18"], ["2027-07-03", "2027-08-16"]
+  ];
+  /* Jours fériés à La Réunion (le parc accueille aussi le lundi férié) */
+  var FERIES = ["2026-11-01", "2026-11-11", "2026-12-20", "2026-12-25", "2027-01-01", "2027-03-29",
+    "2027-05-01", "2027-05-06", "2027-05-08", "2027-05-17", "2027-07-14", "2027-08-15", "2027-11-01", "2027-11-11"];
+  var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  var JC = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var ICON = {
+    enfants: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a6 6 0 0 0-6 6c0 3.6 2.7 6.8 5 7.8V17h-1.5a.5.5 0 0 0 0 1H11v1.5c0 1.4-1 2.5-2.5 2.5a.5.5 0 0 0 0 1C10.4 23 12 21.4 12 19.5V18h1.5a.5.5 0 0 0 0-1H13v-1.2c2.3-1 5-4.2 5-7.8a6 6 0 0 0-6-6zm-2.5 4.2a.6.6 0 0 1-.4 1A2.4 2.4 0 0 0 8 9.3a.6.6 0 0 1-1.2 0 3.6 3.6 0 0 1 1.9-3.2.6.6 0 0 1 .8.1z"/></svg>',
+    parents: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3.2v11.3a3.5 3.5 0 1 1-1.5-2.9V7.4L9.5 9v7.5A3.5 3.5 0 1 1 8 13.6V5.6a1 1 0 0 1 .8-1l9-1.9a1 1 0 0 1 1.2 1z"/></svg>'
+  };
+
+  /* Heure de La Réunion (UTC+4). Pour tester : ajouter ?nrsdate=2026-12-20T14:10 à l'adresse. */
+  function reunionNow() {
+    var m = /[?&]nrsdate=(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(location.search);
+    if (m) { var di = dayInfo(m[1]); di.min = (+m[2]) * 60 + (+m[3]); return di; }
+    var t = new Date(Date.now() + 144e5);
+    var r = dayInfo(t.toISOString().slice(0, 10));
+    r.min = t.getUTCHours() * 60 + t.getUTCMinutes();
+    return r;
+  }
+  function dayInfo(iso) {
+    var t = new Date(iso + "T00:00:00Z");
+    return { iso: iso, dow: t.getUTCDay(), d: t.getUTCDate(), m: t.getUTCMonth() };
+  }
+  function addDays(iso, n) {
+    var t = new Date(iso + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n);
+    return dayInfo(t.toISOString().slice(0, 10));
+  }
+  function isVac(iso) { for (var i = 0; i < VAC.length; i++) { if (iso >= VAC[i][0] && iso <= VAC[i][1]) return true; } return false; }
+  function isOpen(di) { return isVac(di.iso) || FERIES.indexOf(di.iso) > -1 || di.dow !== 1; }
+  function fmt(min) { var h = Math.floor(min / 60), mm = min % 60; return h + "h" + (mm ? (mm < 10 ? "0" : "") + mm : ""); }
+  function dateLong(di) { return JOURS[di.dow] + " " + (di.d === 1 ? "1er" : di.d) + " " + MOIS[di.m]; }
+
+  /* Programme d'une journée : vac = vacances scolaires, dow = jour (0 = dimanche) */
+  function prog(vac, dow) {
+    var ws = (dow === 3 || dow === 0);
+    var L = [
+      { t: 660, lab: "11h", title: "Nourrissage des mini-chèvres", short: "Mini-chèvres", k: "chevres", animal: 1 },
+      { t: ws ? 840 : 870, lab: ws ? "14h" : "14h30", title: "Goûter et papouilles avec les tortues et les paons", short: "Tortues & paons", k: "tortues", animal: 1 },
+      ws ? { t: 900, lab: "15h", title: "Nourrissage des crocodiles", short: "Crocodiles", k: "crocos", animal: 1,
+             note: "Une trentaine de crocodiles du Nil, nourris en training : les soigneurs les font sauter et courir." }
+         : { t: 900, lab: "15h", title: "Nourrissage des lémuriens", short: "Lémuriens", k: "lemuriens", animal: 1 }
+    ];
+    if (vac) {
+      L.push(
+        { t: 690, end: 720, lab: "11h30 – 12h", title: "Animations enfants", short: "Animations enfants", k: "enfants" },
+        { t: 750, end: 810, lab: "12h30 – 13h30", title: "Animation parents : blind test et karaoké", short: "Blind test & karaoké", k: "parents" },
+        { t: 870, lab: "14h30", title: "Spectacle de cirque de Christophe", short: "Cirque de Christophe", k: "cirque" },
+        { t: 930, lab: "15h30", title: "Grande chasse au trésor", short: "Chasse au trésor", k: "tresor" }
+      );
+    }
+    return L.sort(function (a, b) { return a.t - b.t || (b.animal || 0) - (a.animal || 0); });
+  }
+  /* Statut d'un rendez-vous par rapport à l'heure actuelle (si c'est aujourd'hui) */
+  function status(e, min) {
+    if (e.end && min >= e.t && min < e.end) return "live";
+    if ((e.end || e.t + 1) <= min) return "past";
+    return "next";
+  }
+  /* Prochain rendez-vous à partir de maintenant (jusqu'à 10 jours) */
+  function nextRdv(now) {
+    for (var i = 0; i < 10; i++) {
+      var di = i ? addDays(now.iso, i) : now;
+      if (!isOpen(di)) continue;
+      var L = prog(isVac(di.iso), di.dow);
+      for (var k = 0; k < L.length; k++) {
+        if (i > 0 || status(L[k], now.min) !== "past") return { e: L[k], i: i, di: di, list: L, idx: k };
+      }
+    }
+    return null;
+  }
+  function visual(e, cls) {
+    if (PH[e.k]) return '<img class="' + cls + '" src="' + PH[e.k] + '" alt="" decoding="async" width="160" height="160">';
+    return '<span class="' + cls + ' ' + cls + '--icon">' + ICON[e.k] + '</span>';
+  }
+  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var $ = function (s) { return root.querySelector(s); };
+  var daysEl = $(".nrs-v1__days"), evEl = $(".nrs-v1__events"), stage = $(".nrs-v1__stage"),
+      ticks = $(".nrs-v1__ticks"), detail = $(".nrs-v1__detail"), statusEl = $(".nrs-v1__status");
+  var S = { vac: false, dow: 2, sel: -1 };
+  var X = function (min) { return ((min - 600) / 420 * 100).toFixed(3) + "%"; };
+
+  var th = "";
+  for (var h = 10; h <= 17; h++) th += '<span class="nrs-v1__tick" style="--x:' + X(h * 60) + '">' + h + 'h</span>';
+  ticks.innerHTML = th;
+
+  function nowCtx() { var n = reunionNow(); return { n: n, open: isOpen(n), vac: isVac(n.iso) }; }
+  function isTodayView(c) { return c.open && c.vac === S.vac && c.n.dow === S.dow; }
+
+  function renderDays() {
+    var order = S.vac ? [1, 2, 3, 4, 5, 6, 0] : [2, 3, 4, 5, 6, 0];
+    var c = nowCtx(), html = "";
+    order.forEach(function (d) {
+      var croc = (d === 3 || d === 0), today = (c.vac === S.vac && c.n.dow === d && c.open);
+      html += '<button type="button" class="nrs-v1__day' + (croc ? " is-croc" : "") + (today ? " is-today" : "") + '" data-dow="' + d + '" aria-pressed="' + (S.dow === d) + '" aria-label="' + JOURS[d] + (croc ? ", jour des crocodiles" : "") + (today ? ", aujourd’hui" : "") + '">' + JC[d] + "" + '</button>';
+    });
+    daysEl.innerHTML = html;
+  }
+
+  function render(focusSel) {
+    var c = nowCtx(), L = prog(S.vac, S.dow), live = isTodayView(c), nextIdx = -1;
+    if (live) { for (var k = 0; k < L.length; k++) { var st = status(L[k], c.n.min); if (st !== "past") { nextIdx = k; break; } } }
+    if (S.sel < 0 || S.sel >= L.length) S.sel = nextIdx > -1 ? nextIdx : 0;
+    /* couloirs : au moins 60 min d'écart dans un même couloir */
+    var lanes = [-999, -999, -999, -999], used = [0, 0, 0, 0], NEAR = 46, FAR = 206, PIN = 150;
+    L.forEach(function (e) { for (var l = 0; l < 4; l++) { if (e.t - lanes[l] >= 60) { e.lane = l; lanes[l] = e.t; used[l] = 1; break; } } });
+    var top = used[2] ? FAR + PIN : NEAR + PIN, bot = used[3] ? FAR + PIN : (used[1] ? NEAR + PIN : 40);
+    var ty = top + 14, H = ty + bot + 14;
+    stage.style.setProperty("--ty", ty + "px"); stage.style.setProperty("--h", H + "px");
+    var html = "", nowDone = !live || c.n.min < 600 || c.n.min > 1020;
+    L.forEach(function (e, i) {
+      var st = live ? status(e, c.n.min) : "", isTop = e.lane % 2 === 0, stem = e.lane > 1 ? FAR : NEAR;
+      if (!nowDone && st !== "past") { html += '<li class="nrs-v1__nowrow" aria-hidden="true">Il est ' + fmt(c.n.min) + '</li>'; nowDone = true; }
+      var pos = isTop ? "top:" + (ty - stem - PIN) + "px" : "top:" + (ty + stem) + "px";
+      var cls = "nrs-v1__pin " + (isTop ? "is-top" : "is-bottom") + (e.animal ? "" : " is-vac") + (st === "past" ? " is-past" : "") + (i === nextIdx ? (st === "live" ? " is-live" : " is-next") : "") + (i === S.sel ? " is-sel" : "");
+      var tag = i === nextIdx ? (st === "live" ? "En ce moment" : "Prochain") : "";
+      html += '<li class="' + cls + '" style="--x:' + X(e.t) + ';--stem:' + stem + 'px;' + pos + (isTop ? ";min-height:" + PIN + "px;display:flex;align-items:flex-end" : "") + '">' +
+        '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.sel) + '">' + visual(e, "nrs-v1__ph") +
+        '<span class="nrs-v1__time">' + e.lab + (tag ? '<span class="nrs-v1__tag">' + tag + '</span>' : "") + '</span>' +
+        '<span class="nrs-v1__name">' + (window.innerWidth < 1024 ? e.title : e.short) + '</span>' +
+        (e.note ? '<span class="nrs-v1__note">' + e.note + '</span>' : "") + '</button></li>';
+    });
+    if (!nowDone) html += '<li class="nrs-v1__nowrow" aria-hidden="true">Il est ' + fmt(c.n.min) + '</li>';
+    evEl.innerHTML = html;
+    var old = stage.querySelector(".nrs-v1__now"); if (old) old.remove();
+    if (live && c.n.min >= 600 && c.n.min <= 1020) {
+      var nw = document.createElement("div"); nw.className = "nrs-v1__now"; nw.setAttribute("aria-hidden", "true");
+      nw.style.setProperty("--x", X(c.n.min)); nw.innerHTML = "<span>" + fmt(c.n.min) + "</span>"; stage.appendChild(nw);
+    }
+    /* statut */
+    var periode = S.vac ? "pendant les vacances scolaires" : "en période scolaire";
+    if (live) {
+      var nx = nextIdx > -1 ? L[nextIdx] : null;
+      statusEl.innerHTML = "Aujourd’hui, " + dateLong(c.n) + " · il est <strong>" + fmt(c.n.min) + "</strong> à La Réunion" +
+        (nx ? " · " + (status(nx, c.n.min) === "live" ? "en ce moment" : "prochain rendez-vous") + " : <strong>" + nx.lab + ", " + nx.title.toLowerCase() + "</strong>" : (function () { var r = nextRdv(c.n); return r ? " · prochain rendez-vous : <strong>" + (r.i === 1 ? "demain" : JOURS[r.di.dow]) + " à " + r.e.lab + "</strong>" : ""; })());
+    } else {
+      statusEl.innerHTML = "Programme d’un <strong>" + JOURS[S.dow] + "</strong> " + periode;
+    }
+    renderDetail(L, nextIdx, live, c);
+    if (focusSel) { var b = evEl.querySelector('[data-i="' + S.sel + '"]'); if (b) b.focus(); }
+  }
+
+  function renderDetail(L, nextIdx, live, c) {
+    var e = L[S.sel]; if (!e) return;
+    var when = live ? (S.sel === nextIdx ? (status(e, c.n.min) === "live" ? "En ce moment" : "Prochain rendez-vous") : "Aujourd’hui") : JOURS[S.dow] + (S.vac ? " · vacances scolaires" : " · période scolaire");
+    var note = e.note || (e.k === "tortues" ? "Un moment tout en douceur : à 14h30, et dès 14h le mercredi et le dimanche." :
+               e.k === "lemuriens" ? "Les makis cattas se régalent à 15h ; le mercredi et le dimanche, ce sont les crocodiles qui ont rendez-vous." :
+               e.k === "chevres" ? "Le premier rendez-vous de la journée, chaque jour d’ouverture." :
+               "Un rendez-vous des vacances scolaires, en plus des nourrissages.");
+    detail.classList.remove("is-swap"); void detail.offsetWidth; if (!RM) detail.classList.add("is-swap");
+    detail.innerHTML = (PH[e.k] ? '<img class="nrs-v1__dimg" src="' + PH[e.k] + '" alt="' + e.title + ' à Croc Parc" decoding="async">' : '<span class="nrs-v1__dimg nrs-v1__ph--icon">' + ICON[e.k] + '</span>') +
+      '<div class="nrs-v1__dtext"><p class="nrs-v1__dwhen">' + when + '</p><p class="nrs-v1__dtime">' + e.lab + '</p><h3 class="nrs-v1__dtitle">' + e.title + '</h3><p class="nrs-v1__dnote">' + note + '</p></div>';
+  }
+
+  function goToday() {
+    var c = nowCtx(), di = c.n, i = 0;
+    while (!isOpen(di) && i < 7) { di = addDays(c.n.iso, ++i); }
+    S.vac = isVac(di.iso); S.dow = di.dow; S.sel = -1;
+    syncPeriod(); renderDays(); render();
+    if (!c.open) statusEl.innerHTML = "Le parc vous accueille du mardi au dimanche : voici le programme de <strong>" + JOURS[di.dow] + " " + (di.d === 1 ? "1er" : di.d) + " " + MOIS[di.m] + "</strong>";
+  }
+  function syncPeriod() { root.querySelectorAll("[data-period]").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.period === "vac") === S.vac)); }); }
+
+  root.querySelector(".nrs-v1__period").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-period]"); if (!b) return;
+    S.vac = b.dataset.period === "vac"; if (!S.vac && S.dow === 1) S.dow = 2; S.sel = -1;
+    syncPeriod(); renderDays(); render();
+  });
+  daysEl.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-dow]"); if (!b) return;
+    S.dow = +b.dataset.dow; S.sel = -1; renderDays(); render();
+    var nb = daysEl.querySelector('[data-dow="' + S.dow + '"]'); if (nb) nb.focus();
+  });
+  evEl.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-i]"); if (!b) return;
+    S.sel = +b.dataset.i; render(true);
+  });
+  $(".nrs-v1__today").addEventListener("click", goToday);
+  var lastW = window.innerWidth;
+  window.addEventListener("resize", function () { if ((lastW < 1024) !== (window.innerWidth < 1024)) { lastW = window.innerWidth; render(); } });
+  setInterval(function () { if (isTodayView(nowCtx())) render(); }, 60000);
+  goToday();
+})();
+</script>
+</section>
