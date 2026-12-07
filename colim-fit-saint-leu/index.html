@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Colim'fit · Sport et bonne humeur aux Colimaçons, Saint-Leu</title>
+<meta name="description" content="Colim'fit, l'association sportive des Colimaçons à Saint-Leu : renforcement musculaire à la maison de quartier, randos, journée au lagon et Colim'fit i bouge.">
+<meta property="og:title" content="Colim'fit · Sport et bonne humeur aux Colimaçons">
+<meta property="og:description" content="Vous habitez Colimaçons ou les environs ? Renforcement musculaire le lundi et le mercredi à la maison de quartier, sorties au grand air et fous rires garantis.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/colim-fit-saint-leu/img/og-colimfit.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/colim-fit-saint-leu/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lagon:#35b4d8;      /* bleu lagon de leur visuel « 10 ans » */
+  --lagon-f:#1f6c7f;
+  --soleil:#f1e253;     /* jaune soleil du visuel */
+  --sable:#dac666;
+  --vert:#224536;       /* vert palmier */
+  --sauge:#a5bf8b;
+  --nuit:#12282d;
+  --creme:#fbf8ec;
+  --gris:#d3d3d3;       /* gris du logo */
+  --txt:#1d2b2c;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--txt);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.1}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* Ruban */
+.ruban{background:var(--nuit);color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+.ruban b{color:var(--soleil)}
+
+/* Hero */
+.hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url(img/panorama-hauts.webp) center 40%/cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateY(-2%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,40,45,.15) 0%,rgba(18,40,45,.25) 40%,rgba(18,40,45,.88) 100%)}
+#energie{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-in{padding:0 0 56px}
+.logo-rond{width:92px;height:92px;border-radius:50%;border:3px solid var(--soleil);box-shadow:0 8px 30px rgba(0,0,0,.35);margin-bottom:18px;background:var(--gris)}
+.hero h1{font-size:clamp(3rem,13vw,6.4rem);font-weight:800;letter-spacing:-.01em;opacity:0;transform:translateY(24px);animation:monte 1.1s .2s forwards}
+.hero h1 span{color:var(--soleil)}
+.hero .sous{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;color:var(--soleil);margin-bottom:6px;opacity:0;animation:monte 1s forwards}
+.hero blockquote{font-size:clamp(1.15rem,4.6vw,1.5rem);max-width:30ch;margin:14px 0 24px;opacity:0;animation:monte 1.1s .5s forwards}
+.hero blockquote small{display:block;font-size:.78rem;opacity:.8;margin-top:6px}
+@keyframes monte{to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--soleil);color:var(--nuit);box-shadow:0 8px 24px rgba(241,226,83,.35);animation:respire 3.2s ease-in-out infinite}
+.btn-line{border:2px solid currentColor}
+.btn:hover{transform:translateY(-3px)}
+@keyframes respire{50%{box-shadow:0 8px 34px rgba(241,226,83,.65);transform:scale(1.03)}}
+
+/* Bandeau défilant */
+.defile{background:var(--lagon);color:var(--nuit);overflow:hidden;white-space:nowrap;font-family:'Baloo 2';font-weight:800;font-size:1.15rem;padding:10px 0;transform:rotate(-1.2deg);margin:0 -12px}
+.defile-z{overflow:hidden;padding:10px 0;margin-top:-24px;position:relative;z-index:2}
+.defile div{display:inline-block;animation:defile 32s linear infinite}
+.defile i{font-style:normal;color:#fff;margin:0 14px}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+section{padding:78px 0}
+.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--lagon-f);margin-bottom:8px}
+h2{font-size:clamp(2rem,8vw,3.1rem);color:var(--vert);margin-bottom:16px}
+.lead{font-size:1.08rem;max-width:60ch}
+
+/* Cours */
+.cours-grid{display:grid;gap:22px;margin-top:30px}
+@media(min-width:820px){.cours-grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.planning{background:#fff;border-radius:var(--r);padding:26px 22px;box-shadow:0 14px 40px rgba(18,40,45,.09);position:relative;overflow:hidden}
+.planning::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,var(--lagon),var(--soleil),var(--sauge))}
+.planning h3{font-size:1.5rem;color:var(--nuit);margin-bottom:4px}
+.planning .ou{font-size:.95rem;opacity:.8;margin-bottom:18px}
+.creneau{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px dashed #d9dccd}
+.jour{width:64px;height:64px;border-radius:18px;background:var(--vert);color:var(--soleil);display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:1.05rem;flex:none;transition:transform .3s}
+.creneau:hover .jour{transform:rotate(-6deg) scale(1.06)}
+.creneau strong{display:block;font-size:1.15rem}
+.atouts{display:grid;gap:14px}
+.atout{background:var(--vert);color:#fff;border-radius:var(--r);padding:20px 20px 20px 70px;position:relative}
+.atout svg{position:absolute;left:18px;top:20px;width:36px;height:36px}
+.atout h3{font-size:1.2rem;color:var(--soleil);margin-bottom:2px}
+
+/* 10 ans */
+.dix{background:var(--nuit);color:#fff;position:relative;overflow:hidden}
+.dix h2{color:var(--soleil)}
+.dix figure{margin-top:28px;border-radius:var(--r);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.dix figcaption{font-size:.8rem;opacity:.7;padding:10px 4px 0;background:var(--nuit)}
+.vague{display:block;width:100%;height:60px}
+
+/* Année / frise */
+.frise{list-style:none;margin-top:34px;position:relative;padding-left:30px}
+.frise::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--lagon),var(--soleil),var(--sauge))}
+.frise li{position:relative;margin-bottom:26px;background:#fff;border-radius:18px;padding:18px 18px 16px;box-shadow:0 8px 26px rgba(18,40,45,.07)}
+.frise li::before{content:"";position:absolute;left:-28px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--soleil);border:3px solid var(--vert)}
+.frise .date{font-weight:800;color:var(--lagon-f);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.frise h3{font-size:1.3rem;color:var(--vert);margin:2px 0 6px}
+.frise q{font-style:italic}
+.src{font-size:.78rem;opacity:.65;display:block;margin-top:6px}
+
+/* Galerie */
+.galerie{background:linear-gradient(180deg,var(--creme),#eef4e4)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 74%;max-width:330px;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(18,40,45,.12);transition:transform .35s}
+.rail figure:hover{transform:translateY(-6px) rotate(-.6deg)}
+.rail img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.rail figcaption{padding:12px 14px;font-size:.92rem;font-weight:600}
+.astuce{font-size:.85rem;opacity:.7;text-align:center}
+
+/* Avis */
+.avis{background:var(--lagon);color:var(--nuit);text-align:center}
+.avis blockquote{font-family:'Baloo 2';font-size:clamp(1.4rem,5.6vw,2.2rem);font-weight:600;max-width:28ch;margin:10px auto 14px;line-height:1.25}
+.avis .eyebrow{color:var(--nuit)}
+
+/* Noël */
+.noel{background:radial-gradient(circle at 20% 10%,#2c5a46,var(--vert) 60%);color:#fff;position:relative;overflow:hidden}
+.noel h2{color:var(--soleil)}
+.noel-grid{display:grid;gap:26px;align-items:center}
+@media(min-width:820px){.noel-grid{grid-template-columns:1fr 1fr}}
+.carte{background:var(--creme);color:var(--nuit);border-radius:20px;padding:24px;position:relative;box-shadow:0 22px 50px rgba(0,0,0,.35);transform:rotate(-2deg);max-width:420px}
+.carte::after{content:"";position:absolute;inset:10px;border:2px dashed var(--lagon);border-radius:14px;pointer-events:none}
+.carte h3{font-size:1.6rem;color:var(--vert)}
+.carte img{width:58px;height:58px;border-radius:50%;float:right;margin:0 0 6px 10px}
+.carte .nœud{position:absolute;top:-16px;right:30px;width:48px;height:48px}
+.leg{font-size:.78rem;opacity:.75;margin-top:14px}
+.solidaire{margin-top:22px;background:rgba(255,255,255,.1);border-left:4px solid var(--soleil);border-radius:12px;padding:14px 16px;font-size:.95rem}
+.flocon{position:absolute;color:rgba(255,255,255,.5);font-size:14px;animation:tombe linear infinite;top:-20px}
+@keyframes tombe{to{transform:translateY(700px) rotate(200deg)}}
+
+/* Contact */
+.contact-grid{display:grid;gap:16px;margin-top:26px}
+@media(min-width:760px){.contact-grid{grid-template-columns:repeat(3,1fr)}}
+.ccard{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 10px 30px rgba(18,40,45,.08);text-decoration:none;display:block;transition:transform .3s}
+.ccard:hover{transform:translateY(-4px)}
+.ccard h3{color:var(--vert);font-size:1.2rem;margin-bottom:4px}
+.ccard p{overflow-wrap:anywhere}
+.ccard .lien{color:var(--lagon-f);font-weight:800}
+
+footer{background:var(--nuit);color:#cfd8d6;padding:40px 0 26px;text-align:center;font-size:.9rem}
+footer .marque{font-family:'Baloo 2';font-size:1.8rem;color:var(--soleil)}
+
+/* Apparitions */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+.rv.vu{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1,.hero .sous,.hero blockquote,.rv{opacity:1;transform:none}
+  #energie,.flocon{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Colim'fit</div>
+
+<header class="hero">
+  <div class="hero-bg" role="img" aria-label="Panorama de montagne, photo d'une sortie de Colim'fit"></div>
+  <canvas id="energie" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <img class="logo-rond" src="img/logo-colimfit.webp" alt="Logo Colim'fit">
+    <p class="sous">Association sportive · Les Colimaçons, Saint-Leu</p>
+    <h1>Colim'<span>fit</span></h1>
+    <blockquote>« Vous habitez Colimaçons ou les environs. Vous souhaitez faire un peu d'exercice, rigoler ! venez!!! »<small>— la devise de l'asso, sur sa page Facebook</small></blockquote>
+    <div class="btns">
+      <a class="btn btn-main" href="https://wa.me/262692460423?text=Bonjour%20Colim'fit%2C%20je%20voudrais%20venir%20essayer%20un%20cours%20de%20renforcement%20musculaire"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Je viens essayer</a>
+      <a class="btn btn-line" href="#cours">Les cours</a>
+    </div>
+  </div>
+</header>
+
+<div class="defile-z"><div class="defile" aria-hidden="true"><div>Renforcement musculaire<i>●</i>Bonne humeur<i>●</i>Colim'fit i bouge<i>●</i>Nou la fé !<i>●</i>Journée au lagon<i>●</i>Randos<i>●</i>10 ans en 2026<i>●</i>Renforcement musculaire<i>●</i>Bonne humeur<i>●</i>Colim'fit i bouge<i>●</i>Nou la fé !<i>●</i>Journée au lagon<i>●</i>Randos<i>●</i>10 ans en 2026<i>●</i></div></div></div>
+
+<main>
+<section id="cours">
+  <div class="wrap">
+    <p class="eyebrow rv">Les cours</p>
+    <h2 class="rv">On bouge, on rit, on se retrouve</h2>
+    <p class="lead rv">Chaque semaine, Colim'fit propose des cours de renforcement musculaire à la maison de quartier des Colimaçons : un rendez-vous de quartier, à son rythme, dans une ambiance où l'humour a toute sa place.</p>
+    <div class="cours-grid">
+      <div class="planning rv">
+        <h3>Renforcement musculaire</h3>
+        <p class="ou">Maison de quartier des Colimaçons · 26 rue Lon Mon Poy, 97436 Saint-Leu</p>
+        <div class="creneau"><div class="jour">LUN</div><div><strong>16h15 – 17h30</strong>Le lundi, on lance la semaine</div></div>
+        <div class="creneau"><div class="jour">MER</div><div><strong>16h30 – 18h30</strong>Le mercredi, deux heures pour se dépenser</div></div>
+      </div>
+      <div class="atouts">
+        <div class="atout rv"><svg viewBox="0 0 40 40" fill="none" stroke="#f1e253" stroke-width="3" stroke-linecap="round"><path d="M6 20h28M10 13v14M30 13v14M4 16v8M36 16v8"/></svg><h3>Pour se remettre en forme</h3><p>Des exercices pour se renforcer, quel que soit son niveau de départ.</p></div>
+        <div class="atout rv"><svg viewBox="0 0 40 40" fill="none" stroke="#f1e253" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="20" r="15"/><path d="M13 23c2 4 12 4 14 0M14 15h.1M26 15h.1"/></svg><h3>Pour rigoler</h3><p>« Toujours de bonne humeur et de l'humour » : c'est l'esprit maison.</p></div>
+        <div class="atout rv"><svg viewBox="0 0 40 40" fill="none" stroke="#f1e253" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 16 14l6 9 4-6 8 15z"/><circle cx="30" cy="9" r="3"/></svg><h3>Pour sortir ensemble</h3><p>Randos, journée au bord du lagon, fêtes de quartier : l'asso vit aussi dehors.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dix">
+  <div class="wrap">
+    <p class="eyebrow rv" style="color:var(--lagon)">Depuis 2016</p>
+    <h2 class="rv">10 ans de sport et de bonne humeur</h2>
+    <p class="lead rv">Créée en 2016, l'association a 10 ans en 2026 : dix années de cours, de sorties et de journées festives avec les habitants des Colimaçons et des environs.</p>
+    <figure class="rv"><img src="img/colimfit-10-ans.webp" alt="Visuel publié par l'association : palmiers, lagon et silhouettes sportives" loading="lazy" width="1400" height="533"><figcaption>Visuel publié par Colim'fit sur sa page Facebook, le 19 novembre 2026</figcaption></figure>
+  </div>
+</section>
+<svg class="vague" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v20c-240 40-480 40-720 10S240-10 0 30z" fill="#12282d"/></svg>
+
+<section id="annee">
+  <div class="wrap">
+    <p class="eyebrow rv">L'année Colim'fit</p>
+    <h2 class="rv">Une saison bien remplie</h2>
+    <p class="lead rv">Quelques temps forts de 2026, racontés avec les mots de l'asso.</p>
+    <ol class="frise">
+      <li class="rv"><span class="date">2 juillet</span><h3>Balade avec l'ADQBM</h3><q>En toute décontraction.... un beau panorama... toujours de bonne humeur et de l'humour !</q><span class="src">Publication Facebook du 2 juillet 2026</span></li>
+      <li class="rv"><span class="date">13 août</span><h3>Le sentier « Boîtes aux lettres »</h3><q>… à notre rythme et nous pouvons dire haut et fort : « Nou la fé ! »</q><span class="src">Publication Facebook du 13 août 2026</span></li>
+      <li class="rv"><span class="date">26 septembre</span><h3>Colim'fit i bouge</h3><p>« Comme chaque année Colim'fit organise sa matinée Colim'fit i bouge... » Au programme, des stands et « encore des choses à voir et à déguster... Pour la vie de votre quartier! »</p><span class="src">Publications Facebook du 28 juillet et du 26 septembre 2026</span></li>
+      <li class="rv"><span class="date">29 octobre</span><h3>Une journée au bord du lagon de Saint-Leu</h3><p>Un rendez-vous devenu annuel, avec une session Pilates au programme. Et de l'avis des participants : <q>à réitérer l'année prochaine !</q></p><span class="src">Publications Facebook du 27 octobre et du 19 novembre 2026</span></li>
+      <li class="rv"><span class="date">29 novembre</span><h3>Au parc du 20 Décembre</h3><p>Colim'fit présent au parc du 20 Décembre, dans le cadre du festival du film au féminin.</p><span class="src">Publication Facebook du 29 novembre 2026</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="galerie">
+  <div class="wrap">
+    <p class="eyebrow rv">Au grand air</p>
+    <h2 class="rv">Les sorties de l'asso</h2>
+    <p class="lead rv">Quand Colim'fit part en randonnée, les paysages sont au rendez-vous. Photos publiées par l'association.</p>
+    <div class="rail">
+      <figure><img src="img/cirque-nuages.webp" alt="Vallée verdoyante sous les nuages, vue lors d'une randonnée" loading="lazy" width="720" height="960"><figcaption>Vue plongeante, nuages en contrebas</figcaption></figure>
+      <figure><img src="img/sentier-ciel-bleu.webp" alt="Sentier sous un grand ciel bleu" loading="lazy" width="720" height="960"><figcaption>Un grand ciel bleu sur le sentier</figcaption></figure>
+      <figure><img src="img/panneau-glaciere.webp" alt="Panneau d'information au bord du sentier" loading="lazy" width="720" height="960"><figcaption>Une pause lecture au bord du sentier</figcaption></figure>
+      <figure><img src="img/sentier-volcanique.webp" alt="Sentier de roche volcanique" loading="lazy" width="720" height="960"><figcaption>Roche volcanique et pas assurés</figcaption></figure>
+      <figure><img src="img/vallee-brume.webp" alt="Vallée dans la brume" loading="lazy" width="720" height="960"><figcaption>La brume qui monte des vallées</figcaption></figure>
+      <figure><img src="img/fleurs-colimibouge.webp" alt="Pots de fleurs colorés" loading="lazy" width="720" height="960"><figcaption>Un coin fleuri, photo de l'asso</figcaption></figure>
+    </div>
+    <p class="astuce">Faites glisser pour voir la suite →</p>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap">
+    <p class="eyebrow rv">Ils en parlent</p>
+    <blockquote class="rv">« Bravo à tous. C'est devenu un rendez vous annuel cette journée. Tout le sens de votre projet associatif. »</blockquote>
+    <p class="rv">Un commentaire sous la publication de la journée au lagon (Facebook, 19 novembre 2026)</p>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="wrap noel-grid">
+    <div>
+      <p class="eyebrow rv" style="color:var(--sauge)">Offrir pour Noël</p>
+      <h2 class="rv">Offrez un peu de forme et beaucoup de bonne humeur</h2>
+      <p class="lead rv">Un proche qui habite Colimaçons ou les environs ? Offrez-lui une place dans le groupe Colim'fit : de quoi bien commencer l'année, entouré de voisins qui aiment bouger et rigoler.</p>
+      <div class="btns rv" style="margin-top:22px">
+        <a class="btn btn-main" href="https://wa.me/262692460423?text=Bonjour%20Colim'fit%2C%20je%20voudrais%20offrir%20une%20inscription%20%C3%A0%20un%20proche%20pour%20No%C3%ABl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Offrir une inscription</a>
+        <a class="btn btn-line" href="tel:+262692460423">Appeler</a>
+      </div>
+      <p class="solidaire rv"><b>Esprit des fêtes :</b> Colim'fit relaie la collecte « Tables solidaires » de la Mairie de Saint-Leu. Jeux, jouets, peluches, produits d'hygiène et alimentaires sont reçus à la maison de quartier des Colimaçons, les lundis et mercredis de 16h30 à 17h30, jusqu'au 11 décembre 2026.</p>
+    </div>
+    <div class="rv">
+      <div class="carte">
+        <svg class="nœud" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 18c-6-10-16-8-14-2 2 5 10 3 14 2zm0 0c6-10 16-8 14-2-2 5-10 3-14 2z" fill="#35b4d8"/><path d="M20 18l-6 24 9-6 9 6-6-24" fill="#1f6c7f"/><circle cx="23" cy="18" r="3.5" fill="#f1e253"/></svg>
+        <img src="img/logo-colimfit.webp" alt="">
+        <h3>Une place chez Colim'fit</h3>
+        <p>Pour : un voisin, une amie, une maman, un papa…</p>
+        <p style="margin-top:8px"><b>Lundi 16h15 · Mercredi 16h30</b><br>Maison de quartier des Colimaçons</p>
+        <p style="margin-top:8px;font-family:'Baloo 2';font-size:1.2rem;color:var(--lagon-f)">Bonne humeur incluse !</p>
+      </div>
+      <p class="leg">Illustration : carte à offrir (proposition)</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv">Nous rejoindre</p>
+    <h2 class="rv">Venez faire un essai !</h2>
+    <p class="lead rv">Le plus simple : un petit message ou un appel, et rendez-vous à la maison de quartier.</p>
+    <div class="contact-grid">
+      <a class="ccard rv" href="tel:+262692460423"><h3>Téléphone / WhatsApp</h3><p class="lien">0692 46 04 23</p><p>Contact : Sophie Mariette</p></a>
+      <a class="ccard rv" href="mailto:colimfit.assosfitnes974@gmail.com"><h3>E-mail</h3><p class="lien">colimfit.assosfitnes974@gmail.com</p></a>
+      <a class="ccard rv" href="https://www.google.com/maps/search/?api=1&query=Maison+de+quartier+des+Colima%C3%A7ons+26+rue+Lon+Mon+Poy+97436+Saint-Leu"><h3>Les cours</h3><p>Maison de quartier des Colimaçons<br>26 rue Lon Mon Poy, 97436 Saint-Leu</p><p class="lien">Voir le plan →</p></a>
+    </div>
+    <p class="rv" style="margin-top:22px;text-align:center"><a class="btn btn-line" style="color:var(--vert)" href="https://www.facebook.com/profile.php?id=100075850871677">Suivre Colim'fit sur Facebook</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="marque">Colim'fit</p>
+    <p>Association sportive des Colimaçons · Saint-Leu, La Réunion</p>
+    <p style="margin:18px 0 10px;font-size:.82rem;opacity:.8">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Colim'fit.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Apparitions au scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>calme?el.classList.add('vu'):io.observe(el));
+if(calme)return;
+// Bulles d'énergie dans le hero (couleurs du visuel « 10 ans »)
+const c=document.getElementById('energie'),x=c.getContext('2d');let W,H,P=[],run=true;
+const cols=['241,226,83','53,180,216','165,191,139','255,255,255'];
+function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}
+size();addEventListener('resize',size);
+for(let i=0;i<28;i++)P.push({x:Math.random(),y:Math.random(),r:2+Math.random()*5,v:.0006+Math.random()*.0012,a:.15+Math.random()*.35,o:Math.random()*6,c:cols[i%4]});
+function f(t){if(!run)return;x.clearRect(0,0,W,H);
+for(const p of P){p.y-=p.v;if(p.y<-.05){p.y=1.05;p.x=Math.random()}
+const px=(p.x+Math.sin(t/2400+p.o)*.02)*W,py=p.y*H,r=p.r*devicePixelRatio;
+x.beginPath();x.arc(px,py,r,0,7);x.fillStyle=`rgba(${p.c},${p.a})`;x.fill()}
+requestAnimationFrame(f)}
+requestAnimationFrame(f);
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(f)});
+// Quelques flocons discrets dans le bloc des fêtes
+const n=document.getElementById('noel');
+for(let i=0;i<14;i++){const s=document.createElement('span');s.className='flocon';s.textContent='✦';s.style.left=Math.random()*100+'%';s.style.animationDuration=9+Math.random()*10+'s';s.style.animationDelay=-Math.random()*15+'s';s.style.fontSize=8+Math.random()*10+'px';s.setAttribute('aria-hidden','true');n.appendChild(s)}
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Colim&#x27;fit" defer></script>
+</body>
+</html>

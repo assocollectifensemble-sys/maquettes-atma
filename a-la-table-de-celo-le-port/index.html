@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>À la Table de Célo · Cuisine créole et chinoise halal au Port</title>
+<meta name="description" content="Restaurant de quartier au centre-ville du Port : cuisine créole et chinoise halal, menu du jour le midi du lundi au vendredi, sur place ou à emporter.">
+<meta property="og:title" content="À la Table de Célo · Le Port">
+<meta property="og:description" content="Cuisine créole et chinoise halal au centre-ville du Port : rougail morue, sauté mine, carri thon frais… Le midi, du lundi au vendredi.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/a-la-table-de-celo-le-port/img/og-la-table-a-celo.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/a-la-table-de-celo-le-port/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bleu:#3b4f6b;--bleu-f:#26354a;--bleu-c:#c8dee5;--ciel:#eaf3f6;
+  --orange:#e2882e;--orange-f:#c76a16;--vert:#1f5e3b;--creme:#fff8ef;--brun:#5a3a28;--texte:#24303f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+.wrap{width:min(1100px,92%);margin:auto}
+.ruban{background:var(--bleu-f);color:#f3e6d6;font-size:13px;text-align:center;padding:8px 12px}
+.ruban b{color:var(--orange)}
+/* motif tissu de l'enseigne */
+.motif{background-color:var(--bleu);background-image:
+  radial-gradient(circle at 50% 50%,rgba(255,255,255,.16) 0 3px,transparent 4px),
+  linear-gradient(45deg,rgba(255,255,255,.07) 25%,transparent 25% 75%,rgba(255,255,255,.07) 75%),
+  linear-gradient(-45deg,rgba(255,255,255,.07) 25%,transparent 25% 75%,rgba(255,255,255,.07) 75%);
+  background-size:34px 34px,34px 34px,34px 34px}
+/* HERO */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.hero-img{position:absolute;inset:0;background:url(img/roti-de-boeuf.jpg) center/cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.18) translate(-2%,-2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,53,74,.25) 0%,rgba(38,53,74,.55) 45%,rgba(30,40,56,.94) 100%)}
+#vapeur{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-in{position:relative;z-index:2;padding:0 0 64px}
+.halal{display:inline-flex;align-items:center;gap:8px;background:var(--vert);color:#fff;border:2px solid #fff;border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px;letter-spacing:.08em}
+.bon{font-family:Caveat,cursive;font-size:clamp(30px,7vw,46px);color:var(--orange);margin-top:14px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(40px,10vw,84px);font-weight:800;color:#fff;margin:-4px 0 10px;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.hero h1 span{color:var(--orange)}
+.hero p.lead{font-size:clamp(17px,4.4vw,21px);max-width:620px;opacity:.95}
+.apparait{opacity:0;transform:translateY(18px);animation:up 1s .3s forwards}
+.apparait.d2{animation-delay:.6s}.apparait.d3{animation-delay:.9s}
+@keyframes up{to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn svg{width:20px;height:20px}
+.btn-main{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(226,136,46,.45);animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{50%{transform:scale(1.04)}}
+.btn-line{border:2px solid rgba(255,255,255,.85);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+/* bandeau */
+.bandeau{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;font-family:Fraunces,serif;font-weight:600;font-size:19px;padding:12px 0}
+.bandeau div{display:inline-block;animation:defile 48s linear infinite}
+.bandeau span{margin:0 18px}.bandeau i{font-style:normal;opacity:.7}
+@keyframes defile{to{transform:translateX(-50%)}}
+section{padding:78px 0}
+.kicker{font-family:Caveat,cursive;font-size:28px;color:var(--orange-f)}
+h2{font-size:clamp(30px,7vw,46px);color:var(--bleu-f);margin-bottom:16px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.vu{opacity:1;transform:none}
+/* esprit */
+.esprit .grid{display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.esprit .grid{grid-template-columns:1.05fr 1fr}}
+.enseigne{border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(38,53,74,.25);transform:rotate(-1.2deg)}
+.enseigne figcaption{background:var(--bleu-f);color:#dfe8ee;font-size:13px;padding:8px 14px}
+.esprit p{font-size:18px;margin-bottom:14px}
+.pastilles{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pastilles span{background:#fff;border:2px solid var(--bleu-c);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px}
+/* menu du jour */
+.menu{color:#fff;position:relative}
+.menu h2{color:#fff}.menu .kicker{color:#ffd29c}
+.ardoise{background:var(--creme);color:var(--texte);border-radius:22px;padding:34px 26px;box-shadow:0 22px 50px rgba(0,0,0,.28);max-width:760px;margin:26px auto 0;position:relative}
+.ardoise h3{font-size:26px;color:var(--bleu-f);text-align:center}
+.ardoise .salam{font-family:Caveat,cursive;font-size:26px;color:var(--vert);text-align:center}
+.ardoise ul{list-style:none;columns:2;column-gap:30px;margin:22px 0}
+@media(max-width:560px){.ardoise ul{columns:1}}
+.ardoise li{padding:8px 0;border-bottom:1px dashed #e3cfb7;break-inside:avoid;font-weight:600}
+.ardoise li::before{content:"◆";color:var(--orange);font-size:11px;margin-right:10px;vertical-align:2px}
+.ardoise .acc{text-align:center;font-family:Fraunces,serif;font-size:19px;color:var(--brun)}
+.ardoise .note{text-align:center;font-size:14px;opacity:.75;margin-top:10px}
+/* galerie */
+.galerie .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4% 22px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.carte{flex:0 0 min(300px,78%);scroll-snap-align:center;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(38,53,74,.14);transition:transform .3s}
+.carte:hover{transform:translateY(-6px) rotate(-.5deg)}
+.carte img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.carte p{padding:12px 16px;font-weight:800;color:var(--bleu-f)}
+.carte p small{display:block;font-weight:600;color:#7a6a5e;font-size:13px}
+.astuce{text-align:center;font-size:14px;color:#7a6a5e}
+/* avis */
+.avis{background:var(--ciel)}
+.note-g{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.note-g b{font-family:Fraunces,serif;font-size:52px;color:var(--bleu-f)}
+.etoiles{color:var(--orange);font-size:26px;letter-spacing:3px}
+.cits{display:grid;gap:20px}
+@media(min-width:800px){.cits{grid-template-columns:1fr 1fr}}
+blockquote{background:#fff;border-radius:18px;padding:24px;border-left:6px solid var(--orange);font-size:18px;box-shadow:0 8px 20px rgba(38,53,74,.08)}
+blockquote cite{display:block;font-style:normal;font-size:14px;color:#6a7686;margin-top:10px}
+/* noel */
+.noel{background:linear-gradient(160deg,var(--vert),#163f29);color:#fff;position:relative;overflow:hidden}
+.noel h2{color:#fff}.noel .kicker{color:#ffd29c}
+.noel .boite{max-width:720px;margin:auto;text-align:center;position:relative;z-index:1}
+.noel p{font-size:18px;margin:8px 0}
+.noel .btns{justify-content:center}
+.etoile-n{position:absolute;color:#ffd29c;opacity:.35;font-size:22px;animation:scint 3s ease-in-out infinite}
+@keyframes scint{50%{opacity:.85;transform:scale(1.2)}}
+/* contact */
+.contact .grid{display:grid;gap:26px}
+@media(min-width:860px){.contact .grid{grid-template-columns:1fr 1fr}}
+.bloc{background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 26px rgba(38,53,74,.1)}
+.bloc h3{color:var(--bleu-f);font-size:22px;margin-bottom:10px}
+.bloc p{margin:6px 0;font-size:17px}
+.bloc a.tel{font-weight:800;color:var(--orange-f);text-decoration:none;font-size:20px}
+.contact .btn-line{color:var(--bleu-f);border-color:var(--bleu-f)}
+.carte-map{border-radius:20px;min-height:300px;box-shadow:0 10px 26px rgba(38,53,74,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff;text-decoration:none;padding:30px}
+.carte-map .pin{font-size:54px;animation:saut 2.6s ease-in-out infinite}
+@keyframes saut{50%{transform:translateY(-8px)}}
+.carte-map .lieu{font-family:Fraunces,serif;font-size:28px;font-weight:800}
+.carte-map .adr{font-size:18px;opacity:.95}
+.carte-map .ouvrir{margin-top:12px;background:var(--orange);border-radius:999px;padding:10px 20px;font-weight:800}
+footer{background:var(--bleu-f);color:#cfd9e3;text-align:center;padding:34px 0 26px;font-size:14px}
+footer .nom{font-family:Fraunces,serif;color:#fff;font-size:22px;margin-bottom:6px}
+.atma-credit{margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.apparait{opacity:1;transform:none}#vapeur{display:none}}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour À la Table de Célo</div>
+
+<header class="hero">
+  <div class="hero-img" role="img" aria-label="Rôti de bœuf et pommes de terre, photo publiée par À la Table de Célo"></div>
+  <canvas id="vapeur" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <span class="halal apparait">☾ HALAL</span>
+    <div class="bon apparait">Bon Appétit</div>
+    <h1 class="apparait d2">À la Table <span>de Célo</span></h1>
+    <p class="lead apparait d3">Cuisine créole et chinoise halal, au centre-ville du Port. Le midi, du lundi au vendredi : choisissez le plat qui vous plaît, sur place ou à emporter.</p>
+    <div class="btns apparait d3">
+      <a class="btn btn-main" href="tel:+262692926601"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Réserver mon plat</a>
+      <a class="btn btn-line" href="#menu">Le menu du jour</a>
+    </div>
+  </div>
+</header>
+
+<div class="bandeau" aria-hidden="true"><div>
+  <span>Rougail morue</span><i>◆</i><span>Sauté mine</span><i>◆</i><span>Carri thon frais</span><i>◆</i><span>Sauté poulet brèdes</span><i>◆</i><span>Riz cantonais</span><i>◆</i><span>Rougail mangue</span><i>◆</i><span>Sauté camarons</span><i>◆</i><span>Massalé de coq</span><i>◆</i><span>Chop suey poulet</span><i>◆</i><span>Rôti de bœuf</span><i>◆</i>
+  <span>Rougail morue</span><i>◆</i><span>Sauté mine</span><i>◆</i><span>Carri thon frais</span><i>◆</i><span>Sauté poulet brèdes</span><i>◆</i><span>Riz cantonais</span><i>◆</i><span>Rougail mangue</span><i>◆</i><span>Sauté camarons</span><i>◆</i><span>Massalé de coq</span><i>◆</i><span>Chop suey poulet</span><i>◆</i><span>Rôti de bœuf</span><i>◆</i>
+</div></div>
+
+<section class="esprit" id="esprit">
+  <div class="wrap grid">
+    <figure class="enseigne reveal">
+      <img src="img/enseigne-la-table-a-celo.jpg" alt="Enseigne « Bon Appétit · La Table à Célo Restaurant » avec les badges Halal" width="1200" height="675">
+      <figcaption>L'enseigne du restaurant, publiée par la Table de Célo</figcaption>
+    </figure>
+    <div class="reveal">
+      <div class="kicker">Le petit resto du centre-ville</div>
+      <h2>Le goût du fait maison, au cœur du Port</h2>
+      <p>À la Table de Célo, la cuisine créole rencontre la cuisine chinoise, toute en halal : rougail morue, sauté mine, carri thon frais… et chaque jour, un menu du jour mijoté pour le midi.</p>
+      <p>Une adresse de quartier où l'on vient manger sur place ou repartir avec sa barquette bien garnie.</p>
+      <div class="pastilles">
+        <span>☾ Halal</span><span>🍛 Créole &amp; chinois</span><span>🥡 À emporter</span><span>☀️ Le midi, lun.–ven.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu motif" id="menu">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <div class="kicker">Chaque jour, une nouvelle ardoise</div>
+      <h2>Le menu du jour</h2>
+    </div>
+    <div class="ardoise reveal">
+      <p class="salam">Asalamwaleikum,</p>
+      <h3>la Table de Célo vous propose son menu du jour</h3>
+      <ul>
+        <li>Rougail morue</li><li>Sauté mine</li><li>Carri thon frais</li><li>Sauté poulet brèdes</li>
+        <li>Riz cantonais</li><li>Rôti coq pomme de terre</li><li>Carri poisson (grenadier)</li><li>Rôti dinde</li>
+        <li>Sauté camarons</li><li>Rougail saucisse poulet</li><li>Saucisse fumée bringelle</li><li>Massalé de coq</li>
+      </ul>
+      <p class="acc">Le midi, du lundi au vendredi · sur place ou à emporter</p>
+      <p class="note">Quelques plats parus sur les menus du jour du restaurant : la carte change chaque jour, un appel suffit pour connaître celle du moment.</p>
+      <div class="btns" style="justify-content:center"><a class="btn btn-main" href="tel:+262692926601">Appeler le resto · 0692 92 66 01</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" id="plats">
+  <div class="wrap reveal">
+    <div class="kicker">Tout droit de la cuisine</div>
+    <h2>Les marmites de Célo</h2>
+  </div>
+  <div class="rail reveal">
+    <figure class="carte"><img loading="lazy" src="img/massale-de-coq.jpg" alt="Massalé de coq"><p>Massalé de coq<small>Parfumé, généreux</small></p></figure>
+    <figure class="carte"><img loading="lazy" src="img/chop-suey-poulet.jpg" alt="Chop suey poulet"><p>Chop suey poulet<small>Le côté chinois de la maison</small></p></figure>
+    <figure class="carte"><img loading="lazy" src="img/roti-de-boeuf.jpg" alt="Rôti de bœuf et pommes de terre"><p>Rôti de bœuf<small>Pommes de terre fondantes</small></p></figure>
+    <figure class="carte"><img loading="lazy" src="img/saucisse-fumee-bringelle.jpg" alt="Saucisse fumée bringelle"><p>Saucisse fumée bringelle<small>Un classique péi</small></p></figure>
+    <figure class="carte"><img loading="lazy" src="img/roti-de-dinde-pommes-de-terre.jpg" alt="Rôti de dinde pomme de terre"><p>Rôti de dinde pomme de terre<small>Doré et mijoté</small></p></figure>
+    <figure class="carte"><img loading="lazy" src="img/plat-du-jour-1.jpg" alt="Plat du jour de la Table de Célo"><p>Plat du jour<small>Selon l'ardoise du moment</small></p></figure>
+    <figure class="carte"><img loading="lazy" src="img/plat-du-jour-3.jpg" alt="Nouilles sautées du menu du jour"><p>Plat du jour<small>Côté wok</small></p></figure>
+    <figure class="carte"><img loading="lazy" src="img/plat-du-jour-2.jpg" alt="Plat du jour mijoté"><p>Plat du jour<small>Mijoté maison</small></p></figure>
+  </div>
+  <p class="astuce">Faites glisser pour découvrir les plats →</p>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Ils en parlent</div>
+      <h2>Un resto de quartier qu'on recommande</h2>
+      <div class="note-g"><b>4,6</b><div><div class="etoiles">★★★★★</div>sur Google · 11 avis</div></div>
+    </div>
+    <div class="cits">
+      <blockquote class="reveal">« Super petit restaurant de quartier, les plats sont dispo sur place ou à emporter, et c'est super bon ! »<cite>Avis Google, visite en août 2026</cite></blockquote>
+      <blockquote class="reveal">« Les plats sont très bons, produits frais, la quantité généreuse et pas du tout onéreux. »<cite>Avis Google, visite en juin 2023</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="fetes">
+  <span class="etoile-n" style="top:12%;left:8%">✦</span><span class="etoile-n" style="top:70%;left:14%;animation-delay:1s">✦</span><span class="etoile-n" style="top:22%;right:10%;animation-delay:.5s">✦</span><span class="etoile-n" style="bottom:14%;right:18%;animation-delay:1.6s">✦</span>
+  <div class="wrap boite reveal">
+    <div class="kicker">Pour les fêtes de fin d'année</div>
+    <h2>Un bon repas à partager pour Noël</h2>
+    <p>Repas d'équipe, déjeuner en famille ou grande tablée entre collègues : la Table de Célo vous régale avec ses plats créoles et chinois halal.</p>
+    <p>Parlez-nous de votre envie, on prépare ensemble votre commande des fêtes.</p>
+    <div class="btns">
+      <a class="btn btn-main" href="https://wa.me/262692926601?text=Bonjour%20la%20Table%20de%20C%C3%A9lo%2C%20je%20voudrais%20vous%20parler%20d%27une%20commande%20pour%20les%20f%C3%AAtes"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Commander pour les fêtes</a>
+      <a class="btn btn-line" href="tel:+262692926601">Appeler le resto</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">On vous attend</div><h2>Venir à la Table de Célo</h2></div>
+    <div class="grid">
+      <div class="bloc reveal">
+        <h3>📍 Adresse</h3>
+        <p>39 bis rue Léon Lepervanche<br>97420 Le Port, centre-ville</p>
+        <h3 style="margin-top:20px">🕛 Horaires</h3>
+        <p>Le midi, du lundi au vendredi<br>Sur place ou à emporter</p>
+        <h3 style="margin-top:20px">📞 Téléphone</h3>
+        <p><a class="tel" href="tel:+262692926601">0692 92 66 01</a><br><a class="tel" href="tel:+262692858642">0692 85 86 42</a></p>
+        <p><a href="mailto:mariejeanne.dorique@gmail.com">mariejeanne.dorique@gmail.com</a></p>
+        <div class="btns">
+          <a class="btn btn-main" href="https://wa.me/262692926601?text=Bonjour%20la%20Table%20de%20C%C3%A9lo%2C%20quel%20est%20le%20menu%20du%20jour%20%3F">WhatsApp</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/place?q=place_id:ChIJnUNA5aeJgiERuPmGkh3JdUk" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+      <a class="carte-map motif reveal" href="https://www.google.com/maps/place?q=place_id:ChIJnUNA5aeJgiERuPmGkh3JdUk" target="_blank" rel="noopener">
+        <span class="pin">📍</span>
+        <span class="lieu">Centre-ville du Port</span>
+        <span class="adr">39 bis rue Léon Lepervanche</span>
+        <span class="ouvrir">Ouvrir le plan →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="nom">À la Table de Célo</div>
+    <p>Cuisine créole et chinoise halal · 39 bis rue Léon Lepervanche, Le Port</p>
+    <p style="margin-top:10px;opacity:.8">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de À la Table de Célo.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>reduit?el.classList.add('vu'):io.observe(el));
+if(reduit)return;
+const c=document.getElementById('vapeur'),x=c.getContext('2d');let W,H,run=true,ps=[];
+function taille(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+taille();addEventListener('resize',taille);
+function neuf(p){p.x=W*(.15+Math.random()*.7);p.y=H+20+Math.random()*80;p.r=18+Math.random()*34;p.v=.25+Math.random()*.45;p.a=0;p.max=.07+Math.random()*.08;p.o=Math.random()*6.28;return p}
+for(let i=0;i<26;i++){const p=neuf({});p.y=Math.random()*H;ps.push(p)}
+function tour(){if(!run)return;x.clearRect(0,0,W,H);
+ for(const p of ps){p.y-=p.v;p.o+=.012;p.x+=Math.sin(p.o)*.35;p.r+=.05;
+  const vie=1-(H-p.y)/H;p.a=Math.min(p.max,p.a+.002)*Math.max(0,Math.min(1,vie*1.6));
+  const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba(255,255,255,'+p.a+')');g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill();
+  if(p.y<-p.r)neuf(p)}
+ requestAnimationFrame(tour)}
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)tour()});
+tour();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="À la Table de Célo" defer></script>
+</body>
+</html>
