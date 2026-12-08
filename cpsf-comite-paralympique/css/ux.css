@@ -1,0 +1,39 @@
+/* Page Propositions UX : complète style.css */
+.ux-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-block: .9rem; }
+.ux-nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.ux-nav a { font-weight: 700; color: var(--blue); }
+.ux-intro { padding-bottom: 1.5rem; }
+.ux-intro h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); max-width: 20ch; }
+.ux-intro .section__intro { max-width: 62ch; font-size: 1.15rem; }
+.arbo-duo { display: grid; gap: 1.5rem; margin-top: 2rem; }
+@media (min-width: 60rem) { .arbo-duo { grid-template-columns: 1fr 1.25fr; } }
+.arbo { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+.arbo--propose { border: 2px solid var(--blue); }
+.arbo h3 { font-size: 1.3rem; margin: 0 0 1rem; }
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree > li { font-weight: 700; padding: .55rem 0; border-top: 1px solid var(--line); }
+.tree > li:first-child { border-top: 0; }
+.tree ul { margin-top: .35rem; padding-left: 1rem; border-left: 3px solid var(--paper-3); }
+.tree ul li { font-weight: 400; color: var(--ink-soft); padding: .15rem 0 .15rem .6rem; }
+.badge { display: inline-block; font-size: .78rem; font-weight: 700; line-height: 1.4; padding: .05rem .5rem; border-radius: 3px; background: var(--paper-3); color: var(--blue); vertical-align: .1em; }
+.badge--neuf { background: #e3f3ea; color: var(--green); }
+.badge--renomme { background: #fbe9ec; color: var(--red); }
+.ux-h3 { font-size: 1.4rem; margin: 2.5rem 0 1rem; }
+.table-scroll { overflow-x: auto; }
+.table-scroll:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.ux-table { width: 100%; min-width: 40rem; border-collapse: collapse; background: var(--paper); }
+.ux-table caption { text-align: left; font-weight: 700; padding-bottom: .6rem; color: var(--ink-soft); }
+.ux-table th, .ux-table td { text-align: left; vertical-align: top; padding: .75rem .9rem; border-bottom: 1px solid var(--line); }
+.ux-table thead th { background: var(--blue-deep); color: #fff; font-family: var(--font-title); font-weight: 600; }
+.parcours { display: grid; gap: 2rem; }
+@media (min-width: 60rem) { .parcours { grid-template-columns: 1fr 1.6fr; align-items: start; } .persona { position: sticky; top: 1.5rem; } }
+.persona h2 { margin-bottom: 1rem; }
+.persona p { font-size: 1.1rem; }
+.persona__a11y { font-size: 1rem !important; background: var(--paper-3); border-left: 4px solid var(--blue); padding: .8rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; }
+.etapes { list-style: none; counter-reset: e; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.etapes li { counter-increment: e; position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem 1rem 4rem; }
+.etapes li::before { content: counter(e); position: absolute; left: 1rem; top: 1rem; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; font-family: var(--font-title); font-weight: 700; }
+.etapes p { margin: 0; }
+.etape__action { font-weight: 700; font-size: 1.1rem; }
+.etape__ecran { color: var(--ink-soft); margin-top: .2rem !important; }
+.etape__pourquoi { margin-top: .4rem !important; font-style: italic; color: var(--green); }
