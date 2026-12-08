@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Patrick Jointeur Plaquiste (PJP) · Plâtrerie et peinture, Sud de La Réunion</title>
+<meta name="description" content="Cloisons, faux plafonds, doublage, bandes à joints et peinture intérieure. Artisan plaquiste basé à Ravine des Cabris, Saint-Pierre. Devis gratuit.">
+<meta property="og:title" content="Patrick Jointeur Plaquiste · Plâtrerie et peinture à Saint-Pierre">
+<meta property="og:description" content="Plafonds à niveaux, cloisons sèches, doublage, bandes à joints et peinture : un rendu propre, régulier et durable, dans le Sud et l'Ouest de La Réunion.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/patrick-jointeur-plaquiste-saint-pierre/img/og-pjp.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/patrick-jointeur-plaquiste-saint-pierre/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#16306b;--navy-d:#0e1f47;--gold:#e2b23a;--red:#b3372f;
+  --platre:#f6f3ec;--platre-2:#ece7dc;--menthe:#7fc8c0;--ink:#1d2433;--gris:#5b6475;
+  --r:18px;--ombre:0 14px 40px rgba(14,31,71,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--platre);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.12;letter-spacing:-.01em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ribbon{background:var(--navy-d);color:#dfe6f5;font-size:13px;text-align:center;padding:8px 14px}
+.ribbon b{color:var(--gold)}
+
+/* en-tête */
+header.top{position:sticky;top:0;z-index:30;background:rgba(246,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(22,48,107,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.sceau{width:42px;height:42px;flex:none}
+.marque b{font-family:Archivo;font-weight:800;font-size:20px;color:var(--navy);letter-spacing:.02em}
+.marque small{display:block;font-size:11.5px;color:var(--gris);font-weight:500;line-height:1.2}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;text-decoration:none;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--gold);color:var(--navy-d);box-shadow:0 8px 22px rgba(226,178,58,.35)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-clair{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.top .btn{padding:9px 15px;font-size:14px}
+.respire{animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 8px 30px rgba(226,178,58,.6)}}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero .fond{position:absolute;inset:0;z-index:-2;background:url(img/plafond-niveaux-lumiere.webp) center 30%/cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translateY(-2%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,31,71,.15) 0%,rgba(14,31,71,.35) 45%,rgba(14,31,71,.92) 100%)}
+#poussiere{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero .wrap{padding:0 0 64px}
+.etiquette{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,7vw,64px);font-weight:800;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.trait{display:block;height:5px;width:0;background:var(--gold);border-radius:3px;margin:18px 0;animation:lisse 1.6s .6s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes lisse{to{width:min(240px,60%)}}
+.hero p.lead{font-size:clamp(16px,2.4vw,19px);max-width:52ch;opacity:.95}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.apparait{opacity:0;transform:translateY(18px);animation:monte .9s .2s forwards}
+@keyframes monte{to{opacity:1;transform:none}}
+
+/* bandeau */
+.bandeau{background:var(--navy);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Archivo;font-weight:700;letter-spacing:.04em;font-size:15px}
+.bandeau .piste{display:inline-block;animation:defile 38s linear infinite}
+.bandeau span{margin:0 18px}
+.bandeau i{color:var(--gold);font-style:normal}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+section{padding:84px 0}
+.sur-titre{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--red);font-weight:600;margin-bottom:10px}
+h2{font-size:clamp(28px,4.6vw,42px);color:var(--navy);margin-bottom:16px}
+.intro{max-width:62ch;color:var(--gris);font-size:17px}
+
+/* présentation */
+.presente{display:grid;gap:40px;align-items:center}
+.citation-pro{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--ombre);position:relative;border-left:5px solid var(--gold)}
+.citation-pro p{font-size:17px}
+.citation-pro small{display:block;margin-top:12px;color:var(--gris);font-size:13px}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.chiffres div{background:var(--platre-2);border-radius:14px;padding:16px 12px;text-align:center}
+.chiffres b{display:block;font-family:Archivo;font-size:26px;color:var(--navy)}
+.chiffres span{font-size:13px;color:var(--gris)}
+.camion{border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre)}
+.camion figcaption{background:#fff;padding:10px 16px;font-size:13px;color:var(--gris)}
+
+/* prestations */
+.prest{background:#fff}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:36px}
+.carte{background:var(--platre);border-radius:var(--r);padding:24px;transition:transform .25s,box-shadow .25s;border:1px solid rgba(22,48,107,.07)}
+.carte:hover{transform:translateY(-4px);box-shadow:var(--ombre)}
+.carte svg{width:40px;height:40px;margin-bottom:12px}
+.carte h3{font-size:19px;color:var(--navy);margin-bottom:6px}
+.carte p{font-size:15px;color:var(--gris)}
+.publics{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.publics span{background:var(--navy);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px}
+.publics span.or{background:var(--gold);color:var(--navy-d);font-weight:600}
+
+/* chantier phare */
+.phare{background:linear-gradient(180deg,var(--platre) 0,#e9f3f1 100%)}
+.phare-grille{display:grid;gap:16px;margin-top:34px}
+.phare-grille figure{border-radius:var(--r);overflow:hidden;position:relative;box-shadow:var(--ombre);background:#ddd}
+.phare-grille img{width:100%;height:100% !important;object-fit:cover;transition:transform .8s}
+.phare-grille figure:hover img{transform:scale(1.05)}
+.phare-grille figcaption{position:absolute;left:10px;bottom:10px;background:rgba(14,31,71,.82);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px}
+.etapes-liste{list-style:none;display:grid;gap:10px;margin-top:22px}
+.etapes-liste li{display:flex;gap:10px;align-items:flex-start}
+.etapes-liste li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:5px;background:var(--menthe);box-shadow:inset 0 0 0 4px #fff,0 0 0 1px var(--menthe)}
+.source{font-size:13px;color:var(--gris);margin-top:14px}
+
+/* étapes Grands Bois */
+.histoire{background:var(--navy-d);color:#fff}
+.histoire h2{color:#fff}
+.histoire .intro{color:#c9d3ea}
+.frise{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 4px 18px;margin-top:10px;scrollbar-width:thin}
+.etape{flex:0 0 min(82%,420px);scroll-snap-align:start;background:#16295a;border-radius:var(--r);overflow:hidden}
+.etape img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.etape div{padding:16px 18px 20px}
+.etape b{font-family:Archivo;color:var(--gold);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.etape p{margin-top:6px;font-size:15.5px}
+.etape p q{font-style:italic}
+.glisser{font-size:13px;color:#9fb0d6}
+
+/* galerie */
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:34px}
+.galerie figure{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre)}
+.galerie img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.galerie figcaption{padding:12px 16px;font-size:14px;color:var(--gris)}
+.galerie figcaption b{color:var(--navy);display:block;font-size:15px}
+
+/* avis */
+.avis{background:#fff}
+.bulle{max-width:760px;margin:30px auto 0;background:var(--platre);border-radius:24px;padding:34px 30px;position:relative;box-shadow:var(--ombre)}
+.bulle::before{content:"“";position:absolute;top:-30px;left:22px;font-family:Archivo;font-size:110px;color:var(--gold);line-height:1}
+.bulle p{font-size:18px}
+.bulle small{display:block;margin-top:14px;color:var(--gris);font-size:13px}
+.avis-court{text-align:center;margin-top:22px;color:var(--gris);font-size:15px}
+.avis-court b{color:var(--navy)}
+
+/* fêtes */
+.fetes{background:linear-gradient(135deg,#0e1f47 0%,#1b3a7a 100%);color:#fff;position:relative;overflow:hidden}
+.fetes .boite{display:grid;gap:30px;align-items:center}
+.fetes h2{color:#fff}
+.fetes p{color:#d6def0;font-size:17px;max-width:56ch}
+.fetes .illus{background:var(--platre);border-radius:var(--r);padding:20px;color:var(--navy);position:relative}
+.fetes .illus small{position:absolute;right:14px;bottom:10px;font-size:11px;color:var(--gris)}
+.guirlande{position:absolute;top:0;left:0;width:100%;height:26px;pointer-events:none}
+
+/* contact */
+.contact-grille{display:grid;gap:22px;margin-top:30px}
+.bloc{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--ombre)}
+.bloc h3{color:var(--navy);font-size:19px;margin-bottom:12px}
+.bloc ul{list-style:none;display:grid;gap:10px}
+.bloc a{color:var(--navy);font-weight:600;text-decoration:none;word-break:break-word}
+.horaires div{display:flex;justify-content:space-between;border-bottom:1px dashed #d9d3c5;padding:6px 0;font-size:15px}
+.zone{font-size:15px;color:var(--gris)}
+.boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+
+footer{background:var(--navy-d);color:#b9c4dd;text-align:center;padding:34px 20px 26px;font-size:14px}
+footer b{color:#fff}
+footer .atma-credit{margin-top:14px}
+
+.revele{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.revele.vu{opacity:1;transform:none}
+
+@media (min-width:860px){
+  .presente{grid-template-columns:1.1fr .9fr}
+  .phare-grille{grid-template-columns:1.3fr 1fr;grid-template-rows:260px 260px}
+  .phare-grille figure:first-child{grid-row:span 2}
+  .fetes .boite{grid-template-columns:1.2fr .8fr}
+  .contact-grille{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:859px){
+  .phare-grille figure{aspect-ratio:4/3}
+  .top .btn span{display:none}
+  .chiffres{gap:8px}.chiffres b{font-size:19px}.chiffres span{font-size:12px}.chiffres div{padding:14px 6px}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revele,.apparait{opacity:1;transform:none}
+  .trait{width:200px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Patrick Jointeur Plaquiste</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#">
+      <svg class="sceau" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#16306b"/>
+        <g stroke="#e2b23a" stroke-width="2.2" stroke-linecap="round">
+          <path d="M24 24 L24 6"/><path d="M24 24 L12 9"/><path d="M24 24 L36 9"/><path d="M24 24 L6 17"/><path d="M24 24 L42 17"/>
+        </g>
+        <path d="M5 27 L24 18 L43 27 L43 32 A20 20 0 0 1 5 32 Z" fill="#b3372f"/>
+        <text x="24" y="38" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="11" fill="#fff">PJP</text>
+      </svg>
+      <span><b>PJP</b><small>Patrick Jointeur Plaquiste</small></span>
+    </a>
+    <a class="btn btn-or" href="tel:+262692068851" aria-label="Appeler PJP">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      <span>0692 06 88 51</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero" aria-label="Accueil">
+  <div class="fond" role="img" aria-label="Plafond à plusieurs niveaux en plaques de plâtre, bandes à joints réalisées par PJP (septembre 2026)"></div>
+  <canvas id="poussiere" aria-hidden="true"></canvas>
+  <div class="wrap apparait">
+    <span class="etiquette">Plâtrerie &amp; peinture · Sud et Ouest de La Réunion</span>
+    <h1>Des plafonds et des murs <em>nets, réguliers et durables</em></h1>
+    <span class="trait" aria-hidden="true"></span>
+    <p class="lead">Cloisons sèches, faux plafonds, doublage, bandes à joints et peinture intérieure. Patrick prépare chaque surface avec soin, du premier rail à la dernière passe.</p>
+    <div class="ctas">
+      <a class="btn btn-or respire" href="https://wa.me/262692068851?text=Bonjour%20Patrick%2C%20je%20voudrais%20un%20devis%20pour%20des%20travaux%20de%20pl%C3%A2trerie.">Demander un devis gratuit</a>
+      <a class="btn btn-clair" href="#chantier">Voir le dernier chantier</a>
+    </div>
+  </div>
+</section>
+
+<div class="bandeau" aria-hidden="true"><div class="piste">
+  <span>Faux plafond</span><i>◆</i><span>Cloison sèche</span><i>◆</i><span>Doublage</span><i>◆</i><span>Plafond dalles</span><i>◆</i><span>Bandes à joints</span><i>◆</i><span>Enduits</span><i>◆</i><span>Peinture intérieure</span><i>◆</i><span>Garantie décennale</span><i>◆</i>
+  <span>Faux plafond</span><i>◆</i><span>Cloison sèche</span><i>◆</i><span>Doublage</span><i>◆</i><span>Plafond dalles</span><i>◆</i><span>Bandes à joints</span><i>◆</i><span>Enduits</span><i>◆</i><span>Peinture intérieure</span><i>◆</i><span>Garantie décennale</span><i>◆</i>
+</div></div>
+
+<section id="patrick">
+  <div class="wrap presente">
+    <div class="revele">
+      <p class="sur-titre">L'artisan</p>
+      <h2>Un jointeur qui aime la finition</h2>
+      <div class="citation-pro">
+        <p>« Artisan de plus de 10 ans dans le métier, je réalise tous travaux de plâtrerie et de peinture. Cloisons, faux plafonds, coffres, enduits… Tout ce qui touche au domaine de la finition. »</p>
+        <small>Patrick, présentation de PJP sur Pages Jaunes</small>
+      </div>
+      <div class="chiffres">
+        <div><b>10 ans +</b><span>de métier</span></div>
+        <div><b>1,9 K</b><span>abonnés Facebook</span></div>
+        <div><b>Décennale</b><span>et RC pro</span></div>
+      </div>
+    </div>
+    <figure class="camion revele">
+      <img src="img/camion-pjp.webp" alt="Le camion de Patrick Jointeur Plaquiste, avec le logo PJP et la liste des prestations" width="900" height="653" loading="lazy">
+      <figcaption>Le camion PJP, avec ses prestations affichées.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="prest" id="prestations">
+  <div class="wrap">
+    <p class="sur-titre revele">Prestations</p>
+    <h2 class="revele">Du gros du placo à la dernière couche</h2>
+    <p class="intro revele">Neuf et rénovation, à l'intérieur : PJP s'occupe de la structure, des joints, des enduits et de la peinture, pour une surface prête à vivre.</p>
+    <div class="cartes">
+      <article class="carte revele">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="5" rx="1.5" fill="#16306b"/><path d="M9 13v14M20 13v14M31 13v14" stroke="#e2b23a" stroke-width="2.5"/><rect x="4" y="27" width="32" height="4" rx="1.5" fill="#b3372f"/></svg>
+        <h3>Faux plafonds</h3>
+        <p>Plafonds en plaques de plâtre, plafonds à plusieurs niveaux, habillages, plafonds dalles, passages prévus pour l'éclairage.</p>
+      </article>
+      <article class="carte revele">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="4" width="11" height="32" rx="1.5" fill="#16306b"/><rect x="22" y="4" width="11" height="32" rx="1.5" fill="#16306b" opacity=".75"/><path d="M20 4v32" stroke="#e2b23a" stroke-width="2.5"/></svg>
+        <h3>Cloisons sèches &amp; doublage</h3>
+        <p>Cloisons, doublages, coffres et isolation, pour redessiner une pièce ou gagner en confort.</p>
+      </article>
+      <article class="carte revele">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30 L26 10 L32 16 L12 36 H6 Z" fill="#e2b23a"/><path d="M26 10 L30 6 L36 12 L32 16" fill="#16306b"/><path d="M4 22h14" stroke="#b3372f" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Bandes à joints &amp; enduits</h3>
+        <p>Bandes, angles et jonctions traités avec soin, enduits de finition et ponçage, jusqu'aux enduits de décoration.</p>
+      </article>
+      <article class="carte revele">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="24" height="10" rx="3" fill="#16306b"/><path d="M30 11h4v8H19v6" stroke="#e2b23a" stroke-width="2.5" fill="none"/><rect x="16" y="25" width="6" height="11" rx="2" fill="#b3372f"/></svg>
+        <h3>Peinture intérieure</h3>
+        <p>Acrylique, glycéro et peintures spécifiques, du mat au satiné. Par exemple : 2 passes croisées et joint silicone entre mur et placo.</p>
+      </article>
+      <article class="carte revele">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z" fill="#7fc8c0"/><path d="M14 25a6 6 0 0 0 6 6" stroke="#16306b" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <h3>Remise en état après dégât des eaux</h3>
+        <p>Plafonds et murs remis à neuf : remplacement des plaques, renforcement de la structure, enduits et peinture.</p>
+      </article>
+    </div>
+    <div class="publics revele">
+      <span>Particuliers</span><span>Professionnels</span><span>Architectes</span><span>Neuf &amp; rénovation</span><span class="or">Devis gratuit</span>
+    </div>
+  </div>
+</section>
+
+<section class="phare" id="chantier">
+  <div class="wrap">
+    <p class="sur-titre revele">Dernier chantier publié · septembre 2026</p>
+    <h2 class="revele">Un plafond à plusieurs niveaux, prêt pour la peinture</h2>
+    <div class="phare-grille">
+      <figure class="revele"><img src="img/plafond-niveaux-bandes.webp" alt="Plafond à niveaux en plaques de plâtre, bandes à joints blanches réalisées" width="1200" height="1200" loading="lazy"><figcaption>Niveaux et habillages</figcaption></figure>
+      <figure class="revele"><img src="img/plafond-niveaux-gorge.webp" alt="Retombée de plafond et passage prévu pour l'éclairage" width="1200" height="900" loading="lazy"><figcaption>Passage prévu pour l'éclairage</figcaption></figure>
+      <figure class="revele"><img src="img/plafond-niveaux-piece.webp" alt="Vue d'ensemble de la pièce, plafond jointé avant mise en peinture" width="1200" height="900" loading="lazy"><figcaption>Bandes, angles et jonctions</figcaption></figure>
+    </div>
+    <ul class="etapes-liste revele">
+      <li>Création d'un plafond en plaques de plâtre</li>
+      <li>Réalisation des bandes à joints, traitement des angles et jonctions</li>
+      <li>Création de différents niveaux et habillages</li>
+      <li>Préparation soignée avant mise en peinture, passage prévu pour l'éclairage</li>
+    </ul>
+    <p class="source revele">« Chaque détail compte pour obtenir un rendu propre, régulier et durable. » Publication de PJP, 12 septembre 2026.</p>
+  </div>
+</section>
+
+<section class="histoire" id="etapes">
+  <div class="wrap">
+    <p class="sur-titre revele" style="color:var(--gold)">Un chantier raconté · Grands Bois, juin 2024</p>
+    <h2 class="revele">D'un dégât des eaux à un plafond tout neuf</h2>
+    <p class="intro revele">Cinq étapes, publiées pas à pas par Patrick à Grands Bois. Faites glisser pour suivre le chantier.</p>
+    <div class="frise" tabindex="0" aria-label="Étapes du chantier de Grands Bois">
+      <article class="etape"><img src="img/grands-bois-1-degat-des-eaux.webp" alt="Plafond taché par un dégât des eaux" width="1400" height="631" loading="lazy"><div><b>1 · Le point de départ</b><p><q>Dégât des eaux</q></p></div></article>
+      <article class="etape"><img src="img/grands-bois-2-plaques-jointoiement.webp" alt="Nouvelles plaques de plâtre posées et jointoyées" width="1400" height="630" loading="lazy"><div><b>2 · Structure et plaques</b><p><q>Changement des plaques de plâtre, isolation, renforcement de la structure métallique et jointoiement des plaques + charge.</q></p></div></article>
+      <article class="etape"><img src="img/grands-bois-3-enduit-poncage.webp" alt="Plafond après enduit de finition et ponçage" width="1400" height="630" loading="lazy"><div><b>3 · Enduit</b><p><q>Finition enduit et ponçage sans poussière.</q></p></div></article>
+      <article class="etape"><img src="img/grands-bois-4-peinture.webp" alt="Plafond peint en blanc, luminaire reposé" width="1400" height="714" loading="lazy"><div><b>4 · Peinture</b><p><q>Peinture 2 passes croisées + joint silicone jonction mur et placo</q></p></div></article>
+      <article class="etape"><img src="img/grands-bois-5-termine.webp" alt="Plafond terminé, blanc et net" width="1400" height="630" loading="lazy"><div><b>5 · Le résultat</b><p><q>Terminé</q></p></div></article>
+    </div>
+    <p class="glisser">← faites glisser →</p>
+  </div>
+</section>
+
+<section id="realisations">
+  <div class="wrap">
+    <p class="sur-titre revele">Réalisations</p>
+    <h2 class="revele">Chez les particuliers comme chez les pros</h2>
+    <div class="galerie">
+      <figure class="revele"><img src="img/meuble-tele.webp" alt="Meuble télé intégré en placo avec niches et étagères" width="1300" height="833" loading="lazy"><figcaption><b>Meuble télé intégré</b>Niches et étagères en placo, en cours de finition (décembre 2024).</figcaption></figure>
+      <figure class="revele"><img src="img/plafond-commerce.webp" style="object-position:center 12%" alt="Plafond blanc lisse dans un commerce" width="1000" height="1371" loading="lazy"><figcaption><b>Plafond de commerce</b>Un plafond lisse et clair pour un magasin (juillet 2024).</figcaption></figure>
+      <figure class="revele"><img src="img/plafond-niveaux-lumiere.webp" alt="Plafond à niveaux baigné de lumière, avant peinture" width="1600" height="1200" loading="lazy"><figcaption><b>Plafond à niveaux</b>Lignes nettes et retombées bien dessinées (septembre 2026).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap">
+    <p class="sur-titre revele" style="text-align:center">Ils en parlent</p>
+    <h2 class="revele" style="text-align:center">Ce qu'un client a retenu</h2>
+    <div class="bulle revele">
+      <p>Réactivité, Ponctualité, Qualité, Professionnalisme, Prix.</p>
+      <small>Avis Google positif d'un client (chantier de juin 2021)</small>
+    </div>
+  </div>
+</section>
+
+<section class="fetes" id="fetes">
+  <svg class="guirlande" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q150 26 300 4 T600 4 T900 4 T1200 4" stroke="#e2b23a" stroke-width="1.5" fill="none" opacity=".7"/><g fill="#e2b23a"><circle cx="150" cy="15" r="3"/><circle cx="450" cy="15" r="3"/><circle cx="750" cy="15" r="3"/><circle cx="1050" cy="15" r="3"/></g><g fill="#b3372f"><circle cx="300" cy="5" r="3"/><circle cx="600" cy="5" r="3"/><circle cx="900" cy="5" r="3"/></g></svg>
+  <div class="wrap boite">
+    <div class="revele">
+      <p class="sur-titre" style="color:var(--gold)">Noël et nouvelle année</p>
+      <h2>Le cadeau de Noël pour la maison : un plafond tout neuf</h2>
+      <p>Une pièce à rafraîchir, un plafond à remettre à neuf, une cloison pour créer une chambre ? Profitez des fêtes pour en parler à Patrick et réserver vos travaux du début d'année. Le devis est gratuit.</p>
+      <div class="boutons">
+        <a class="btn btn-or respire" href="https://wa.me/262692068851?text=Bonjour%20Patrick%2C%20j%27ai%20un%20projet%20pour%20le%20d%C3%A9but%20d%27ann%C3%A9e%20%3A%20pouvez-vous%20me%20faire%20un%20devis%20%3F">Préparer mon projet sur WhatsApp</a>
+        <a class="btn btn-clair" href="tel:+262692068851">Appeler PJP</a>
+      </div>
+    </div>
+    <div class="illus revele" aria-hidden="true">
+      <svg viewBox="0 0 300 200" width="100%">
+        <rect x="20" y="30" width="260" height="14" rx="3" fill="#16306b"/>
+        <rect x="50" y="44" width="200" height="10" rx="2" fill="#7fc8c0"/>
+        <g stroke="#e2b23a" stroke-width="2"><path d="M80 54v40"/><path d="M150 54v56"/><path d="M220 54v40"/></g>
+        <g fill="#e2b23a"><path d="M80 94l-7 12h14z"/><path d="M220 94l-7 12h14z"/></g>
+        <g fill="#b3372f"><circle cx="150" cy="114" r="9"/></g>
+        <circle cx="150" cy="114" r="3" fill="#fff"/>
+        <rect x="20" y="160" width="260" height="8" rx="3" fill="#ece7dc"/>
+        <text x="150" y="150" text-anchor="middle" font-family="Archivo,Arial" font-weight="700" font-size="15" fill="#16306b">Joyeux Noël chez vous</text>
+      </svg>
+      <small>Illustration</small>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="sur-titre revele">Contact</p>
+    <h2 class="revele">Parlons de votre projet</h2>
+    <div class="contact-grille">
+      <div class="bloc revele">
+        <h3>Joindre Patrick</h3>
+        <ul>
+          <li>Téléphone / WhatsApp : <a href="tel:+262692068851">0692 06 88 51</a></li>
+          <li>E-mail : <a href="mailto:pjp97432@gmail.com">pjp97432@gmail.com</a></li>
+          <li>Facebook : <a href="https://www.facebook.com/profile.php?id=100089679632300" target="_blank" rel="noopener">Patrick Jointeur Plaquiste</a></li>
+        </ul>
+        <div class="boutons"><a class="btn btn-navy" href="https://wa.me/262692068851?text=Bonjour%20Patrick%2C%20je%20voudrais%20un%20devis.">Devis gratuit sur WhatsApp</a></div>
+      </div>
+      <div class="bloc revele">
+        <h3>Disponibilités</h3>
+        <div class="horaires">
+          <div><span>Ouverture</span><span>dès 7 h</span></div>
+        </div>
+        <p class="zone" style="margin-top:12px">Le plus simple : un appel ou un message WhatsApp avec quelques photos de la pièce, pour préparer le devis.</p>
+      </div>
+      <div class="bloc revele">
+        <h3>Zone d'intervention</h3>
+        <p class="zone">Basé à Ravine des Cabris, Saint-Pierre (3 chemin Burel, 97432). Chantiers dans le Sud, le Sud-Ouest et l'Ouest de La Réunion, et déplacements sur toute l'île selon le projet.</p>
+        <p class="zone" style="margin-top:10px">Assurance responsabilité civile et garantie décennale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>PJP · Patrick Jointeur Plaquiste</b> · Plâtrerie et peinture · Saint-Pierre, La Réunion<br>
+  Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Patrick Jointeur Plaquiste.
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(function(){
+  var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.revele');
+  if(reduit||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});}
+  if(reduit)return;
+  /* poussière d'enduit qui flotte dans la lumière */
+  var c=document.getElementById('poussiere'),x=c.getContext('2d'),W,H,P=[],run=true,dpr=Math.min(devicePixelRatio||1,2);
+  function taille(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  taille();addEventListener('resize',taille);
+  var n=W<600?20:34;
+  for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,vx:(Math.random()-.5)*.18,vy:-.05-Math.random()*.22,a:.25+Math.random()*.45,p:Math.random()*6.28});
+  function f(){if(!run)return;x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];p.p+=.01;p.x+=p.vx+Math.sin(p.p)*.12;p.y+=p.vy;
+      if(p.y<-10){p.y=H+10;p.x=Math.random()*W}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+      x.beginPath();x.fillStyle='rgba(250,246,236,'+(p.a*(.6+.4*Math.sin(p.p*2)))+')';x.arc(p.x,p.y,p.r,0,6.283);x.fill();}
+    requestAnimationFrame(f)}
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(f)});
+  requestAnimationFrame(f);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Patrick Jointeur Plaquiste (PJP)" defer></script>
+</body>
+</html>
