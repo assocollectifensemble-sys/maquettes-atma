@@ -167,6 +167,7 @@ form.resa-form{background:#fff;border-radius:28px;padding:clamp(1.3rem,3.5vw,2.2
 .resa-form .ctas .btn{flex:1;border:0;cursor:pointer;font-family:inherit}
 @media (max-width:820px){.pratique-in,.resa-in{grid-template-columns:1fr}.resa-form .l2{grid-template-columns:1fr}}
 </style>
+<noscript><style>.rv,.apparait{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div class="ribbon">Première version préparée par <b>Jonathan · ATMA Digital</b> pour la Villa Belza — adresse prévue : <b>villabelza974.re</b></div>
@@ -376,8 +377,12 @@ form.resa-form{background:#fff;border-radius:28px;padding:clamp(1.3rem,3.5vw,2.2
 <footer><span class="script">Villa Belza</span>Chambres d'hôtes, Guest House · Maison d'hôte 4 épis · Bassin Plat, Saint-Pierre, La Réunion<br>Site réalisé par Jonathan, ATMA Digital, avec les photos et les informations de la Villa Belza.</footer>
 </main>
 <script>
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* apparition douce : script autonome, tout le texte reste visible même si un autre script échoue */
+(()=>{const L=[...document.querySelectorAll('.rv')],show=()=>L.forEach(e=>e.classList.add('vu'));
+try{const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.12});L.forEach(el=>io.observe(el))}catch(e){show()}
+setTimeout(show,2500)})();
+</script>
+<script>
 
 /* demande de réservation */
 (()=>{const f=document.getElementById('resa'),ar=document.getElementById('rar'),de=document.getElementById('rde'),ch=document.getElementById('rch'),to=document.getElementById('rto');
@@ -386,7 +391,7 @@ const fr=s=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:
 function calc(){const [n,p]=ch.value.split('|');if(ar.value){const m=new Date(ar.value+'T12:00');m.setDate(m.getDate()+1);de.min=iso(m);if(de.value&&de.value<de.min)de.value=''}
 if(!ar.value||!de.value){to.textContent='Choisissez vos dates pour voir le total de votre séjour.';return null}
 const nu=Math.round((new Date(de.value)-new Date(ar.value))/864e5),t=nu*(+p);
-to.innerHTML='<strong>'+t+' €</strong>'+nu+' nuit'+(nu>1?'s':'')+' en chambre '+n+' ('+p+' € la nuit, petit déjeuner inclus, jacuzzi selon l'offre). Règlement sur place.';return {n,nu,t}}
+to.innerHTML='<strong>'+t+' €</strong>'+nu+' nuit'+(nu>1?'s':'')+' en chambre '+n+' ('+p+' € la nuit, petit déjeuner inclus, jacuzzi selon l\u2019offre). Règlement sur place.';return {n,nu,t}}
 [ar,de,ch].forEach(e=>e.addEventListener('change',calc));
 document.querySelectorAll('[data-chambre]').forEach(a=>a.addEventListener('click',()=>{[...ch.options].forEach((o,i)=>{if(o.value.startsWith(a.dataset.chambre+'|'))ch.selectedIndex=i});calc()}));
 f.addEventListener('submit',e=>{e.preventDefault();const r=calc();if(!r){to.textContent='Merci de choisir une arrivée et un départ.';return}
