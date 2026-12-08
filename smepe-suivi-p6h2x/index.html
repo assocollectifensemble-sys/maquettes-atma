@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Démonstration privée : suivi des demandes et rapport trimestriel (SMEPE)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%232e7d32'/%3E%3C/svg%3E">
+<style>
+:root{--brand:#2e7d32;--brand2:#1b5e20;--ink:#1d2521;--mut:#3b463f;--bg:#f5f8f5;--line:#d5e0d7;--warn:#8a4b00;--ok:#1b5e20}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:var(--ink);background:var(--bg)}
+a{color:var(--brand2)}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+header{background:var(--brand2);color:#fff;padding:14px 18px}header p{margin:2px 0 0;font-size:.9rem;opacity:.95}
+h1{font-size:1.25rem;margin:0}h2{font-size:1.1rem;margin:0 0 10px}h3{font-size:1rem;margin:12px 0 6px}
+.banner{margin:0 0 12px;border-radius:8px;background:#fff8e1;border:1px solid #ecd9a0;padding:8px 12px;font-size:.88rem}
+main{max-width:1080px;margin:0 auto;padding:16px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+nav.tabs button{font:inherit;padding:9px 14px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--ink)}
+nav.tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+section.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfdfb}.kpi b{display:block;font-size:1.4rem;color:var(--brand2)}.kpi span{font-size:.88rem;line-height:1.35;color:var(--mut)}
+form.new{display:grid;gap:10px;grid-template-columns:1fr 1fr}form.new .full{grid-column:1/-1}
+label{font-weight:600;font-size:.9rem;display:block;margin-bottom:3px}
+input,select,textarea{font:inherit;width:100%;padding:8px;border:1px solid #9fb3a5;border-radius:8px;background:#fff}
+textarea{min-height:70px}
+.btn{font:inherit;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.btn:focus-visible,nav.tabs button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f9a825;outline-offset:2px}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef4ef}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.8rem;font-weight:600}
+.n1{background:#fde7e7;color:#8b1a1a}.n2{background:#fff1dc;color:var(--warn)}.n3{background:#e6f0fb;color:#174a7c}
+.st{background:#e8f5e9;color:var(--ok)}
+.bar{height:12px;background:#e3ebe5;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand)}
+.msg{margin-top:10px;padding:10px;border-radius:8px;background:#e8f5e9;color:var(--ok);font-weight:600}
+.hidden{display:none}footer{text-align:center;font-size:.85rem;color:var(--mut);padding:18px}
+@media (max-width:640px){form.new{grid-template-columns:1fr}h1{font-size:1.1rem}.kpis{grid-template-columns:1fr 1fr}table{min-width:520px;font-size:.88rem}.table-wrap{border:1px solid var(--line);border-radius:8px}.table-wrap::after{content:'Faites glisser le tableau pour voir toutes les colonnes';display:block;font-size:.8rem;color:var(--mut);padding:6px 8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header>
+<h1>Espace de suivi du site picetang.fr et de son extranet</h1>
+<p>Démonstration proposée par Atma Digital pour le marché 26-M05 du Syndicat mixte entre Pic et Étang</p>
+</header>
+<main id="contenu">
+<p class="banner">Prototype de démonstration : données fictives, à titre d'illustration de l'organisation proposée.</p>
+<nav class="tabs" role="tablist" aria-label="Rubriques">
+<button role="tab" id="t-dem" aria-controls="p-dem" aria-selected="true">Demandes</button>
+<button role="tab" id="t-rap" aria-controls="p-rap" aria-selected="false" tabindex="-1">Rapport trimestriel</button>
+<button role="tab" id="t-sec" aria-controls="p-sec" aria-selected="false" tabindex="-1">Sécurité et sauvegardes</button>
+</nav>
+
+<div id="p-dem" role="tabpanel" aria-labelledby="t-dem">
+<section class="card" aria-labelledby="h-new">
+<h2 id="h-new">Signaler un besoin</h2>
+<form class="new" id="f">
+<div><label for="f-niv">Niveau proposé</label>
+<select id="f-niv"><option value="1">1 – Grave (site ou extranet inaccessible)</option><option value="2" selected>2 – Gênant (fonction dégradée)</option><option value="3">3 – À corriger (mise en page, détail)</option><option value="E">Évolution (devis sous 5 jours ouvrés)</option></select></div>
+<div><label for="f-zone">Zone concernée</label>
+<select id="f-zone"><option>Site public</option><option>Extranet des collectivités</option><option>Carte des équipements</option><option>Poubelle interactive</option><option>Formulaires et courriels</option></select></div>
+<div class="full"><label for="f-txt">Description</label><textarea id="f-txt">Le formulaire de demande de composteur affiche un message d'erreur après envoi.</textarea></div>
+<div class="full"><button class="btn" type="submit">Envoyer la demande</button></div>
+</form>
+<div id="ack" class="msg hidden" role="status" aria-live="polite"></div>
+</section>
+<section class="card" aria-labelledby="h-list">
+<h2 id="h-list">Demandes en cours et récentes</h2>
+<div class="table-wrap" role="region" aria-label="Tableau des demandes" tabindex="0">
+<table><thead><tr><th scope="col">N°</th><th scope="col">Niveau</th><th scope="col">Objet</th><th scope="col">Prise en compte</th><th scope="col">Résolution</th><th scope="col">État</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+</section>
+</div>
+
+<div id="p-rap" role="tabpanel" aria-labelledby="t-rap" class="hidden">
+<section class="card" aria-labelledby="h-rap">
+<h2 id="h-rap">Rapport trimestriel : 1er trimestre (exemple)</h2>
+<div class="kpis">
+<div class="kpi"><b>99,97 %</b><span>Disponibilité du site (objectif ≥ 99,5 %)</span></div>
+<div class="kpi"><b>99,95 %</b><span>Disponibilité de l'extranet</span></div>
+<div class="kpi"><b>7 / 7</b><span>Incidents traités dans les délais garantis</span></div>
+<div class="kpi"><b>90 / 90</b><span>Sauvegardes quotidiennes réussies</span></div>
+<div class="kpi"><b>1,1 Mo</b><span>Poids moyen des pages (état initial 1,6 Mo)</span></div>
+<div class="kpi"><b>B</b><span>EcoIndex de la page d'accueil (état initial D)</span></div>
+</div>
+<h3>Crédit temps d'évolution</h3>
+<p>2,5 jours consommés sur 10 commandés</p>
+<div class="bar" role="img" aria-label="25 % du crédit temps consommé"><i style="width:25%"></i></div>
+<h3>Mises à jour appliquées</h3>
+<div class="table-wrap" role="region" aria-label="Mises à jour appliquées" tabindex="0">
+<table><thead><tr><th scope="col">Date</th><th scope="col">Composant</th><th scope="col">Type</th><th scope="col">Contrôle</th></tr></thead>
+<tbody>
+<tr><td>07/01</td><td>WordPress 6.x (version mineure)</td><td>Sécurité</td><td>Non-régression validée</td></tr>
+<tr><td>04/02</td><td>Elementor Pro</td><td>Fonctionnelle</td><td>Préproduction puis production</td></tr>
+<tr><td>04/03</td><td>Solid Security Pro</td><td>Sécurité</td><td>Non-régression validée</td></tr>
+</tbody></table></div>
+<p><button class="btn" type="button" id="dl">Télécharger le rapport (format ouvert, CSV)</button></p>
+</section>
+</div>
+
+<div id="p-sec" role="tabpanel" aria-labelledby="t-sec" class="hidden">
+<section class="card" aria-labelledby="h-sec">
+<h2 id="h-sec">Sécurité, sauvegardes et conformité</h2>
+<div class="table-wrap" role="region" aria-label="Tableau des contrôles" tabindex="0">
+<table><thead><tr><th scope="col">Contrôle</th><th scope="col">Fréquence</th><th scope="col">Dernier résultat</th></tr></thead>
+<tbody>
+<tr><td>Sauvegarde complète chiffrée (France)</td><td>Quotidienne</td><td><span class="tag st">Réussie</span> ce matin 3h (Paris)</td></tr>
+<tr><td>Test de restauration complète</td><td>Annuel</td><td><span class="tag st">Validé</span> en 1 h 40</td></tr>
+<tr><td>Analyse d'intégrité des fichiers</td><td>Hebdomadaire</td><td><span class="tag st">Conforme</span></td></tr>
+<tr><td>Antivirus des dépôts de l'extranet</td><td>À chaque dépôt</td><td><span class="tag st">Conforme</span> (148 fichiers analysés)</td></tr>
+<tr><td>Revue des habilitations de l'extranet</td><td>Semestrielle</td><td>12 comptes inactifs depuis 12 mois proposés à la revue</td></tr>
+<tr><td>Contrôle de sécurité et plan d'action</td><td>Annuel</td><td>Planifié en septembre</td></tr>
+</tbody></table></div>
+</section>
+</div>
+</main>
+<footer>Atma Digital · Jonathan BOU · démonstration privée pour le SMEPE</footer>
+<script>
+const $=id=>document.getElementById(id);
+const data=[
+{n:'2026-031',v:'2',o:'Carte des équipements : un point mal placé (déchèterie)',p:'1 h 10',r:'5 h',e:'Résolue'},
+{n:'2026-032',v:'E',o:'Nouvelle page « Collecte des biodéchets »',p:'Devis remis en 3 jours',r:'0,5 jour',e:'Livrée, garantie 3 mois'},
+{n:'2026-033',v:'3',o:'Espacement du pied de page sur mobile',p:'4 h',r:'2 jours',e:'Résolue'},
+{n:'2026-034',v:'1',o:'Extranet lent (pic de connexions)',p:'20 min',r:'2 h',e:'Résolue, rapport remis'}];
+const lab={1:'Niveau 1',2:'Niveau 2',3:'Niveau 3',E:'Évolution'},cls={1:'n1',2:'n2',3:'n3',E:'st'};
+function render(){$('rows').innerHTML=data.map(d=>`<tr><td>${d.n}</td><td><span class="tag ${cls[d.v]}">${lab[d.v]}</span></td><td>${d.o}</td><td>${d.p}</td><td>${d.r}</td><td>${d.e}</td></tr>`).join('')}
+render();
+const delais={1:'prise en charge sous 2 h ouvrées, résolution sous 12 h ouvrées',2:'prise en charge sous 4 h ouvrées, résolution sous 24 h ouvrées',3:'prise en charge sous 1 jour ouvré, résolution sous 7 jours ouvrés',E:'proposition chiffrée sous 5 jours ouvrés'};
+$('f').addEventListener('submit',ev=>{ev.preventDefault();const v=$('f-niv').value,num='2026-0'+(35+data.length-4);
+data.unshift({n:num,v,o:$('f-zone').value+' : '+$('f-txt').value.slice(0,70),p:'En cours',r:'—',e:'Reçue'});render();
+const a=$('ack');a.textContent=`Demande ${num} enregistrée. Accusé de réception envoyé : ${delais[v]}.`;a.classList.remove('hidden')});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).classList.toggle('hidden',!on)});t.focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i+tabs.length-1)%tabs.length])})});
+$('dl').addEventListener('click',()=>{const csv=[['Indicateur','Valeur'],['Disponibilité site','99,97 %'],['Disponibilité extranet','99,95 %'],['Incidents dans les délais','7/7'],['Sauvegardes réussies','90/90'],['Poids moyen des pages','1,1 Mo'],['EcoIndex accueil','B'],['Crédit temps consommé','2,5 j / 10 j']].map(r=>r.join(';')).join(String.fromCharCode(13,10));
+const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='rapport-T1-exemple.csv';a.click();URL.revokeObjectURL(u)});
+</script>
+</body>
+</html>
