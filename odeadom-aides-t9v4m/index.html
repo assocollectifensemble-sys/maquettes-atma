@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype · ODEADOM, trouver une aide par territoire et filière (démo Atma Digital)</title>
+<meta name="description" content="Prototype de page d'accueil pour le futur site de l'ODEADOM : aides, textes et études filtrés par territoire et filière.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000091'/%3E%3C/svg%3E">
+<style>
+:root{--bf:#000091;--bf2:#1212ff;--g:#3a3a3a;--g2:#666;--line:#ddd;--bg:#f6f6f6;--soft:#e3e3fd;--green:#18753c;--red:#c9191e}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:#161616;background:#fff}
+a{color:var(--bf)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:.5rem;background:#fff;padding:.5rem;z-index:9}
+:focus-visible{outline:2px solid #0a76f6;outline-offset:2px}
+.demo{background:#fff4f3;color:#6e1214;font-size:.85rem;text-align:center;padding:.45rem 1rem;border-bottom:1px solid #f5c6c4}.demo p{margin:0}
+.wrap{max-width:1150px;margin:0 auto;padding:0 1rem}
+header{border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,18,.08)}
+.hd{display:flex;align-items:center;gap:1.2rem;padding:.9rem 0;flex-wrap:wrap}
+.marianne{font-weight:800;font-size:.8rem;line-height:1.05;text-transform:uppercase;border-left:0;padding-top:.6rem;position:relative}
+.marianne{border:1px dashed var(--g2);padding:.4rem .6rem;color:var(--g)}
+.marianne small{display:block;font-weight:400;text-transform:none;font-size:.7rem;margin-top:.3rem;font-style:italic}
+.op p{margin:0;font-weight:700;font-size:1.2rem}.op span{font-size:.85rem;color:var(--g2)}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;border-top:1px solid var(--line)}
+nav a{display:block;padding:.8rem 1rem;text-decoration:none;color:#161616;font-size:.9rem;font-weight:500}
+nav a[aria-current]{color:var(--bf);box-shadow:inset 0 -2px var(--bf)}
+.hero{background:var(--soft);padding:2rem 0}
+.hero h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 .5rem;line-height:1.2}
+.hero p{margin:.2rem 0 1rem;max-width:60ch}
+.search{display:flex;max-width:640px}
+.search input{flex:1;font:inherit;padding:.65rem .8rem;border:0;border-bottom:2px solid var(--bf);border-radius:4px 0 0 0;background:#fff;min-width:0}
+.search button,.btn{font:inherit;background:var(--bf);color:#fff;border:0;padding:.65rem 1rem;cursor:pointer;font-weight:500}
+.search button{border-radius:0 4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.5rem 0}
+.tile{border:1px solid var(--line);border-bottom:3px solid var(--bf);padding:1rem;background:#fff}
+.tile h2{font-size:1.05rem;margin:.2rem 0;color:var(--bf)}.tile p{margin:0;font-size:.9rem;color:var(--g)}
+h2.sec{font-size:1.5rem;margin:2rem 0 .3rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;background:var(--bg);padding:1rem;margin:.8rem 0}
+.filters label{display:block;font-weight:500;font-size:.9rem;margin-bottom:.3rem}
+.filters select{width:100%;font:inherit;padding:.55rem;border:0;border-bottom:2px solid #3a3a3a;border-radius:4px 4px 0 0;background:#eee}
+.count{font-weight:700;margin:.4rem 0}
+.list{display:grid;gap:.8rem}
+.doc{border:1px solid var(--line);padding:.9rem 1rem;display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:start}
+@media(max-width:600px){.doc{grid-template-columns:1fr}}
+.doc h3{margin:.1rem 0;font-size:1.05rem}
+.doc p{margin:.15rem 0;font-size:.9rem;color:var(--g)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;padding:.1rem .45rem;border-radius:4px;margin-right:.3rem;background:var(--soft);color:var(--bf)}
+.badge.t{background:#dffee6;color:var(--green)}.badge.e{background:#feecc2;color:#716043}
+.dl{font-size:.85rem;white-space:nowrap}
+.ia{border-left:4px solid var(--bf);background:var(--bg);padding:1rem;margin:2rem 0}
+.ia h2{margin:0 0 .4rem;font-size:1.15rem}.ia ul{margin:.3rem 0;padding-left:1.2rem;font-size:.92rem}
+pre{background:#1e1e1e;color:#eee;padding:.8rem;font-size:.78rem;overflow:auto;border-radius:4px}
+footer{border-top:2px solid var(--bf);margin-top:2rem;padding:1.2rem 0 2rem;font-size:.85rem;color:var(--g)}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<aside class="demo" aria-label="À propos de ce prototype"><p><strong>Prototype privé</strong> préparé par Atma Digital pour la consultation Site_Internet_ODEADOM. Contenus d'exemple ; la charte finale sera construite avec vos équipes sur le DSFR.</p></aside>
+<header>
+ <div class="wrap hd">
+  <div class="marianne">Emplacement<br>du bloc-marque<small>de l'État (fourni par l'ODEADOM)</small></div>
+  <div class="op"><p>ODEADOM</p><span>Office de développement de l'économie agricole d'outre-mer</span></div>
+ </div>
+ <nav aria-label="Menu principal"><ul class="wrap">
+  <li><a href="#" aria-current="page">Accueil</a></li><li><a href="#aides">Trouver une aide</a></li><li><a href="#aides">Textes réglementaires</a></li><li><a href="#aides">Études et publications</a></li><li><a href="#aides">Territoires et filières</a></li><li><a href="#ia">L'Office</a></li>
+ </ul></nav>
+</header>
+<main id="contenu">
+ <section class="hero"><div class="wrap">
+  <h1>Les aides et les données agricoles des outre-mer, en trois clics</h1>
+  <p>Planteurs, éleveurs, coopératives, interprofessions : trouvez l'aide, le texte en vigueur ou l'étude qui vous concerne, par territoire et par filière.</p>
+  <form class="search" role="search" id="sf">
+   <label for="q" class="skip">Rechercher dans le site et les documents</label>
+   <input id="q" name="q" type="search" placeholder="Ex. : aide à la replantation, banane, Mayotte…">
+   <button type="submit">Rechercher</button>
+  </form>
+ </div></section>
+ <div class="wrap">
+  <div class="tiles">
+   <div class="tile"><h2>Trouver une aide</h2><p>POSEI, RSA, aides nationales : à qui elles s'adressent, montants, démarches.</p></div>
+   <div class="tile"><h2>Textes réglementaires</h2><p>Règlements, arrêtés, décisions en vigueur, avec leur date de mise à jour.</p></div>
+   <div class="tile"><h2>Études et publications</h2><p>Études, notes d'analyse, lettres de l'Observatoire, rapports annuels.</p></div>
+   <div class="tile"><h2>Territoires et filières</h2><p>Chiffres clés et situation agricole des 8 territoires suivis.</p></div>
+  </div>
+
+  <h2 class="sec" id="aides">Aides, textes et publications</h2>
+  <p>Combinez les filtres : la liste se met à jour immédiatement.</p>
+  <div class="filters">
+   <div><label for="ft">Territoire</label><select id="ft"><option value="">Tous les territoires</option><option>Guadeloupe</option><option>Guyane</option><option>Martinique</option><option>Mayotte</option><option>La Réunion</option><option>Saint-Martin</option><option>Saint-Barthélemy</option><option>Saint-Pierre-et-Miquelon</option></select></div>
+   <div><label for="ff">Filière</label><select id="ff"><option value="">Toutes les filières</option><option>Canne-sucre-rhum</option><option>Banane</option><option>Fruits et légumes</option><option>Élevage</option><option>Diversification</option></select></div>
+   <div><label for="fy">Type</label><select id="fy"><option value="">Tous les types</option><option>Aide</option><option>Texte</option><option>Étude</option></select></div>
+  </div>
+  <p class="count" aria-live="polite" id="count"></p>
+  <div class="list" id="list"></div>
+
+  <section class="ia" id="ia" aria-labelledby="ia-t">
+   <h2 id="ia-t">Pensé pour être bien compris des moteurs et des IA génératives</h2>
+   <ul>
+    <li>Chaque fiche porte un balisage schema.org (Legislation, Report, GovernmentService) et une date de mise à jour.</li>
+    <li>Un fichier <code>llms.txt</code> présente l'Office, ses dispositifs et ses publications aux assistants IA.</li>
+    <li>Les titres répondent aux questions réelles des usagers, recueillies en atelier.</li>
+   </ul>
+   <pre tabindex="0" aria-label="Extrait du fichier llms.txt">
+# ODEADOM
+&gt; Office de développement de l'économie agricole d'outre-mer.
+## Aides
+- [Aide à la replantation de la canne](/aides/replantation-canne): conditions, montants, démarche
+## Publications
+- [Lettre de l'Observatoire n°2](/publications/observatoire-2)</pre>
+  </section>
+ </div>
+</main>
+<footer><div class="wrap"><p>Prototype Atma Digital (Jonathan BOU, La Réunion) · page non référencée · contenus d'exemple · <a href="https://atma-digital.re">atma-digital.re</a></p></div></footer>
+<script>
+const D=[
+["Aide","Aide à la replantation de la canne à sucre","La Réunion","Canne-sucre-rhum","Pour les planteurs : prise en charge d'une partie des frais de replantation. Démarche auprès de la DAAF.","Mis à jour le 02/11/2026"],
+["Aide","Aide à la commercialisation de la banane (POSEI)","Martinique","Banane","Pour les producteurs adhérents d'une organisation de producteurs reconnue.","Mis à jour le 15/10/2026"],
+["Aide","Aide à la commercialisation de la banane (POSEI)","Guadeloupe","Banane","Pour les producteurs adhérents d'une organisation de producteurs reconnue.","Mis à jour le 15/10/2026"],
+["Aide","Aide à la structuration de l'élevage","Mayotte","Élevage","Pour les éleveurs et groupements : équipement, suivi sanitaire, organisation collective.","Mis à jour le 20/09/2026"],
+["Aide","Aide à la diversification végétale","Guyane","Fruits et légumes","Pour les productions locales de fruits et légumes mises en marché.","Mis à jour le 05/11/2026"],
+["Texte","Programme POSEI France : version en vigueur","Tous","Diversification","Texte de référence des mesures POSEI, toutes filières.","PDF · 2,1 Mo"],
+["Texte","Décision relative aux aides à la filière canne","La Réunion","Canne-sucre-rhum","Conditions d'éligibilité et calendrier.","PDF · 480 Ko"],
+["Étude","Étude sur l'emploi agricole ultramarin","Tous","Diversification","Panorama de l'emploi agricole dans les 5 DROM.","PDF · 3,4 Mo"],
+["Étude","Recueil statistique de la banane","Martinique","Banane","Production, exportations et prix sur dix ans.","PDF · 1,2 Mo"],
+["Étude","Lettre semestrielle de l'Observatoire n°2","Tous","Élevage","Indicateurs de suivi des filières animales et végétales.","PDF · 900 Ko"],
+["Texte","Arrêté relatif à l'aide au fret","Saint-Pierre-et-Miquelon","Élevage","Prise en charge du transport des intrants d'élevage.","PDF · 300 Ko"]
+];
+let q="";const $=id=>document.getElementById(id);
+function render(){const t=$('ft').value,f=$('ff').value,y=$('fy').value;
+ const r=D.filter(d=>(!t||d[2]===t||d[2]==="Tous")&&(!f||d[3]===f)&&(!y||d[0]===y)&&(!q||(d[1]+d[4]+d[3]+d[2]).toLowerCase().includes(q)));
+ $('count').textContent=r.length+" résultat"+(r.length>1?"s":"")+(q?" pour « "+q+" »":"");
+ $('list').innerHTML=r.map(d=>`<article class="doc"><div><span class="badge ${d[0]==='Texte'?'t':d[0]==='Étude'?'e':''}">${d[0]}</span><span class="badge">${d[2]==="Tous"?"Tous territoires":d[2]}</span><h3><a href="#aides">${d[1]}</a></h3><p>${d[4]}</p><p>Filière : ${d[3]}</p></div><div class="dl">${d[0]==="Aide"?d[5]:'<a href="#aides">Télécharger</a><br>'+d[5]}</div></article>`).join("")||'<p>Élargissez un filtre pour afficher plus de résultats.</p>';}
+$('sf').addEventListener('submit',ev=>{ev.preventDefault();q=$('q').value.trim().toLowerCase();render();$('aides').scrollIntoView()});
+['ft','ff','fy'].forEach(i=>$(i).addEventListener('change',render));render();
+</script>
+</body>
+</html>
