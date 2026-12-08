@@ -257,3 +257,42 @@ thead th{background:var(--paper-2)}
 .result{margin-top:1rem;padding:1rem;border-radius:12px;background:#fff;border:1px solid var(--line)}
 @media (max-width:900px){.fiche{grid-template-columns:1fr}.dep-list{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.dep-list{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}}
+
+/* ===== Fonds documentaire (ressources.html) ===== */
+.res-layout{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:start}
+.res-filters{background:var(--paper-2);border-radius:var(--radius);padding:1.25rem;display:flex;flex-direction:column;gap:.5rem;position:sticky;top:1rem}
+.res-filters__title{font-size:1.3rem;margin:0 0 .25rem}
+.res-filters label,.res-filters legend{font-weight:700;font-size:.95rem}
+.res-filters input[type=search],.res-filters select{font:inherit;padding:.6rem .7rem;border:2px solid var(--muted);border-radius:10px;background:#fff;color:var(--ink);margin-bottom:.5rem;min-height:44px}
+.res-filters fieldset{border:0;margin:0 0 .5rem;padding:0}
+.res-themes{display:flex;flex-direction:column;gap:.15rem;margin-top:.4rem}
+.res-check{display:flex;align-items:center;gap:.5rem;min-height:32px}
+.res-check input{width:20px;height:20px;accent-color:var(--blue)}
+.res-check label{font-weight:400}
+.res-count{font-weight:700;margin:0 0 1rem}
+.res-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.res-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.25rem;position:relative}
+.res-item:focus-within{outline:3px solid var(--orange-ink);outline-offset:3px}
+.res-item h3{font-size:1.2rem;margin:.25rem 0}
+.res-item h3 a{color:var(--ink);text-decoration:none}
+.res-item h3 a::after{content:"";position:absolute;inset:0}
+.res-item h3 a:focus-visible{outline:none}
+.res-item:hover h3 a{text-decoration:underline}
+.res-item__meta,.res-item__themes{margin:0;font-size:.88rem;color:var(--muted)}
+.res-item__desc{margin:.25rem 0;color:var(--ink);font-size:.97rem}
+.res-tag{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:.1rem .6rem;font-weight:700;font-size:.8rem}
+.res-backstage{background:var(--blue-deep);color:#fff;border-radius:var(--radius);padding:1.5rem 1.75rem}
+.res-backstage h2{color:#fff;font-size:1.5rem}
+.res-backstage li{margin:.35rem 0}
+@media (max-width:860px){.res-layout{grid-template-columns:1fr}.res-filters{position:static}}
+
+/* ===== Page projet (projet.html) ===== */
+.archi{width:100%;height:auto;max-width:1000px;display:block;margin:0 auto}
+.plan-table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+.plan-table th,.plan-table td{border:1px solid var(--line);padding:.45rem .5rem;text-align:left;vertical-align:top}
+.plan-table thead th{background:var(--paper-2)}
+.plan-table td.on{background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.plan-table td.jal{background:var(--orange-ink);color:#fff;font-weight:700;text-align:center}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+.kpi-grid li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.kpi-grid strong{display:block;font-family:var(--serif);font-size:1.35rem;color:var(--blue-deep)}

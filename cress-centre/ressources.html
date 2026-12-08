@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ressources — CRESS Centre-Val de Loire (maquette de démonstration)</title>
+<meta name="description" content="Prototype fonctionnel du fonds documentaire de la CRESS : recherche et filtres combinables, sur les vraies publications du site.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%228%22 fill=%22%2300628b%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<aside class="demo" aria-label="Avertissement : maquette de démonstration"><p style="margin:0"><strong>Prototype fonctionnel</strong> · Atma Digital · 39 publications réelles de cresscentre.org relevées le 08/12/2026 · classement par thème proposé pour la démonstration</p></aside>
+
+<header class="top">
+  <div class="wrap top__bar">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true"><span>ESS</span></span>
+      <span class="brand__name">CRESS Centre-Val de Loire<small>Chambre régionale de l'économie sociale et solidaire</small></span>
+    </a>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <a href="index.html#comprendre">Comprendre l'ESS</a>
+      <a href="index.html#services">Entreprendre</a>
+      <a href="territoires.html">Territoires et données</a>
+      <a href="ressources.html" aria-current="page">Ressources</a>
+      <a href="index.html#actualites">Actualités</a>
+      <a href="index.html#cress">La CRESS</a>
+    </nav>
+    <div class="actions">
+      <a class="btn btn--ghost" href="index.html#adherer">Adhérer</a>
+      <a class="btn btn--solid" href="index.html#contact">Contact</a>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Ressources</li></ol>
+    </nav>
+    <div class="page-hero">
+      <p class="eyebrow">Fonds documentaire</p>
+      <h1>Toutes les ressources de la CRESS, au même endroit</h1>
+      <p>Études, guides, fiches ESSentiel, plaidoyers, émissions ESS 117 : cherchez un mot, combinez les filtres, la liste se met à jour aussitôt. L'adresse de la page garde vos filtres : vous pouvez la partager telle quelle.</p>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="titre-filtres" style="padding-top:0">
+    <div class="wrap res-layout">
+      <form class="res-filters" id="filtres" role="search" aria-labelledby="titre-filtres">
+        <h2 id="titre-filtres" class="res-filters__title">Affiner</h2>
+        <label for="res-q">Mot-clé</label>
+        <input id="res-q" name="q" type="search" placeholder="Ex. ESUS, tiers-lieux, emploi" autocomplete="off">
+        <label for="res-type">Type de document</label>
+        <select id="res-type" name="type"><option value="">Tous les types</option></select>
+        <fieldset>
+          <legend>Thèmes</legend>
+          <div id="res-themes" class="res-themes"></div>
+        </fieldset>
+        <label for="res-tri">Trier par</label>
+        <select id="res-tri" name="tri">
+          <option value="recent">Mise à jour la plus récente</option>
+          <option value="az">Titre, de A à Z</option>
+        </select>
+        <button class="btn btn--ghost" type="reset" id="res-reset">Effacer les filtres</button>
+      </form>
+      <div>
+        <p class="res-count" id="res-count" role="status" aria-live="polite"></p>
+        <ul class="res-list" id="res-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-coulisses" style="padding-top:0">
+    <div class="wrap">
+      <div class="res-backstage">
+        <h2 id="titre-coulisses">Côté équipe : publier une ressource en 2 minutes</h2>
+        <ol>
+          <li>Dans WordPress, « Ajouter une ressource » : titre, résumé, fichier PDF.</li>
+          <li>Cocher un type, un ou plusieurs thèmes, un territoire si besoin.</li>
+          <li>Le poids et le format du fichier s'affichent tout seuls ; un rappel demande un texte alternatif pour chaque image.</li>
+          <li>Publier : la ressource apparaît ici, dans la recherche globale et dans les pages thématiques concernées.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot__legal" style="border-top:0;margin-top:0;padding-top:0">
+      <p>© CRESS Centre-Val de Loire · Maison Régionale de l'ESS, 6 ter rue Abbé Pasty, 45400 Fleury-les-Aubrais · <a href="tel:+33238681890">02 38 68 18 90</a></p>
+      <p>Maquette Atma Digital, décembre 2026 · <a href="projet.html">Notre proposition en un coup d'œil</a></p>
+    </div>
+  </div>
+</footer>
+<script src="ressources-data.js"></script>
+<script src="app.js"></script>
+<script src="ressources.js"></script>
+</body>
+</html>
