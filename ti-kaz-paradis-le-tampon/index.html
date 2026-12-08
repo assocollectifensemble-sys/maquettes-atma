@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ti Kaz Paradis · Bungalow en bois 4 étoiles à Trois Mares, Le Tampon</title>
+<meta name="description" content="Ti Kaz Paradis : un bungalow en bois classé 4 étoiles pour deux, au cœur d'un jardin tropical avec piscine, à Trois Mares (Le Tampon, La Réunion).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ti Kaz Paradis · Une évasion à deux, au cœur d'un jardin tropical">
+<meta property="og:description" content="Bungalow en bois classé 4 étoiles, piscine, varangue et ciel rose du soir, à Trois Mares, Le Tampon.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/ti-kaz-paradis-le-tampon/img/og-ti-kaz-paradis.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/ti-kaz-paradis-le-tampon/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bois:#c19a6b; --bois-clair:#f4ead9; --creme:#fbf7f0; --brun:#4a3527; --brun-doux:#7a5f49;
+  --turquoise:#2aa8a3; --turquoise-fonce:#1d7f7b; --rose:#e48aa6; --rose-pale:#f8dde5;
+  --vert:#2f5d3a; --nuit:#1d2a3a;
+  --ombre:0 14px 40px rgba(74,53,39,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--brun);background:var(--creme);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.12}
+h2{font-size:clamp(2rem,6vw,2.9rem);margin-bottom:.6rem}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.eyebrow{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--turquoise-fonce);font-weight:700;margin-bottom:.6rem}
+.lead{font-size:1.08rem;color:var(--brun-doux);max-width:640px}
+section{padding:clamp(4rem,10vw,6.5rem) 0;position:relative}
+
+.ruban{background:var(--brun);color:#ead8c4;font-size:.8rem;text-align:center;padding:.55rem 1rem;position:relative;z-index:5}
+.ruban b{color:#fff;font-weight:700}
+
+/* HERO */
+.hero{position:relative;min-height:min(92vh,820px);min-height:min(92svh,820px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;padding:0}
+.hero-bg{position:absolute;inset:0;background:url(img/piscine-ciel-rose.jpg) center/cover;animation:kb 26s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,42,58,.15) 0%,rgba(29,42,58,.1) 40%,rgba(43,28,20,.78) 100%)}
+#ciel{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-txt{position:relative;z-index:3;padding:0 0 clamp(3rem,9vh,5rem)}
+.etoiles{letter-spacing:.3em;color:#ffd9a0;font-size:1.05rem;margin-bottom:.4rem;opacity:0;animation:monte 1.2s .2s forwards}
+.hero h1{font-size:clamp(3rem,13vw,6.2rem);font-weight:600;text-shadow:0 4px 30px rgba(0,0,0,.35);opacity:0;animation:monte 1.4s .45s forwards}
+.hero .sous{font-size:clamp(1.05rem,3.6vw,1.3rem);max-width:560px;margin:.6rem 0 1.8rem;opacity:0;animation:monte 1.4s .8s forwards}
+@keyframes monte{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;opacity:0;animation:monte 1.2s 1.1s forwards}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:700;font-size:.98rem;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--turquoise);color:#fff;box-shadow:0 8px 24px rgba(42,168,163,.4);animation:respire 3.2s ease-in-out infinite}
+.btn-wa:hover{background:var(--turquoise-fonce)}
+@keyframes respire{0%,100%{box-shadow:0 8px 24px rgba(42,168,163,.35)}50%{box-shadow:0 8px 34px rgba(42,168,163,.7)}}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.75);color:#fff;backdrop-filter:blur(4px);background:rgba(255,255,255,.08)}
+.btn-brun{background:var(--brun);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* MARQUEE */
+.bande{background:var(--bois);color:#fff;overflow:hidden;white-space:nowrap;padding:.85rem 0;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic}
+.bande-in{display:inline-block;animation:defile 38s linear infinite}
+.bande span{margin:0 1.4rem}
+.bande i{font-style:normal;color:var(--rose-pale);margin:0 .2rem}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* HISTOIRE */
+.histoire{background:var(--creme)}
+.duo{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:860px){.duo{grid-template-columns:1.05fr .95fr}}
+.citation{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.45rem,4.6vw,1.95rem);line-height:1.35;color:var(--brun);border-left:3px solid var(--rose);padding-left:1.2rem;margin:1.4rem 0}
+.citation small{display:block;font-family:'Nunito Sans',sans-serif;font-style:normal;font-size:.82rem;color:var(--brun-doux);margin-top:.6rem}
+.photo-cadre{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--ombre)}
+.photo-cadre img{width:100%;height:100%;object-fit:cover}
+.panonceau{max-width:470px;margin-inline:auto;transform:rotate(-1.5deg)}
+.legende{font-size:.8rem;color:var(--brun-doux);text-align:center;margin-top:.8rem}
+
+/* BUNGALOW */
+.bungalow{background:linear-gradient(180deg,var(--bois-clair),var(--creme))}
+.vague{position:absolute;left:0;right:0;top:-1px;height:60px;width:100%}
+.cartes{display:grid;gap:1.4rem;margin-top:2.4rem}
+@media(min-width:700px){.cartes{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cartes{grid-template-columns:repeat(4,1fr)}}
+.carte{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 22px rgba(74,53,39,.09);transition:transform .35s,box-shadow .35s}
+.carte:hover{transform:translateY(-6px);box-shadow:var(--ombre)}
+.carte .im{aspect-ratio:4/3;overflow:hidden}
+.carte .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.carte:hover .im img{transform:scale(1.07)}
+.carte div.t{padding:1.1rem 1.2rem 1.4rem}
+.carte h3{font-size:1.45rem;margin-bottom:.3rem}
+.carte p{font-size:.94rem;color:var(--brun-doux)}
+.chiffres{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.chip{background:#fff;border:1px solid #ead9c3;border-radius:999px;padding:.45rem 1rem;font-size:.9rem;font-weight:600}
+.chip b{color:var(--turquoise-fonce)}
+
+/* GALERIE */
+.galerie{background:var(--creme);padding-bottom:3rem}
+.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.6rem 1.25rem 1.2rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rail figure{flex:0 0 auto;height:min(62vh,460px);scroll-snap-align:center;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(74,53,39,.14);position:relative}
+.rail img{height:100%;width:auto;max-width:none;object-fit:cover}
+.rail figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .9rem .7rem;font-size:.82rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.astuce{font-size:.82rem;color:var(--brun-doux);text-align:center}
+
+/* SOIR */
+.soir{background:linear-gradient(180deg,#2b2440 0%,var(--nuit) 100%);color:#f6ecf2;overflow:hidden}
+.soir h2{color:#fff}
+.soir .eyebrow{color:var(--rose)}
+.soir .lead{color:#d9cbd8}
+.soir .citation{color:#fff;border-color:var(--rose)}
+.soir .citation small{color:#c6b6c8}
+.soir-grille{display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin-top:2.2rem}
+.soir-grille .photo-cadre{box-shadow:0 14px 44px rgba(0,0,0,.4)}
+.soir-grille .haut{grid-row:span 2}
+.soir-grille{grid-auto-rows:clamp(150px,24vw,290px)}
+.soir-grille img{width:100%;height:100%;object-fit:cover}
+#lucioles{position:absolute;inset:0;pointer-events:none;z-index:0}
+.soir .wrap{position:relative;z-index:1}
+
+/* EQUIPEMENTS */
+.equip{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:2rem}
+.equip li{list-style:none;background:#fff;border-radius:14px;padding:.9rem 1rem;font-weight:600;font-size:.93rem;display:flex;gap:.6rem;align-items:center;box-shadow:0 3px 12px rgba(74,53,39,.07)}
+.equip li span{font-size:1.2rem}
+
+/* AUTOUR */
+.autour{background:var(--bois-clair)}
+.trajets{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:2rem}
+.trajet{background:#fff;border-radius:16px;padding:1.1rem;text-align:center;box-shadow:0 3px 12px rgba(74,53,39,.07)}
+.trajet b{display:block;font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--turquoise-fonce);line-height:1}
+.trajet span{font-size:.88rem}
+
+/* AVIS */
+.avis{text-align:center;background:var(--creme)}
+.note{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,14vw,5.5rem);color:var(--rose);line-height:1}
+.avis .citation{border:none;padding:0;max-width:680px;margin:1.6rem auto}
+
+/* TARIFS */
+.tarifs{background:#fff}
+.prix{display:grid;gap:1rem;margin-top:1.8rem}
+@media(min-width:700px){.prix{grid-template-columns:repeat(3,1fr)}}
+.prix div{border:1.5px solid #ecdcc6;border-radius:18px;padding:1.4rem;text-align:center}
+.prix b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:var(--brun)}
+.prix span{font-size:.9rem;color:var(--brun-doux)}
+
+/* NOEL */
+.noel{background:radial-gradient(ellipse at top,#3a2a3f 0%,#221a2b 70%);color:#f8eef2;text-align:center;overflow:hidden}
+.noel h2{color:#fff}
+.noel .eyebrow{color:#ffd9a0}
+.noel .lead{margin-inline:auto;color:#e5d3dd}
+.bon{max-width:520px;margin:2.2rem auto 2rem;background:linear-gradient(135deg,#fdf6ec,#f6e6d2);color:var(--brun);border-radius:22px;padding:2rem 1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative;border:2px dashed var(--bois)}
+.bon .ruban-bon{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--turquoise-fonce);font-weight:700}
+.bon h3{font-size:2rem;margin:.4rem 0}
+.bon p{font-size:.95rem;color:var(--brun-doux)}
+.guirlande{display:flex;justify-content:center;gap:1.1rem;margin-bottom:1.4rem}
+.guirlande i{width:9px;height:9px;border-radius:50%;background:#ffd9a0;box-shadow:0 0 12px #ffd9a0;animation:brille 2.4s ease-in-out infinite}
+.guirlande i:nth-child(2n){background:var(--rose);box-shadow:0 0 12px var(--rose);animation-delay:.6s}
+.guirlande i:nth-child(3n){background:#7fd6d1;box-shadow:0 0 12px #7fd6d1;animation-delay:1.2s}
+@keyframes brille{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* CONTACT */
+.contact{background:var(--creme)}
+.contact-grille{display:grid;gap:2rem;margin-top:2rem}
+@media(min-width:860px){.contact-grille{grid-template-columns:1fr 1fr}}
+.bloc{background:#fff;border-radius:20px;padding:1.6rem;box-shadow:0 6px 22px rgba(74,53,39,.08)}
+.bloc h3{font-size:1.5rem;margin-bottom:.8rem}
+.ligne{display:flex;gap:.8rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid #f1e6d6;font-size:.96rem;overflow-wrap:anywhere}
+.ligne:last-child{border:none}
+.ligne .ic{flex:none;width:1.6rem;text-align:center}
+.ligne a{font-weight:700;text-decoration:none;color:var(--turquoise-fonce)}
+.acces{font-size:.9rem;color:var(--brun-doux);margin-top:.8rem}
+.contact .btns{opacity:1;animation:none;margin-top:1.2rem}
+
+footer{background:var(--brun);color:#e6d5c2;text-align:center;padding:2.4rem 1.25rem 1.6rem;font-size:.88rem}
+footer .nom{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff}
+footer p{margin:.4rem 0}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.vu{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1,.hero .sous,.etoiles,.btns{opacity:1}
+  .reveal{opacity:1;transform:none}
+  #ciel,#lucioles{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Ti Kaz Paradis</div>
+
+<header class="hero">
+  <div class="hero-bg" role="img" aria-label="La piscine de Ti Kaz Paradis sous un ciel rose, entre les palmiers"></div>
+  <canvas id="ciel" aria-hidden="true"></canvas>
+  <div class="wrap hero-txt">
+    <p class="etoiles">★★★★ · Meublé de tourisme</p>
+    <h1>Ti Kaz Paradis</h1>
+    <p class="sous">Un élégant bungalow en bois pour deux, niché au cœur d'un jardin tropical avec piscine, au calme de Trois Mares, au Tampon.</p>
+    <div class="btns">
+      <a class="btn btn-wa" href="https://wa.me/262692324877?text=Bonjour%2C%20je%20souhaiterais%20conna%C3%AEtre%20vos%20disponibilit%C3%A9s%20%C3%A0%20Ti%20Kaz%20Paradis." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+        Mes dates sur WhatsApp</a>
+      <a class="btn btn-ghost" href="tel:+262692324877">Appeler Sylvie</a>
+    </div>
+  </div>
+</header>
+
+<div class="bande" aria-hidden="true"><div class="bande-in">
+  <span>Jardin tropical</span><i>✿</i><span>Piscine</span><i>✿</i><span>Varangue</span><i>✿</i><span>45 m² pour deux</span><i>✿</i><span>Classé 4 étoiles</span><i>✿</i><span>Esprit « Zen Nature »</span><i>✿</i><span>Parking privé</span><i>✿</i><span>Ciel rose du soir</span><i>✿</i>
+  <span>Jardin tropical</span><i>✿</i><span>Piscine</span><i>✿</i><span>Varangue</span><i>✿</i><span>45 m² pour deux</span><i>✿</i><span>Classé 4 étoiles</span><i>✿</i><span>Esprit « Zen Nature »</span><i>✿</i><span>Parking privé</span><i>✿</i><span>Ciel rose du soir</span><i>✿</i>
+</div></div>
+
+<section class="histoire" id="histoire">
+  <div class="wrap duo">
+    <div class="reveal">
+      <p class="eyebrow">Notre histoire</p>
+      <h2>Une kaz imaginée à deux, pour les voyageurs à deux</h2>
+      <p class="lead">Ti Kaz Paradis est indépendant de la villa de ses propriétaires, bâti avec des matériaux éco-responsables, dans un jardin paysager luxuriant et soigné.</p>
+      <blockquote class="citation">« Imaginé, bâti et décoré par nos soins, Ti Kaz Paradis et son jardin sont le fruit de nos complémentarités. »
+        <small>Sylvie, publication partagée sur la page Facebook de Ti Kaz Paradis</small></blockquote>
+      <p class="lead">La Réunion, « chère à mon cœur depuis mon premier séjour en 1989 », est devenue la terre d'accueil de leur changement de vie. Aujourd'hui, ils partagent ce petit coin de paradis avec leurs hôtes, en discrets voisins.</p>
+    </div>
+    <figure class="reveal">
+      <div class="photo-cadre panonceau"><img src="img/panonceau-4-etoiles.jpg" alt="Plaque en bois gravée Ti Kaz Paradis, meublé de tourisme quatre étoiles, avec pompon turquoise" width="590" height="402" loading="lazy"></div>
+      <figcaption class="legende">Le panonceau de bois gravé de Ti Kaz Paradis, meublé de tourisme ★★★★</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="bungalow" id="bungalow">
+  <svg class="vague" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v22c-180 30-360 38-540 22S540 6 360 18 120 46 0 30z" fill="#fbf7f0"/></svg>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Le bungalow</p>
+      <h2>Tout le confort, dans un esprit « Zen Nature »</h2>
+      <p class="lead">Un bungalow en bois de 45 m², pensé pour deux adultes, avec vue et accès direct au jardin, à la piscine et à l'ensemble des aménagements. Tout est pensé pour offrir une expérience confortable et immersive.</p>
+      <div class="chiffres"><span class="chip"><b>2</b> adultes</span><span class="chip"><b>1</b> chambre &amp; dressing</span><span class="chip"><b>45</b> m²</span><span class="chip"><b>★★★★</b> classé</span></div>
+    </div>
+    <div class="cartes">
+      <article class="carte reveal"><div class="im"><img src="img/chambre.jpg" alt="La chambre du bungalow, grand lit et tête de lit tropicale" loading="lazy"></div><div class="t"><h3>La chambre</h3><p>Une chambre avec dressing, rafraîchie par des brasseurs d'air, ouverte sur le jardin.</p></div></article>
+      <article class="carte reveal"><div class="im"><img src="img/sejour-cuisine.jpg" alt="Le séjour et la cuisine en bois du bungalow" loading="lazy"></div><div class="t"><h3>Le séjour</h3><p>Une cuisine américaine équipée avec lave-vaisselle, un salon avec Smart TV, et le lave-linge séchant.</p></div></article>
+      <article class="carte reveal"><div class="im"><img src="img/varangue.jpg" alt="La varangue couverte avec table, voilages et vue sur le jardin" loading="lazy"></div><div class="t"><h3>La varangue</h3><p>Une varangue couverte et une terrasse ouvertes sur le jardin et la piscine.</p></div></article>
+      <article class="carte reveal"><div class="im"><img src="img/piscine-jardin-tropical.jpg" alt="La piscine au cœur du jardin tropical, palmiers et bungalow" loading="lazy"></div><div class="t"><h3>Le jardin</h3><p>Piscine, solarium, pool house et douche solaire, partagés avec les propriétaires.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" id="galerie">
+  <div class="wrap reveal">
+    <p class="eyebrow">En images</p>
+    <h2>Promenade à Ti Kaz Paradis</h2>
+  </div>
+  <div class="rail">
+    <figure><img src="img/piscine-jardin-tropical.jpg" alt="Piscine et bungalow dans le jardin tropical" loading="lazy"><figcaption>La piscine et le jardin</figcaption></figure>
+    <figure><img src="img/bungalow-bois-jardin.jpg" alt="Le bungalow en bois entouré de végétation" loading="lazy"><figcaption>Le bungalow en bois</figcaption></figure>
+    <figure><img src="img/terrasse-bois.jpg" alt="Coin détente sur la terrasse en bois, fauteuil et plantes" loading="lazy"><figcaption>Le coin détente</figcaption></figure>
+    <figure><img src="img/jardin-transats.jpg" alt="Transats blancs dans le jardin luxuriant" loading="lazy"><figcaption>Les transats du jardin</figcaption></figure>
+    <figure><img src="img/chambre.jpg" alt="La chambre" loading="lazy"><figcaption>La chambre</figcaption></figure>
+    <figure><img src="img/plantes-tropicales.jpg" alt="Plantes tropicales colorées du jardin" loading="lazy"><figcaption>Les couleurs du jardin</figcaption></figure>
+    <figure><img src="img/jardin-coucher-soleil.jpg" alt="Jardin tropical et bougainvillées au coucher du soleil" loading="lazy"><figcaption>Le jardin au coucher du soleil</figcaption></figure>
+  </div>
+  <p class="astuce">Faites glisser pour parcourir →</p>
+</section>
+
+<section class="soir" id="soir">
+  <canvas id="lucioles" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Quand le soir tombe</p>
+      <h2>Le jardin et la piscine s'illuminent</h2>
+      <p class="lead">En soirée, le jardin et la piscine s'illuminent pour le plaisir des yeux, juste après le grand spectacle du ciel.</p>
+      <blockquote class="citation">« Le cœur grand ouvert et l'émerveillement devant mon ciel rose en fin de journée… »
+        <small>Sylvie, publication du 18 octobre 2026, partagée par Ti Kaz Paradis</small></blockquote>
+    </div>
+    <div class="soir-grille">
+      <div class="photo-cadre haut reveal"><img src="img/piscine-nuit.jpg" alt="La piscine illuminée de bleu à la nuit tombée" loading="lazy"></div>
+      <div class="photo-cadre reveal"><img src="img/ciel-rose-palmiers.jpg" alt="Ciel rose et palmiers en silhouette au-dessus du jardin" loading="lazy"></div>
+      <div class="photo-cadre reveal"><img src="img/piscine-ciel-rose.jpg" alt="Reflets roses du ciel sur la piscine" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="equipements">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Les équipements</p>
+      <h2>Prêt à vous accueillir</h2>
+    </div>
+    <ul class="equip reveal">
+      <li><span>🏊</span>Piscine</li><li><span>📶</span>Wifi offert</li><li><span>🔥</span>Barbecue</li><li><span>🌿</span>Salon de jardin</li>
+      <li><span>🍽️</span>Lave-vaisselle</li><li><span>🧺</span>Lave-linge &amp; sèche-linge</li><li><span>🌀</span>Brasseurs d'air</li><li><span>📺</span>Smart TV</li>
+      <li><span>🚗</span>Parking privé et sécurisé</li><li><span>👕</span>Fer et planche à repasser</li>
+    </ul>
+  </div>
+</section>
+
+<section class="autour" id="autour">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Autour de la kaz</p>
+      <h2>Entre lagon et volcan</h2>
+      <p class="lead">Dans le secteur de la Ligne des 400, en bordure de Saint-Pierre, à une altitude tempérée, au calme d'une voie privée, près d'un petit bois où vivent de nombreux oiseaux.</p>
+    </div>
+    <div class="trajets reveal">
+      <div class="trajet"><b>3 min</b><span>Trois Mares</span></div>
+      <div class="trajet"><b>15 min</b><span>Saint-Pierre et son lagon</span></div>
+      <div class="trajet"><b>15 min</b><span>Centre-ville du Tampon</span></div>
+      <div class="trajet"><b>25 min</b><span>Cité du Volcan</span></div>
+      <div class="trajet"><b>30 min</b><span>Belvédère de Bois Court</span></div>
+      <div class="trajet"><b>55 min</b><span>Le Volcan</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap reveal">
+    <p class="eyebrow">Ils en parlent</p>
+    <p class="note">4,9<small style="font-size:.4em">/5</small></p>
+    <p>La note des voyageurs sur Airbnb, « Coup de cœur voyageurs »</p>
+    <blockquote class="citation">« Que dire, nous avons séjourné à Ti Kaz Paradis durant 1 semaine. Ça a été pour nous une semaine exceptionnelle. »
+      <small>Un voyageur, recommandation sur la page Facebook de Ti Kaz Paradis</small></blockquote>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="wrap reveal">
+    <p class="eyebrow">Tarifs 2026</p>
+    <h2>Votre séjour à deux</h2>
+    <div class="prix">
+      <div><b>140 – 150 €</b><span>la nuit</span></div>
+      <div><b>60 €</b><span>frais de ménage</span></div>
+      <div><b>FR · EN · ES</b><span>on vous accueille en français, anglais et espagnol</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="wrap reveal">
+    <div class="guirlande" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="eyebrow">Offrir pour Noël</p>
+    <h2>Offrez une parenthèse à deux</h2>
+    <p class="lead">Une nuit sous le ciel rose de Trois Mares, un bain dans le jardin tropical, une soirée au bord de la piscine illuminée : le plus beau des cadeaux pour ceux qu'on aime.</p>
+    <div class="bon">
+      <p class="ruban-bon">Idée cadeau</p>
+      <h3>Un séjour à Ti Kaz Paradis</h3>
+      <p>Écrivez à Sylvie : elle vous aide à imaginer le séjour à offrir, selon vos envies et ses disponibilités.</p>
+    </div>
+    <a class="btn btn-wa" href="https://wa.me/262692324877?text=Bonjour%20Sylvie%2C%20je%20souhaiterais%20offrir%20un%20s%C3%A9jour%20%C3%A0%20Ti%20Kaz%20Paradis%20pour%20No%C3%ABl.%20Comment%20pouvons-nous%20faire%20%3F" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+      Offrir un séjour</a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Réserver</p>
+      <h2>On vous attend à Trois Mares</h2>
+      <p class="lead">Une question, des dates en tête ? Sylvie vous répond avec plaisir.</p>
+    </div>
+    <div class="contact-grille">
+      <div class="bloc reveal">
+        <h3>Coordonnées</h3>
+        <div class="ligne"><span class="ic">📞</span><a href="tel:+262692324877">06 92 32 48 77</a></div>
+        <div class="ligne"><span class="ic">✉️</span><a href="mailto:sylvieetgregory@hotmail.com">sylvieetgregory@hotmail.com</a></div>
+        <div class="ligne"><span class="ic">📍</span><span>23 rue Louis Aragon, Trois Mares, 97430 Le Tampon</span></div>
+        <div class="ligne"><span class="ic">📘</span><a href="https://www.facebook.com/profile.php?id=100094902035505" target="_blank" rel="noopener">Ti Kaz Paradis sur Facebook</a></div>
+        <div class="ligne"><span class="ic">📷</span><a href="https://www.instagram.com/ti_kaz_paradis/" target="_blank" rel="noopener">@ti_kaz_paradis</a></div>
+        <div class="ligne"><span class="ic">🏡</span><a href="https://www.airbnb.fr/rooms/913669220627939842" target="_blank" rel="noopener">L'annonce Airbnb</a></div>
+        <div class="btns">
+          <a class="btn btn-wa" href="https://wa.me/262692324877?text=Bonjour%2C%20je%20souhaiterais%20conna%C3%AEtre%20vos%20disponibilit%C3%A9s%20%C3%A0%20Ti%20Kaz%20Paradis." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-brun" href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.2683127,55.4947355" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+      <div class="bloc reveal">
+        <h3>Pour arriver</h3>
+        <p class="acces">De Saint-Pierre, prenez la RN3 direction Le Tampon, sortie Condé Concession. Au rond-point, 3<sup>e</sup> sortie à gauche direction Ligne 400. Continuez sur la ligne 400, « rue des Flamboyants », jusqu'au croisement avec le chemin Stéphane. 30 mètres plus loin, sur la droite, empruntez la voie privée montante « Chemin Louis Aragon » : le portail est sur la gauche, avec une plaque en bois gravée au nom de Ti Kaz Paradis.</p>
+        <div class="photo-cadre" style="margin-top:1.2rem"><img src="img/jardin-coucher-soleil.jpg" alt="Le jardin de Ti Kaz Paradis au coucher du soleil" loading="lazy" style="aspect-ratio:16/10"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="nom">Ti Kaz Paradis</p>
+  <p>Bungalow en bois · Meublé de tourisme ★★★★ · Trois Mares, Le Tampon, La Réunion</p>
+  <p style="opacity:.75;margin-top:1rem">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Ti Kaz Paradis.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(()=>{
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(calme)return;
+function scene(id,n,mk,draw){
+  const c=document.getElementById(id);if(!c)return;const x=c.getContext('2d');let w,h,ps=[],on=true,vis=true;
+  const fit=()=>{const r=devicePixelRatio||1;w=c.offsetWidth;h=c.offsetHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0)};
+  fit();addEventListener('resize',fit);for(let i=0;i<n;i++)ps.push(mk(w,h,true));
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(c);
+  document.addEventListener('visibilitychange',()=>on=!document.hidden);
+  (function f(t){if(on&&vis){x.clearRect(0,0,w,h);ps.forEach((p,i)=>{if(draw(x,p,t,w,h))ps[i]=mk(w,h,false)})}requestAnimationFrame(f)})(0);
+}
+/* petales de bougainvillee dans le hero */
+scene('ciel',18,(w,h,d)=>({x:Math.random()*w,y:d?Math.random()*h:-20,s:5+Math.random()*6,v:.3+Math.random()*.5,a:Math.random()*6,r:.01+Math.random()*.02,o:.45+Math.random()*.35,c:Math.random()<.6?'228,138,166':'255,217,160'}),
+(x,p,t,w,h)=>{p.y+=p.v;p.a+=p.r;p.x+=Math.sin(p.a)*.6;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=`rgba(${p.c},${p.o})`;x.beginPath();x.ellipse(0,0,p.s,p.s*.55,0,0,7);x.fill();x.restore();return p.y>h+20});
+/* lucioles le soir */
+scene('lucioles',26,(w,h)=>({x:Math.random()*w,y:Math.random()*h,dx:(Math.random()-.5)*.3,dy:(Math.random()-.5)*.3,r:1.2+Math.random()*1.8,p:Math.random()*6}),
+(x,p,t,w,h)=>{p.x+=p.dx;p.y+=p.dy;p.p+=.02;const o=.25+.5*Math.abs(Math.sin(p.p));const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*6);g.addColorStop(0,`rgba(255,226,170,${o})`);g.addColorStop(1,'rgba(255,226,170,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*6,0,7);x.fill();return p.x<-20||p.x>w+20||p.y<-20||p.y>h+20});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Ti Kaz Paradis" defer></script>
+</body>
+</html>

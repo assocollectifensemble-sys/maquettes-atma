@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Saloon 440 · Barbershop à La Cressonnière, Saint-André</title>
+<meta name="description" content="Coupe homme, dégradé, barbe et entretien, avec ou sans rendez-vous. The Saloon 440, 7 bis rue Gabriel Vayaboury, La Cressonnière, Saint-André. 0692 07 90 99.">
+<meta property="og:title" content="The Saloon 440 · Votre style, notre savoir-faire">
+<meta property="og:description" content="Le barbershop de La Cressonnière à Saint-André : dégradés nets, coupes soignées, barbes bien travaillées, avec ou sans rendez-vous.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/the-saloon-440/img/og-saloon.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/the-saloon-440/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#1b191b;--charbon:#2d2a2d;--charbon-2:#3a363a;--or:#c9a24a;--or-clair:#e4c77e;
+  --bois:#d4a574;--creme:#f4efe6;--creme-2:#e9e1d3;--rouge:#b8322a;--bleu:#1f4fa8;
+  --ink:#1f1d20;--gris:#6a6469;--r:16px;--ombre:0 16px 40px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,Inter,sans-serif;line-height:1.1;letter-spacing:.01em;text-transform:uppercase}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ribbon{background:var(--noir);color:#d9d3c7;font-size:13px;text-align:center;padding:8px 14px}
+.ribbon b{color:var(--or)}
+
+/* en-tête */
+header.top{position:sticky;top:0;z-index:30;background:rgba(27,25,27,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,74,.25)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.marque img{width:44px;height:44px;border-radius:50%;border:2px solid var(--or)}
+.marque b{font-family:Oswald;font-weight:600;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.marque small{display:block;font-size:11.5px;color:#b9b2a6;font-weight:500;line-height:1.2}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;text-decoration:none;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--or);color:var(--noir);box-shadow:0 8px 22px rgba(201,162,74,.35)}
+.btn-noir{background:var(--charbon);color:#fff}
+.btn-clair{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.top .btn{padding:9px 15px;font-size:14px}
+.respire{animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 8px 32px rgba(201,162,74,.65)}}
+
+/* poteau de barbier */
+.poteau{display:inline-block;width:12px;height:44px;border-radius:7px;border:2px solid var(--or);background:repeating-linear-gradient(135deg,#fff 0 6px,var(--rouge) 6px 12px,#fff 12px 18px,var(--bleu) 18px 24px);background-size:100% 34px;animation:tourne 1.6s linear infinite;flex:none}
+@keyframes tourne{to{background-position:0 34px}}
+
+/* hero */
+.hero{position:relative;min-height:min(90vh,840px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero .fond{position:absolute;inset:0;z-index:-2;background:url(img/salon.webp) center 40%/cover;animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.15) translateX(-2%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(27,25,27,.25) 0%,rgba(27,25,27,.45) 45%,rgba(27,25,27,.95) 100%)}
+#meches{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero .wrap{padding:0 0 64px}
+.etiquette{display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.35);border:1px solid rgba(201,162,74,.55);padding:6px 14px 6px 8px;border-radius:999px;font-size:13px;margin-bottom:18px}
+.etiquette .poteau{height:24px;width:9px;background-size:100% 24px}
+.hero h1{font-size:clamp(38px,8vw,76px);font-weight:700;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--or)}
+.ciseau{display:block;height:3px;width:0;background:linear-gradient(90deg,var(--or),var(--or-clair));margin:18px 0;animation:coupe 1.5s .6s cubic-bezier(.6,.1,.2,1) forwards;position:relative}
+@keyframes coupe{to{width:min(260px,62%)}}
+.hero p.lead{font-size:clamp(16px,2.4vw,19px);max-width:52ch;opacity:.95}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.apparait{opacity:0;transform:translateY(18px);animation:monte .9s .2s forwards}
+@keyframes monte{to{opacity:1;transform:none}}
+
+/* bandeau */
+.bandeau{background:var(--or);color:var(--noir);overflow:hidden;white-space:nowrap;padding:13px 0;font-family:Oswald;font-weight:600;letter-spacing:.08em;font-size:16px;text-transform:uppercase}
+.bandeau .piste{display:inline-block;animation:defile 36s linear infinite}
+.bandeau span{margin:0 18px}
+.bandeau i{font-style:normal;opacity:.7}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+section{padding:84px 0}
+.sur-titre{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--rouge);font-weight:600;margin-bottom:10px}
+h2{font-size:clamp(30px,5vw,46px);color:var(--charbon);margin-bottom:16px}
+.intro{max-width:62ch;color:var(--gris);font-size:17px}
+.italique{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;text-transform:none;color:var(--or)}
+
+/* histoire */
+.histoire{display:grid;gap:40px;align-items:center}
+.citation{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--ombre);border-left:5px solid var(--or);margin-top:22px}
+.citation p{font-size:17px}
+.citation small{display:block;margin-top:12px;color:var(--gris);font-size:13px}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.chiffres div{background:var(--creme-2);border-radius:14px;padding:16px 10px;text-align:center}
+.chiffres b{display:block;font-family:Oswald;font-size:27px;color:var(--charbon)}
+.chiffres span{font-size:13px;color:var(--gris)}
+.medaillon{position:relative;max-width:420px;margin-inline:auto}
+.medaillon img{border-radius:50%;box-shadow:0 20px 50px rgba(0,0,0,.3);border:6px solid var(--or)}
+.medaillon::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed var(--or);animation:rond 40s linear infinite}
+@keyframes rond{to{transform:rotate(360deg)}}
+.medaillon figcaption{text-align:center;margin-top:18px;font-size:13px;color:var(--gris)}
+
+/* prestations */
+.prest{background:var(--noir);color:#fff;position:relative}
+.prest h2{color:#fff}
+.prest .intro{color:#c4bdb1}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:36px}
+.carte{background:var(--charbon);border-radius:var(--r);padding:26px 24px;transition:transform .25s,box-shadow .25s,border-color .25s;border:1px solid rgba(201,162,74,.18)}
+.carte:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.carte svg{width:42px;height:42px;margin-bottom:14px}
+.carte h3{font-size:21px;color:var(--or-clair);margin-bottom:6px;letter-spacing:.05em}
+.carte p{font-size:15px;color:#d2ccc1}
+.carte q{font-style:italic;color:#fff}
+.pastilles{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pastilles span{border:1px solid rgba(201,162,74,.5);color:var(--or-clair);border-radius:999px;padding:7px 15px;font-size:14px}
+.pastilles span.plein{background:var(--or);color:var(--noir);font-weight:600;border-color:var(--or)}
+
+/* le salon */
+.galerie{display:grid;gap:16px;margin-top:34px}
+.galerie figure{border-radius:var(--r);overflow:hidden;position:relative;box-shadow:var(--ombre);background:#ccc}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:10px;bottom:10px;right:10px;background:rgba(27,25,27,.82);color:#fff;font-size:13px;padding:7px 11px;border-radius:8px;width:fit-content}
+.galerie .large{aspect-ratio:16/9}
+.galerie .haute{aspect-ratio:3/4}
+.galerie .bande{aspect-ratio:16/7}
+.galerie .bande img{object-position:center 40%}
+
+/* journée */
+.journee{background:linear-gradient(180deg,var(--creme) 0,var(--creme-2) 100%)}
+.posts{display:grid;gap:18px;margin-top:34px}
+.post{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--ombre);position:relative}
+.post .date{font-family:Oswald;font-size:13px;letter-spacing:.12em;color:var(--rouge);text-transform:uppercase}
+.post p{margin-top:8px;font-size:16px}
+.post p.cite{font-style:italic}
+.post small{display:block;margin-top:10px;color:var(--gris);font-size:13px}
+
+/* anniversaire */
+.trois-ans{background:var(--charbon);color:#fff;text-align:center;overflow:hidden;position:relative}
+.trois-ans .chiffre{font-family:Oswald;font-size:clamp(110px,22vw,200px);line-height:.9;color:var(--or);font-weight:700;letter-spacing:-.02em}
+.trois-ans .chiffre small{font-size:.32em;display:block;letter-spacing:.2em;color:#fff;margin-top:6px}
+.trois-ans blockquote{max-width:640px;margin:26px auto 0;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(18px,2.6vw,22px);color:#efe8db}
+.trois-ans cite{display:block;margin-top:14px;font-style:normal;font-size:13px;color:#b9b2a6}
+
+/* fêtes */
+.fetes{background:linear-gradient(135deg,#1b191b 0%,#3a2a20 100%);color:#fff;position:relative;overflow:hidden}
+.fetes .boite{display:grid;gap:30px;align-items:center}
+.fetes h2{color:#fff}
+.fetes p{color:#ddd5c8;font-size:17px;max-width:56ch}
+.fetes .carte-cadeau{background:linear-gradient(145deg,#2d2a2d,#1b191b);border:1px solid var(--or);border-radius:20px;padding:30px 26px;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(-2deg);max-width:420px;margin-inline:auto}
+.carte-cadeau .ligne{display:flex;align-items:center;gap:12px}
+.carte-cadeau b{font-family:Oswald;font-size:26px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.carte-cadeau p{margin-top:14px;font-family:"Playfair Display",serif;font-style:italic;font-size:20px;color:#fff}
+.carte-cadeau small{display:block;margin-top:18px;font-size:12px;color:#9e978c}
+.carte-cadeau .ruban{position:absolute;top:0;bottom:0;right:44px;width:14px;background:linear-gradient(var(--rouge),#8e231d)}
+.guirlande{position:absolute;top:0;left:0;width:100%;height:26px;pointer-events:none}
+.scintille{animation:scint 2.4s ease-in-out infinite}
+.scintille:nth-child(2n){animation-delay:.8s}.scintille:nth-child(3n){animation-delay:1.6s}
+@keyframes scint{50%{opacity:.25}}
+.boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* contact */
+.contact-grille{display:grid;gap:22px;margin-top:30px}
+.bloc{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--ombre)}
+.bloc h3{color:var(--charbon);font-size:20px;margin-bottom:12px;letter-spacing:.04em}
+.bloc ul{list-style:none;display:grid;gap:10px}
+.bloc a{color:var(--charbon);font-weight:600;text-decoration-color:var(--or);word-break:break-word}
+.horaires div{display:flex;justify-content:space-between;border-bottom:1px dashed #d7cfbf;padding:7px 0;font-size:15px}
+.horaires div b{font-weight:600}
+.note{font-size:14px;color:var(--gris);margin-top:12px}
+
+footer{background:var(--noir);color:#b9b2a6;text-align:center;padding:34px 20px 26px;font-size:14px}
+footer b{color:#fff}
+
+.revele{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.revele.vu{opacity:1;transform:none}
+
+@media (min-width:860px){
+  .histoire{grid-template-columns:1.15fr .85fr}
+  .galerie{grid-template-columns:1fr 1fr}
+  .galerie .large{grid-column:1 / span 2;aspect-ratio:auto;height:520px}
+  .galerie .bande{aspect-ratio:auto;height:250px}
+  .posts{grid-template-columns:repeat(3,1fr)}
+  .fetes .boite{grid-template-columns:1.2fr .8fr}
+  .contact-grille{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:859px){
+  .top .btn span{display:none}
+  .chiffres{gap:8px}.chiffres b{font-size:21px}.chiffres span{font-size:12px}.chiffres div{padding:14px 6px}
+  section{padding:64px 0}
+  .medaillon{max-width:300px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revele,.apparait{opacity:1;transform:none}
+  .ciseau{width:220px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour The Saloon 440</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#">
+      <img src="img/logo.webp" alt="Logo The Saloon 440" width="44" height="44">
+      <span><b>The Saloon 440</b><small>Barbershop · Saint-André</small></span>
+    </a>
+    <a class="btn btn-or" href="tel:+262692079099" aria-label="Appeler The Saloon 440">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      <span>0692 07 90 99</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero" aria-label="Accueil">
+  <div class="fond" role="img" aria-label="Le salon The Saloon 440 : postes de coupe en bois clair, miroirs éclairés et fauteuils noirs"></div>
+  <canvas id="meches" aria-hidden="true"></canvas>
+  <div class="wrap apparait">
+    <span class="etiquette"><span class="poteau" aria-hidden="true"></span>Barbershop mixte · La Cressonnière, Saint-André</span>
+    <h1>Votre style, <em>notre savoir-faire.</em></h1>
+    <span class="ciseau" aria-hidden="true"></span>
+    <p class="lead">Coupe homme, dégradé, barbe et entretien : toute l'équipe vous accueille avec ou sans rendez-vous, au 7 bis rue Gabriel Vayaboury.</p>
+    <div class="ctas">
+      <a class="btn btn-or respire" href="tel:+262692079099">Réserver au 0692 07 90 99</a>
+      <a class="btn btn-clair" href="#horaires">Horaires et accès</a>
+    </div>
+  </div>
+</section>
+
+<div class="bandeau" aria-hidden="true"><div class="piste">
+  <span>Coupe homme</span><i>✂</i><span>Dégradé</span><i>✂</i><span>Barbe</span><i>✂</i><span>Entretien</span><i>✂</i><span>Style italien</span><i>✂</i><span>Avec ou sans rendez-vous</span><i>✂</i><span>#TheSaloon440</span><i>✂</i>
+  <span>Coupe homme</span><i>✂</i><span>Dégradé</span><i>✂</i><span>Barbe</span><i>✂</i><span>Entretien</span><i>✂</i><span>Style italien</span><i>✂</i><span>Avec ou sans rendez-vous</span><i>✂</i><span>#TheSaloon440</span><i>✂</i>
+</div></div>
+
+<section id="histoire">
+  <div class="wrap histoire">
+    <div class="revele">
+      <p class="sur-titre">L'histoire du salon</p>
+      <h2>Né à Saint-André, <span class="italique">ouvert pour le quartier</span></h2>
+      <p class="intro">Jérôme a commencé à coiffer ses proches dès le lycée. En 2012, il rejoint le premier barbershop de Saint-André, apprend le métier sur le terrain, puis coiffe à La Réunion comme à Paris. À 30 ans, il ouvre son propre salon à La Cressonnière : The Saloon 440, devenu un rendez-vous du quartier grâce au bouche-à-oreille.</p>
+      <div class="citation">
+        <p>« C'est une fierté d'avoir ouvert mon salon ici. »</p>
+        <small>Jérôme, fondateur de The Saloon 440, dans son portrait publié par l'Adie</small>
+      </div>
+      <div class="chiffres">
+        <div><b>2012</b><span>premiers pas en barbershop</span></div>
+        <div><b>3 ans</b><span>fêtés le 1er mai 2026</span></div>
+        <div><b>1,1 K</b><span>abonnés Facebook</span></div>
+      </div>
+    </div>
+    <figure class="medaillon revele">
+      <img src="img/logo.webp" alt="Logo de The Saloon 440 : un barbier dessiné en noir et blanc" width="600" height="599" loading="lazy">
+      <figcaption>Le logo du salon</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="prest" id="prestations">
+  <div class="wrap">
+    <p class="sur-titre revele" style="color:var(--or)">Prestations</p>
+    <h2 class="revele">Une coupe propre, une barbe bien travaillée</h2>
+    <p class="intro revele">« Envie d'un bon dégradé, d'une coupe propre ou d'une barbe bien travaillée ? » L'équipe s'occupe de vous, pour un rafraîchissement comme pour un nouveau style.</p>
+    <div class="cartes">
+      <article class="carte revele">
+        <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="12" cy="31" r="6" fill="none" stroke="#c9a24a" stroke-width="2.5"/><circle cx="30" cy="31" r="6" fill="none" stroke="#c9a24a" stroke-width="2.5"/><path d="M15 26 L31 5 M27 26 L11 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Coupe homme</h3>
+        <p>Une coupe fraîche et soignée, adaptée à votre style, dans une ambiance barber professionnelle.</p>
+      </article>
+      <article class="carte revele">
+        <svg viewBox="0 0 42 42" aria-hidden="true"><rect x="5" y="6" width="32" height="7" rx="2" fill="#fff"/><rect x="5" y="16" width="32" height="6" rx="2" fill="#c9a24a" opacity=".85"/><rect x="5" y="25" width="32" height="5" rx="2" fill="#c9a24a" opacity=".55"/><rect x="5" y="33" width="32" height="3" rx="1.5" fill="#c9a24a" opacity=".3"/></svg>
+        <h3>Dégradé</h3>
+        <p>Le dégradé net, du plus court au plus long, travaillé à la tondeuse et aux ciseaux : la spécialité de la maison.</p>
+      </article>
+      <article class="carte revele">
+        <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 10 L30 10 L34 14 L12 14 Z" fill="#fff"/><path d="M12 14 L14 34" stroke="#c9a24a" stroke-width="3.5" stroke-linecap="round"/><path d="M22 22c4 0 8 3 10 8" stroke="#c9a24a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <h3>Barbe</h3>
+        <p>Taille de barbe soignée et entretien régulier, pour une barbe bien dessinée jusqu'au moindre contour.</p>
+      </article>
+      <article class="carte revele">
+        <svg viewBox="0 0 42 42" aria-hidden="true"><rect x="6" y="9" width="10" height="24" fill="#2f8f4e"/><rect x="16" y="9" width="10" height="24" fill="#fff"/><rect x="26" y="9" width="10" height="24" fill="#b8322a"/></svg>
+        <h3>Style italien</h3>
+        <p><q>Dégradé propre, coupe soignée et barbe parfaitement sculptée pour un look élégant et intemporel.</q></p>
+      </article>
+    </div>
+    <div class="pastilles revele">
+      <span class="plein">Avec ou sans rendez-vous</span><span>Barbershop mixte</span><span>Réservation par téléphone</span><span>Ouvert le samedi</span>
+    </div>
+  </div>
+</section>
+
+<section id="salon">
+  <div class="wrap">
+    <p class="sur-titre revele">Le salon</p>
+    <h2 class="revele">Entrez au Saloon</h2>
+    <p class="intro revele">Des postes en bois clair, des miroirs éclairés, un coin d'attente avec canapé et plantes vertes : un vrai lieu de quartier, où l'on vient se faire beau dans la bonne humeur.</p>
+    <div class="galerie">
+      <figure class="large revele"><img src="img/salon.webp" alt="Intérieur du salon : postes de coupe en bois clair, miroirs éclairés, fauteuils noirs et luminaires géométriques" width="1280" height="960" loading="lazy"><figcaption>Les postes de coupe</figcaption></figure>
+      <figure class="bande revele"><img src="img/coin-attente.webp" alt="Coin d'attente du salon : canapés gris, plante verte et grandes baies vitrées" width="1200" height="288" loading="lazy"><figcaption>Le coin d'attente</figcaption></figure>
+      <figure class="bande revele"><img src="img/coupe-degrade.webp" alt="Détail d'une coupe : volume sur le dessus et dégradé net sur les côtés" width="1200" height="367" loading="lazy"><figcaption>Volume et dégradé, juin 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="journee" id="journee">
+  <div class="wrap">
+    <p class="sur-titre revele">Au fil des jours</p>
+    <h2 class="revele">Des créneaux chaque jour, <span class="italique">et toujours le sourire</span></h2>
+    <div class="posts">
+      <article class="post revele">
+        <span class="date">Publication du salon</span>
+        <p class="cite">« Toute l'équipe est en place et prête à vous accueillir pour une nouvelle journée de coupes, de dégradés et de bonne humeur ! »</p>
+        <small>The Saloon 440 sur Facebook</small>
+      </article>
+      <article class="post revele">
+        <span class="date">11 novembre 2026</span>
+        <p class="cite">« Votre salon THE SALOON 440 est ouvert aujourd'hui, malgré ce jour férié ! »</p>
+        <small>Ouvert le matin, avec ou sans RDV</small>
+      </article>
+      <article class="post revele">
+        <span class="date">17 novembre 2026</span>
+        <p class="cite">« Nous serons de retour en pleine forme pour attaquer ce fameux mois de décembre et vous préparer pour les fêtes ! »</p>
+        <small>The Saloon 440 sur Facebook</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="trois-ans" id="anniversaire">
+  <div class="wrap">
+    <p class="sur-titre revele" style="color:var(--or)">1er mai 2026</p>
+    <div class="chiffre revele">3<small>ans déjà</small></div>
+    <blockquote class="revele">« Grâce à votre fidélité, votre confiance et votre soutien […] On continue à grandir, à s'améliorer et à vous donner le meilleur. »
+      <cite>The Saloon 440, pour ses 3 ans</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="fetes" id="fetes">
+  <svg class="guirlande" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q150 26 300 4 T600 4 T900 4 T1200 4" stroke="#c9a24a" stroke-width="1.5" fill="none" opacity=".7"/><g fill="#c9a24a"><circle class="scintille" cx="150" cy="15" r="3"/><circle class="scintille" cx="450" cy="15" r="3"/><circle class="scintille" cx="750" cy="15" r="3"/><circle class="scintille" cx="1050" cy="15" r="3"/></g><g fill="#b8322a"><circle class="scintille" cx="300" cy="5" r="3"/><circle class="scintille" cx="600" cy="5" r="3"/><circle class="scintille" cx="900" cy="5" r="3"/></g></svg>
+  <div class="wrap boite">
+    <div class="revele">
+      <p class="sur-titre" style="color:var(--or)">Décembre au Saloon</p>
+      <h2>Prêts pour les fêtes, <span class="italique">frais pour le réveillon</span></h2>
+      <p>Une coupe nette pour les repas de famille, une barbe bien dessinée pour le réveillon : réservez votre créneau de décembre dès maintenant. Et pour faire plaisir à un proche, offrez-lui un passage au Saloon : l'équipe vous dit comment par téléphone.</p>
+      <div class="boutons">
+        <a class="btn btn-or respire" href="tel:+262692079099">Réserver mon créneau des fêtes</a>
+        <a class="btn btn-clair" href="https://www.facebook.com/107835948944109" target="_blank" rel="noopener">Suivre les disponibilités</a>
+      </div>
+    </div>
+    <div class="carte-cadeau revele" aria-hidden="true">
+      <span class="ruban"></span>
+      <div class="ligne"><span class="poteau"></span><b>The Saloon 440</b></div>
+      <p>Un moment au salon, à offrir pour les fêtes</p>
+      <small>Illustration · 7 bis rue Gabriel Vayaboury, Saint-André</small>
+    </div>
+  </div>
+</section>
+
+<section id="horaires">
+  <div class="wrap">
+    <p class="sur-titre revele">Contact</p>
+    <h2 class="revele">On vous attend au salon</h2>
+    <div class="contact-grille">
+      <div class="bloc revele">
+        <h3>Réserver</h3>
+        <ul>
+          <li>Téléphone : <a href="tel:+262692079099">0692 07 90 99</a></li>
+          <li>E-mail : <a href="mailto:thesaloon.440@gmail.com">thesaloon.440@gmail.com</a></li>
+          <li>Facebook : <a href="https://www.facebook.com/107835948944109" target="_blank" rel="noopener">The Saloon 440</a></li>
+          <li>Instagram : <a href="https://www.instagram.com/thesaloon440/" target="_blank" rel="noopener">@thesaloon440</a></li>
+        </ul>
+        <div class="boutons"><a class="btn btn-noir" href="tel:+262692079099">Appeler le salon</a></div>
+      </div>
+      <div class="bloc revele">
+        <h3>Horaires</h3>
+        <div class="horaires">
+          <div><b>Mardi</b><span>9 h – 17 h</span></div>
+          <div><b>Mercredi</b><span>9 h – 18 h</span></div>
+          <div><b>Jeudi</b><span>9 h – 17 h</span></div>
+          <div><b>Vendredi</b><span>8 h 30 – 18 h 30</span></div>
+          <div><b>Samedi</b><span>8 h 30 – 18 h 30</span></div>
+        </div>
+        <p class="note">Avec ou sans rendez-vous. Les jours fériés et les petites pauses sont annoncés sur la page Facebook du salon.</p>
+      </div>
+      <div class="bloc revele">
+        <h3>Venir</h3>
+        <p>7 bis rue Gabriel Vayaboury<br>La Cressonnière, 97440 Saint-André</p>
+        <div class="boutons"><a class="btn btn-or" href="https://www.google.com/maps/search/?api=1&amp;query=7%20bis%20rue%20Gabriel%20Vayaboury%2097440%20Saint-Andr%C3%A9" target="_blank" rel="noopener">Itinéraire</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>The Saloon 440</b> · Barbershop · La Cressonnière, Saint-André, La Réunion<br>
+  Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de The Saloon 440.
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(function(){
+  var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.revele');
+  if(reduit||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});}
+  if(reduit)return;
+  /* petites mèches coupées qui tombent doucement, avec quelques éclats dorés */
+  var c=document.getElementById('meches'),x=c.getContext('2d'),W,H,P=[],run=true,dpr=Math.min(devicePixelRatio||1,2);
+  function taille(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  taille();addEventListener('resize',taille);
+  var n=W<600?18:32;
+  function neuve(p,haut){p.x=Math.random()*W;p.y=haut?-20:Math.random()*H;p.l=5+Math.random()*9;p.a=Math.random()*6.28;p.va=(Math.random()-.5)*.03;p.vy=.25+Math.random()*.5;p.o=.25+Math.random()*.4;p.or=Math.random()<.28;p.s=Math.random()*6.28;return p}
+  for(var i=0;i<n;i++)P.push(neuve({},false));
+  function f(){if(!run)return;x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];p.s+=.012;p.y+=p.vy;p.x+=Math.sin(p.s)*.35;p.a+=p.va;
+      if(p.y>H+20)neuve(p,true);
+      if(p.or){x.beginPath();x.fillStyle='rgba(228,199,126,'+(p.o*(.5+.5*Math.sin(p.s*3)))+')';x.arc(p.x,p.y,1.4,0,6.283);x.fill();}
+      else{x.save();x.translate(p.x,p.y);x.rotate(p.a);x.strokeStyle='rgba(245,238,226,'+p.o+')';x.lineWidth=1.1;x.lineCap='round';x.beginPath();x.moveTo(-p.l/2,0);x.quadraticCurveTo(0,-2,p.l/2,0);x.stroke();x.restore();}
+    }
+    requestAnimationFrame(f)}
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(f)});
+  requestAnimationFrame(f);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="The Saloon 440" defer></script>
+</body>
+</html>
