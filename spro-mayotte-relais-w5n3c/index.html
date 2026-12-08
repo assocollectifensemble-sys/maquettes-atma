@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype · Où trouver un Point Relais SPRO ? (Mayotte, démo Atma Digital)</title>
+<meta name="description" content="Prototype du portail SPRO Mayotte : trouver un lieu d'accueil par commune, par public et par besoin, en visuel et en audio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23005f73'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#102a30;--muted:#435a60;--bg:#f4f8f7;--card:#fff;--brand:#005f73;--brand2:#003f4c;--sun:#b45309;--soft:#e0f0ee;--line:#c9dcd9}
+*{box-sizing:border-box}
+body{margin:0;font:1.05rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:var(--ink);background:var(--bg)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.5rem 1rem;z-index:9}.skip:focus{left:1rem}
+.demo-bar{background:var(--brand2);color:#fff;font-size:.85rem;padding:.5rem 1rem;text-align:center}.demo-bar p{margin:0}
+header,main,footer{max-width:1100px;margin:0 auto;padding:.8rem 1rem}
+header h1{font-size:clamp(1.4rem,4vw,2rem);margin:.3rem 0}
+header p{margin:.2rem 0;color:var(--muted)}
+.langs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}
+.langs button,.listen{font:inherit;font-size:.9rem;border:2px solid var(--brand);background:#fff;color:var(--brand2);border-radius:99px;padding:.4rem .9rem;cursor:pointer;font-weight:700;min-height:44px}
+.langs button[aria-pressed=true]{background:var(--brand);color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h2{font-size:1.25rem;margin:1.2rem 0 .6rem}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.who button{font:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.8rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:120px;color:var(--ink);font-weight:700}
+.who button[aria-pressed=true]{border-color:var(--brand);background:var(--soft)}
+.who svg{width:48px;height:48px}
+.need{display:flex;flex-wrap:wrap;gap:.4rem}
+.need button{font:inherit;font-size:.95rem;border:2px solid var(--line);background:#fff;border-radius:99px;padding:.45rem .9rem;cursor:pointer;min-height:44px;color:var(--ink)}
+.need button[aria-pressed=true]{border-color:var(--brand);background:var(--soft);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox .c{cursor:pointer}
+.mapbox .c circle{fill:#fff;stroke:var(--brand);stroke-width:2}
+.mapbox .c.on circle{fill:var(--sun);stroke:var(--sun)}
+.mapbox .c text{font-size:15px;font-weight:700;fill:var(--brand2);paint-order:stroke;stroke:#fff;stroke-width:4px;display:none}.mapbox .c.on text,.mapbox .c:focus text,.mapbox .c:hover text{display:block}.mapbox .c circle{r:9}
+.mapbox figcaption{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+label.sel{display:block;font-weight:700;margin:.2rem 0}
+select{font:inherit;padding:.5rem;border:2px solid var(--line);border-radius:10px;width:100%;min-height:44px;background:#fff}
+.results{display:grid;gap:.6rem;margin-top:.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:10px;padding:.7rem .9rem}
+.card h3{margin:0 0 .2rem;font-size:1.05rem}
+.card p{margin:.15rem 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.78rem;background:var(--soft);border-radius:99px;padding:.1rem .55rem;margin:.15rem .2rem 0 0}
+.tag.v{background:#e6f4ea}
+.tag.m{background:#fff3e0}
+.count{font-weight:700}
+.listen{font-size:.85rem;padding:.3rem .7rem;min-height:40px;margin-top:.3rem}
+.note{background:#fff;border-left:4px solid var(--sun);padding:.7rem .9rem;border-radius:6px;font-size:.92rem;margin:1rem 0}
+footer{color:var(--muted);font-size:.85rem;padding-bottom:2rem}footer a{color:var(--brand2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<aside class="demo-bar" aria-label="À propos de cette page"><p><strong>Prototype privé</strong> préparé par Atma Digital pour la consultation du GIP CARIF-OREF Mayotte. Lieux et horaires fictifs, pour illustrer le fonctionnement.</p></aside>
+<header>
+  <p>Service public régional de l'orientation · Mayotte</p>
+  <h1 id="h1">Où trouver de l'aide pour m'orienter ?</h1>
+  <p id="lead">Choisissez qui vous êtes, ce que vous cherchez et votre commune : nous vous montrons le lieu d'accueil le plus proche.</p>
+  <div class="langs" role="group" aria-label="Langue">
+    <button data-l="fr" aria-pressed="true" lang="fr">Français</button>
+    <button data-l="swb" aria-pressed="false" lang="swb">Shimaoré</button>
+    <button data-l="buc" aria-pressed="false" lang="buc">Kibushi</button>
+  </div>
+  <p class="note" id="lgnote" hidden>Les textes en shimaoré et en kibushi sont fournis par le marché de traduction du GIP. Ce prototype montre l'emplacement prévu, la lecture audio en français et le balisage de langue (<code>lang="swb"</code>, <code>lang="buc"</code>) pour les lecteurs d'écran.</p>
+</header>
+<main id="contenu">
+  <h2>1. Je suis…</h2>
+  <div class="who" role="group" aria-label="Public">
+    <button data-p="jeune" aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="8" fill="#005f73"/><path d="M10 44c0-9 6-16 14-16s14 7 14 16z" fill="#005f73"/></svg>Un jeune (16-25 ans)</button>
+    <button data-p="adulte" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="12" r="8" fill="#b45309"/><path d="M8 44c0-10 7-18 16-18s16 8 16 18z" fill="#b45309"/></svg>Un adulte</button>
+    <button data-p="entreprise" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="32" height="26" rx="3" fill="#003f4c"/><rect x="18" y="8" width="12" height="8" rx="2" fill="none" stroke="#003f4c" stroke-width="3"/></svg>Une entreprise</button>
+    <button data-p="lire" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#005f73" stroke-width="4"/><path d="M17 20q7-8 14 0M18 30q6 5 12 0" stroke="#005f73" stroke-width="4" fill="none"/></svg>J'ai besoin d'aide pour lire</button>
+  </div>
+
+  <h2>2. Je cherche…</h2>
+  <div class="need" role="group" aria-label="Besoin">
+    <button data-besoin="metier" aria-pressed="true">Choisir un métier</button>
+    <button data-besoin="formation" aria-pressed="false">Une formation</button>
+    <button data-besoin="emploi" aria-pressed="false">Un emploi</button>
+    <button data-besoin="vae" aria-pressed="false">Faire reconnaître mon expérience</button>
+    <button data-besoin="recrut" aria-pressed="false">Recruter ou former mes salariés</button>
+  </div>
+
+  <h2>3. Où ?</h2>
+  <div class="grid">
+    <figure class="mapbox">
+      <svg id="map" viewBox="0 0 300 360" role="group" aria-label="Schéma des 17 communes de Mayotte, choisissez une commune">
+        <path d="M120 20 C160 25 175 60 170 95 C190 120 200 150 185 185 C175 215 190 250 170 285 C155 315 120 335 100 320 C85 300 95 265 80 240 C60 210 70 180 75 150 C60 120 70 80 85 55 C95 35 105 22 120 20Z" fill="#d7ece6" stroke="#8fbfb3" stroke-width="2"/>
+        <path d="M235 120 C248 118 255 130 250 142 C245 152 232 150 230 140 C228 130 228 122 235 120Z" fill="#d7ece6" stroke="#8fbfb3" stroke-width="2"/>
+      </svg>
+      <figcaption>Schéma simplifié (non à l'échelle) : touchez un point ou choisissez la commune dans la liste. Dans la plateforme : carte OpenStreetMap interactive alimentée par le socle de données.</figcaption>
+    </figure>
+    <div>
+      <label class="sel" for="commune">Ma commune</label>
+      <select id="commune"></select>
+      <p aria-live="polite" id="sum" class="count"></p>
+      <div class="results" id="res"></div>
+    </div>
+  </div>
+  <p class="note">Chaque fiche distingue les informations <strong>vérifiées par le SPRO</strong> de celles <strong>à confirmer</strong>, affiche la date de mise à jour et propose une écoute en français. Poids de la page : moins de 40 Ko, pour rester rapide sur les réseaux de Mayotte.</p>
+</main>
+<footer><p>Atma Digital · Jonathan Bou · <a href="https://atma-digital.re">atma-digital.re</a> · prototype non référencé, préparé pour le GIP CARIF-OREF Mayotte.</p></footer>
+<script>
+const C=[["Mtsamboro",95,40],["Acoua",70,70],["Bandraboua",140,45],["M'Tsangamouji",78,105],["Koungou",165,95],["Tsingoni",100,140],["Mamoudzou",172,150],["Ouangani",120,175],["Chiconi",88,180],["Dembéni",160,195],["Sada",88,225],["Chirongui",110,250],["Bandrélé",165,240],["Bouéni",95,285],["Kani-Kéli",130,310],["Dzaoudzi",242,145],["Pamandzi",242,128]];
+const S=[
+ {n:"Mission Locale, antenne de Mamoudzou",c:"Mamoudzou",p:["jeune"],b:["metier","formation","emploi"],h:"Du lundi au vendredi, 7h30-15h30",v:1},
+ {n:"Point Relais SPRO, mairie de Koungou",c:"Koungou",p:["jeune","adulte","lire"],b:["metier","formation","emploi","vae"],h:"Mardi et jeudi, 8h-12h",v:1},
+ {n:"France Travail, agence de Mamoudzou",c:"Mamoudzou",p:["adulte","jeune","entreprise"],b:["emploi","formation","recrut"],h:"Du lundi au vendredi, 7h30-14h",v:1},
+ {n:"Point Relais Économique, Mamoudzou",c:"Mamoudzou",p:["entreprise"],b:["recrut"],h:"Sur rendez-vous",v:1},
+ {n:"Point Relais SPRO, Sada",c:"Sada",p:["jeune","adulte","lire"],b:["metier","formation","vae"],h:"Mercredi, 8h-12h",v:0},
+ {n:"Point Relais SPRO, Chirongui",c:"Chirongui",p:["jeune","adulte","lire"],b:["metier","formation","emploi"],h:"Lundi, 8h-12h",v:0},
+ {n:"Point Relais SPRO, Dzaoudzi-Labattoir",c:"Dzaoudzi",p:["jeune","adulte","lire"],b:["metier","formation","emploi","vae"],h:"Vendredi, 8h-11h",v:1},
+ {n:"Unité mobile du SPRO",c:"*",p:["jeune","adulte","lire"],b:["metier","formation","emploi","vae"],h:"Passages selon le calendrier",v:1,m:1},
+ {n:"Point Relais SPRO, Bandraboua",c:"Bandraboua",p:["jeune","adulte","lire"],b:["metier","formation"],h:"Jeudi, 13h-15h",v:0}
+];
+const MOB={"Acoua":"mardi 12 janvier","Mtsamboro":"mercredi 13 janvier","Bouéni":"mardi 19 janvier","Kani-Kéli":"mercredi 20 janvier","Ouangani":"jeudi 14 janvier","Chiconi":"vendredi 15 janvier","Tsingoni":"jeudi 21 janvier","M'Tsangamouji":"vendredi 22 janvier","Bandrélé":"lundi 18 janvier","Dembéni":"lundi 11 janvier","Pamandzi":"vendredi 8 janvier"};
+const TX={fr:{h1:"Où trouver de l'aide pour m'orienter ?",lead:"Choisissez qui vous êtes, ce que vous cherchez et votre commune : nous vous montrons le lieu d'accueil le plus proche."}};
+let P="jeune",N="metier",K="Mamoudzou";
+const map=document.getElementById('map'),sel=document.getElementById('commune'),res=document.getElementById('res'),sum=document.getElementById('sum');
+const NS="http://www.w3.org/2000/svg";
+C.forEach(([n,x,y])=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','c');g.setAttribute('data-c',n);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',n);
+ const ci=document.createElementNS(NS,'circle');ci.setAttribute('cx',x);ci.setAttribute('cy',y);ci.setAttribute('r',7);
+ const t=document.createElementNS(NS,'text');t.setAttribute('x',x>150?x-12:x+12);if(x>150)t.setAttribute('text-anchor','end');t.setAttribute('y',y+4);t.textContent=n;g.append(ci,t);map.appendChild(g);
+ const o=document.createElement('option');o.textContent=n;sel.appendChild(o);
+ g.addEventListener('click',()=>pick(n));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(n)}})});
+function pick(n){K=n;sel.value=n;render()}
+sel.addEventListener('change',()=>pick(sel.value));
+function say(t){if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.cancel();speechSynthesis.speak(u)}}
+function render(){
+ map.querySelectorAll('.c').forEach(g=>g.classList.toggle('on',g.dataset.c===K));
+ let r=S.filter(s=>s.p.includes(P)&&s.b.includes(N)&&(s.c===K||(s.m&&MOB[K])));
+ let near=false;
+ if(!r.length){r=S.filter(s=>s.p.includes(P)&&s.b.includes(N)&&!s.m);near=true}
+ sum.textContent=near?`Lieux les plus proches pour ${K} :`:`${r.length} lieu${r.length>1?'x':''} d'accueil pour vous à ${K} :`;
+ res.innerHTML=r.slice(0,4).map(s=>{const h=s.m?`Prochain passage à ${K} : ${MOB[K]}`:s.h;const txt=`${s.n}. ${h}.`;
+  return `<article class="card"><h3>${s.n}</h3><p>${s.m?'':'Commune : '+s.c+' · '}${h}</p>
+  <span class="tag ${s.v?'v':'m'}">${s.v?'Vérifié par le SPRO, mis à jour le 01/12/2026':'Information à confirmer par la structure'}</span>${s.m?'<span class="tag">Unité mobile</span>':''}
+  <br><button class="listen" type="button" data-say="${txt.replace(/"/g,'&quot;')}">Écouter</button></article>`}).join('');
+}
+res.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+function grp(sel,key,set){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset[key]);render()}))}
+grp('.who button','p',v=>{P=v;if(v==='entreprise'){N='recrut';document.querySelectorAll('.need button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.besoin==='recrut'))}});
+grp('.need button','besoin',function(val){N=val});
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('lgnote').hidden=b.dataset.l==='fr'}));
+sel.value=K;render();
+</script>
+</body>
+</html>
