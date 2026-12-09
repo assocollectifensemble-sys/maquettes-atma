@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pizza Zino Saint-Louis · Pizzas 33 cm, à emporter et en livraison</title>
+<meta name="description" content="Pizza Zino Saint-Louis, 83 avenue du Dr Raymond Vergès : pizzas 33 cm base tomate ou base crème, Menu Renta, Menu Duo, desserts maison. Ouvert 7j/7 le soir.">
+<meta property="og:title" content="Pizza Zino Saint-Louis · Ça fume dans le four !">
+<meta property="og:description" content="Pizzas 33 cm, Menu Renta exclusif à Saint-Louis, desserts maison. Ouvert 7j/7 dès 18h.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/pizza-zino-saint-louis/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/pizza-zino-saint-louis/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0e0b0b; --charbon:#1a1414; --rouge:#d3202f; --rouge-vif:#ef3340; --bordeaux:#6e0f19;
+  --creme:#f8efe2; --blanc:#fff; --basilic:#3d8b3d; --braise:#ff8a2b; --gris:#b9aea6;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--noir);color:var(--creme);line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.ruban{background:var(--creme);color:var(--noir);font-size:13px;text-align:center;padding:8px 14px;position:relative;z-index:5}
+.ruban b{color:var(--rouge)}
+#braises{position:fixed;inset:0;pointer-events:none;z-index:1}
+header,main,footer{position:relative;z-index:2}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:rgba(14,11,11,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav .marque img{width:42px;height:42px;border-radius:10px;object-fit:cover}
+.nav .marque span{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.5px}
+.nav .marque span i{font-style:normal;color:var(--rouge-vif)}
+.nav a.appel{background:var(--rouge);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;white-space:nowrap}
+
+/* HERO */
+.hero{position:relative;min-height:clamp(560px,88vh,860px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero .fond{position:absolute;inset:0;z-index:-2}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:center;animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 50%}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateX(-2%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,11,11,.15) 0%,rgba(14,11,11,.35) 40%,rgba(14,11,11,.95) 88%,var(--noir) 100%)}
+.hero .txt{padding:28px 20px 56px;max-width:1100px;margin:0 auto;width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(211,32,47,.92);color:#fff;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.badge .pt{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,13vw,116px);line-height:.92;margin:16px 0 10px;letter-spacing:.5px}
+.hero h1 .z{color:var(--rouge-vif);display:inline-block}
+.hero h1 span{display:block;opacity:0;transform:translateY(24px);animation:monte .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.18s}
+@keyframes monte{to{opacity:1;transform:none}}
+.hero .slogan{font-family:'Permanent Marker',cursive;font-size:clamp(22px,5.6vw,34px);color:var(--braise);transform:rotate(-2deg);display:inline-block;margin-bottom:14px}
+.hero p.intro{max-width:560px;font-size:17px;color:#efe3d6}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 22px;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-r{background:var(--rouge);color:#fff;box-shadow:0 8px 26px rgba(211,32,47,.45);animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{0%,100%{box-shadow:0 8px 26px rgba(211,32,47,.35)}50%{box-shadow:0 8px 38px rgba(239,51,64,.7)}}
+.btn-c{background:var(--creme);color:var(--noir)}
+.btn-o{border:2px solid rgba(248,239,226,.55);color:var(--creme)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* BANDEAU DEFILANT */
+.defile{background:var(--rouge);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;transform:rotate(-1.5deg);margin:6px -10px 0;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.defile .piste{display:inline-block;animation:defile 26s linear infinite;font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px;text-transform:uppercase}
+.defile .piste span{margin:0 18px}
+.defile .piste b{color:var(--noir);font-weight:400}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+section{padding:72px 20px}
+.wrap{max-width:1100px;margin:0 auto}
+.surt{font-family:'Permanent Marker',cursive;color:var(--braise);font-size:20px;display:block;margin-bottom:4px}
+h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,8.6vw,62px);line-height:1;letter-spacing:.4px;margin-bottom:16px}
+h2 em{font-style:normal;color:var(--rouge-vif)}
+.lead{font-size:17px;color:#e8dccd;max-width:640px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.vu{opacity:1;transform:none}
+
+/* RENTA */
+.renta{background:radial-gradient(circle at 80% 10%,rgba(211,32,47,.35),transparent 55%),var(--charbon)}
+.renta .grille{display:grid;gap:28px;align-items:center}
+.renta .photo{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.renta .photo img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.prix-rond{position:absolute;right:14px;top:14px;width:118px;height:118px;border-radius:50%;background:var(--rouge);color:#fff;display:grid;place-content:center;text-align:center;font-family:'Anton',sans-serif;transform:rotate(8deg);box-shadow:0 8px 24px rgba(0,0,0,.45);animation:tangue 4s ease-in-out infinite}
+.prix-rond small{font-family:'Archivo';font-weight:800;font-size:11px;letter-spacing:.8px;text-transform:uppercase}
+.prix-rond strong{font-size:38px;line-height:1;font-weight:400}
+@keyframes tangue{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-3deg) scale(1.04)}}
+.exclu{display:inline-block;background:var(--creme);color:var(--bordeaux);font-weight:800;font-size:12px;letter-spacing:.8px;text-transform:uppercase;padding:6px 12px;border-radius:6px;margin-bottom:14px}
+.creole{font-family:'Permanent Marker',cursive;font-size:30px;color:var(--braise);margin-top:14px;display:inline-block;transform:rotate(-2deg)}
+
+/* CARTE */
+.onglets{display:flex;gap:10px;margin:26px 0 22px;flex-wrap:wrap}
+.onglets button{font:inherit;font-weight:800;font-size:15px;border:2px solid rgba(248,239,226,.25);background:transparent;color:var(--creme);padding:10px 18px;border-radius:999px;cursor:pointer;transition:.25s}
+.onglets button[aria-selected="true"]{background:var(--creme);color:var(--noir);border-color:var(--creme)}
+.onglets button.creme-b[aria-selected="true"]{background:#f3e2c7}
+.prixbase{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:18px;color:var(--gris);font-size:15px}
+.prixbase b{font-family:'Anton',sans-serif;font-weight:400;font-size:30px;color:var(--creme)}
+.pizzas{display:grid;gap:14px}
+.pizza{display:flex;gap:14px;align-items:flex-start;padding:16px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .25s,background .25s,border-color .25s}
+.pizza:hover{transform:translateY(-3px);background:rgba(211,32,47,.12);border-color:rgba(239,51,64,.45)}
+.pizza .pastille{flex:none;width:44px;height:44px;border-radius:50%;background:conic-gradient(from 20deg,#e9a23b,#c9502a,#e9a23b,#f2c45a,#e9a23b);position:relative;box-shadow:inset 0 0 0 5px #b97a35}
+.pizza .pastille.cr{background:conic-gradient(from 20deg,#f4e3bf,#e9cf96,#f7ead0,#e2c07f,#f4e3bf)}
+.pizza h3{font-family:'Anton',sans-serif;font-weight:400;font-size:22px;letter-spacing:.5px;text-transform:uppercase;line-height:1.1}
+.pizza h3 .tag{font-family:'Archivo';font-weight:800;font-size:10.5px;letter-spacing:.6px;background:var(--basilic);color:#fff;padding:3px 7px;border-radius:5px;vertical-align:middle;margin-left:6px}
+.pizza h3 .tag.n{background:var(--rouge)}
+.pizza p{font-size:14.5px;color:#d9cdbf;margin-top:3px}
+.panneau[hidden]{display:none}
+.note{font-size:13px;color:var(--gris);margin-top:16px}
+
+/* GALERIE */
+.galerie{padding-left:0;padding-right:0}
+.galerie .wrap{padding:0 20px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:none;width:78vw;max-width:420px;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;position:relative;background:#000}
+.rail figure img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.rail figure:hover img{transform:scale(1.05)}
+.rail figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:600;font-size:14px}
+.glisse{font-size:13px;color:var(--gris);padding:0 20px}
+
+/* MENUS */
+.menus{background:var(--creme);color:var(--noir);position:relative}
+.menus::before{content:"";position:absolute;left:0;right:0;top:-1px;height:40px;background:var(--noir);clip-path:polygon(0 0,100% 0,100% 30%,85% 80%,70% 35%,52% 85%,35% 30%,18% 75%,0 40%)}
+.menus .surt{color:var(--rouge)}
+.menus h2 em{color:var(--rouge)}
+.menus .lead{color:#4a3c33}
+.cartes-menu{display:grid;gap:16px;margin-top:28px}
+.menu-c{background:#fff;border-radius:var(--r);padding:22px 20px;box-shadow:0 12px 30px rgba(110,15,25,.12);border-top:6px solid var(--rouge);transition:transform .25s}
+.menu-c:hover{transform:translateY(-4px) rotate(-.4deg)}
+.menu-c h3{font-family:'Anton',sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;letter-spacing:.5px}
+.menu-c .p{font-family:'Anton',sans-serif;font-size:44px;color:var(--rouge);line-height:1;margin:6px 0 10px}
+.menu-c ul{list-style:none;font-size:15px}
+.menu-c li{padding:4px 0 4px 22px;position:relative}
+.menu-c li::before{content:"";position:absolute;left:2px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--rouge)}
+.menu-c .mini{font-size:12.5px;color:#7a6a5f;margin-top:8px}
+.desserts{display:grid;gap:10px;margin-top:30px;background:var(--noir);color:var(--creme);border-radius:var(--r);padding:22px 20px}
+.desserts h3{font-family:'Anton',sans-serif;font-weight:400;font-size:26px;text-transform:uppercase}
+.desserts .l{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(248,239,226,.2);padding:8px 0;font-size:15px}
+.desserts .l b{color:var(--braise);white-space:nowrap}
+
+/* AVIS */
+.avis{text-align:center}
+.note-g{font-family:'Anton',sans-serif;font-size:76px;line-height:1;color:var(--creme)}
+.etoiles{color:#ffb84d;font-size:26px;letter-spacing:4px}
+blockquote{max-width:680px;margin:26px auto 8px;font-size:20px;font-style:italic;color:#f1e6d8}
+blockquote::before{content:"“";display:block;font-family:'Anton',sans-serif;font-style:normal;color:var(--rouge-vif);font-size:70px;line-height:.6}
+.cite{font-size:13px;color:var(--gris)}
+
+/* FETES */
+.fetes{background:radial-gradient(ellipse at 50% 0%,rgba(255,138,43,.22),transparent 60%),linear-gradient(180deg,var(--bordeaux),#3a080e);overflow:hidden;position:relative}
+.fetes .guirl{position:absolute;top:0;left:0;right:0;height:26px;display:flex;justify-content:space-around}
+.fetes .guirl i{width:9px;height:9px;border-radius:50%;background:#ffd27a;margin-top:12px;box-shadow:0 0 12px #ffd27a;animation:scint 2.4s infinite}
+.fetes .guirl i:nth-child(even){background:#fff;box-shadow:0 0 12px #fff;animation-delay:1.2s}
+@keyframes scint{50%{opacity:.25}}
+.fetes .grille{display:grid;gap:26px;align-items:center}
+.fetes .boite{background:var(--creme);color:var(--noir);border-radius:var(--r);padding:24px 22px;position:relative;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.fetes .boite h3{font-family:'Anton',sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;line-height:1}
+.fetes .boite .p{font-family:'Anton',sans-serif;font-size:48px;color:var(--rouge);line-height:1;margin:8px 0}
+.fetes .boite ul{list-style:none;font-size:15.5px}
+.fetes .boite li{padding:3px 0}
+.fetes .ruban-b{position:absolute;top:-12px;right:18px;background:var(--rouge);color:#fff;font-weight:800;font-size:12px;padding:6px 10px;border-radius:6px;transform:rotate(4deg)}
+
+/* INFOS */
+.infos .grille{display:grid;gap:18px;margin-top:26px}
+.bloc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:22px 20px}
+.bloc h3{font-family:'Anton',sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;margin-bottom:10px;color:var(--creme)}
+.horaires .l{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:15.5px}
+.horaires .l.auj{color:var(--braise);font-weight:800}
+.horaires .etat{margin-top:12px;font-weight:800;font-size:14px}
+.adresse{font-size:17px;font-weight:600}
+.carte-map{margin-top:14px;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#222}
+.carte-map iframe{width:100%;height:100%;border:0;filter:grayscale(.2) contrast(1.05)}
+.points{list-style:none;font-size:15.5px}
+.points li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.points a{color:var(--braise);font-weight:800;text-decoration:none;white-space:nowrap}
+.reseaux{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.reseaux a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.08)}
+.reseaux svg{width:18px;height:18px}
+
+footer{padding:40px 20px 30px;text-align:center;border-top:1px solid rgba(255,255,255,.08);color:var(--gris);font-size:14px}
+footer img{width:84px;margin:0 auto 14px;border-radius:14px}
+footer .slog{font-family:'Permanent Marker',cursive;color:var(--creme);font-size:20px;margin-bottom:10px}
+.atma-credit{margin-top:14px}
+.barre-mob{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:10px}
+.barre-mob a{flex:1;text-align:center;padding:13px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.barre-mob .a1{background:var(--rouge);color:#fff}
+.barre-mob .a2{background:var(--creme);color:var(--noir)}
+body{padding-bottom:76px}
+
+@media (min-width:760px){
+  .renta .grille,.fetes .grille{grid-template-columns:1fr 1fr}
+  .pizzas{grid-template-columns:1fr 1fr}
+  .cartes-menu{grid-template-columns:repeat(3,1fr)}
+  .infos .grille{grid-template-columns:1.1fr 1fr}
+  .rail figure{width:380px}
+  .rail{padding-left:max(20px,calc((100vw - 1100px)/2))}
+  .hero .txt{padding-bottom:90px}
+  .barre-mob{display:none}
+  body{padding-bottom:0}
+  .desserts{grid-template-columns:1fr 1fr;column-gap:30px}
+  .desserts h3{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 span{opacity:1;transform:none}
+  #braises{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Pizza Zino Saint-Louis</div>
+<canvas id="braises" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="marque" href="#haut"><img src="img/logo.webp" alt="Logo Pizza Zino" width="42" height="42"><span>PIZZA <i>ZINO</i></span></a>
+  <a class="appel" href="tel:+262692383400">06 92 38 34 00</a>
+</header>
+
+<main id="haut">
+<section class="hero" style="padding:0">
+  <div class="fond"><img src="img/pizza-four.webp" alt="Pizza Zino sur la pelle, tout juste sortie du four" fetchpriority="high"></div>
+  <div class="txt">
+    <span class="badge"><span class="pt"></span>Saint-Louis · ouvert 7j/7 dès 18h</span>
+    <h1><span>Pizza</span><span class="z">Zino</span></h1>
+    <span class="slogan">Ça fume dans le four !</span>
+    <p class="intro">Des pizzas 33 cm bien garnies, base tomate ou base crème, à emporter au 83 avenue du Dr Raymond Vergès ou livrées chez vous. <b>Pizza Zino, la qualité, le prix.</b></p>
+    <div class="ctas">
+      <a class="btn btn-r" href="tel:+262692383400"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Commander au 06 92 38 34 00</a>
+      <a class="btn btn-o" href="#carte">Voir la carte</a>
+    </div>
+  </div>
+</section>
+
+<div class="defile" aria-hidden="true"><div class="piste">
+  <span>Regina</span><b>✦</b><span>Bollywood</span><b>✦</b><span>Zino</span><b>✦</b><span>Buffalo</span><b>✦</b><span>Fermière</span><b>✦</b><span>Grec</span><b>✦</b><span>Raclette</span><b>✦</b><span>Chèvre miel</span><b>✦</b><span>Créole</span><b>✦</b>
+  <span>Regina</span><b>✦</b><span>Bollywood</span><b>✦</b><span>Zino</span><b>✦</b><span>Buffalo</span><b>✦</b><span>Fermière</span><b>✦</b><span>Grec</span><b>✦</b><span>Raclette</span><b>✦</b><span>Chèvre miel</span><b>✦</b><span>Créole</span><b>✦</b>
+</div></div>
+
+<section class="renta">
+  <div class="wrap grille">
+    <div class="photo reveal">
+      <img src="img/pizza-margherita.webp" alt="Pizza classique Pizza Zino sur la pelle" loading="lazy">
+      <div class="prix-rond"><small>Menu Renta</small><strong>8,90€</strong></div>
+    </div>
+    <div class="reveal">
+      <span class="exclu">Exclusivité Saint-Louis</span>
+      <h2>Grosse dalle,<br><em>petit budget ?</em></h2>
+      <p class="lead">Zino a pensé à toi. Avec le <b>Menu Renta</b>, tu prends ta pizza classique de 25 cm à <b>8,90 €</b> et la canette de 33 cl bien fraîche, c'est pour nous. Ramène ton dalon et viens te régaler.</p>
+      <span class="creole">Sa lé renta !</span>
+      <div class="ctas"><a class="btn btn-c" href="tel:+262692383400">Je réserve ma pizza</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <span class="surt reveal">Nouvelles recettes 2026</span>
+    <h2 class="reveal">La carte <em>Zino</em></h2>
+    <p class="lead reveal">Le plus compliqué, c'est de choisir. Team base tomate ou team base crème ?</p>
+    <div class="onglets reveal" role="tablist">
+      <button role="tab" aria-selected="true" data-p="tomate">Base tomate</button>
+      <button role="tab" aria-selected="false" data-p="creme" class="creme-b">Base crème</button>
+    </div>
+    <div class="prixbase reveal">Toutes nos pizzas 33 cm <b>11,90 €</b></div>
+
+    <div class="panneau pizzas" id="p-tomate">
+      <div class="pizza reveal"><div class="pastille"></div><div><h3>Zino <span class="tag n">la maison</span></h3><p>Tomate, fromage, bœuf haché, bringelles grillées, oignons, pommes de terre, persillade</p></div></div>
+      <div class="pizza reveal"><div class="pastille"></div><div><h3>Buffalo</h3><p>Tomate, fromage, bœuf haché, poivrons, oignons, olives, sauce barbecue</p></div></div>
+      <div class="pizza reveal"><div class="pastille"></div><div><h3>Bollywood</h3><p>Tomate, fromage, poulet tandoori, pommes de terre, oignons, poivrons, olives</p></div></div>
+      <div class="pizza reveal"><div class="pastille"></div><div><h3>Créole</h3><p>Tomate, fromage, saucisses fumées, gros piments, oignons, olives</p></div></div>
+      <div class="pizza reveal"><div class="pastille"></div><div><h3>Regina</h3><p>Tomate, fromage, jambon, champignons, olives</p></div></div>
+      <div class="pizza reveal"><div class="pastille"></div><div><h3>Végétarienne <span class="tag">veggie</span></h3><p>Tomate, fromage, artichauts, champignons, bringelles grillées, poivrons, persillade, olives</p></div></div>
+      <div class="pizza reveal"><div class="pastille"></div><div><h3>Mexicaine</h3><p>Tomate, fromage, bœuf haché, gros piment, olives</p></div></div>
+      <div class="pizza reveal"><div class="pastille"></div><div><h3>Tonno</h3><p>Tomate, fromage, thon, oignons, poivrons, olives</p></div></div>
+    </div>
+    <div class="panneau pizzas" id="p-creme" hidden>
+      <div class="pizza"><div class="pastille cr"></div><div><h3>Fermière <span class="tag n">2026</span></h3><p>Crème, fromage, poulet à l'ail, oignons, poivrons</p></div></div>
+      <div class="pizza"><div class="pastille cr"></div><div><h3>Grec <span class="tag n">2026</span></h3><p>Crème, fromage, kebab, oignons, tomates cerises</p></div></div>
+      <div class="pizza"><div class="pastille cr"></div><div><h3>Raclette</h3><p>Crème, fromage, raclette, jambon, oignons, olives</p></div></div>
+      <div class="pizza"><div class="pastille cr"></div><div><h3>Chèvre miel</h3><p>Crème, fromage, chèvre, noix, oignons, miel, persillade</p></div></div>
+      <div class="pizza"><div class="pastille cr"></div><div><h3>Curry</h3><p>Crème, fromage, poulet, curry, pommes de terre, oignons, olives</p></div></div>
+      <div class="pizza"><div class="pastille cr"></div><div><h3>Campagnarde</h3><p>Crème, fromage, jambon, pommes de terre, oignons, olives</p></div></div>
+    </div>
+    <p class="note reveal">Personnalisez votre pizza dès 1,50 € : légumes, fromages, sauces, bases… jusqu'à la burrata.</p>
+  </div>
+</section>
+
+<section class="galerie">
+  <div class="wrap">
+    <span class="surt reveal">Tout droit sorti du four</span>
+    <h2 class="reveal">Bien chaude, <em>bien garnie</em></h2>
+  </div>
+  <div class="rail" tabindex="0" aria-label="Photos de pizzas Pizza Zino">
+    <figure><img src="img/buffalo.webp" alt="La Buffalo, bœuf haché et olives" loading="lazy"><figcaption>La Buffalo</figcaption></figure>
+    <figure><img src="img/fermiere.webp" alt="La Fermière, poulet à l'ail, oignons et poivrons" loading="lazy"><figcaption>La Fermière · team base crème</figcaption></figure>
+    <figure><img src="img/pizza-jambon.webp" alt="Pizza garnie de jambon et olives" loading="lazy"><figcaption>Sur la pelle, direction la boîte</figcaption></figure>
+    <figure><img src="img/pizza-fromage.webp" alt="Pizza au fromage bien fondant" loading="lazy"><figcaption>Fromage bien fondant</figcaption></figure>
+    <figure><img src="img/pizza-four.webp" alt="Pizza Zino tout juste sortie du four" loading="lazy"><figcaption>Pâte dorée, bords gonflés</figcaption></figure>
+  </div>
+  <p class="glisse">← Glissez pour voir la suite →</p>
+</section>
+
+<section class="menus">
+  <div class="wrap">
+    <span class="surt reveal">On vous met bien</span>
+    <h2 class="reveal">Les menus <em>à partager</em></h2>
+    <p class="lead reveal">T'as le droit d'inviter une seule personne… ou toute la famille.</p>
+    <div class="cartes-menu">
+      <div class="menu-c reveal"><h3>Menu Renta</h3><div class="p">8,90 €</div><ul><li>1 pizza classique 25 cm</li><li>1 canette 33 cl offerte</li></ul><p class="mini">Exclusivité Saint-Louis</p></div>
+      <div class="menu-c reveal"><h3>Menu Duo</h3><div class="p">30 €</div><ul><li>2 pizzas classiques 33 cm</li><li>2 boissons 50 cl</li><li>2 desserts (tiramisu ou mousse au chocolat)</li></ul></div>
+      <div class="menu-c reveal"><h3>Menu Family</h3><div class="p">55 €</div><ul><li>4 pizzas classiques 33 cm</li><li>1 grande boisson 1,5 L</li><li>1 pizza Nutella banane coco</li></ul></div>
+    </div>
+    <div class="desserts reveal">
+      <h3>Desserts maison</h3>
+      <div class="l"><span>Tiramisu ou mousse au chocolat maison</span><b>3,90 €</b></div>
+      <div class="l"><span>Cheesecake maison</span><b>5,90 €</b></div>
+      <div class="l"><span>Pizza Nutella fondant, banane fraîche &amp; coco râpée (26 cm, à partager)</span><b>9,90 €</b></div>
+      <div class="l"><span>Boissons 50 cl</span><b>2,50 €</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap reveal">
+    <span class="surt">Vos retours</span>
+    <div class="note-g">4,6</div>
+    <div class="etoiles" aria-label="4,6 sur 5">★★★★★</div>
+    <p class="cite">41 avis sur la fiche Google de Pizza Zino Saint-Louis</p>
+    <blockquote>Très bonne pizza, et surtout prix compétitif, la pizza a été préparée rapidement.</blockquote>
+    <p class="cite">cd djaff, avis Google</p>
+  </div>
+</section>
+
+<section class="fetes">
+  <div class="guirl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap grille">
+    <div class="reveal">
+      <span class="surt">Les soirées de fêtes</span>
+      <h2>Noël, c'est <em style="color:#ffd27a">pizza party</em></h2>
+      <p class="lead" style="color:#f4dfcf">Une grande tablée pour le réveillon, les cousins qui débarquent, la soirée entre dalons ? Réservez vos pizzas à l'avance et passez les récupérer toutes chaudes à Saint-Louis.</p>
+      <div class="ctas"><a class="btn btn-c" href="https://wa.me/262692383400?text=Bonjour%20Pizza%20Zino%2C%20je%20voudrais%20r%C3%A9server%20des%20pizzas%20pour%20une%20soir%C3%A9e%20de%20f%C3%AAtes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Réserver sur WhatsApp</a></div>
+    </div>
+    <div class="boite reveal">
+      <span class="ruban-b">Pour toute la tablée</span>
+      <h3>Menu Family</h3>
+      <div class="p">55 €</div>
+      <ul><li>🍕 4 pizzas classiques 33 cm</li><li>🥤 1 grande boisson 1,5 L</li><li>🍌 1 pizza Nutella banane coco</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <span class="surt reveal">Sur place, à emporter ou en livraison</span>
+    <h2 class="reveal">Passez <em>chez Zino</em></h2>
+    <div class="grille">
+      <div class="bloc reveal">
+        <h3>Pizza Zino Saint-Louis</h3>
+        <p class="adresse">83 avenue du Dr Raymond Vergès<br>97450 Saint-Louis</p>
+        <div class="ctas" style="margin-top:14px">
+          <a class="btn btn-r" href="tel:+262692383400">06 92 38 34 00</a>
+          <a class="btn btn-o" href="https://www.google.com/maps/place/?q=place_id:ChIJNff8HAChgiERd3QTS4d5WsM" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+        <div class="carte-map"><iframe title="Plan Pizza Zino Saint-Louis" loading="lazy" src="https://maps.google.com/maps?q=Pizza%20Zino%2C%2083%20Av.%20du%20Dr%20Raymond%20Verg%C3%A8s%2C%2097450%20Saint-Louis&z=16&output=embed"></iframe></div>
+        <p class="note">En livraison : ouvrez Uber Eats, tapez « Pizza Zino », on la prépare, Uber Eats vous la livre.</p>
+      </div>
+      <div>
+        <div class="bloc horaires reveal" id="horaires">
+          <h3>Horaires · ouvert 7j/7</h3>
+          <div class="l" data-j="0,1,2,3,4"><span>Dimanche au jeudi</span><span>18h00 – 21h30</span></div>
+          <div class="l" data-j="5,6"><span>Vendredi &amp; samedi</span><span>18h00 – 22h00</span></div>
+          <p class="etat" id="etat"></p>
+        </div>
+        <div class="bloc reveal" style="margin-top:18px">
+          <h3>Zino, c'est aussi</h3>
+          <ul class="points">
+            <li><span>Saint-Pierre</span><a href="tel:+262263042000">02 63 04 20 00</a></li>
+            <li><span>Le Tampon</span><a href="tel:+262693630900">06 93 63 09 00</a></li>
+          </ul>
+          <div class="reseaux">
+            <a href="https://www.facebook.com/pizzazino/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.2-1.2 1.2-1.2H17V2.2A23 23 0 0 0 14.6 2C12.1 2 10.5 3.5 10.5 6.3V8H8v3.3h2.5V22H14V11.3h2.7L17 8z"/></svg>Facebook</a>
+            <a href="https://www.instagram.com/pizzazino974/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@pizzazino974</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" alt="Pizza Zino" loading="lazy">
+  <p class="slog">Pizza Zino, la qualité, le prix.</p>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Pizza Zino.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<nav class="barre-mob" aria-label="Commander">
+  <a class="a1" href="tel:+262692383400">📞 Commander</a>
+  <a class="a2" href="#horaires">Horaires</a>
+</nav>
+
+<script>
+(function(){
+  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // apparitions
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!reduit){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else els.forEach(function(el){el.classList.add('vu')});
+  // onglets
+  var bts=document.querySelectorAll('.onglets button');
+  bts.forEach(function(b){b.addEventListener('click',function(){
+    bts.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    document.getElementById('p-tomate').hidden=b.dataset.p!=='tomate';
+    document.getElementById('p-creme').hidden=b.dataset.p!=='creme';
+  })});
+  // horaires du jour
+  var d=new Date(),j=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+  document.querySelectorAll('.horaires .l').forEach(function(l){if(l.dataset.j.split(',').indexOf(String(j))>-1)l.classList.add('auj')});
+  var fin=(j===5||j===6)?22:21.5,et=document.getElementById('etat');
+  et.textContent=(h>=18&&h<fin)?'🔥 Le four est chaud : ouvert en ce moment':'Le four se rallume ce soir à 18h00';
+  // braises et fumée
+  if(reduit)return;
+  var c=document.getElementById('braises'),x=c.getContext('2d'),W,H,P=[],N=28,on=true;
+  function taille(){W=c.width=innerWidth;H=c.height=innerHeight}
+  taille();addEventListener('resize',taille);
+  function neuf(p,init){p.x=Math.random()*W;p.y=init?Math.random()*H:H+10;p.r=Math.random()*2.2+.8;p.v=Math.random()*.6+.35;p.o=Math.random()*.5+.25;p.d=Math.random()*6.28;p.s=Math.random()<.25;return p}
+  for(var i=0;i<N;i++)P.push(neuf({},true));
+  document.addEventListener('visibilitychange',function(){on=!document.hidden;if(on)requestAnimationFrame(boucle)});
+  function boucle(){
+    if(!on)return;
+    x.clearRect(0,0,W,H);
+    P.forEach(function(p){
+      p.y-=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.4;
+      var vie=Math.max(0,p.y/H);
+      if(p.s){x.fillStyle='rgba(230,220,210,'+(.05*vie)+')';x.beginPath();x.arc(p.x,p.y,p.r*9,0,6.28);x.fill()}
+      else{x.fillStyle='rgba(255,'+(110+Math.floor(80*vie))+',43,'+(p.o*vie)+')';x.shadowColor='#ff8a2b';x.shadowBlur=8;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill();x.shadowBlur=0}
+      if(p.y<-20)neuf(p,false);
+    });
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Pizza Zino Saint-Louis" defer></script>
+</body>
+</html>

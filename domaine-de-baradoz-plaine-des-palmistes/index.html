@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Domaine de Baradoz · Gîte et chalet à La Plaine-des-Palmistes</title>
+<meta name="description" content="Le chalet Little Zion et le gîte Ti Paradi, à La Plaine-des-Palmistes : un espace de repos et de reconnexion à soi et à la nature, avec ateliers créatifs sur le Domaine.">
+<meta property="og:title" content="Domaine de Baradoz · La Plaine-des-Palmistes">
+<meta property="og:description" content="Un lieu hors du temps, niché en pleine nature, pensé pour ralentir, respirer et se reconnecter à l'essentiel.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/domaine-de-baradoz-plaine-des-palmistes/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/domaine-de-baradoz-plaine-des-palmistes/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#24205a;      /* bleu-violet de leurs affiches */
+  --nuit2:#332d7a;
+  --or:#d9b24c;        /* or des titres de leurs affiches */
+  --or-clair:#f1dc9c;
+  --toit:#9b2f2b;      /* toit rouge du chalet */
+  --foret:#2f5a3a;
+  --mousse:#6f9a5b;
+  --brume:#f4f1ea;
+  --papier:#fbf9f4;
+  --encre:#24211f;
+  --doux:#5d5a55;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--encre);background:var(--papier);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+
+.ruban{background:var(--nuit);color:var(--or-clair);font-size:13px;text-align:center;padding:8px 12px;position:relative;z-index:5}
+.ruban b{color:#fff}
+
+/* HERO */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#1b1838}
+.hero-img{position:absolute;inset:0;background:url(img/chalet-crepuscule.webp) center 60%/cover;animation:ken 26s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes ken{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,50,.25) 0%,rgba(20,17,50,.15) 40%,rgba(20,17,50,.85) 100%)}
+#feuilles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-txt{position:relative;z-index:2;padding:0 0 clamp(60px,11vh,110px)}
+.surtitre{letter-spacing:.22em;text-transform:uppercase;font-size:12.5px;color:var(--or-clair);font-weight:700}
+.hero h1{font-size:clamp(44px,9vw,96px);color:var(--or);margin:.15em 0 .2em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero p.lead{font-size:clamp(17px,2.3vw,21px);max-width:620px;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15.5px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--or);color:var(--nuit);box-shadow:0 6px 22px rgba(217,178,76,.35);animation:respire 3.6s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 6px 32px rgba(217,178,76,.6)}}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn-nuit{background:var(--nuit);color:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.reveal.vu{opacity:1;transform:none}
+.hero .reveal{transition-delay:.15s}
+
+/* bandeau */
+.bandeau{background:var(--nuit);color:var(--or-clair);overflow:hidden;white-space:nowrap;padding:13px 0;font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic}
+.bandeau .piste{display:inline-block;animation:defile 38s linear infinite}
+.bandeau span{margin:0 22px}
+.bandeau span::after{content:"✦";color:var(--or);margin-left:44px;font-style:normal;font-size:13px;vertical-align:middle}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+section{padding:84px 0}
+.titre-sec{font-size:clamp(34px,5.4vw,54px);color:var(--nuit);margin-bottom:14px}
+.kicker{color:var(--toit);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;margin-bottom:8px}
+.intro{max-width:700px;color:var(--doux);font-size:17.5px}
+
+/* manifeste */
+.manifeste{background:var(--brume);text-align:center}
+.manifeste blockquote{font-family:"Cormorant Garamond",serif;font-size:clamp(25px,3.8vw,38px);font-style:italic;color:var(--nuit);max-width:880px;margin:0 auto 16px;line-height:1.3}
+.manifeste cite{font-style:normal;color:var(--doux);font-size:14px}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:44px}
+.chiffre{background:#fff;border-radius:var(--r);padding:22px 14px;box-shadow:0 6px 24px rgba(36,32,90,.07)}
+.chiffre b{display:block;font-family:"Cormorant Garamond",serif;font-size:36px;color:var(--toit);line-height:1}
+.chiffre span{font-size:14px;color:var(--doux)}
+
+/* chalet */
+.chalet-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:46px;align-items:center}
+.mosaique{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:12px}
+.mosaique figure{position:relative;overflow:hidden;border-radius:14px}
+.mosaique figure:first-child{grid-row:span 2}
+.mosaique img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.mosaique figure:hover img{transform:scale(1.06)}
+figcaption{position:absolute;left:10px;bottom:10px;background:rgba(36,32,90,.78);color:#fff;font-size:12.5px;padding:3px 10px;border-radius:999px}
+.liste{list-style:none;margin:20px 0}
+.liste li{padding:9px 0 9px 32px;position:relative;border-bottom:1px dashed #ddd6c8}
+.liste li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;border-radius:50% 0;background:var(--mousse);transform:rotate(-45deg)}
+.prix{display:inline-block;background:var(--nuit);color:var(--or-clair);border:2px solid var(--or);border-radius:14px;padding:14px 22px;margin:8px 0 20px}
+.prix b{font-family:"Cormorant Garamond",serif;font-size:32px;color:var(--or);display:block;line-height:1}
+
+/* gîte */
+.gite{background:linear-gradient(180deg,var(--papier),var(--brume))}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:36px}
+.carte{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 28px rgba(36,32,90,.08);transition:transform .35s,box-shadow .35s}
+.carte:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(36,32,90,.14)}
+.carte img{height:220px;width:100%;object-fit:cover}
+.carte .c{padding:20px 22px 24px}
+.carte h3{font-size:27px;color:var(--nuit);margin-bottom:6px}
+.carte p{color:var(--doux);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tags span{font-size:12.5px;background:var(--brume);color:var(--foret);padding:4px 11px;border-radius:999px;font-weight:600}
+
+/* artistes */
+.arts{background:var(--nuit);color:#ece9ff;position:relative;overflow:hidden}
+.arts .titre-sec{color:var(--or)}
+.arts .kicker{color:var(--or-clair)}
+.arts .intro{color:#d6d2f2}
+.arts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.arts-grid figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+.arts-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.arts-grid figure:hover img{transform:scale(1.05)}
+.ateliers{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.ateliers span{border:1px solid rgba(217,178,76,.6);color:var(--or-clair);padding:8px 16px;border-radius:999px;font-size:15px}
+.feuille-deco{position:absolute;right:-60px;top:-40px;width:260px;opacity:.08}
+
+/* galerie */
+.galerie{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4vw 18px;margin-top:34px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.galerie figure{flex:0 0 min(78vw,420px);scroll-snap-align:center;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.galerie img{width:100%;height:100%;object-fit:cover}
+.astuce{text-align:center;color:var(--doux);font-size:13.5px}
+.autour-txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
+.autour-txt div{border-left:3px solid var(--mousse);padding:4px 0 4px 16px;color:var(--doux);font-size:15.5px}
+.autour-txt b{color:var(--foret);display:block;font-size:16.5px}
+
+/* avis */
+.avis{background:var(--brume)}
+.notes{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0 34px}
+.note{background:#fff;border-radius:14px;padding:14px 20px;box-shadow:0 4px 18px rgba(36,32,90,.06)}
+.note b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--toit)}
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.avis-grid blockquote{background:#fff;border-radius:var(--r);padding:24px;position:relative;font-size:16px;box-shadow:0 6px 22px rgba(36,32,90,.06)}
+.avis-grid blockquote::before{content:"“";font-family:"Cormorant Garamond",serif;font-size:70px;color:var(--or);position:absolute;top:-8px;left:14px;line-height:1}
+.avis-grid p{margin-top:18px}
+.avis-grid cite{display:block;margin-top:12px;font-style:normal;color:var(--doux);font-size:13.5px}
+
+/* noël */
+.noel{padding:70px 0}
+.noel-box{position:relative;background:radial-gradient(circle at 80% 0%,#3d3590,var(--nuit) 60%);color:#fff;border-radius:26px;padding:48px 38px;overflow:hidden;border:2px solid rgba(217,178,76,.55)}
+.noel-box h2{font-size:clamp(32px,5vw,48px);color:var(--or)}
+.noel-box p{max-width:620px;color:#e3e0fb;margin:12px 0 24px;font-size:17px}
+.etoile{position:absolute;color:var(--or);opacity:.5;animation:scint 3s ease-in-out infinite}
+@keyframes scint{50%{opacity:.12;transform:scale(.8)}}
+.noel-ruban{position:absolute;top:-10px;right:30px;width:54px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.infos{list-style:none}
+.infos li{padding:14px 0;border-bottom:1px solid #e6e0d3;display:flex;gap:14px}
+.infos svg{flex:0 0 22px;color:var(--toit);margin-top:3px}
+.infos a{text-decoration:none;font-weight:700;color:var(--nuit)}
+.resa{background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 8px 28px rgba(36,32,90,.08)}
+.resa h3{font-size:28px;color:var(--nuit);margin-bottom:10px}
+.resa .btns{margin-top:16px}
+.liens{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.liens a{font-size:14px;border:1px solid #d8d1c2;border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--doux)}
+.liens a:hover{border-color:var(--nuit);color:var(--nuit)}
+
+footer{background:#1b1838;color:#bdb8e0;text-align:center;padding:36px 20px 24px;font-size:14px}
+footer b{color:var(--or)}
+.atma-credit{margin-top:12px}
+
+.wa-flottant{position:fixed;right:16px;bottom:16px;z-index:20;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+@media (max-width:860px){
+  .chalet-grid,.contact-grid{grid-template-columns:1fr;gap:30px}
+  .mosaique{grid-template-rows:150px 150px}
+  .arts-grid{grid-template-columns:1fr 1fr}
+  .arts-grid figure:last-child{grid-column:span 2;aspect-ratio:16/10}
+  section{padding:64px 0}
+  .noel-box{padding:40px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  #feuilles{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour le Domaine de Baradoz</div>
+
+<header class="hero">
+  <div class="hero-img" role="img" aria-label="Le chalet du Domaine de Baradoz au crépuscule, au pied des montagnes"></div>
+  <canvas id="feuilles" aria-hidden="true"></canvas>
+  <div class="wrap hero-txt">
+    <div class="reveal">
+      <div class="surtitre">La Plaine-des-Palmistes · Île de La Réunion</div>
+      <h1>Domaine de Baradoz</h1>
+      <p class="lead">Un gîte de tourisme et un chalet, pensés comme un espace de repos et de reconnexion à soi et à la nature environnante.</p>
+      <div class="btns">
+        <a class="btn btn-or" href="https://wa.me/262693448446?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20s%C3%A9jour%20au%20Domaine%20de%20Baradoz" target="_blank" rel="noopener">Réserver sur WhatsApp</a>
+        <a class="btn btn-ghost" href="#chalet">Découvrir le chalet</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="bandeau" aria-hidden="true"><div class="piste">
+  <span>Ralentir</span><span>Respirer</span><span>Se reconnecter à l'essentiel</span><span>Jardin commun</span><span>Ateliers créatifs</span><span>Artistes réunionnais</span><span>Respirer, ralentir, ressentir</span>
+  <span>Ralentir</span><span>Respirer</span><span>Se reconnecter à l'essentiel</span><span>Jardin commun</span><span>Ateliers créatifs</span><span>Artistes réunionnais</span><span>Respirer, ralentir, ressentir</span>
+</div></div>
+
+<section class="manifeste">
+  <div class="wrap reveal">
+    <blockquote>« Un lieu hors du temps, niché en pleine nature, pensé pour ralentir, respirer et se reconnecter à l'essentiel ! »</blockquote>
+    <cite>Le Domaine de Baradoz, à propos du chalet Little Zion</cite>
+    <div class="chiffres">
+      <div class="chiffre"><b>65 m²</b><span>de chalet rien que pour vous</span></div>
+      <div class="chiffre"><b>6</b><span>personnes max. au chalet</span></div>
+      <div class="chiffre"><b>9,3/10</b><span>chalet Little Zion sur Booking</span></div>
+      <div class="chiffre"><b>Baradoz</b><span>« le paradis » en breton</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="chalet">
+  <div class="wrap chalet-grid">
+    <div class="mosaique reveal">
+      <figure><img src="img/salon.webp" alt="Le séjour du chalet Little Zion, canapé bleu et table basse en bois" loading="lazy"><figcaption>L'espace de vie</figcaption></figure>
+      <figure><img src="img/chambre-mansarde.webp" alt="Chambre mansardée du chalet, plafond en bois" loading="lazy"><figcaption>Une chambre</figcaption></figure>
+      <figure><img src="img/cuisine.webp" alt="Cuisine équipée du chalet" loading="lazy"><figcaption>La cuisine</figcaption></figure>
+    </div>
+    <div class="reveal">
+      <div class="kicker">Le chalet</div>
+      <h2 class="titre-sec">Little Zion</h2>
+      <p class="intro">Un chalet chaleureux niché dans un environnement boisé. À Baradoz, vous venez dormir et pas seulement : vous venez respirer, ralentir, ressentir&nbsp;!</p>
+      <ul class="liste">
+        <li>Une cuisine équipée pour des repas conviviaux</li>
+        <li>Une literie haut de gamme : 2 chambres, 4 lits</li>
+        <li>Une décoration saisonnière prêtée par des artistes réunionnais</li>
+        <li>Une terrasse et un jardin privatifs, avec barbecue</li>
+        <li>Un lit individuel adaptable pour les jeunes enfants</li>
+        <li>L'accès au grand jardin commun et aux activités du Domaine</li>
+      </ul>
+      <div class="prix"><b>110 € la nuit</b>2 nuits minimum · 690 € la semaine (7 nuits)<br>Tarif dégressif à partir de 4 nuits</div>
+      <div class="btns" style="margin-top:0">
+        <a class="btn btn-nuit" href="https://wa.me/262693448446?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20le%20chalet%20Little%20Zion" target="_blank" rel="noopener">Demander une date</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gite">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Le gîte Ti Paradi &amp; les espaces</div>
+      <h2 class="titre-sec">Comme un petit village</h2>
+      <p class="intro">Des chambres avec vue sur la montagne pour les voyageurs, et des espaces à louer pour vos événements professionnels, privés ou associatifs.</p>
+    </div>
+    <div class="cartes">
+      <article class="carte reveal">
+        <img src="img/chambre-bleue.webp" alt="Chambre au Domaine, plafond en bois et couvre-lit bleu" loading="lazy">
+        <div class="c"><h3>Séjourner</h3><p>Un lit simple en chambre partagée au gîte Ti Paradi, avec jardin et terrasse, ou le chalet entier pour la famille.</p>
+        <div class="tags"><span>Vue montagne</span><span>Jardin</span><span>Parking</span></div></div>
+      </article>
+      <article class="carte reveal">
+        <img src="img/terrasse-fauteuils.webp" alt="Fauteuils en bois sur la terrasse, face à la verdure" loading="lazy">
+        <div class="c"><h3>Se réunir</h3><p>Salle de réunion, bureaux de rendez-vous ou de coworking, cuisine et divers espaces extérieurs, pour vos événements professionnels, privés ou associatifs.</p>
+        <div class="tags"><span>Formations</span><span>Stages</span><span>Rendez-vous pros</span></div></div>
+      </article>
+      <article class="carte reveal">
+        <img src="img/jardin-fleurs.webp" alt="Fleurs roses dans le jardin du Domaine" loading="lazy">
+        <div class="c"><h3>Se ressourcer</h3><p>Séjours à thème, ateliers associatifs, et des praticiens en bien-être qui proposent leurs services au Domaine.</p>
+        <div class="tags"><span>Massages</span><span>Coiffure</span><span>Maquillage</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="arts">
+  <svg class="feuille-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 90C10 40 40 10 90 10 90 60 60 90 10 90Z" fill="#d9b24c"/></svg>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Un domaine d'artistes</div>
+      <h2 class="titre-sec">Les arts, intimement liés au lieu</h2>
+      <p class="intro">Le Domaine accueille des activités créatives, artistiques et culturelles, et des ateliers associatifs. En octobre, des œuvres inspirées par le Domaine étaient exposées au festival Gayar, au parc du Colosse à Saint-André. Et les arts seront de plus en plus présents dans les gîtes&nbsp;!</p>
+    </div>
+    <div class="arts-grid">
+      <figure class="reveal"><img src="img/sculpture.webp" alt="Sculpture en terre cuite d'une silhouette drapée" loading="lazy"><figcaption>Sculpture</figcaption></figure>
+      <figure class="reveal"><img src="img/mandala-loup.webp" alt="Mandala coloré en forme de tête de loup" loading="lazy"><figcaption>Mandala</figcaption></figure>
+      <figure class="reveal"><img src="img/echecs.webp" alt="Partie d'échecs sur un plateau en bois" loading="lazy"><figcaption>Échecs</figcaption></figure>
+    </div>
+    <div class="ateliers reveal">
+      <span>Aquarelle</span><span>Sculpture</span><span>Broderie</span><span>Musique des plantes</span><span>Massages</span><span>Atelier sur demande</span>
+    </div>
+  </div>
+</section>
+
+<section id="autour">
+  <div class="wrap reveal">
+    <div class="kicker">Autour du Domaine</div>
+    <h2 class="titre-sec">Au cœur des Hauts</h2>
+    <p class="intro">Un chalet niché dans un environnement boisé, une vue magnifique sur la montagne, et toute La Plaine-des-Palmistes à découvrir : ses paysages, ses artistes, sa musique.</p>
+  </div>
+  <div class="galerie" tabindex="0" aria-label="Galerie de photos du Domaine et des environs">
+    <figure><img src="img/domaine-vallee.webp" alt="Le Domaine au creux de la vallée, au coucher du soleil" loading="lazy"><figcaption>Le Domaine au soleil couchant</figcaption></figure>
+    <figure><img src="img/vue-fenetre.webp" alt="Vue sur la forêt et les montagnes depuis une fenêtre" loading="lazy"><figcaption>Vue depuis la maison</figcaption></figure>
+    <figure><img src="img/vallee.webp" alt="Vallée verdoyante sous le ciel bleu" loading="lazy"><figcaption>Les Hauts</figcaption></figure>
+    <figure><img src="img/chalet-soleil.webp" alt="Maison blanche du Domaine sous le soleil" loading="lazy"><figcaption>Grand soleil au Domaine</figcaption></figure>
+    <figure><img src="img/jardin-palmiers.webp" alt="Jardin tropical avec palmiers" loading="lazy"><figcaption>Le jardin</figcaption></figure>
+    <figure><img src="img/sentier-foret.webp" alt="Sentier en forêt sous la lumière filtrée" loading="lazy"><figcaption>En forêt</figcaption></figure>
+  </div>
+  <p class="astuce">Faites glisser pour voir plus de photos →</p>
+  <div class="wrap autour-txt reveal">
+    <div><b>Randonnée et vélo</b>Des Hauts à explorer, au départ du Domaine</div>
+    <div><b>Slow tourisme</b>L'essentiel pour vivre une expérience unique sur l'île intense</div>
+    <div><b>Les habitants du jardin</b>Poules, tortues, chats et oiseaux, cités avec tendresse par les voyageurs</div>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Ils y ont séjourné</div>
+      <h2 class="titre-sec">Un accueil qui marque</h2>
+      <div class="notes">
+        <div class="note"><b>9,3</b>/10 · Chalet Little Zion · Booking</div>
+        <div class="note"><b>9,1</b>/10 · Gîte Ti Paradi · 22 avis Booking</div>
+      </div>
+    </div>
+    <div class="avis-grid">
+      <blockquote class="reveal"><p>Très grande qualité d'accueil, extrême gentillesse de la propriétaire.</p><cite>Jean · Booking</cite></blockquote>
+      <blockquote class="reveal"><p>Nous avons adoré notre séjour en famille dans le chalet. Nous avons tous très bien dormi dans un environnement calme et des lits confortables.</p><cite>Anaelle · Booking</cite></blockquote>
+      <blockquote class="reveal"><p>Les petites attentions et produits locaux, l'accueil parfait, les poules, tortues chats, oiseaux, vue magnifique sur la montagne, tranquillité</p><cite>Thérèse · Booking</cite></blockquote>
+      <blockquote class="reveal"><p>L'accueil de la sympathique propriétaire. Le calme, les paysages, la literie, la jolie table basse</p><cite>Chantal · Booking</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="noel">
+  <div class="wrap">
+    <div class="noel-box reveal">
+      <svg class="noel-ruban" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 18c-6-10-16-8-14-2 2 5 10 3 14 2zm0 0c6-10 16-8 14-2-2 5-10 3-14 2z" fill="#d9b24c"/><path d="M20 18l-6 24 9-6 9 6-6-24" fill="#b8913a"/><circle cx="23" cy="18" r="3.5" fill="#f1dc9c"/></svg>
+      <span class="etoile" style="top:22px;left:58%;font-size:18px">✦</span>
+      <span class="etoile" style="bottom:30px;right:12%;font-size:24px;animation-delay:1s">✦</span>
+      <span class="etoile" style="top:46%;right:30%;font-size:12px;animation-delay:2s">✦</span>
+      <div class="kicker" style="color:var(--or-clair)">Offrir pour Noël</div>
+      <h2>Offrez une parenthèse dans les Hauts</h2>
+      <p>Un séjour au chalet Little Zion, quelques nuits au calme ou un atelier créatif au Domaine : un cadeau qui fait du bien. Écrivez-nous, on prépare ensemble la surprise.</p>
+      <a class="btn btn-or" href="https://wa.me/262693448446?text=Bonjour%2C%20je%20voudrais%20offrir%20un%20s%C3%A9jour%20au%20Domaine%20de%20Baradoz%20pour%20No%C3%ABl" target="_blank" rel="noopener">Offrir un séjour</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="kicker">Venir au Domaine</div>
+      <h2 class="titre-sec">On vous accueille</h2>
+      <p class="intro" style="margin-bottom:14px">La propriétaire habite sur le Domaine, disponible pendant votre séjour pour vous conseiller et partager, tout simplement.</p>
+      <ul class="infos">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><a href="https://www.google.com/maps/search/?api=1&query=9+rue+Delmas+Hoareau+97431+La+Plaine-des-Palmistes" target="_blank" rel="noopener">9, rue Delmas Hoareau</a><br>97431 La Plaine-des-Palmistes</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><span><a href="tel:+262693448446">0693 44 84 46</a><br>Appel ou WhatsApp</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><span><a href="mailto:domainedebaradoz@gmail.com">domainedebaradoz@gmail.com</a></span></li>
+      </ul>
+    </div>
+    <div class="resa reveal">
+      <h3>Réserver votre séjour</h3>
+      <p style="color:var(--doux)">Par WhatsApp en direct, ou sur vos plateformes habituelles.</p>
+      <div class="btns">
+        <a class="btn btn-or" href="https://wa.me/262693448446?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20s%C3%A9jour%20au%20Domaine%20de%20Baradoz" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-nuit" href="mailto:domainedebaradoz@gmail.com?subject=Demande%20de%20s%C3%A9jour">E-mail</a>
+      </div>
+      <div class="liens">
+        <a href="https://www.booking.com/hotel/re/chalet-little-zion-au-domaine-de-baradoz.fr.html" target="_blank" rel="noopener">Chalet sur Booking</a>
+        <a href="https://www.booking.com/hotel/re/chambre-au-gite-ti-paradi-du-domaine-de-baradoz.fr.html" target="_blank" rel="noopener">Ti Paradi sur Booking</a>
+        <a href="https://www.facebook.com/p/Domaine-de-Baradoz-Ile-de-la-R%C3%A9union-61563736646323/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/domainedebaradoz/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Domaine de Baradoz</b> · Gîte de tourisme et chalet · La Plaine-des-Palmistes, La Réunion<br>
+  Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications du Domaine de Baradoz.
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<a class="wa-flottant" href="https://wa.me/262693448446?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20s%C3%A9jour%20au%20Domaine%20de%20Baradoz" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+// apparitions au scroll
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+// feuilles et brume dans le hero
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.getElementById('feuilles'),x=c.getContext('2d'),W,H,P=[],run=true;
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  size();addEventListener('resize',size);
+  var cols=['rgba(111,154,91,.55)','rgba(217,178,76,.45)','rgba(155,47,43,.35)'];
+  for(var i=0;i<24;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:5+Math.random()*8,v:.25+Math.random()*.55,a:Math.random()*6.28,r:.01+Math.random()*.02,c:cols[i%3],m:i<5});
+  function leaf(p){x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.quadraticCurveTo(p.s*.8,0,0,p.s);x.quadraticCurveTo(-p.s*.8,0,0,-p.s);x.fill();x.restore()}
+  function mist(p){var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.s*22);g.addColorStop(0,'rgba(255,255,255,.07)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(p.x-p.s*22,p.y-p.s*22,p.s*44,p.s*44)}
+  function tick(){
+    if(!run)return;
+    x.clearRect(0,0,W,H);
+    P.forEach(function(p){
+      if(p.m){p.x+=p.v*.6;if(p.x>W+200)p.x=-200;mist(p);}
+      else{p.y+=p.v;p.x+=Math.sin(p.a)*.5;p.a+=p.r;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}leaf(p);}
+    });
+    requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)tick()});
+  tick();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Domaine de Baradoz" defer></script>
+</body>
+</html>
