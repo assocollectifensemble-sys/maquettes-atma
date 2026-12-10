@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pause & Vous by Malia · Burgers & frites maison au Tampon</title>
+<meta name="description" content="Burgers smashés à la minute, frites maison, salades et desserts qui font fondre. Sur place ou à emporter, 219 bis rue Georges Pompidou, 14e km, Le Tampon.">
+<meta property="og:title" content="Pause & Vous by Malia · Le Tampon">
+<meta property="og:description" content="Ici, on ne mange pas… on kiffe chaque bouchée. Burgers & frites maison, salades & desserts, sur place ou à emporter.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/pause-et-vous-le-tampon/img/burger-planche.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/pause-et-vous-le-tampon/">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#111111; --noir2:#1b1b1b; --jaune:#ffd21f; --orange:#f07a1a; --salade:#7cb342;
+  --creme:#fff8e6; --texte:#f4f1ea; --gris:#b9b4aa; --brun:#2a1a0e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--noir);color:var(--texte);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;text-transform:uppercase}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ribbon{background:var(--jaune);color:#111;font-size:13px;text-align:center;padding:7px 14px;line-height:1.4}
+
+/* ---------- En-tête (famille 3 : barre basse de téléphone) ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(17,17,17,.94);backdrop-filter:blur(8px);border-bottom:1px solid #2a2a2a}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marque img{width:44px;height:44px;border-radius:50%;border:2px solid var(--jaune);object-fit:cover}
+.marque span{font-family:Anton,sans-serif;font-size:20px;text-transform:uppercase;color:#fff}
+.marque small{display:block;font-family:"DM Sans";font-size:11px;letter-spacing:.18em;color:var(--jaune);text-transform:uppercase;margin-top:-2px}
+.liens{display:flex;gap:6px}
+.liens a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;color:#fff}
+.liens a:hover,.liens a:focus-visible{background:#262626;outline:none}
+.liens a.cta{background:var(--jaune);color:#111}
+.dock{display:none}
+@media (max-width:820px){
+  .liens{display:none}
+  .dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0c0c0c;border-top:2px solid var(--jaune);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;text-decoration:none;color:#fff;font-size:12px;font-weight:700;border-radius:12px}
+  .dock a:focus-visible{outline:2px solid var(--jaune)}
+  .dock a.on{color:#111;background:var(--jaune)}
+  .dock svg{width:22px;height:22px}
+  body{padding-bottom:72px}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:56px 0 70px;background:radial-gradient(120% 80% at 80% 20%,#2a1a0e 0%,#111 60%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.sur{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--jaune);margin-bottom:18px}
+.hero h1{font-size:clamp(44px,7.4vw,88px);color:#fff}
+.hero h1 em{font-style:normal;color:var(--jaune)}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--texte);max-width:34ch;margin:22px 0 30px}
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.jaune{background:var(--jaune);color:#111;animation:respire 3.2s ease-in-out infinite}
+.btn.ligne{border:2px solid #fff;color:#fff}
+@keyframes respire{50%{box-shadow:0 0 0 10px rgba(255,210,31,.12)}}
+.hero .photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px rgba(0,0,0,.55);border:3px solid #2a2a2a}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translate(-1%,-1%)}}
+.pastille{position:absolute;left:-14px;bottom:26px;z-index:3;background:var(--jaune);color:#111;border-radius:16px;padding:10px 16px;font-weight:700;font-size:14px;transform:rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.hero .anim{opacity:0;transform:translateY(18px);animation:monte .9s ease forwards}
+.hero .anim:nth-child(2){animation-delay:.15s}.hero .anim:nth-child(3){animation-delay:.3s}.hero .anim:nth-child(4){animation-delay:.45s}
+@keyframes monte{to{opacity:1;transform:none}}
+@media (max-width:820px){
+  .hero{padding:36px 0 56px}
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .pastille{left:12px}
+}
+
+/* ---------- Mots qui s'allument (option B) ---------- */
+.mots{padding:70px 0;background:var(--noir);border-top:1px solid #222;border-bottom:1px solid #222}
+.mots p{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(34px,7vw,84px);line-height:1.08}
+.mots span{color:#8f8a80;transition:color .6s,text-shadow .6s}
+.mots span.on{color:var(--jaune);text-shadow:0 0 28px rgba(255,210,31,.35)}
+.mots span.on.o{color:var(--orange)}
+.mots .src{display:block;font-family:"DM Sans";font-size:14px;text-transform:none;color:var(--gris);margin-top:18px;letter-spacing:0}
+
+/* ---------- Sections ---------- */
+section{padding:84px 0}
+.titre{margin-bottom:38px}
+.titre .sur{margin-bottom:10px}
+.titre h2{font-size:clamp(36px,5.4vw,60px);color:#fff}
+.titre p{color:var(--gris);max-width:60ch;margin-top:12px}
+.clair{background:var(--creme);color:#2a1a0e}
+.clair .titre h2{color:#111}.clair .titre p{color:#5b4a3a}.clair .sur{color:#a5470a}
+
+.carte-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.carte{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(42,26,14,.12);transition:transform .3s,box-shadow .3s}
+.carte:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 40px rgba(42,26,14,.2)}
+.carte figure{aspect-ratio:4/5;overflow:hidden}
+.carte figure img{width:100%;height:100%;object-fit:cover}
+.carte .txt{padding:18px 18px 22px}
+.carte h3{font-size:24px;color:#111;margin-bottom:6px}
+.carte p{font-size:15px;color:#4a3a2c}
+.carte .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;background:#111;color:var(--jaune);padding:4px 10px;border-radius:999px}
+@media (max-width:980px){.carte-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.carte-grid{grid-template-columns:1fr}.carte figure{aspect-ratio:5/4}}
+
+/* ---------- Frise du burger du mois ---------- */
+.frise{background:linear-gradient(180deg,#111 0%,#1b130c 100%)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;scrollbar-color:var(--jaune) #222}
+.mois{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:#1d1d1d;border:1px solid #333;border-radius:22px;padding:22px;position:relative}
+.mois::before{content:"";position:absolute;top:-1px;left:22px;right:22px;height:4px;border-radius:0 0 4px 4px;background:var(--orange)}
+.mois .m{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--jaune);font-weight:700}
+.mois h3{font-size:30px;color:#fff;margin:6px 0 10px}
+.mois p{font-size:15px;color:#e2ddd3}
+.mois .prix{display:inline-block;margin-top:12px;font-family:Anton,sans-serif;font-size:22px;color:#111;background:var(--jaune);padding:2px 12px;border-radius:10px}
+.mois figure{margin:-6px -6px 16px;border-radius:16px;overflow:hidden;aspect-ratio:4/5}
+.mois figure img{width:100%;height:100%;object-fit:cover}
+.mois.now{border-color:var(--jaune);background:#231a10}
+.dispo{margin-top:6px;color:var(--gris);font-size:15px}
+.dispo b{color:#fff}
+
+/* ---------- Galerie ---------- */
+.galerie{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.galerie figure{flex:0 0 min(320px,72vw);aspect-ratio:4/5;border-radius:20px;overflow:hidden;scroll-snap-align:center}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galerie figure:hover img{transform:scale(1.05)}
+.astuce{font-size:13px;color:#5b4a3a;margin-top:6px}
+
+/* ---------- Noël ---------- */
+.noel{background:#141010;position:relative;overflow:hidden}
+.noel .bloc{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;background:linear-gradient(135deg,#2b0f12,#1a1210);border:1px solid #4a2a22;border-radius:30px;padding:36px;position:relative}
+.noel .bloc figure{border-radius:22px;overflow:hidden;aspect-ratio:8/7}
+.noel .bloc figure img{width:100%;height:100%;object-fit:cover}
+.noel h2{font-size:clamp(34px,5vw,56px);color:#fff}
+.noel h2 em{font-style:normal;color:var(--jaune)}
+.noel p{color:#efe6dc;margin:14px 0}
+.noel .compo{font-size:15px;color:#ffe9a8;border-left:3px solid var(--jaune);padding-left:14px}
+.etoile{position:absolute;width:16px;height:16px;fill:var(--jaune);opacity:.55;animation:scint 3s ease-in-out infinite}
+@keyframes scint{50%{opacity:.15;transform:scale(.7)}}
+@media (max-width:820px){.noel .bloc{grid-template-columns:1fr;padding:22px}}
+
+/* ---------- Avis ---------- */
+.avis{text-align:center;padding:90px 0}
+.avis blockquote{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(28px,4.6vw,52px);color:#fff;max-width:20ch;margin:0 auto;line-height:1.12}
+.avis blockquote span{color:var(--jaune)}
+.avis cite{display:block;margin-top:18px;font-style:normal;color:var(--gris)}
+.avis .score{display:inline-flex;gap:10px;align-items:center;margin-top:28px;background:#1d1d1d;border:1px solid #333;padding:10px 18px;border-radius:999px;font-weight:700}
+.avis .score b{color:var(--jaune);font-size:20px}
+
+/* ---------- Adresses ---------- */
+.adresses{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.adr{background:#fff;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(42,26,14,.1)}
+.adr h3{font-size:30px;color:#111}
+.adr .lieu{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a5470a}
+.adr p{margin:10px 0;color:#3a2c20}
+.horaires{list-style:none;margin:14px 0;border-top:1px dashed #d9cbb3}
+.horaires li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #d9cbb3;font-size:15px}
+.horaires li b{color:#111}
+.adr .boutons{margin-top:18px}
+.adr .btn.noir{background:#111;color:#fff}
+.adr .btn.contour{border:2px solid #111;color:#111}
+.adr.deux{background:#111;color:#fff}
+.adr.deux h3{color:#fff}.adr.deux p{color:#e2ddd3}.adr.deux .lieu{color:var(--jaune)}
+.adr.deux .btn.contour{border-color:#fff;color:#fff}
+@media (max-width:820px){.adresses{grid-template-columns:1fr}}
+
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.contact a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:14px;background:#fff;color:#111;text-decoration:none;font-weight:700;border:1px solid #e3d5bd;word-break:break-all}
+.contact svg{width:20px;height:20px;flex:none}
+
+footer{background:#0b0b0b;color:#cfc9be;text-align:center;padding:40px 20px 30px;font-size:14px}
+footer b{color:#fff}
+
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.hero .anim{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Pause &amp; Vous by Malia</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#accueil" aria-label="Pause & Vous by Malia, accueil">
+      <img src="img/logo.jpg" alt="Logo Pause & Vous by Malia" width="44" height="44">
+      <span>Pause &amp; Vous<small>by Malia</small></span>
+    </a>
+    <nav class="liens" aria-label="Navigation principale">
+      <a href="#carte">La carte</a>
+      <a href="#burger-du-mois">Burger du mois</a>
+      <a href="#avis">Avis</a>
+      <a href="#venir">Venir</a>
+      <a class="cta" href="tel:+262262571139">0262 57 11 39</a>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+<section class="hero" aria-label="Accueil">
+  <canvas id="braise" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="sur anim">Burgers &amp; frites maison · Le Tampon, 14e km</span>
+      <h1 class="anim">Ici, on ne mange pas… on <em>kiffe</em> chaque bouchée</h1>
+      <p class="lead anim">Burgers &amp; frites maison, salades &amp; desserts qui font fondre. À déguster sur place ou à emporter, du mardi au dimanche.</p>
+      <div class="boutons anim">
+        <a class="btn jaune" href="tel:+262262571139">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+          Commander au 0262 57 11 39</a>
+        <a class="btn ligne" href="#carte">Voir la carte</a>
+      </div>
+    </div>
+    <div class="photo anim">
+      <img src="img/burger-planche.jpg" srcset="img/burger-planche-600.jpg 600w, img/burger-planche.jpg 1000w" sizes="(max-width:820px) 92vw, 460px" alt="Burger brioché garni, posé sur une planche en bois chez Pause & Vous" width="1000" height="1250">
+      <span class="pastille">Steaks smashés à la minute</span>
+    </div>
+  </div>
+</section>
+
+<div class="mots" aria-label="Pause & Vous en quelques mots">
+  <div class="wrap">
+    <p><span>Smashés</span> <span class="o">à la minute.</span> <span>Frites</span> <span class="o">maison.</span> <span>Salades</span> <span class="o">généreuses.</span> <span>Douceurs</span> <span class="o">qui font fondre.</span></p>
+    <span class="src">Leurs mots, tirés de leurs publications Facebook.</span>
+  </div>
+</div>
+
+<section id="carte" class="clair">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="sur">La carte</span>
+      <h2>De vrais gros burgers bien gourmands</h2>
+      <p>Des burgers, des salades et des croustys que tu vas kiffer : chaque burger se décline au bœuf, au poulet pané ou au poisson pané.</p>
+    </div>
+    <div class="carte-grid">
+      <article class="carte rv">
+        <figure><img src="img/burger-gourmand.jpg" srcset="img/burger-gourmand-600.jpg 600w, img/burger-gourmand.jpg 1000w" sizes="(max-width:520px) 92vw, (max-width:980px) 46vw, 260px" alt="Burger gourmand, fromage fondant et oignons" loading="lazy" width="1000" height="1250"></figure>
+        <div class="txt"><h3>Les burgers</h3><p>Nos steaks sont smashés à la minute pour révéler un maximum de saveurs et un croustillant irrésistible.</p><span class="tag">Bœuf · poulet pané · poisson pané</span></div>
+      </article>
+      <article class="carte rv">
+        <figure><img src="img/frites-cheddar.jpg" srcset="img/frites-cheddar-600.jpg 600w, img/frites-cheddar.jpg 1000w" sizes="(max-width:520px) 92vw, (max-width:980px) 46vw, 260px" alt="Frites maison nappées de sauce cheddar" loading="lazy" width="1000" height="1250"></figure>
+        <div class="txt"><h3>Frites maison</h3><p>Ici les frites, c'est du maison ! Et nos frites cheddar bacon, c'est LE petit plaisir à ne surtout pas laisser de côté.</p><span class="tag">Frites lovers</span></div>
+      </article>
+      <article class="carte rv">
+        <figure><img src="img/salade-poulet.jpg" srcset="img/salade-poulet-600.jpg 600w, img/salade-poulet.jpg 1000w" sizes="(max-width:520px) 92vw, (max-width:980px) 46vw, 260px" alt="Salade composée avec poulet croustillant et fromage" loading="lazy" width="1000" height="1250"></figure>
+        <div class="txt"><h3>Les salades</h3><p>Ultra gourmandes et généreuses : de quoi avoir le ventre bien rempli et le sourire aux lèvres.</p><span class="tag">Sur place ou à emporter</span></div>
+      </article>
+      <article class="carte rv">
+        <figure><img src="img/box-croustillante.jpg" srcset="img/box-croustillante-600.jpg 600w, img/box-croustillante.jpg 1000w" sizes="(max-width:520px) 92vw, (max-width:980px) 46vw, 260px" alt="Morceaux croustillants et fondants de la box" loading="lazy" width="1000" height="1250"></figure>
+        <div class="txt"><h3>Box &amp; Crousty</h3><p>Pas envie d'un burger ? Du poulet bien croustillant, des frites dorées… Et la Végé Box : 100 % croustillant, 100 % fondant.</p><span class="tag">Box · Crousty · Végé Box</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="burger-du-mois" class="frise">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="sur">Chaque mois, une nouvelle recette</span>
+      <h2>Le burger du mois</h2>
+      <p>Un burger du moment qui change tous les mois : voici les derniers passés à la carte, jusqu'au Rosini des fêtes.</p>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Frise des burgers du mois, faire défiler horizontalement">
+      <article class="mois rv"><span class="m">Juillet</span><h3>L'Ibérique</h3><p>« Direction la péninsule Ibérique, le burger gourmand qui promet de mettre tout le monde d'accord. »</p></article>
+      <article class="mois rv"><span class="m">Août</span><h3>Le Cheddar Monster</h3><p>Avis aux amoureux du cheddar : un burger du mois ultra généreux, chargé en cheddar… enfin chargé tout court !</p></article>
+      <article class="mois rv">
+        <figure><img src="img/lamb-burger-600.jpg" alt="Affiche du Lamb'Burger de Pause & Vous" loading="lazy" width="600" height="750"></figure>
+        <span class="m">Septembre</span><h3>Le Lamb'Burger</h3><p>Effiloché d'agneau maison fondant, Comté, sauce blanche onctueuse et pickles d'oignons rouges maison.</p><span class="prix">17 € burger seul</span></article>
+      <article class="mois rv"><span class="m">Octobre</span><h3>L'Auvergnat</h3><p>Son secret : une confiture de figues maison, la petite touche sucrée qui vient tout sublimer.</p></article>
+      <article class="mois rv">
+        <figure><img src="img/bravas-600.jpg" alt="Affiche du burger Le Bravas" loading="lazy" width="600" height="750"></figure>
+        <span class="m">Novembre</span><h3>Le Bravas</h3><p>Un burger bien généreux, une sauce Bravas maison, un œuf au plat, des champignons, des oignons… et plein de bonnes choses à découvrir !</p></article>
+      <article class="mois now rv"><span class="m">Décembre · en ce moment</span><h3>Le Rosini</h3><p>Foie gras poêlé, sauce au foie gras, chutney maison de letchis frais à la vanille et aux baies roses, salade et cheddar.</p></article>
+    </div>
+    <p class="dispo rv"><b>Le burger du mois</b> se retrouve dans les deux restaurants Pause &amp; Vous, au Tampon et à Saint-Pierre.</p>
+  </div>
+</section>
+
+<section class="clair" aria-label="Galerie">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="sur">Objectif : te donner faim</span>
+      <h2>Ça crépite, ça fume, ça sent bon</h2>
+    </div>
+    <div class="galerie rv" tabindex="0" aria-label="Galerie photos, faire défiler">
+      <figure><img src="img/duo-burgers-600.jpg" alt="Deux burgers garnis côte à côte" loading="lazy" width="600" height="900"></figure>
+      <figure><img src="img/burger-effiloche-frites-600.jpg" alt="Burger à la viande effilochée et ses frites" loading="lazy" width="600" height="900"></figure>
+      <figure><img src="img/burgers-ardoise-600.jpg" alt="Burgers brioche servis sur ardoise" loading="lazy" width="600" height="750"></figure>
+      <figure><img src="img/frites-maison-600.jpg" alt="Frites maison dorées" loading="lazy" width="600" height="750"></figure>
+      <figure><img src="img/burger-terrasse-600.jpg" alt="Burger sur planche en bois" loading="lazy" width="600" height="900"></figure>
+      <figure><img src="img/salade-preparation-600.jpg" alt="Salade en préparation sur ardoise" loading="lazy" width="600" height="750"></figure>
+      <figure><img src="img/burger-bacon-600.jpg" alt="Burger au bacon" loading="lazy" width="600" height="750"></figure>
+    </div>
+    <p class="astuce">Glissez pour voir toutes les photos · photos publiées par Pause &amp; Vous</p>
+  </div>
+</section>
+
+<section class="noel" aria-label="Les fêtes chez Pause & Vous">
+  <svg class="etoile" style="top:40px;left:8%" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9h9l-7 5 3 10-8-6-8 6 3-10-7-5h9z"/></svg>
+  <svg class="etoile" style="top:120px;right:10%;animation-delay:1s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9h9l-7 5 3 10-8-6-8 6 3-10-7-5h9z"/></svg>
+  <svg class="etoile" style="bottom:60px;left:46%;animation-delay:2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9h9l-7 5 3 10-8-6-8 6 3-10-7-5h9z"/></svg>
+  <div class="wrap">
+    <div class="bloc rv">
+      <figure><img src="img/rosini.jpg" srcset="img/rosini-600.jpg 600w, img/rosini.jpg 1000w" sizes="(max-width:820px) 90vw, 440px" alt="Le Rosini, burger des fêtes de Pause & Vous" loading="lazy" width="1000" height="875"></figure>
+      <div>
+        <span class="sur">Pour les fêtes</span>
+        <h2>Le grand <em>Rosini</em> est de retour</h2>
+        <p>En décembre, on ne fait pas les choses à moitié : un burger aux saveurs de fêtes, à savourer au bœuf, au poulet pané ou au poisson pané.</p>
+        <p class="compo">Foie gras poêlé · sauce au foie gras · chutney maison de letchis frais à la vanille et aux baies roses · salade · cheddar</p>
+        <p>Un repas de fêtes entre amis, une tablée en famille ou une pause gourmande à emporter : appelez l'équipe, elle vous prépare tout ça.</p>
+        <div class="boutons"><a class="btn jaune" href="tel:+262262571139">Appeler Pause &amp; Vous</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avis" class="avis">
+  <div class="wrap rv">
+    <span class="sur">Ils en parlent</span>
+    <blockquote>« Le cheesecake au speculos est une <span>tuerie</span> »</blockquote>
+    <cite>Jennifer, en commentaire sur la page Facebook de Pause &amp; Vous, décembre 2026</cite>
+    <div class="score"><b>90 %</b> recommandent Pause &amp; Vous sur Facebook</div>
+  </div>
+</section>
+
+<section id="venir" class="clair">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="sur">Venir nous voir</span>
+      <h2>Deux adresses dans le Sud</h2>
+      <p>Sur place ou à emporter, l'équipe vous attend pour le service du midi et du soir.</p>
+    </div>
+    <div class="adresses">
+      <article class="adr rv">
+        <span class="lieu">Le Tampon · 14e km</span>
+        <h3>Pause &amp; Vous Le Tampon</h3>
+        <p>219 bis rue Georges Pompidou, 14e km<br>97430 Le Tampon</p>
+        <ul class="horaires">
+          <li><b>Mardi → dimanche</b><span>11h – 14h · 18h – 21h30</span></li>
+          <li><b>Lundi</b><span>fermé</span></li>
+        </ul>
+        <div class="boutons">
+          <a class="btn noir" href="tel:+262262571139">0262 57 11 39</a>
+          <a class="btn contour" href="https://www.google.com/maps/search/?api=1&amp;query=219%20bis%20rue%20Georges%20Pompidou%2097430%20Le%20Tampon" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </article>
+      <article class="adr deux rv">
+        <span class="lieu">Saint-Pierre</span>
+        <h3>Pause &amp; Vous Saint-Pierre</h3>
+        <p>124 avenue du Président Mitterrand<br>97410 Saint-Pierre</p>
+        <p>Le deuxième restaurant Pause &amp; Vous : le burger du mois y est servi aussi.</p>
+        <div class="boutons">
+          <a class="btn contour" href="https://www.google.com/maps/search/?api=1&amp;query=124%20avenue%20du%20Pr%C3%A9sident%20Mitterrand%2097410%20Saint-Pierre" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </article>
+    </div>
+    <div class="contact rv">
+      <a href="mailto:pauseetvous.bymalia@gmail.com"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3z"/></svg>pauseetvous.bymalia@gmail.com</a>
+      <a href="https://www.facebook.com/p/Pause-vous-Le-Tampon-61576218304738" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.4.3-.5.6-.5z"/></svg>Facebook</a>
+      <a href="https://www.instagram.com/pause_et_vous_by_malia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@pause_et_vous_by_malia</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>Pause &amp; Vous by Malia</b> · Burgers, frites maison, salades &amp; desserts · Le Tampon et Saint-Pierre, La Réunion<br>
+  Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Pause &amp; Vous by Malia.
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center;margin-top:14px">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<nav class="dock" aria-label="Actions rapides">
+  <a class="on" href="tel:+262262571139"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
+  <a href="#carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11h16M5 11a7 5 0 0 1 14 0M4 15h16M5 15v1a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-1"/></svg>La carte</a>
+  <a href="#burger-du-mois"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Du mois</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=219%20bis%20rue%20Georges%20Pompidou%2097430%20Le%20Tampon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Venir</a>
+</nav>
+
+<script>
+(function(){
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // apparitions au scroll
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vu'); io.unobserve(e.target); } });
+  },{threshold:.12}) : null;
+  document.querySelectorAll('.rv').forEach(function(el){ if(io && !reduit) io.observe(el); else el.classList.add('vu'); });
+  // filet de sécurité : tout est visible après 2,5 s, même sans défilement
+  setTimeout(function(){ document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('vu'); }); }, 2500);
+
+  // mots qui s'allument
+  var mots = [].slice.call(document.querySelectorAll('.mots span:not(.src)'));
+  if(reduit){ mots.forEach(function(s){ s.classList.add('on'); }); }
+  else if(io){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ mots.forEach(function(s,i){ setTimeout(function(){ s.classList.add('on'); }, 220*i); }); io2.disconnect(); } });
+    },{threshold:.5});
+    io2.observe(document.querySelector('.mots'));
+  } else mots.forEach(function(s){ s.classList.add('on'); });
+
+  // braises de la plancha (canvas léger)
+  var c = document.getElementById('braise'); if(!c || reduit) return;
+  var x = c.getContext('2d'), W, H, P = [], N = 26, actif = true, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function taille(){ W = c.offsetWidth; H = c.offsetHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  function neuf(p, debut){ p.x = Math.random()*W; p.y = debut ? Math.random()*H : H + 10; p.r = .8 + Math.random()*2; p.v = .25 + Math.random()*.6; p.d = Math.random()*6.28; p.a = .15 + Math.random()*.35; p.t = Math.random()<.65 ? '255,170,40' : '255,210,31'; return p; }
+  taille(); for(var i=0;i<N;i++) P.push(neuf({}, true));
+  window.addEventListener('resize', taille);
+  document.addEventListener('visibilitychange', function(){ actif = !document.hidden; if(actif) requestAnimationFrame(boucle); });
+  function boucle(){
+    if(!actif) return;
+    x.clearRect(0,0,W,H);
+    P.forEach(function(p){
+      p.y -= p.v; p.d += .02; p.x += Math.sin(p.d)*.35;
+      if(p.y < -10) neuf(p, false);
+      var f = Math.min(1, p.y / (H*.6));
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.28);
+      x.fillStyle = 'rgba(' + p.t + ',' + (p.a*f).toFixed(3) + ')';
+      x.shadowColor = 'rgba(255,150,30,.6)'; x.shadowBlur = 8; x.fill();
+    });
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Pause &amp; Vous by Malia" defer></script>
+</body>
+</html>
