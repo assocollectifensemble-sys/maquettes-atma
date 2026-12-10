@@ -43,16 +43,17 @@ nav .cta-mini{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;tex
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;max-height:900px;overflow:hidden;display:flex;align-items:flex-end}
 .hero .bg{position:absolute;inset:-4%;background:url(img/hero-coucher-soleil.jpg) center 40%/cover;animation:kb 26s ease-in-out infinite alternate;z-index:0}
 @keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,13,16,.55) 0%,rgba(11,13,16,.05) 35%,rgba(11,13,16,.35) 62%,rgba(11,13,16,.96) 100%)}
+.hero .bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,13,16,.82) 0%,rgba(11,13,16,.62) 30%,rgba(11,13,16,.72) 62%,rgba(11,13,16,.97) 100%)}
 .bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;z-index:3;animation:bars 1.6s .3s cubic-bezier(.7,0,.2,1) forwards}
 .bars::before{top:0}.bars::after{bottom:0}
 @keyframes bars{to{height:34px}}
 .hero .in{position:relative;z-index:4;padding:0 1.3rem 96px;max-width:1120px;margin:0 auto;width:100%}
-.tc{font-family:var(--ff);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or);display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;opacity:0;animation:up 1s 1.2s forwards}
+.tc{font-family:var(--ff);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#f7c98a;font-weight:600;display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;opacity:0;animation:up 1s 1.2s forwards}
 .tc i{width:9px;height:9px;border-radius:50%;background:var(--braise);box-shadow:0 0 10px var(--braise);animation:rec 1.4s infinite}
 @keyframes rec{50%{opacity:.2}}
 h1{font-family:var(--ff-t);font-weight:400;font-size:clamp(3.4rem,13vw,8.5rem);line-height:.88;letter-spacing:.03em;opacity:0;animation:up 1.2s 1.4s forwards}
 h1 em{font-style:normal;color:var(--or)}
+.hero h1,.hero .tc,.hero p.sub,.hero .logo{text-shadow:0 2px 18px rgba(0,0,0,.55)}
 .hero p.sub{font-family:var(--ff-s);font-style:italic;font-size:clamp(1.25rem,3.6vw,1.75rem);max-width:34ch;margin-top:1rem;color:#efe3d3;opacity:0;animation:up 1.2s 1.8s forwards}
 .hero .btns{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:.8rem;opacity:0;animation:up 1s 2.2s forwards}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -86,7 +87,7 @@ h2 em{font-style:normal;color:var(--or)}
 .manif .img{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px}
 .manif .img img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s}
 .manif .img:hover img{transform:scale(1.05)}
-.manif .img figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1rem .8rem;font-size:.74rem;letter-spacing:.08em;color:#ddd;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.manif .img figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1rem .8rem;font-size:.74rem;letter-spacing:.08em;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.9) 55%)}
 blockquote{font-family:var(--ff-s);font-style:italic;font-size:1.5rem;line-height:1.4;border-left:2px solid var(--or);padding-left:1.1rem;margin:1.6rem 0 .5rem;color:var(--lin)}
 .src{font-size:.75rem;color:var(--gris);letter-spacing:.05em}
 
