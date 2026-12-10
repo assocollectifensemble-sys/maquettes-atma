@@ -1,0 +1,81 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Alternatives au bandeau de mots</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--or:#e8a254;--nuit:#0b0d10;--lin:#f1e8dc;--braise:#d9572b}
+*{box-sizing:border-box;margin:0}body{background:var(--nuit);color:var(--lin);font-family:Inter,sans-serif;line-height:1.5}
+.tag{padding:2.2rem 1.3rem .6rem;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or)}
+.tag b{display:block;color:#fff;font-size:1.05rem;letter-spacing:.04em;text-transform:none;margin-top:.3rem;font-weight:600}
+.tag span{display:block;color:#cfc6ba;font-size:.9rem;letter-spacing:0;text-transform:none;margin-top:.2rem}
+section{padding:2.5rem 1.3rem 3.5rem;border-bottom:1px solid #23272d;overflow:hidden}
+h1{font:400 clamp(2.4rem,9vw,4.5rem)/1 'Bebas Neue';padding:2.5rem 1.3rem 0;letter-spacing:.03em}
+.intro{padding:.6rem 1.3rem 1rem;color:#cfc6ba;max-width:60ch}
+/* 0 ancien */
+.marquee{background:var(--or);color:#16110b;overflow:hidden;white-space:nowrap;padding:.85rem 0;font:1.45rem 'Bebas Neue';letter-spacing:.1em}
+.marquee div{display:inline-block;animation:d 32s linear infinite}.marquee span{margin:0 1.3rem}@keyframes d{to{transform:translateX(-50%)}}
+/* A phrase vivante */
+.A p{font:500 clamp(2rem,7vw,3.6rem)/1.15 'Cormorant Garamond',serif;max-width:18ch}
+.A .mot{display:inline-block;color:var(--or);font-style:italic;position:relative;min-width:6ch;border-bottom:2px solid var(--or)}
+.A .mot i{font-style:italic;display:inline-block;animation:ch 9s infinite;opacity:0;position:absolute;left:0;white-space:nowrap}
+.A .mot i:nth-child(1){position:relative;animation-delay:0s}.A .mot i:nth-child(2){animation-delay:3s}.A .mot i:nth-child(3){animation-delay:6s}
+@keyframes ch{0%{opacity:0;transform:translateY(40%)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-40%)}}
+/* B mots géants qui s'allument au défilement */
+.B ul{list-style:none;padding:0}.B li{font:400 clamp(3rem,15vw,8rem)/.95 'Bebas Neue';letter-spacing:.02em;color:#7d838d;transition:color .5s,transform .5s;display:flex;align-items:baseline;gap:1rem}
+.B li small{font:600 .8rem Inter;letter-spacing:.2em;color:#8e8880;transition:color .5s}
+.B li.on{color:var(--lin);transform:translateX(.6rem)}.B li.on small{color:var(--or)}
+/* C étiquettes posées */
+.C .nuage{display:flex;flex-wrap:wrap;gap:.8rem;max-width:760px}
+.C .nuage span{font:600 1.5rem Caveat;background:var(--lin);color:#16110b;padding:.35rem 1rem;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.45);transform:rotate(var(--r));transition:transform .3s}
+.C .nuage span:nth-child(even){background:var(--or)}.C .nuage span:hover{transform:rotate(0) scale(1.08)}
+/* D index éditorial */
+.D ol{list-style:none;padding:0;max-width:760px;counter-reset:n}
+.D li{counter-increment:n;display:grid;grid-template-columns:3.2rem 1fr;gap:.3rem 1rem;padding:1.1rem 0;border-top:1px solid #2a2f36}
+.D li::before{content:"0" counter(n);font:1.3rem 'Bebas Neue';color:var(--or);letter-spacing:.1em}
+.D b{font:500 1.7rem 'Cormorant Garamond',serif}.D em{grid-column:2;color:#cfc6ba;font-style:normal;font-size:.95rem}
+/* E faits */
+.E .faits{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem;max-width:860px}
+.E .f b{display:block;font:400 3.2rem/1 'Bebas Neue';color:var(--or)}.E .f span{font-size:.9rem;color:#cfc6ba}
+.E .f{border-left:2px solid var(--or);padding-left:1rem}
+/* F mots sur photo */
+.F{padding:0;position:relative;min-height:70vh;display:flex;align-items:flex-end;background:url(img/hero-coucher-soleil.jpg) center/cover}
+.F::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,16,.55),rgba(11,13,16,.85))}
+.F .in{position:relative;padding:2rem 1.3rem 3rem;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;max-width:900px}
+.F .in span{font:400 clamp(1.8rem,6vw,3rem) 'Bebas Neue';letter-spacing:.06em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.F .in span+span::before{content:"/";color:var(--or);margin-right:1.4rem}
+/* G phrase qui se révèle mot à mot */
+.G p{font:500 clamp(1.8rem,6vw,3.2rem)/1.2 'Cormorant Garamond',serif;max-width:22ch}
+.G p span{color:#7d838d;transition:color .4s}.G p span.on{color:var(--lin)}.G p span.k.on{color:var(--or);font-style:italic}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.A .mot i{opacity:1;position:static;display:block}.B li{color:var(--lin)}.G p span{color:var(--lin)}}
+</style></head><body>
+<h1>Le bandeau de mots : 7 alternatives</h1>
+<p class="intro">Exemple avec Yann Cinematic (photographe et vidéaste, Saint-Pierre). Chaque bloc ci-dessous peut remplacer le bandeau défilant. Dis-moi les lettres qui te plaisent.</p>
+
+<div class="tag">Actuel<b>Le bandeau défilant (à retirer)</b></div>
+<div class="marquee" aria-hidden="true"><div><span>Portrait</span>✦<span>Mariage</span>✦<span>Golden hour</span>✦<span>Marques</span>✦<span>Portrait</span>✦<span>Mariage</span>✦<span>Golden hour</span>✦<span>Marques</span>✦<span>Portrait</span>✦<span>Mariage</span>✦<span>Golden hour</span>✦<span>Marques</span>✦</div></div>
+
+<div class="tag">A<b>La phrase vivante</b><span>Un seul mot change, sur place. Définit l’activité en une phrase.</span></div>
+<section class="A"><p>Yann filme et photographie le <span class="mot"><i>mariage</i><i>portrait</i><i>regard</i></span> comme un film.</p></section>
+
+<div class="tag">B<b>Mots géants qui s’allument au défilement</b><span>Chaque mot s’éclaire quand il passe au centre de l’écran.</span></div>
+<section class="B"><ul><li><small>01</small>Lumière</li><li><small>02</small>Regard</li><li><small>03</small>Émotion</li><li><small>04</small>Souvenir</li></ul></section>
+
+<div class="tag">C<b>Étiquettes posées à la main</b><span>Mots de leurs propres posts, légèrement inclinés, qui se redressent au toucher.</span></div>
+<section class="C"><div class="nuage"><span style="--r:-3deg">golden hour</span><span style="--r:2deg">Saint-Pierre</span><span style="--r:-1deg">sourires</span><span style="--r:3deg">lagon</span><span style="--r:-2deg">mariage</span><span style="--r:1deg">produits</span><span style="--r:-3deg">lumières du Sud</span></div></section>
+
+<div class="tag">D<b>L’index façon magazine</b><span>Chaque mot a sa ligne et sa petite phrase vraie.</span></div>
+<section class="D"><ol><li><b>Lumière</b><em>Golden hour sur la côte sud</em></li><li><b>Regard</b><em>Un œil de cinéma sur chaque portrait</em></li><li><b>Souvenir</b><em>Mariages racontés en film et en images</em></li></ol></section>
+
+<div class="tag">E<b>Faits vrais en chiffres</b><span>À remplir avec les chiffres publiés par le commerce (ici : exemples).</span></div>
+<section class="E"><div class="faits"><div class="f"><b>3</b><span>univers : mariage, marques, évènements</span></div><div class="f"><b>974</b><span>La Réunion, de Saint-Pierre à l’île entière</span></div><div class="f"><b>1</b><span>regard de cinéma sur chaque séance</span></div></div></section>
+
+<div class="tag">F<b>Mots posés sur la photo</b><span>Une photo en fond, les mots reliés par des barres. Statique, sobre.</span></div>
+<section class="F"><div class="in"><span>Lumière</span><span>Regard</span><span>Souvenir</span><span>La Réunion</span></div></section>
+
+<div class="tag">G<b>La phrase qui se révèle mot à mot</b><span>Au défilement, les mots s’illuminent un par un ; les mots clés passent en or.</span></div>
+<section class="G"><p id="g"></p></section>
+<div style="height:3rem"></div>
+<script>
+(function(){var li=[].slice.call(document.querySelectorAll('.B li'));function b(){var m=innerHeight*.5,best=-1,d=1e9;li.forEach(function(e,i){var r=e.getBoundingClientRect(),c=Math.abs(r.top+r.height/2-m);if(c<d){d=c;best=i}});li.forEach(function(e,i){e.classList.toggle('on',i<=best&&d<innerHeight*.45)})}addEventListener('scroll',b,{passive:true});b()})();
+(function(){var t='Des portraits qui racontent, des mariages qui se revivent, des lumières du Sud qui restent.',k=['portraits','mariages','lumières'],p=document.getElementById('g');t.split(' ').forEach(function(w,i){var s=document.createElement('span');s.textContent=w+' ';if(k.indexOf(w)>-1)s.className='k';p.appendChild(s)});var sp=[].slice.call(p.children);function g(){var r=p.getBoundingClientRect(),pr=(innerHeight*.8-r.top)/(r.height+innerHeight*.3);pr=Math.max(0,Math.min(1,pr));sp.forEach(function(s,i){s.classList.toggle('on',i<pr*sp.length*1.1)})}addEventListener('scroll',g,{passive:true});g();setTimeout(g,300)})();
+</script><script src="/outils/cta.js" data-nom="Alternatives au bandeau de mots" defer></script>
+</body></html>
