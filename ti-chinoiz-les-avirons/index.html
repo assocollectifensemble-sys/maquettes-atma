@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ti ChinoiZ · Pizzas, repas à emporter et livraison · Les Avirons</title>
+<meta name="description" content="Ti ChinoiZ, pizzeria des Avirons : pizzas en quatre tailles, repas à emporter et livraison à domicile aux Avirons et au Tévelave. Commandes au 0693 600 680.">
+<meta property="og:title" content="Ti ChinoiZ · Pizzas & repas aux Avirons">
+<meta property="og:description" content="Pizzas en quatre tailles, repas à emporter, livraison aux Avirons et au Tévelave. Un seul numéro : 0693 600 680.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/ti-chinoiz-les-avirons/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/ti-chinoiz-les-avirons/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#120c14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;600;700;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#120c14; --noir2:#1d1420; --magenta:#d4248a; --magenta-f:#a3156a;
+  --jaune:#ffd21f; --citron:#b5e33a; --creme:#fff7fb; --gris:#cbbfc8;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--noir);color:var(--creme);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;line-height:1.08;letter-spacing:.01em}
+h2{font-size:clamp(30px,5.4vw,50px)}
+.kicker{font-family:'Kalam',cursive;color:var(--jaune);font-size:21px;display:block;margin-bottom:6px}
+/* motif alvéoles de leur logo */
+.hex{background-color:var(--noir2);background-image:
+  radial-gradient(circle at 50% 50%, rgba(212,36,138,.20) 0 34%, transparent 36%);
+  background-size:26px 26px}
+
+/* ruban */
+.ruban{background:var(--jaune);color:#1b1206;text-align:center;font-size:13.5px;padding:7px 14px;font-weight:600}
+.ruban b{font-weight:800}
+
+/* en-tête : logo seul (famille 3 : barre basse de téléphone) */
+.top{position:absolute;left:0;right:0;z-index:20;padding:14px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--magenta);box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.logo span{font-family:'Bowlby One';font-size:20px;color:#fff;background:rgba(18,12,20,.82);padding:4px 14px;border-radius:30px}
+.navd{display:none;gap:6px;background:rgba(18,12,20,.78);padding:6px;border-radius:40px;backdrop-filter:blur(6px)}
+.navd a{text-decoration:none;color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:30px;min-height:44px;display:flex;align-items:center}
+.navd a:hover{background:var(--magenta)}
+@media(min-width:900px){.navd{display:flex}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 45%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(18,12,20,.72) 0%,rgba(18,12,20,.35) 22%,rgba(18,12,20,.80) 45%,rgba(18,12,20,.93) 70%,var(--noir) 100%)}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,1%)}}
+#vapeur{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-txt{padding:130px 0 70px;position:relative}
+.hero-txt .kicker{display:inline-block;background:rgba(18,12,20,.78);padding:2px 12px;border-radius:10px}
+.hero h1{font-size:clamp(48px,11vw,112px);color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.85);opacity:0;transform:translateY(24px);animation:up 1s .2s forwards}
+.hero h1 em{font-style:normal;color:var(--jaune)}
+.hero .bio{font-size:clamp(17px,2.6vw,21px);max-width:620px;margin-top:14px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.9);opacity:0;animation:up 1s .5s forwards}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;opacity:0;animation:up 1s .7s forwards}
+.badges span{background:rgba(18,12,20,.82);border:1.5px solid var(--citron);color:#fff;border-radius:30px;padding:6px 14px;font-weight:700;font-size:14.5px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;opacity:0;animation:up 1s .9s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:40px;font-weight:800;text-decoration:none;font-size:17px;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-tel{background:var(--magenta);color:#fff;box-shadow:0 0 0 0 rgba(212,36,138,.6);animation:souffle 2.6s infinite}
+@keyframes souffle{0%{box-shadow:0 0 0 0 rgba(212,36,138,.55)}70%{box-shadow:0 0 0 16px rgba(212,36,138,0)}100%{box-shadow:0 0 0 0 rgba(212,36,138,0)}}
+.btn-j{background:var(--jaune);color:#1b1206}
+.btn-o{background:rgba(18,12,20,.8);color:#fff;border:2px solid #fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* faits vrais */
+.faits{border-block:3px solid var(--magenta)}
+.faits .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.fait{padding:24px 10px;text-align:center}
+.fait b{display:block;font-family:'Bowlby One';font-size:clamp(28px,5vw,40px);color:var(--jaune);line-height:1.1}
+.fait span{font-size:15px;font-weight:700;color:var(--creme)}
+@media(min-width:760px){.faits .wrap{grid-template-columns:repeat(4,1fr)}}
+
+section{padding:84px 0}
+.intro{display:grid;gap:34px;align-items:center}
+.intro p{font-size:18px;color:var(--creme);margin-top:14px}
+.intro .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.intro .duo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);border:3px solid var(--noir2)}
+.intro .duo img:nth-child(2){transform:translateY(28px)}
+@media(min-width:880px){.intro{grid-template-columns:1.05fr 1fr}}
+
+/* carte */
+#carte{background:var(--creme);color:#22141d}
+#carte .kicker{color:var(--magenta-f)}
+#carte h2{color:#22141d}
+.tailles{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
+.tailles span{border:2px solid #22141d;border-radius:30px;padding:6px 16px;font-weight:800;font-size:15px}
+.tailles span:nth-child(4){background:#22141d;color:var(--jaune)}
+.note{font-size:16px;color:#4a3843}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 20px}
+.filtres button{min-height:46px;padding:0 18px;border-radius:30px;border:2px solid #22141d;background:transparent;font:800 15px 'Nunito';color:#22141d;cursor:pointer}
+.filtres button[aria-pressed=true]{background:var(--magenta-f);border-color:var(--magenta-f);color:#fff}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pz{background:#fff;border-radius:14px;padding:18px 18px 16px;border-left:6px solid var(--magenta);box-shadow:0 6px 20px rgba(34,20,29,.08);transition:transform .25s,box-shadow .25s}
+.pz:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(34,20,29,.16)}
+.pz h3{font-size:21px;color:#22141d}
+.pz p{font-size:15px;color:#4a3843;margin-top:6px;text-transform:lowercase}
+.pz p::first-letter{text-transform:uppercase}
+.pz.creme{border-left-color:#e3b400}
+.pz.sucre{border-left-color:#7fb21b}
+.pz .tag{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#22141d;color:var(--jaune);border-radius:20px;padding:3px 10px}
+.pz[hidden]{display:none}
+.carte-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.carte-cta .btn-o{background:#22141d;border-color:#22141d}
+
+/* repas */
+.repas-txt{max-width:720px}
+.repas-txt p{font-size:18px;margin-top:12px}
+.galerie{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--magenta) transparent}
+.galerie figure{flex:0 0 min(72vw,300px);scroll-snap-align:start}
+.galerie img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);border:3px solid var(--magenta)}
+.galerie figcaption{font-size:14.5px;color:var(--gris);margin-top:8px;font-weight:600}
+.doigt{font-size:14px;color:var(--gris)}
+
+/* avis */
+.avis{background:var(--magenta-f);text-align:center}
+.avis blockquote{font-family:'Bowlby One';font-size:clamp(24px,4.4vw,42px);line-height:1.2;max-width:900px;margin:0 auto;color:#fff}
+.avis cite{display:block;margin-top:16px;font-style:normal;font-weight:700;color:#fff}
+.avis .second{font-family:'Kalam';font-size:clamp(20px,3vw,26px);margin-top:34px;color:#fff;max-width:760px;margin-inline:auto}
+
+/* commander */
+.commander{display:grid;gap:22px}
+.bloc{background:var(--noir2);border:2px solid rgba(212,36,138,.5);border-radius:var(--r);padding:26px}
+.bloc h3{font-size:24px;color:var(--jaune);margin-bottom:10px}
+.bloc p,.bloc li{font-size:17px}
+.bloc ul{list-style:none;display:grid;gap:8px;margin-top:6px}
+.bloc li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--citron);margin-right:10px;vertical-align:middle}
+.bloc .petit{font-size:14.5px;color:var(--gris);margin-top:12px}
+@media(min-width:880px){.commander{grid-template-columns:repeat(3,1fr)}}
+
+/* fêtes */
+.fetes{position:relative;overflow:hidden;background:linear-gradient(135deg,#2a0f22,#120c14 60%)}
+.fetes .wrap{display:grid;gap:30px;align-items:center}
+.fetes p{font-size:18px;margin-top:12px;max-width:560px}
+.fetes .photo{position:relative}
+.fetes .photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.fetes .ruban-f{position:absolute;top:14px;left:-6px;background:var(--jaune);color:#1b1206;font-weight:800;padding:6px 16px;border-radius:0 30px 30px 0}
+.etoiles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,210,31,.55) 1.2px,transparent 1.6px);background-size:46px 46px;opacity:.35}
+@media(min-width:880px){.fetes .wrap{grid-template-columns:1.1fr 1fr}}
+
+/* venir */
+.venir{display:grid;gap:30px;align-items:center}
+.venir img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;border-radius:var(--r);max-width:420px}
+.venir address{font-style:normal;font-size:20px;font-weight:700;margin:14px 0}
+@media(min-width:880px){.venir{grid-template-columns:420px 1fr}}
+
+footer{padding:40px 0 120px;text-align:center;color:var(--gris);font-size:14.5px;border-top:1px solid rgba(255,255,255,.1)}
+footer .lb{width:min(360px,80%);height:auto;margin:0 auto 18px;border-radius:12px}
+footer p{margin-top:6px}
+@media(min-width:900px){footer{padding-bottom:40px}}
+
+/* barre basse (mobile) */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(18,12,20,.97);border-top:2px solid var(--magenta);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;text-decoration:none;color:#fff;font-size:12.5px;font-weight:800;border-radius:12px}
+.barre a svg{width:22px;height:22px}
+.barre a.on{background:var(--magenta);color:#fff}
+@media(min-width:900px){.barre{display:none}}
+
+/* lightbox carte */
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,900px);margin:auto}
+dialog::backdrop{background:rgba(10,6,12,.9)}
+dialog img{width:100%;height:auto;border-radius:12px}
+dialog .fermer{position:sticky;top:8px;float:right;margin:8px;min-height:44px}
+
+.js .rv{transform:translateY(34px) scale(.97);filter:saturate(.4) brightness(.85);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.js .rv.vu{transform:none;filter:none}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1,.hero .bio,.badges,.ctas{opacity:1;transform:none}
+  .js .rv{transform:none;filter:none}
+  #vapeur{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Ti ChinoiZ</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Ti ChinoiZ, accueil"><img src="img/logo.jpg" alt="Logo Ti ChinoiZ, pizza et repas" width="58" height="58"><span>Ti ChinoiZ</span></a>
+    <nav class="navd" aria-label="Navigation principale">
+      <a href="#carte">La carte</a><a href="#repas">Les repas</a><a href="#commander">Commander</a><a href="#venir">Venir</a>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+<section class="hero" style="padding:0">
+  <div class="bg"><img src="img/pizza-roquette.jpg" srcset="img/pizza-roquette-800.jpg 800w, img/pizza-roquette.jpg 1536w" sizes="100vw" alt="Pizza Ti ChinoiZ toute chaude, sortie du four" fetchpriority="high"></div>
+  <canvas id="vapeur" aria-hidden="true"></canvas>
+  <div class="wrap hero-txt">
+    <span class="kicker">Bienvenue sur la page de Ti Chinoiz, les amis !</span>
+    <h1>Ti <em>ChinoiZ</em></h1>
+    <p class="bio">Pizzas, repas à emporter et livraison à domicile, aux Avirons et au Tévelave.</p>
+    <div class="badges"><span>Pizza &amp; repas</span><span>4 tailles</span><span>Livraison à domicile</span><span>Tous les soirs 18 h – 22 h</span></div>
+    <div class="ctas">
+      <a class="btn btn-tel" href="tel:+262693600680"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0693 600 680</a>
+      <a class="btn btn-o" href="#carte">Voir la carte</a>
+    </div>
+  </div>
+</section>
+
+<div class="faits hex" aria-label="Ti ChinoiZ en quelques chiffres">
+  <div class="wrap">
+    <div class="fait rv"><b>4 tailles</b><span>de la petite à la familiale</span></div>
+    <div class="fait rv"><b>100 %</b><span>recommandé · 14 avis Facebook</span></div>
+    <div class="fait rv"><b>3,2 K</b><span>abonnés sur Facebook</span></div>
+    <div class="fait rv"><b>1 numéro</b><span>0693 600 680</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap intro">
+    <div class="rv">
+      <span class="kicker">La pizzeria des Avirons</span>
+      <h2>Des pizzas bien garnies, à récupérer ou livrées chez vous</h2>
+      <p>Route des Poivriers, Ti ChinoiZ prépare ses pizzas pour toute la famille : la Marguerita des petits, la Créole au boucané et à l’achard, la Chavignol chèvre et miel, et bien sûr la <b>Ti ChinoiZ</b> maison, généreuse en merguez, steak, poulet et gros piments.</p>
+      <p>Vous passez la commande au téléphone, puis vous venez la chercher, vous vous installez sur place, ou vous la recevez à la maison, aux Avirons comme au Tévelave.</p>
+    </div>
+    <div class="duo rv">
+      <img srcset="img/pizza-garnie-800.jpg 800w, img/pizza-garnie.jpg 1400w" sizes="(min-width:880px) 520px, 50vw" src="img/pizza-garnie.jpg" alt="Pizza garnie d’olives, de viande et d’oignons" width="800" height="800" loading="lazy">
+      <img srcset="img/pizza-herbes-800.jpg 800w, img/pizza-herbes.jpg 1400w" sizes="(min-width:880px) 300px, 50vw" src="img/pizza-herbes.jpg" alt="Pizza dorée parsemée d’herbes fraîches" width="800" height="800" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <span class="kicker">Leur carte publiée</span>
+    <h2>La carte des pizzas</h2>
+    <div class="tailles" aria-label="Tailles disponibles"><span>Petite</span><span>Moyenne</span><span>Grande</span><span>Familiale</span></div>
+    <p class="note">Marguerita dès 6,50 € en petite. Suppléments au choix : viande, légumes, fromage, crème fraîche, œuf.</p>
+    <div class="filtres" role="group" aria-label="Filtrer la carte">
+      <button type="button" aria-pressed="true" data-f="tout">Toutes</button>
+      <button type="button" aria-pressed="false" data-f="tomate">Base tomate</button>
+      <button type="button" aria-pressed="false" data-f="creme">Base crème</button>
+      <button type="button" aria-pressed="false" data-f="sucre">Sucrées</button>
+    </div>
+    <div class="grille">
+      <article class="pz" data-b="tomate"><h3>Ti ChinoiZ</h3><p>Sauce tomate, épaule, merguez, steak, poulet, gros piments, oignons et olives</p><span class="tag">La maison</span></article>
+      <article class="pz" data-b="tomate"><h3>Créole</h3><p>Sauce tomate, achard, boucané, saucisses, gros piments et olives</p><span class="tag">Saveurs péi</span></article>
+      <article class="pz" data-b="tomate"><h3>Fournaise</h3><p>Sauce tomate, achard, merguez, épaule, poivrons, oignons et olives</p></article>
+      <article class="pz" data-b="tomate"><h3>Zaviron</h3><p>Sauce tomate, champignons, merguez, oignons, poivrons et olives</p><span class="tag">Clin d’œil aux Avirons</span></article>
+      <article class="pz" data-b="tomate"><h3>Marguerita</h3><p>Sauce tomate, fromage et olives</p></article>
+      <article class="pz" data-b="tomate"><h3>Carbonara</h3><p>Sauce tomate, épaule, champignons, crème fraîche, œuf et olives</p></article>
+      <article class="pz" data-b="tomate"><h3>Calabraise</h3><p>Sauce tomate, épaule, champignons, chorizo, poivrons, anchois et olives</p></article>
+      <article class="pz" data-b="tomate"><h3>Paysanne</h3><p>Sauce tomate, champignons, lardons, œuf, oignons et olives</p></article>
+      <article class="pz" data-b="tomate"><h3>Indienne</h3><p>Sauce tomate, poulet au curry, poivrons, oignons et olives</p></article>
+      <article class="pz" data-b="tomate"><h3>4 Fromages</h3><p>Sauce tomate, mozzarella, chèvre, bleu d’Auvergne et olives</p></article>
+      <article class="pz" data-b="tomate"><h3>Chavignol</h3><p>Sauce tomate, chèvre et miel</p></article>
+      <article class="pz" data-b="tomate"><h3>Le Kebab</h3><p>Sauce tomate, lamelles de poulet, oignons et gros piments</p></article>
+      <article class="pz creme" data-b="creme"><h3>La Dada</h3><p>Crème fraîche, blanc de poulet, maïs, gros piments et olives</p></article>
+      <article class="pz creme" data-b="creme"><h3>La Tartiflette</h3><p>Crème fraîche, lardons, pomme de terre, œuf, oignons et olives</p></article>
+      <article class="pz creme" data-b="creme"><h3>Flammekueche</h3><p>Crème fraîche, lardons, oignons et olives</p></article>
+      <article class="pz creme" data-b="creme"><h3>Métisse</h3><p>Crème fraîche, saumon, poulet, poivrons, épaule, ananas et olives</p></article>
+      <article class="pz sucre" data-b="sucre"><h3>M&amp;M’s caramel beurre salé</h3><p>La gourmande du dessert</p></article>
+      <article class="pz sucre" data-b="sucre"><h3>Nutella banane</h3><p>Pour finir en douceur</p></article>
+      <article class="pz sucre" data-b="sucre"><h3>Ananas sucré</h3><p>Le fruit péi en dessert</p></article>
+    </div>
+    <div class="carte-cta">
+      <button class="btn btn-o" type="button" id="voirCarte">Voir la carte complète et les prix</button>
+      <a class="btn btn-tel" href="tel:+262693600680">Commander : 0693 600 680</a>
+    </div>
+  </div>
+</section>
+
+<section id="repas" class="hex">
+  <div class="wrap">
+    <div class="repas-txt rv">
+      <span class="kicker">Pizza &amp; repas</span>
+      <h2>Et aussi, les repas à emporter</h2>
+      <p>Riz, caris, poulet, légumes : des barquettes bien remplies, préparées comme à la maison, à emporter ou à se faire livrer.</p>
+    </div>
+    <div class="galerie" tabindex="0" aria-label="Galerie des repas, défilement horizontal">
+      <figure><img src="img/repas-poulet.jpg" alt="Poulet doré en barquette" width="599" height="599" loading="lazy"><figcaption>Poulet doré</figcaption></figure>
+      <figure><img src="img/repas-poulet-sauce.jpg" alt="Poulet en sauce en barquette" width="567" height="567" loading="lazy"><figcaption>Poulet en sauce</figcaption></figure>
+      <figure><img src="img/repas-cari.jpg" alt="Cari en sauce en barquette" width="600" height="600" loading="lazy"><figcaption>Un bon cari</figcaption></figure>
+      <figure><img src="img/repas-haricots.jpg" alt="Haricots verts en sauce tomate en barquette" width="544" height="544" loading="lazy"><figcaption>Haricots verts en sauce</figcaption></figure>
+      <figure><img src="img/repas-legumes.jpg" alt="Légumes mijotés en barquette" width="600" height="600" loading="lazy"><figcaption>Mijoté de légumes</figcaption></figure>
+      <figure><img src="img/prepa-viande.jpg" alt="Viande hachée cuisinée, prête à garnir les pizzas" width="540" height="540" loading="lazy"><figcaption>En cuisine, la garniture se prépare</figcaption></figure>
+      <figure><img src="img/prepa-legumes.jpg" alt="Poivrons, carottes et petits pois préparés en cuisine" width="560" height="560" loading="lazy"><figcaption>Des légumes bien colorés</figcaption></figure>
+    </div>
+    <p class="doigt">Faites glisser pour voir la suite</p>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap rv">
+    <blockquote>« Très bon, assaisonnement impeccable ! »</blockquote>
+    <cite>Avis client, page Facebook de Ti ChinoiZ</cite>
+    <p class="second">« Excellent, je recommande fortement. » — un autre avis Facebook</p>
+  </div>
+</section>
+
+<section id="commander">
+  <div class="wrap">
+    <span class="kicker">Simple comme un coup de fil</span>
+    <h2>Commander chez Ti ChinoiZ</h2>
+    <div class="commander" style="margin-top:28px">
+      <div class="bloc rv">
+        <h3>Un seul numéro</h3>
+        <p>Appelez le <a href="tel:+262693600680"><b>0693 600 680</b></a> : l’équipe prend votre commande, à venir chercher ou à recevoir chez vous.</p>
+        <a class="btn btn-tel" style="margin-top:16px" href="tel:+262693600680">Appeler</a>
+      </div>
+      <div class="bloc rv" id="livraison">
+        <h3>Livraison à domicile</h3>
+        <ul><li>Les Avirons</li><li>Le Tévelave</li></ul>
+        <p class="petit">Zone de livraison indiquée sur leur page Facebook.</p>
+      </div>
+      <div class="bloc rv">
+        <h3>Tous les soirs</h3>
+        <p>Du lundi au dimanche, de 18 h à 22 h : à emporter, sur place ou livré chez vous.</p>
+        <p class="petit">Le lundi soir, c’est à emporter ou sur place. Les pauses et fermetures exceptionnelles sont annoncées sur leur page Facebook.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fetes">
+  <div class="etoiles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker">« C’est toujours un plaisir de vous régaler »</span>
+      <h2>Les fêtes, en version familiale</h2>
+      <p>Une grande tablée à régaler pour Noël ou le Nouvel An ? Les pizzas familiales de Ti ChinoiZ se partagent au milieu de la table, et les repas à emporter font le reste. Un petit message pour préparer la commande, et la soirée est lancée.</p>
+      <div class="ctas" style="opacity:1;animation:none">
+        <a class="btn btn-j" href="https://wa.me/262693600680?text=Bonjour%20Ti%20ChinoiZ%2C%20je%20voudrais%20pr%C3%A9parer%20une%20commande%20de%20pizzas%20familiales%20pour%20les%20f%C3%AAtes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.6 11.6 0 0 1-4.5-4c-.4-.5-1-1.5-1-2.7s.7-1.9.9-2.1a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.4-.1.7.5.8 1.1 1.5 1.8 2.1.8.7 1.6 1 1.9 1.1.2.1.4.1.5-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3 0 .2 0 .7-.2 1.2z"/></svg>Préparer ma commande des fêtes</a>
+      </div>
+    </div>
+    <div class="photo rv">
+      <img srcset="img/pizza-garnie-800.jpg 800w, img/pizza-garnie.jpg 1400w" sizes="(min-width:880px) 520px, 50vw" src="img/pizza-garnie.jpg" alt="Pizza familiale bien garnie, prête à partager" width="800" height="800" loading="lazy">
+      <span class="ruban-f">À partager</span>
+    </div>
+  </div>
+</section>
+
+<section id="venir">
+  <div class="wrap venir">
+    <img class="rv" src="img/enseigne.jpg" alt="Enseigne Ti ChinoiZ, pizza et repas, avec le numéro 0693 600 680" width="1100" height="1467" loading="lazy">
+    <div class="rv">
+      <span class="kicker">On vous attend</span>
+      <h2>Venir chercher sa pizza</h2>
+      <address>3 route des Poivriers<br>97425 Les Avirons, La Réunion</address>
+      <div class="ctas" style="opacity:1;animation:none">
+        <a class="btn btn-j" href="https://www.google.com/maps/search/?api=1&amp;query=3%20route%20des%20Poivriers%2097425%20Les%20Avirons" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn-o" href="https://www.facebook.com/118667616199507" target="_blank" rel="noopener">Leur page Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="lb" src="img/logo-bandeau.jpg" alt="Ti ChinoiZ, pizza et repas, 0693 600 680" width="1242" height="473" loading="lazy">
+  <p><b>Ti ChinoiZ</b> · 3 route des Poivriers, Les Avirons · <a href="tel:+262693600680">0693 600 680</a></p>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Ti ChinoiZ.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="on" href="tel:+262693600680"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
+  <a href="#carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 21h20z"/><circle cx="10" cy="14" r="1.3" fill="currentColor"/><circle cx="14" cy="16" r="1.3" fill="currentColor"/><circle cx="12" cy="10" r="1.3" fill="currentColor"/></svg>La carte</a>
+  <a href="#livraison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Livraison</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=3%20route%20des%20Poivriers%2097425%20Les%20Avirons" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Venir</a>
+</nav>
+
+<dialog id="dlgCarte" aria-label="Carte complète Ti ChinoiZ">
+  <button class="btn btn-j fermer" type="button" id="fermerCarte">Fermer</button>
+  <img src="img/carte.jpg" alt="Carte complète des pizzas Ti ChinoiZ avec les prix en quatre tailles et les desserts" width="1150" height="1533" loading="lazy">
+</dialog>
+
+<script>
+(()=>{
+  const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // apparitions
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>reduit?el.classList.add('vu'):io.observe(el));
+  // filtres carte
+  const bs=document.querySelectorAll('.filtres button');
+  bs.forEach(b=>b.addEventListener('click',()=>{
+    bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const f=b.dataset.f;
+    document.querySelectorAll('.pz').forEach(p=>p.hidden=!(f==='tout'||p.dataset.b===f));
+  }));
+  // carte complète
+  const d=document.getElementById('dlgCarte');
+  document.getElementById('voirCarte').onclick=()=>d.showModal();
+  document.getElementById('fermerCarte').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  // vapeur qui monte de la pizza
+  const c=document.getElementById('vapeur');
+  if(reduit||!c.getContext)return;
+  const x=c.getContext('2d');let W,H,ps=[],run=true;
+  const taille=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};
+  taille();addEventListener('resize',taille);
+  const N=innerWidth<600?14:24;
+  const neuf=p=>{p.x=W*(.2+Math.random()*.6);p.y=H*(.75+Math.random()*.3);p.r=30+Math.random()*60;p.v=.25+Math.random()*.45;p.a=0;p.o=Math.random()*6.28;p.c=Math.random()<.15?'255,210,31':'255,255,255';return p};
+  for(let i=0;i<N;i++){const p=neuf({});p.y=H*Math.random();ps.push(p)}
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(t)});
+  function t(){
+    if(!run)return;
+    x.clearRect(0,0,W,H);
+    for(const p of ps){
+      p.y-=p.v;p.o+=.01;p.x+=Math.sin(p.o)*.35;p.r+=.08;
+      const vie=(p.y/H);p.a=Math.min(.10,vie*.16);
+      if(p.y<H*.15)neuf(p);
+      const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+      g.addColorStop(0,`rgba(${p.c},${p.a})`);g.addColorStop(1,`rgba(${p.c},0)`);
+      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill();
+    }
+    requestAnimationFrame(t);
+  }
+  requestAnimationFrame(t);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Ti ChinoiZ" defer></script>
+</body>
+</html>

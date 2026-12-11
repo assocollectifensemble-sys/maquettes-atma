@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Run Meca Shop · Pièces détachées auto/moto au Colimaçon, Saint-Leu</title>
+<meta name="description" content="Run Meca Shop, magasin de pièces détachées auto et moto toutes marques au Colimaçon, Saint-Leu, à 1 min de la route des Tamarins. Huiles, filtres, batteries, freinage, et le conseil du panda.">
+<meta property="og:title" content="Run Meca Shop · La pièce et le conseil, à Saint-Leu">
+<meta property="og:description" content="Pièces détachées auto/moto toutes marques au Colimaçon, à 1 min de la route des Tamarins. Lundi au samedi, 8h-12h / 13h30-18h.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/run-meca-shop-saint-leu/img/rayon-huiles.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/run-meca-shop-saint-leu/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a214c; --navy-2:#071733; --navy-3:#123266;
+  --jaune:#f7c805; --jaune-2:#ffd83a;
+  --encre:#111827; --gris:#4b5563; --clair:#f5f3ee; --blanc:#fff;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Barlow",system-ui,sans-serif;color:var(--encre);background:var(--clair);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.02;letter-spacing:.01em}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+
+/* ruban */
+.ruban{background:var(--navy-2);color:#e8ecf5;font-size:13px;text-align:center;padding:8px 14px}
+.ruban b{color:var(--jaune)}
+
+/* menu pilule flottante (famille 4) */
+.pilule{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;
+  background:rgba(7,23,51,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(247,200,5,.35);border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  transition:top .35s ease,padding .35s ease}
+.pilule.reduite{top:10px;padding:4px 4px 4px 6px}
+.pilule .mini{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.pilule .mini img{width:38px;height:38px;object-fit:contain}
+.pilule .liens{display:flex;gap:2px}
+.pilule .liens a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 13px;border-radius:999px;transition:background .2s}
+.pilule .liens a:hover,.pilule .liens a:focus-visible{background:rgba(255,255,255,.12)}
+.pilule .appel{display:inline-flex;align-items:center;min-height:44px;background:var(--jaune);color:var(--navy-2);font-weight:700;text-decoration:none;border-radius:999px;padding:10px 16px;font-size:15px;white-space:nowrap}
+.pilule .ouvrir{display:none;background:none;border:0;color:#fff;font:600 15px "Barlow",sans-serif;padding:10px 12px;min-height:44px;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+@media (max-width:820px){
+  .pilule{width:calc(100vw - 24px);justify-content:space-between}
+  .pilule .liens{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;background:var(--navy-2);border-radius:20px;padding:8px;border:1px solid rgba(247,200,5,.35)}
+  .pilule.ouvert .liens{display:flex}
+  .pilule .liens a{padding:14px 16px;font-size:17px}
+  .pilule .ouvrir{display:block}
+}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy-2)}
+.hero .bg{position:absolute;inset:0;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:kb 26s ease-in-out infinite alternate;transform-origin:60% 40%}
+.hero .bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(7,23,51,.94) 0%,rgba(7,23,51,.86) 42%,rgba(7,23,51,.35) 75%,rgba(7,23,51,.2) 100%),
+             linear-gradient(0deg,rgba(7,23,51,.9) 0%,rgba(7,23,51,0) 45%)}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,1%)}}
+#ecrous{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .contenu{position:relative;padding:150px 0 70px;max-width:640px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(247,200,5,.14);border:1px solid rgba(247,200,5,.55);color:var(--jaune-2);
+  font-weight:600;font-size:14px;padding:7px 14px;border-radius:999px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--jaune);box-shadow:0 0 0 0 rgba(247,200,5,.7);animation:pouls 2s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 10px rgba(247,200,5,0)}100%{box-shadow:0 0 0 0 rgba(247,200,5,0)}}
+.hero .logo-hero{width:118px;height:118px;border-radius:50%;background:#fff;padding:6px;margin:22px 0 14px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.hero .logo-hero img{width:100%;height:100%;object-fit:contain}
+.hero h1{font-size:clamp(52px,11vw,104px);font-style:italic;font-weight:800;text-transform:uppercase;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.hero h1 span{color:var(--jaune)}
+.hero .sous{font-size:clamp(18px,2.6vw,22px);margin-top:12px;color:#f1f4fa;text-shadow:0 1px 6px rgba(0,0,0,.7);max-width:34ch}
+.hero .lieu{margin-top:10px;font-size:16px;color:#e3e8f2;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-jaune{background:var(--jaune);color:var(--navy-2);box-shadow:0 8px 24px rgba(247,200,5,.3);animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 8px 34px rgba(247,200,5,.55)}}
+.btn-blanc{background:#fff;color:var(--navy)}
+.btn-ligne{border:2px solid rgba(255,255,255,.75);color:#fff;background:rgba(7,23,51,.5)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* frise signature */
+.frise{background:var(--jaune);color:var(--navy-2);padding:34px 0 30px;position:relative}
+.frise .citation{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:clamp(28px,5vw,48px);text-align:center;line-height:1.05}
+.frise .qui{text-align:center;font-weight:600;margin-top:8px;font-size:15px}
+.frise svg.icones{display:block;margin:18px auto 0;width:min(560px,90%);height:auto}
+
+section{padding:84px 0}
+.surtitre{display:inline-block;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--navy-3);border-bottom:3px solid var(--jaune);padding-bottom:3px}
+h2{font-size:clamp(38px,6vw,60px);color:var(--navy);text-transform:uppercase;font-weight:800;margin:12px 0 16px}
+.intro{color:var(--gris);font-size:18px;max-width:60ch}
+
+/* rayons */
+.rayons .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:38px}
+.carte{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 0 rgba(10,33,76,.06),0 12px 30px rgba(10,33,76,.08);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.carte:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 40px rgba(10,33,76,.16)}
+.carte .ph{aspect-ratio:4/3;overflow:hidden;background:#e9e6df}
+.carte .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.carte:hover .ph img{transform:scale(1.06)}
+.carte .tx{padding:18px 20px 22px}
+.carte h3{font-size:27px;color:var(--navy);text-transform:uppercase}
+.carte p{color:var(--gris);margin-top:6px;font-size:16px}
+.carte .num{font-family:"Barlow Condensed",sans-serif;font-weight:800;color:var(--navy-3);font-size:15px;letter-spacing:.1em}
+
+/* conseil du panda */
+.conseils{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.conseils h2{color:#fff}
+.conseils .surtitre{color:var(--jaune-2)}
+.conseils .intro{color:#d5dcea}
+.conseils .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
+.conseil{background:var(--navy-3);border:1px solid rgba(247,200,5,.28);border-radius:var(--r);padding:24px 22px;position:relative}
+.conseil .tag{display:inline-block;background:var(--jaune);color:var(--navy-2);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.conseil blockquote{font-size:19px;margin-top:14px;line-height:1.45;color:#fff}
+.conseil cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:#c9d3e6}
+.panda-bulle{display:flex;align-items:center;gap:18px;margin-top:34px;background:rgba(255,255,255,.06);border-radius:var(--r);padding:18px 20px}
+.panda-bulle img{width:76px;height:76px;border-radius:50%;background:#fff;padding:4px;flex:none;object-fit:contain}
+.panda-bulle p{font-size:18px;color:#fff}
+.panda-bulle p b{color:var(--jaune-2)}
+
+/* plaque */
+.plaque-bloc{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.plaque{margin-top:26px;display:inline-flex;align-items:stretch;border:3px solid #111;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.12);transform:rotate(-2deg)}
+.plaque .eu{background:#1f4aa8;color:#fff;font-weight:700;font-size:13px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:6px 8px}
+.plaque .num-plaque{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(32px,6vw,46px);letter-spacing:.06em;padding:4px 18px;color:#111}
+.plaque .dep{background:#1f4aa8;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding:0 9px}
+.plaque-photo{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:0 20px 40px rgba(10,33,76,.18)}
+.plaque-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.btn-navy{background:var(--navy);color:#fff}
+
+/* arrivages */
+.arrivages{background:#fff}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 4vw 14px;margin-top:10px;scrollbar-width:thin}
+.rail article{flex:0 0 min(270px,74vw);scroll-snap-align:start;background:var(--clair);border-radius:var(--r);overflow:hidden}
+.rail .ph{aspect-ratio:4/5;overflow:hidden}
+.rail .ph img{width:100%;height:100%;object-fit:cover}
+.rail .tx{padding:14px 16px 18px}
+.rail .tag-rail{font-size:13px;font-weight:700;color:var(--navy-3);text-transform:uppercase;letter-spacing:.08em}
+.rail h3{font-size:23px;color:var(--navy);margin-top:4px}
+.rail p{font-size:15px;color:var(--gris);margin-top:4px}
+.astuce-rail{font-size:14px;color:var(--gris);text-align:center}
+
+/* noel */
+.noel{background:linear-gradient(160deg,var(--navy-2),var(--navy) 60%,#163a78);color:#fff;position:relative;overflow:hidden}
+.noel .boite{position:relative;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;border:2px dashed rgba(247,200,5,.6);border-radius:26px;padding:40px clamp(22px,4vw,52px)}
+.noel h2{color:#fff}
+.noel .surtitre{color:var(--jaune-2)}
+.noel p{color:#e2e8f3;font-size:18px;max-width:56ch}
+.noel ul{list-style:none;margin-top:16px;display:grid;gap:8px}
+.noel li{padding-left:28px;position:relative;color:#fff}
+.noel li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;background:var(--jaune);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.ruban-cadeau{width:150px;height:150px;flex:none}
+.flocons span{position:absolute;color:rgba(255,255,255,.5);font-size:14px;animation:tombe linear infinite}
+@keyframes tombe{from{transform:translateY(-20px)}to{transform:translateY(520px)}}
+
+/* venir */
+.venir .grille{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.infos{background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 12px 30px rgba(10,33,76,.08)}
+.infos h3{font-size:26px;color:var(--navy);text-transform:uppercase;margin-bottom:6px}
+.infos p{color:var(--gris);font-size:17px}
+.infos .ligne{padding:16px 0;border-bottom:1px solid #e7e4dd}
+.infos .ligne:last-child{border:0}
+.horaires{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin-top:6px;font-size:17px}
+.horaires dt{font-weight:700;color:var(--navy)}
+.horaires dd{color:var(--encre)}
+.photos-venir{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photos-venir figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#ddd;position:relative}
+.photos-venir img{width:100%;height:100%;object-fit:cover}
+.photos-venir figcaption{position:absolute;left:10px;bottom:10px;background:rgba(7,23,51,.86);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px}
+
+footer{background:var(--navy-2);color:#cfd7e6;padding:48px 0 30px;text-align:center}
+footer .logo-pied{width:84px;height:84px;border-radius:50%;background:#fff;padding:4px;margin:0 auto 14px}
+footer .logo-pied img{width:100%;height:100%;object-fit:contain}
+footer .reseaux{display:flex;justify-content:center;gap:12px;margin:16px 0}
+footer .reseaux a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);text-decoration:none;color:#fff;font-weight:600}
+footer .mention{font-size:14px;margin-top:18px;color:#b9c3d6}
+
+.apparait{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.apparait.vu{opacity:1;transform:none}
+
+@media (max-width:820px){
+  section{padding:64px 0}
+  .hero{min-height:auto}
+  .hero .contenu{padding:118px 0 48px}
+  .hero .bg::after{background:linear-gradient(0deg,rgba(7,23,51,.97) 0%,rgba(7,23,51,.9) 55%,rgba(7,23,51,.72) 100%)}
+  .hero .logo-hero{width:92px;height:92px}
+  .plaque-bloc,.venir .grille,.noel .boite{grid-template-columns:1fr}
+  .ruban-cadeau{width:96px;height:96px;order:-1}
+  .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .apparait{opacity:1;transform:none}
+  #ecrous{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Run Meca Shop</div>
+
+<nav class="pilule" id="pilule" aria-label="Menu principal">
+  <a href="#haut" class="mini" aria-label="Run Meca Shop, haut de page"><img src="img/logo.png" alt="" width="30" height="30"></a>
+  <div class="liens" id="liens">
+    <a href="#rayons">Rayons</a>
+    <a href="#conseils">Le conseil du panda</a>
+    <a href="#arrivages">Arrivages</a>
+    <a href="#noel">Noël</a>
+    <a href="#venir">Venir</a>
+  </div>
+  <button class="ouvrir" id="ouvrir" aria-expanded="false" aria-controls="liens">Menu</button>
+  <a class="appel" href="tel:+262693012272">Appeler</a>
+</nav>
+
+<header class="hero" id="haut">
+  <div class="bg">
+    <img src="img/rayon-huiles.jpg" srcset="img/rayon-huiles-600.jpg 600w, img/rayon-huiles.jpg 1152w" sizes="100vw" alt="Le rayon des huiles Euro Atlantic dans le magasin Run Meca Shop" width="1152" height="1440" fetchpriority="high">
+  </div>
+  <canvas id="ecrous" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="contenu">
+      <span class="badge"><i></i>Nouveau magasin au Colimaçon</span>
+      <div class="logo-hero"><img src="img/logo.png" alt="Logo Run Meca Shop : le panda mécano" width="640" height="616"></div>
+      <h1>Run Meca <span>Shop</span></h1>
+      <p class="sous">Magasin pièces détachées auto/moto, toutes marques. La pièce et le conseil, au même comptoir.</p>
+      <p class="lieu">218 rue Georges Pompidou, Saint-Leu · au Colimaçon, à 1 min de la route des Tamarins</p>
+      <div class="btns">
+        <a class="btn btn-jaune" href="tel:+262693012272"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>0693 01 22 72</a>
+        <a class="btn btn-ligne" href="https://wa.me/262693012272?text=Bonjour%20Run%20Meca%20Shop%2C%20je%20cherche%20une%20pi%C3%A8ce%20pour%20mon%20v%C3%A9hicule%20%3A%20" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&amp;query=Run%20Meca%20Shop%20218%20rue%20Georges%20Pompidou%2097436%20Saint-Leu" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="frise">
+  <div class="wrap">
+    <p class="citation">« On a la pièce et le conseil ! »</p>
+    <p class="qui">Run Meca Shop, sur sa page Facebook</p>
+    <svg class="icones" viewBox="0 0 560 48" aria-hidden="true" fill="none" stroke="#071733" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 24h60"/><g transform="translate(80 6)"><path d="M6 30 26 10M22 4a8 8 0 0 0 10 10l-4 4M10 26a8 8 0 1 1-6 6"/></g>
+      <path d="M128 24h50"/><g transform="translate(190 4)"><rect x="4" y="4" width="22" height="18" rx="3"/><path d="M8 22v8h14v-8M15 30v10"/></g>
+      <path d="M230 24h40"/><g transform="translate(280 4)"><path d="M14 2c0 0 12 14 12 24a12 12 0 0 1-24 0C2 16 14 2 14 2z"/></g>
+      <path d="M320 24h40"/><g transform="translate(372 8)"><rect x="2" y="6" width="34" height="24" rx="3"/><path d="M9 6V2h6v4M23 6V2h6v4M10 18h6M13 15v6M24 18h6"/></g>
+      <path d="M420 24h40"/><g transform="translate(470 4)"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="6"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6"/></g>
+      <path d="M512 24h40"/>
+    </svg>
+  </div>
+</div>
+
+<section class="rayons" id="rayons">
+  <div class="wrap">
+    <span class="surtitre">Les rayons</span>
+    <h2>Tout pour l'entretien, toutes marques</h2>
+    <p class="intro">Filtres &amp; huiles, batteries tous types, freinage, produits d'entretien : le magasin du Colimaçon réunit les pièces du quotidien pour votre auto ou votre moto, avec des prix compétitifs toute l'année.</p>
+    <div class="grille">
+      <article class="carte apparait">
+        <div class="ph"><img src="img/huiles-euro-atlantic-600.jpg" alt="Bidons d'huile moteur Atlantic 5W30, 5W40 et 10W40" width="600" height="315" loading="lazy" style="object-position:50% 50%"></div>
+        <div class="tx"><span class="num">01</span><h3>Huiles moteur</h3><p>Valvoline VR1 Racing, Euro Atlantic P Evolution : la bonne viscosité et la bonne norme pour votre moteur.</p></div>
+      </article>
+      <article class="carte apparait">
+        <div class="ph"><img src="img/filtres-amc-mecafilter-600.jpg" alt="Boîtes de filtres en rayon" width="600" height="600" loading="lazy"></div>
+        <div class="tx"><span class="num">02</span><h3>Filtration</h3><p>Les filtres pour la vidange, avec l'huile qui va bien, au même comptoir.</p></div>
+      </article>
+      <article class="carte apparait">
+        <div class="ph"><img src="img/batteries-600.jpg" alt="Batteries auto en rayon chez Run Meca Shop" width="600" height="750" loading="lazy" style="object-position:50% 45%"></div>
+        <div class="tx"><span class="num">03</span><h3>Batteries tous types</h3><p>Des batteries tous types, pour l'auto comme pour la moto.</p></div>
+      </article>
+      <article class="carte apparait">
+        <div class="ph"><img src="img/plaquettes-frein-600.jpg" alt="Plaquettes de frein neuve et usée côte à côte" width="600" height="750" loading="lazy" style="object-position:50% 50%"></div>
+        <div class="tx"><span class="num">04</span><h3>Freinage</h3><p>Plaquettes, liquide de freins DOT-4 : votre sécurité, avec le bon produit.</p></div>
+      </article>
+      <article class="carte apparait">
+        <div class="ph"><img src="img/liquide-refroidissement-600.jpg" alt="Bidon de liquide de refroidissement Atlantic" width="600" height="750" loading="lazy" style="object-position:50% 40%"></div>
+        <div class="tx"><span class="num">05</span><h3>Refroidissement</h3><p>Liquide G-12 en bidon de 5 L et nettoyants Blue Chem K1 et K2, pour un moteur au frais sous la chaleur péi.</p></div>
+      </article>
+      <article class="carte apparait">
+        <div class="ph"><img src="img/additif-diesel-600.jpg" alt="Flacon d'additif pour moteur diesel" width="600" height="750" loading="lazy" style="object-position:50% 45%"></div>
+        <div class="tx"><span class="num">06</span><h3>Additifs &amp; entretien</h3><p>Nettoyant injecteurs Bardahl, booster d'octane Protec, huiles de boîte 75W80 et 75W90, ATF Dexron II, lave-glace.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="conseils" id="conseils">
+  <div class="wrap">
+    <span class="surtitre">Le conseil du panda</span>
+    <h2>Chaque pièce arrive avec son conseil</h2>
+    <p class="intro">Sur leurs publications, chaque produit vient avec « le conseil du mécano ». En voici quelques-uns, mot pour mot.</p>
+    <div class="grille">
+      <div class="conseil apparait"><span class="tag">Huile moteur</span><blockquote>« L'huile moteur, c'est le sang de ta voiture. Avec la chaleur et les bouchons péi, elle travaille dur. »</blockquote><cite>Le conseil du mécano</cite></div>
+      <div class="conseil apparait"><span class="tag">Niveau d'huile</span><blockquote>« Vérifie ton niveau régulièrement, moteur froid, sur terrain plat. »</blockquote><cite>Le conseil du mécano</cite></div>
+      <div class="conseil apparait"><span class="tag">Liquide de freins</span><blockquote>« Il absorbe l'humidité de l'air, et à La Réunion, ça va vite. »</blockquote><cite>Le conseil du mécano</cite></div>
+      <div class="conseil apparait"><span class="tag">Carburant</span><blockquote>« Tous les carburants ne se valent pas. »</blockquote><cite>Le conseil du mécano</cite></div>
+      <div class="conseil apparait"><span class="tag">Lave-glace</span><blockquote>« Un pare-brise propre = une meilleure vue, donc plus de sécurité. »</blockquote><cite>Le conseil du mécano</cite></div>
+      <div class="conseil apparait"><span class="tag">Injecteurs</span><blockquote>« Un petit traitement de temps en temps garde ton moteur propre et économe. »</blockquote><cite>Le conseil du mécano</cite></div>
+    </div>
+    <div class="panda-bulle apparait">
+      <img src="img/logo.png" alt="" width="76" height="76" loading="lazy">
+      <p><b>Un doute sur une référence ?</b> Dites le modèle de votre véhicule, l'équipe vous conseille le bon produit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plaque-sec" id="plaque">
+  <div class="wrap plaque-bloc">
+    <div class="apparait">
+      <span class="surtitre">Le bon réflexe</span>
+      <h2>Votre plaque, la bonne pièce</h2>
+      <p class="intro">« Si t'hésites, dis-nous la plaque d'immatriculation, on te confirme avant d'acheter. » Envoyez votre plaque ou votre carte grise par WhatsApp : vous arrivez au magasin avec la certitude de repartir avec la pièce qui va bien.</p>
+      <div class="plaque" aria-hidden="true"><span class="eu">F</span><span class="num-plaque">AB-123-CD</span><span class="dep">974</span></div>
+      <div class="btns">
+        <a class="btn btn-navy" href="https://wa.me/262693012272?text=Bonjour%20Run%20Meca%20Shop%2C%20voici%20ma%20plaque%20d%27immatriculation%20%3A%20%20%E2%80%94%20je%20cherche%20%3A%20" target="_blank" rel="noopener">Envoyer ma plaque sur WhatsApp</a>
+      </div>
+    </div>
+    <div class="plaque-photo apparait">
+      <img src="img/valvoline-vr1-racing-600.jpg" srcset="img/valvoline-vr1-racing-600.jpg 600w, img/valvoline-vr1-racing.jpg 810w" sizes="(max-width:820px) 92vw, 540px" alt="Bidon d'huile Valvoline VR1 Racing 10W-60, devant la fenêtre ouverte sur la mer" width="810" height="1013" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="arrivages" id="arrivages">
+  <div class="wrap">
+    <span class="surtitre">Nouveaux arrivages</span>
+    <h2>Dernièrement en rayon</h2>
+    <p class="intro">Le magasin annonce ses arrivages sur Facebook et Instagram. Quelques-uns, à faire défiler.</p>
+  </div>
+  <div class="rail" tabindex="0" aria-label="Derniers arrivages, défilement horizontal">
+    <article><div class="ph"><img src="img/protec-octane-600.jpg" alt="Flacon Protec Octane Premium P2281 OCB+" width="600" height="600" loading="lazy"></div><div class="tx"><span class="tag-rail">En rayon</span><h3>Protec Octane Premium</h3><p>Booster d'octane pour moteurs essence, fabriqué en Allemagne, flacon de 375 ml.</p></div></article>
+    <article><div class="ph"><img src="img/valvoline-vr1-racing-600.jpg" alt="Huile Valvoline VR1 Racing 10W-60" width="600" height="750" loading="lazy"></div><div class="tx"><span class="tag-rail">En rayon</span><h3>Valvoline VR1 Racing</h3><p>10W-60, 100 % synthétique, « choisie par les pilotes de course ».</p></div></article>
+    <article><div class="ph"><img src="img/yacco-80w90-600.jpg" alt="Bidon d'huile de transmission 80W-90" width="600" height="750" loading="lazy"></div><div class="tx"><span class="tag-rail">En rayon</span><h3>Huiles de boîte</h3><p>75W90 et 75W80 full-synthèse, API GL-5, en bidons de 1 L.</p></div></article>
+    <article><div class="ph"><img src="img/liquide-refroidissement-600.jpg" alt="Liquide de refroidissement Atlantic" width="600" height="750" loading="lazy"></div><div class="tx"><span class="tag-rail">En rayon</span><h3>Liquide de refroidissement</h3><p>Pour protéger le circuit contre la corrosion et la surchauffe.</p></div></article>
+    <article><div class="ph"><img src="img/filtres-amc-mecafilter-600.jpg" alt="Boîtes de filtres en rayon" width="600" height="600" loading="lazy"></div><div class="tx"><span class="tag-rail">En rayon</span><h3>Filtres</h3><p>Prêts pour la vidange, avec l'huile qui va bien.</p></div></article>
+  </div>
+  <p class="astuce-rail">Glissez du doigt →</p>
+</section>
+
+<section class="noel" id="noel">
+  <div class="flocons" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="boite apparait">
+      <div>
+        <span class="surtitre">Offrir pour Noël</span>
+        <h2>Un cadeau utile pour un passionné</h2>
+        <p>Un fan de moto, une amie qui bichonne sa voiture, un papa toujours sous le capot ? Passez au magasin ou écrivez-nous avec son véhicule : on vous aide à choisir un cadeau qui lui servira vraiment.</p>
+        <ul>
+          <li>Une huile de qualité pour sa prochaine vidange</li>
+          <li>Le lave-glace KENNOL au parfum thé au jasmin</li>
+          <li>Les produits d'entretien pour faire briller sa monture</li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-jaune" href="https://wa.me/262693012272?text=Bonjour%20Run%20Meca%20Shop%2C%20je%20cherche%20une%20id%C3%A9e%20cadeau%20pour%20No%C3%ABl%20pour%20un%20passionn%C3%A9%20d%27auto%20ou%20de%20moto." target="_blank" rel="noopener">Demander une idée cadeau</a>
+          <a class="btn btn-ligne" href="tel:+262693012272">0693 01 22 72</a>
+        </div>
+      </div>
+      <svg class="ruban-cadeau" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="18" y="48" width="84" height="62" rx="6" fill="#f7c805"/>
+        <rect x="12" y="36" width="96" height="18" rx="4" fill="#ffd83a"/>
+        <rect x="53" y="36" width="14" height="74" fill="#0a214c"/>
+        <path d="M60 36c-8-18-30-20-30-6 0 8 18 8 30 6zM60 36c8-18 30-20 30-6 0 8-18 8-30 6z" fill="none" stroke="#fff" stroke-width="5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="wrap">
+    <span class="surtitre">Venir au magasin</span>
+    <h2>Au Colimaçon, juste en sortant des Tamarins</h2>
+    <div class="grille">
+      <div class="infos apparait">
+        <div class="ligne"><h3>Adresse</h3><p>218 rue Georges Pompidou<br>97436 Saint-Leu<br>Au Colimaçon, à 1 min de la route des Tamarins</p></div>
+        <div class="ligne"><h3>Horaires</h3>
+          <dl class="horaires"><dt>Lundi au samedi</dt><dd>8h - 12h</dd><dt></dt><dd>13h30 - 18h</dd></dl>
+        </div>
+        <div class="ligne"><h3>Contact</h3><p><a href="tel:+262693012272">0693 01 22 72</a> · WhatsApp<br><a href="mailto:runmecashop@gmail.com">runmecashop@gmail.com</a></p></div>
+        <div class="btns">
+          <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&amp;query=Run%20Meca%20Shop%20218%20rue%20Georges%20Pompidou%2097436%20Saint-Leu" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn btn-jaune" href="tel:+262693012272">Appeler</a>
+        </div>
+      </div>
+      <div class="photos-venir apparait">
+        <figure><img src="img/devanture-600.jpg" srcset="img/devanture-600.jpg 600w, img/devanture.jpg 960w" sizes="(max-width:820px) 46vw, 270px" alt="Le panneau Run Meca Shop au bord de la rue Georges Pompidou" width="600" height="750" loading="lazy" style="object-position:65% 45%"><figcaption>Le panneau du magasin</figcaption></figure>
+        <figure><img src="img/acces-colimacon-600.jpg" srcset="img/acces-colimacon-600.jpg 600w, img/acces-colimacon.jpg 922w" sizes="(max-width:820px) 46vw, 270px" alt="La rue d'accès au magasin, au Colimaçon" width="600" height="750" loading="lazy" style="object-position:60% 55%"><figcaption>La rue d'accès</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo-pied"><img src="img/logo.png" alt="Run Meca Shop" width="84" height="84" loading="lazy"></div>
+    <p><b style="color:#fff">Run Meca Shop</b> · Pièces détachées auto/moto toutes marques · Saint-Leu</p>
+    <div class="reseaux">
+      <a href="https://www.facebook.com/Runmecashop" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/runmecashop/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="mention">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Run Meca Shop.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var p = document.getElementById('pilule'), b = document.getElementById('ouvrir');
+  b.addEventListener('click', function(){ var o = p.classList.toggle('ouvert'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Fermer' : 'Menu'; });
+  document.querySelectorAll('#liens a').forEach(function(a){ a.addEventListener('click', function(){ p.classList.remove('ouvert'); b.setAttribute('aria-expanded', false); b.textContent = 'Menu'; }); });
+  addEventListener('scroll', function(){ p.classList.toggle('reduite', scrollY > 60); }, {passive:true});
+
+  var els = document.querySelectorAll('.apparait');
+  if ('IntersectionObserver' in window && !reduit){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vu'); io.unobserve(e.target); } }); }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  } else els.forEach(function(e){ e.classList.add('vu'); });
+
+  // flocons discrets du bloc Noël
+  var f = document.querySelector('.flocons');
+  if (!reduit) for (var i=0;i<14;i++){ var s=document.createElement('span'); s.textContent='✦'; s.style.left=(Math.random()*100)+'%'; s.style.top='-10px'; s.style.animationDuration=(9+Math.random()*9)+'s'; s.style.animationDelay=(-Math.random()*12)+'s'; s.style.fontSize=(8+Math.random()*8)+'px'; f.appendChild(s); }
+
+  // univers : écrous et petites étincelles qui flottent dans le hero
+  if (reduit) return;
+  var c = document.getElementById('ecrous'), x = c.getContext('2d'), W, H, dpr = Math.min(devicePixelRatio||1, 2), parts = [], run = true;
+  function taille(){ W = c.clientWidth; H = c.clientHeight; c.width = W*dpr; c.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  taille(); addEventListener('resize', taille);
+  var n = innerWidth < 700 ? 16 : 28;
+  for (var k=0;k<n;k++) parts.push({x:Math.random()*W, y:Math.random()*H, r:5+Math.random()*9, a:Math.random()*6, va:(Math.random()-.5)*.01, vy:-.12-Math.random()*.25, vx:(Math.random()-.5)*.15, o:.08+Math.random()*.16, e:Math.random()<.3});
+  function hex(p){ x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.globalAlpha=p.o; x.strokeStyle='#f7c805'; x.lineWidth=1.6; x.beginPath();
+    for (var i=0;i<6;i++){ var t=i*Math.PI/3; x[i?'lineTo':'moveTo'](Math.cos(t)*p.r, Math.sin(t)*p.r); } x.closePath(); x.stroke();
+    x.beginPath(); x.arc(0,0,p.r*.45,0,7); x.stroke(); x.restore(); }
+  function spark(p){ x.save(); x.globalAlpha=p.o*1.6; x.fillStyle='#ffd83a'; x.beginPath(); x.arc(p.x,p.y,1.6,0,7); x.fill(); x.restore(); }
+  function boucle(){ if(!run) return; x.clearRect(0,0,W,H);
+    parts.forEach(function(p){ p.y+=p.vy; p.x+=p.vx; p.a+=p.va; if(p.y<-20){ p.y=H+20; p.x=Math.random()*W; } (p.e?spark:hex)(p); });
+    requestAnimationFrame(boucle); }
+  document.addEventListener('visibilitychange', function(){ run = !document.hidden; if(run) requestAnimationFrame(boucle); });
+  requestAnimationFrame(boucle);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Run Meca Shop" defer></script>
+</body>
+</html>

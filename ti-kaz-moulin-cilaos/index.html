@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ti Kaz Moulin – Location saisonnière à Bras-Sec, Cilaos</title>
+<meta name="description" content="Ti Kaz Moulin, maison de location saisonnière à Bras-Sec, dans le cirque de Cilaos : jusqu'à 12 couchages, terrasse face aux montagnes, réservation par SMS ou appel.">
+<meta property="og:title" content="Ti Kaz Moulin – Cilaos">
+<meta property="og:description" content="Une maison conviviale et chaleureuse à Bras-Sec, face aux montagnes de Cilaos. Idéale en famille ou entre amis, jusqu'à 12 couchages.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/ti-kaz-moulin-cilaos/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/ti-kaz-moulin-cilaos/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --foret:#17352a; --foret2:#21493a; --terre:#9a3c17; --soleil:#f3c34a; --ciel:#8fcbe6;
+  --creme:#fbf6ec; --sable:#f1e7d3; --ink:#1d2a24; --gris:#55625b;
+  --r:18px; --ombre:0 14px 40px rgba(23,53,42,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--creme);line-height:1.6;overflow-x:clip;padding-bottom:76px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.12;font-weight:700}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Ruban */
+.ruban{background:var(--foret);color:#f7efdc;font-size:13px;text-align:center;padding:8px 14px}
+.ruban b{color:var(--soleil)}
+
+/* En-tête (famille 3 : logo seul en haut, barre basse de téléphone) */
+.tete{position:absolute;left:0;right:0;top:38px;z-index:20}
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.marque .rond{width:44px;height:44px;border-radius:50%;background:var(--soleil);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.marque .rond svg{width:26px;height:26px}
+.marque span{font-family:"Fraunces",serif;font-size:20px;font-weight:700;letter-spacing:.2px}
+.marque small{display:block;font-family:"Nunito Sans";font-size:12px;font-weight:600;opacity:.95;letter-spacing:1.5px;text-transform:uppercase}
+.liens{display:none;gap:22px;align-items:center}
+.liens a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.liens a.appel{background:var(--soleil);color:var(--foret);padding:10px 18px;border-radius:99px;text-shadow:none}
+
+/* Barre basse */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--foret);display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
+.barre a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 11px;color:#f7efdc;text-decoration:none;font-size:12px;font-weight:700}
+.barre a svg{width:22px;height:22px;stroke:var(--soleil);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.barre a:first-child{background:var(--terre);color:#fff}
+.barre a:first-child svg{stroke:#fff}
+
+/* Hero */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--foret)}
+.hero .bg{position:absolute;inset:0;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:kb 26s ease-in-out infinite alternate;transform-origin:50% 60%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(10,26,20,.78) 0%,rgba(10,26,20,.45) 22%,rgba(10,26,20,.66) 40%,rgba(10,26,20,.86) 62%,rgba(10,26,20,.95) 100%)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+#brume{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero .txt{position:relative;z-index:2;padding:0 0 58px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.sur{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--soleil);margin-bottom:12px}
+.hero .sur{background:rgba(10,26,20,.82);padding:5px 12px;border-radius:99px;text-shadow:none;font-size:12px}
+.hero h1{font-size:clamp(44px,11vw,92px);letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--soleil)}
+.hero p.lead{font-size:clamp(17px,2.4vw,21px);max-width:620px;margin:14px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:99px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.plein{background:var(--soleil);color:var(--foret);box-shadow:0 8px 24px rgba(243,195,74,.35);animation:souffle 3.2s ease-in-out infinite}
+.btn.ligne{border:2px solid rgba(255,255,255,.9);color:#fff;background:rgba(10,26,20,.45);text-shadow:none}
+@keyframes souffle{50%{box-shadow:0 8px 34px rgba(243,195,74,.6)}}
+.hero h1,.hero .lead,.hero .btns,.hero .sur{opacity:0;transform:translateY(18px);animation:monte 1s ease forwards}
+.hero .lead{animation-delay:.25s}.hero .btns{animation-delay:.45s}
+@keyframes monte{to{opacity:1;transform:none}}
+
+/* Crête de montagnes (transition) */
+.crete{display:block;width:100%;height:56px;margin-top:-55px;position:relative;z-index:3}
+
+/* Bande de chiffres vrais */
+.chiffres{background:var(--creme);padding:26px 0 8px}
+.chiffres ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.chiffres li{background:#fff;border-radius:var(--r);padding:16px 14px;text-align:center;box-shadow:var(--ombre)}
+.chiffres b{display:block;font-family:"Fraunces",serif;font-size:32px;color:var(--terre);line-height:1}
+.chiffres span{font-size:14px;color:var(--gris);font-weight:600}
+
+section{padding:70px 0}
+h2{font-size:clamp(30px,6vw,46px);color:var(--foret);margin-bottom:14px}
+h2 .pt{color:var(--terre)}
+.intro{font-size:18px;color:var(--gris);max-width:640px}
+
+/* Maison */
+.duo{display:grid;gap:28px;align-items:center}
+.cadre{border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre);position:relative}
+.cadre img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.cadre figcaption,.leg{font-size:13px;color:var(--gris);margin-top:8px}
+.liste{list-style:none;margin-top:18px;display:grid;gap:10px}
+.liste li{display:flex;gap:12px;align-items:flex-start}
+.liste li::before{content:"";flex:0 0 10px;height:10px;margin-top:8px;border-radius:50%;background:var(--soleil);box-shadow:0 0 0 4px rgba(243,195,74,.25)}
+blockquote.mot{margin-top:22px;padding:16px 20px;border-left:4px solid var(--soleil);background:var(--sable);border-radius:0 12px 12px 0;font-family:"Fraunces",serif;font-size:19px;color:var(--foret)}
+blockquote.mot cite{display:block;font-family:"Nunito Sans";font-style:normal;font-size:13px;color:var(--gris);margin-top:6px}
+
+/* Terrasse */
+.terrasse{background:var(--foret);color:#f3ecdc}
+.terrasse h2{color:#fff}
+.terrasse .intro{color:#dfe8e1}
+.mosaique{display:grid;gap:14px;margin-top:30px;grid-template-columns:1fr 1fr}
+.mosaique figure{border-radius:14px;overflow:hidden;position:relative}
+.mosaique img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;transition:transform .8s}
+.mosaique figure:hover img{transform:scale(1.05)}
+.mosaique .grand{grid-column:1/-1}
+.mosaique .grand img{aspect-ratio:16/10}
+.mosaique figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);background:linear-gradient(rgba(8,20,15,0),rgba(8,20,15,.75) 40%,rgba(8,20,15,.95))}
+
+/* Galerie défilante */
+.galerie{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;margin-top:26px;scrollbar-width:thin}
+.galerie figure{flex:0 0 78%;max-width:380px;scroll-snap-align:center}
+.galerie img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:var(--ombre)}
+.galerie figcaption{font-size:14px;font-weight:700;color:var(--foret);margin-top:8px}
+.glisse{font-size:13px;color:var(--gris);text-align:right;margin-top:4px}
+
+/* Tarifs */
+.tarifs{background:var(--sable)}
+.cartes{display:grid;gap:16px;margin-top:28px}
+.carte{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--ombre);position:relative;overflow:hidden;transition:transform .3s}
+.carte:hover{transform:translateY(-4px)}
+.carte::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:rgba(243,195,74,.22)}
+.carte h3{font-size:20px;color:var(--foret)}
+.carte .prix{font-family:"Fraunces",serif;font-size:40px;color:var(--terre);margin:6px 0 2px}
+.carte .prix small{font-family:"Nunito Sans";font-size:15px;color:var(--gris);font-weight:600}
+.carte p{color:var(--gris);font-size:15px}
+.note{margin-top:20px;font-size:15px;color:var(--gris)}
+.note b{color:var(--foret)}
+
+/* Autour */
+.balades{display:grid;gap:12px;margin-top:22px;grid-template-columns:1fr 1fr}
+.balades div{background:#fff;border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(23,53,42,.08);font-weight:700;color:var(--foret);display:flex;gap:10px;align-items:center}
+.balades svg{flex:0 0 26px;width:26px;height:26px;stroke:var(--terre);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Avis */
+.avis{background:#fff}
+.lesavis{display:grid;gap:16px;margin-top:26px}
+.avi{background:var(--creme);border-radius:var(--r);padding:22px;position:relative}
+.avi::before{content:"\201C";position:absolute;top:-8px;left:16px;font-family:"Fraunces",serif;font-size:70px;color:var(--soleil);line-height:1}
+.avi p{font-family:"Fraunces",serif;font-size:19px;color:var(--foret);padding-top:16px}
+.avi span{display:block;margin-top:10px;font-size:14px;color:var(--gris);font-weight:600}
+.reco{margin-top:20px;font-weight:700;color:var(--foret)}
+.reco b{color:var(--terre)}
+
+/* Noël */
+.noel{position:relative;background:linear-gradient(160deg,#1b3d30,#0f261d);color:#f6eedd;overflow:hidden}
+.noel h2{color:#fff}
+.noel .intro{color:#e3ebe5}
+.noel .etoiles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 20%,rgba(243,195,74,.8),transparent),radial-gradient(1.5px 1.5px at 80% 15%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 65% 70%,rgba(243,195,74,.6),transparent),radial-gradient(1.5px 1.5px at 30% 85%,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 92% 55%,rgba(255,255,255,.5),transparent)}
+.noel .boite{position:relative;display:grid;gap:22px;align-items:center}
+.noel .cadeau{background:rgba(255,255,255,.07);border:1px solid rgba(243,195,74,.4);border-radius:var(--r);padding:24px}
+.noel .cadeau h3{color:var(--soleil);font-size:22px;margin-bottom:8px}
+.noel .cadeau p{color:#e9efe9}
+.noel .btns{margin-top:18px}
+
+/* Contact */
+.contact .duo{align-items:start}
+.infos{list-style:none;display:grid;gap:14px;margin-top:20px}
+.infos li{display:flex;gap:14px;align-items:flex-start;background:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 6px 18px rgba(23,53,42,.07)}
+.infos svg{flex:0 0 24px;width:24px;height:24px;stroke:var(--terre);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.infos a{font-weight:800;color:var(--foret);text-decoration:none;word-break:break-word}
+.infos small{display:block;color:var(--gris);font-size:14px}
+.acces{background:var(--sable);border-radius:var(--r);padding:20px;margin-top:6px}
+.acces h3{font-size:20px;color:var(--foret);margin-bottom:6px}
+.acces p{color:var(--gris);font-size:15px}
+.contact .btn.plein{animation:none}
+.contact .btn.ligne{color:var(--foret);border-color:var(--foret);background:transparent}
+
+footer{background:var(--foret);color:#dfe8e1;padding:40px 0 28px;text-align:center;font-size:14px}
+footer .logo{width:110px;border-radius:14px;margin:0 auto 14px}
+footer p{margin-top:6px}
+footer a{color:var(--soleil)}
+
+.apparait{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.apparait.vu{opacity:1;transform:none}
+
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .barre{display:none}
+  .liens{display:flex}
+  .chiffres ul{grid-template-columns:repeat(4,1fr)}
+  .duo{grid-template-columns:1.05fr .95fr;gap:48px}
+  .duo.inverse>:first-child{order:2}
+  .mosaique{grid-template-columns:2fr 1fr 1fr}
+  .mosaique .grand{grid-column:auto;grid-row:span 2}
+  .mosaique .grand img{aspect-ratio:auto;height:100%}
+  .galerie{padding-inline:calc((100% - 1120px)/2 + 20px)}
+  .galerie figure{flex-basis:300px}
+  .cartes{grid-template-columns:repeat(3,1fr)}
+  .balades{grid-template-columns:repeat(4,1fr)}
+  .lesavis{grid-template-columns:repeat(2,1fr)}
+  .noel .boite{grid-template-columns:1.1fr .9fr}
+  section{padding:96px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1,.hero .lead,.hero .btns,.hero .sur,.apparait{opacity:1;transform:none}
+  #brume{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Ti Kaz Moulin</div>
+
+<header class="tete">
+  <div class="wrap">
+    <a class="marque" href="#haut" aria-label="Ti Kaz Moulin, accueil">
+      <span class="rond"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13 13 4l10 9" fill="none" stroke="#17352a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11.5V21h13v-9.5" fill="#b84d22"/><rect x="11" y="15" width="4" height="6" fill="#fbf6ec"/></svg></span>
+      <span>Ti Kaz Moulin<small>Bras-Sec · Cilaos</small></span>
+    </a>
+    <nav class="liens" aria-label="Menu">
+      <a href="#maison">La maison</a>
+      <a href="#terrasse">La vue</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#venir">Venir</a>
+      <a class="appel" href="tel:+262692476407">06 92 47 64 07</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+<section class="hero" style="padding:0">
+  <div class="bg"><img src="img/hero.jpg" srcset="img/hero-900.jpg 900w, img/hero.jpg 1800w" sizes="100vw" alt="La maison Ti Kaz Moulin et son toit orangé, face aux remparts de Cilaos" fetchpriority="high"></div>
+  <canvas id="brume" aria-hidden="true"></canvas>
+  <div class="wrap txt">
+    <span class="sur">Location saisonnière · Cirque de Cilaos</span>
+    <h1>Ti Kaz <em>Moulin</em></h1>
+    <p class="lead">Profitez du soleil, de l'air frais, de la vue montagnarde… tout simplement, du bien-être des hauts. Une maison conviviale à Bras-Sec, jusqu'à 12 couchages.</p>
+    <div class="btns">
+      <a class="btn plein" href="sms:+262692476407">Demander une date par SMS</a>
+      <a class="btn ligne" href="#maison">Découvrir la maison</a>
+    </div>
+  </div>
+</section>
+<svg class="crete" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56V30l90-18 70 14 110-26 90 22 80-10 120 20 100-24 90 16 110-12 90 18 120-22 100 20 90-10 80 12 100-16v54z" fill="#fbf6ec"/></svg>
+
+<div class="chiffres">
+  <ul class="wrap">
+    <li class="apparait"><b>12</b><span>couchages au maximum</span></li>
+    <li class="apparait"><b>110 m²</b><span>de maison</span></li>
+    <li class="apparait"><b>3 + 1</b><span>chambres doubles et un dortoir de 6</span></li>
+    <li class="apparait"><b>10 min</b><span>du centre de Cilaos</span></li>
+  </ul>
+</div>
+
+<section id="maison">
+  <div class="wrap duo">
+    <div class="apparait">
+      <span class="sur" style="color:var(--terre)">La maison</span>
+      <h2>Venez poser vos valises <span class="pt">au cœur de Bras-Sec</span></h2>
+      <p class="intro">Une maison conviviale et chaleureuse, idéale en famille ou entre amis, dans un endroit calme du cirque de Cilaos. Un lieu convivial, plein d'ondes positives.</p>
+      <ul class="liste">
+        <li>3 chambres doubles et un dortoir de 6 personnes</li>
+        <li>Cuisine équipée avec four et micro-ondes</li>
+        <li>Grande table pour les repas en tribu et salon avec TV</li>
+        <li>Terrasse face aux montagnes et parking privé</li>
+      </ul>
+      <blockquote class="mot">« Envie de fraîcheur et de paysages grandioses pour souffler le temps d'un week-end ? »<cite>— Ti Kaz Moulin, sur sa page Facebook</cite></blockquote>
+    </div>
+    <figure class="apparait">
+      <div class="cadre"><img src="img/maison.jpg" alt="Façade de Ti Kaz Moulin avec sa terrasse et sa balustrade blanche" loading="lazy" style="object-position:50% 55%"></div>
+      <figcaption>La maison, ses balustrades blanches et sa terrasse.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="terrasse" id="terrasse">
+  <div class="wrap">
+    <span class="sur apparait">Depuis la terrasse</span>
+    <h2 class="apparait">Se réveiller face à cette vue sensationnelle</h2>
+    <p class="intro apparait">« C'est depuis notre terrasse que vous pourrez observer ce paysage majestueux en appréciant votre petit déjeuner. » Vue sur le tunnel de Gueule Rouge et l'Îlet à Cordes.</p>
+    <div class="mosaique">
+      <figure class="grand apparait"><img src="img/terrasse.jpg" alt="Terrasse avec chaise blanche et fleurs jaunes, face aux montagnes" loading="lazy"><figcaption>Le coin du petit déjeuner</figcaption></figure>
+      <figure class="apparait"><img src="img/balcon.jpg" alt="Vue sur les montagnes depuis la balustrade" loading="lazy"><figcaption>Les remparts au réveil</figcaption></figure>
+      <figure class="apparait"><img src="img/vue.jpg" alt="Paysage de montagne verdoyante sous le ciel bleu" loading="lazy" style="object-position:50% 40%"><figcaption>Le cirque en plein soleil</figcaption></figure>
+      <figure class="apparait"><img src="img/hero-900.jpg" alt="La maison et le piton derrière elle" loading="lazy" style="object-position:40% 60%"><figcaption>La kaz et son piton</figcaption></figure>
+      <figure class="apparait"><img src="img/terrasse2.jpg" alt="La terrasse et sa balustrade blanche face aux montagnes" loading="lazy"><figcaption>La terrasse au grand air</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="interieur">
+  <div class="wrap">
+    <span class="sur apparait" style="color:var(--terre)">À l'intérieur</span>
+    <h2 class="apparait">Bois clair, grandes tablées <span class="pt">et nuits au calme</span></h2>
+    <p class="intro apparait">Une maison pensée pour se retrouver : de quoi cuisiner, partager un repas à douze et dormir au frais des hauts.</p>
+  </div>
+  <div class="galerie" tabindex="0" aria-label="Galerie de la maison, faire glisser">
+    <figure><img src="img/sejour.jpg" alt="Salle à manger sous le plafond en bois" loading="lazy"><figcaption>La salle à manger</figcaption></figure>
+    <figure><img src="img/salle.jpg" alt="Grande table pour les repas en groupe" loading="lazy"><figcaption>La grande tablée</figcaption></figure>
+    <figure><img src="img/salon.jpg" alt="Coin salon avec une grande plante verte" loading="lazy"><figcaption>Le coin salon</figcaption></figure>
+    <figure><img src="img/chambre.jpg" alt="Chambre double lumineuse" loading="lazy" style="object-position:45% 50%"><figcaption>Une chambre double</figcaption></figure>
+    <figure><img src="img/chambre2.jpg" alt="Chambre double avec lit bébé" loading="lazy"><figcaption>Une autre chambre double</figcaption></figure>
+    <figure><img src="img/dortoir.jpg" alt="Dortoir avec lits superposés en bois" loading="lazy"><figcaption>Le dortoir de 6</figcaption></figure>
+    <figure><img src="img/sdb.jpg" alt="Salle d'eau carrelée" loading="lazy"><figcaption>La salle d'eau</figcaption></figure>
+  </div>
+  <p class="wrap glisse">Faites glisser →</p>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="wrap">
+    <span class="sur apparait" style="color:var(--terre)">Tarifs</span>
+    <h2 class="apparait">Un week-end dans les hauts</h2>
+    <p class="intro apparait">Les tarifs publiés par Ti Kaz Moulin. Pour une date, un séjour plus long ou une question, un SMS ou un appel suffit.</p>
+    <div class="cartes">
+      <div class="carte apparait"><h3>De 2 à 6 personnes</h3><div class="prix">240 €<small> le week-end</small></div><p>Parfait pour une famille ou une petite bande d'amis.</p></div>
+      <div class="carte apparait"><h3>De 6 à 10 personnes</h3><div class="prix">350 €<small> le week-end</small></div><p>Toute la maison pour la tribu.</p></div>
+      <div class="carte apparait"><h3>Jusqu'à 12 couchages</h3><div class="prix">+20 €<small> /pers./nuit</small></div><p>Pour une ou deux personnes en plus, au-delà de 10.</p></div>
+    </div>
+    <p class="note apparait">Envie de rester plus longtemps ? La semaine est affichée à <b>550 €</b> (tarifs 2026 sur reunion.fr). Règlement en espèces ou par chèque. <b>Infos et réservation par SMS ou appel au <a href="tel:+262692476407">06 92 47 64 07</a>.</b></p>
+  </div>
+</section>
+
+<section id="autour">
+  <div class="wrap duo inverse">
+    <div class="apparait">
+      <span class="sur" style="color:var(--terre)">Autour de la kaz</span>
+      <h2>Les sentiers <span class="pt">au bout du chemin</span></h2>
+      <p class="intro">Ti Kaz Moulin est à deux pas des départs de randonnée de Bras-Sec. Des balades pour toutes les jambes, puis retour à la terrasse.</p>
+      <div class="balades">
+        <div><svg viewBox="0 0 24 24"><path d="M3 20 9 9l4 6 3-4 5 9z"/></svg>Sentier des Sources</div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 20 9 9l4 6 3-4 5 9z"/></svg>Bras de Benjoin</div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 20 9 9l4 6 3-4 5 9z"/></svg>Sentier Calumet</div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 20 9 9l4 6 3-4 5 9z"/></svg>Gueule Rouge</div>
+      </div>
+    </div>
+    <figure class="apparait">
+      <div class="cadre"><img src="img/route.jpg" alt="La route qui traverse la forêt de Bras-Sec" loading="lazy" style="object-position:50% 60%"></div>
+      <figcaption>« Route qui traverse la forêt de Bras-Sec et qui mène à Ti Kaz Moulin. » À 8 km du centre de Cilaos.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap">
+    <span class="sur apparait" style="color:var(--terre)">Ils y ont séjourné</span>
+    <h2 class="apparait">Des week-ends qui donnent envie de revenir</h2>
+    <div class="lesavis">
+      <div class="avi apparait"><p>la vue est magnifique. bon accueil petite maison bien aménagée</p><span>Marie D. · recommandation Facebook</span></div>
+      <div class="avi apparait"><p>Nous avons passé un super week-end dans votre maison. merci pour accueil. maison propre agréable.</p><span>Raïssa A. · recommandation Facebook</span></div>
+    </div>
+    <p class="reco apparait">Recommandé par <b>100 %</b> des voyageurs (7 avis sur Facebook).</p>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="etoiles"></div>
+  <div class="wrap boite">
+    <div class="apparait">
+      <span class="sur">Offrir pour Noël</span>
+      <h2>Offrez un week-end au frais des hauts</h2>
+      <p class="intro">Un cadeau à partager : un week-end à Cilaos en famille ou entre amis, la terrasse face aux montagnes et la grande tablée pour se retrouver.</p>
+    </div>
+    <div class="cadeau apparait">
+      <h3>Une idée cadeau à composer ensemble</h3>
+      <p>Choisissez la formule qui vous ressemble avec Ti Kaz Moulin, par SMS ou par téléphone, et réservez aussi vos dates pour les fêtes.</p>
+      <div class="btns">
+        <a class="btn plein" href="sms:+262692476407?&amp;body=Bonjour%2C%20je%20voudrais%20offrir%20un%20week-end%20%C3%A0%20Ti%20Kaz%20Moulin%20pour%20No%C3%ABl.">Écrire un SMS</a>
+        <a class="btn ligne" href="tel:+262692476407">Appeler</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="venir">
+  <div class="wrap duo">
+    <div class="apparait">
+      <span class="sur" style="color:var(--terre)">Réserver · Venir</span>
+      <h2>On vous attend à <span class="pt">Bras-Sec</span></h2>
+      <ul class="infos">
+        <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><a href="tel:+262692476407">06 92 47 64 07</a><small>Infos et réservations par SMS ou appel</small></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><div><a href="mailto:tikazmoulin@gmail.com">tikazmoulin@gmail.com</a><small>Pour une question</small></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><a href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.142922,55.486641" target="_blank" rel="noopener">7C chemin de la Mare, Bras-Sec</a><small>97413 Cilaos</small></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><div><a href="https://www.facebook.com/743530085515525" target="_blank" rel="noopener">Location saisonnière Ti Kaz Moulin</a><small>4,6 K abonnés sur Facebook</small></div></li>
+      </ul>
+    </div>
+    <div class="apparait">
+      <div class="acces">
+        <h3>Le chemin jusqu'à la kaz</h3>
+        <p>Depuis le centre de Cilaos, prenez la direction de Bras-Sec (RD 41). Après la boutique et la boulangerie, continuez vers la Cave Vieux Moulin : Ti Kaz Moulin se trouve juste après la cave.</p>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.142922,55.486641" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn ligne" href="sms:+262692476407">Demander une date</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="logo" src="img/logo.jpg" alt="Logo Ti Kaz Moulin" width="110" height="92" loading="lazy">
+  <p><b>Ti Kaz Moulin</b> · Location saisonnière · 7C chemin de la Mare, Bras-Sec, 97413 Cilaos</p>
+  <p><a href="tel:+262692476407">06 92 47 64 07</a> · <a href="https://www.facebook.com/743530085515525" target="_blank" rel="noopener">Facebook</a></p>
+  <p style="margin-top:16px;opacity:.85">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Ti Kaz Moulin.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+262692476407"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler</a>
+  <a href="sms:+262692476407"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>SMS</a>
+  <a href="#tarifs"><svg viewBox="0 0 24 24"><path d="M3 12 12 3l9 9-9 9z"/><circle cx="12" cy="12" r="2"/></svg>Tarifs</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.142922,55.486641" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Itinéraire</a>
+</nav>
+
+<script>
+(()=>{
+  // apparitions au défilement
+  const els=document.querySelectorAll('.apparait');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+    els.forEach(e=>io.observe(e));
+  } else els.forEach(e=>e.classList.add('vu'));
+
+  // brume des hauts : nappes douces qui dérivent + quelques feuilles
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c=document.getElementById('brume'),x=c.getContext('2d');let W,H,run=true;
+  const dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  const nappes=Array.from({length:10},()=>({x:Math.random(),y:.25+Math.random()*.4,r:120+Math.random()*180,v:.00006+Math.random()*.0001,a:.05+Math.random()*.06}));
+  const feuilles=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),s:5+Math.random()*6,v:.0004+Math.random()*.0006,o:Math.random()*6.28,c:Math.random()<.5?'rgba(243,195,74,.55)':'rgba(170,210,150,.5)'}));
+  function frame(){
+    if(!run)return;
+    x.clearRect(0,0,W,H);
+    for(const n of nappes){
+      n.x+=n.v;if(n.x>1.3)n.x=-.3;
+      const g=x.createRadialGradient(n.x*W,n.y*H,0,n.x*W,n.y*H,n.r);
+      g.addColorStop(0,`rgba(255,255,255,${n.a})`);g.addColorStop(1,'rgba(255,255,255,0)');
+      x.fillStyle=g;x.fillRect(n.x*W-n.r,n.y*H-n.r,n.r*2,n.r*2);
+    }
+    for(const f of feuilles){
+      f.y+=f.v;f.o+=.02;f.x+=Math.sin(f.o)*.0006;if(f.y>1.05){f.y=-.05;f.x=Math.random()}
+      x.save();x.translate(f.x*W,f.y*H);x.rotate(Math.sin(f.o)*.9);x.fillStyle=f.c;
+      x.beginPath();x.ellipse(0,0,f.s,f.s*.45,0,0,6.28);x.fill();x.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(frame)});
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Ti Kaz Moulin" defer></script>
+</body>
+</html>
