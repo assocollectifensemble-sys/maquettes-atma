@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SEA · Électronique & Mécanique Automobile · Saint-Joseph</title>
+<meta name="description" content="SEA, électronique et mécanique automobile à Saint-Joseph : diagnostic, clés, calculateurs, FAP / AdBlue / EGR, révision et freinage. À l'atelier et à domicile, sur rendez-vous.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SEA · Électronique & Mécanique Automobile · Saint-Joseph">
+<meta property="og:description" content="Diagnostic, clés, calculateurs, révision : à l'atelier du 19 rue Juliette Dodu et à domicile dans le Sud.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/sea-electronique-mecanique-saint-joseph/img/og-sea.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/sea-electronique-mecanique-saint-joseph/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bleu:#0b4fc4; --bleu-f:#083a8f; --rouge:#d4142f; --rouge-f:#a80f25;
+  --encre:#111824; --gris:#4a5566; --papier:#f3f5f8; --blanc:#fff; --filet:#d9dee7;
+  --vert:#0f7a35; --rail:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--encre);background:var(--papier);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.1;letter-spacing:-.01em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* Ruban */
+.ruban{background:var(--encre);color:#e8edf5;text-align:center;font-size:.82rem;padding:.55rem 1rem}
+.ruban b{color:#fff}
+
+/* Rail latéral (bureau) + barre basse (mobile) : famille 2 */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:var(--blanc);border-right:1px solid var(--filet);z-index:40;display:flex;flex-direction:column;align-items:center;padding:1.2rem 0;gap:1.6rem}
+.rail .logo-mini{font-family:Archivo;font-weight:900;font-size:1.15rem;color:var(--blanc);background:linear-gradient(135deg,var(--bleu) 0 55%,var(--rouge) 55%);border-radius:50% / 40%;width:54px;height:40px;display:grid;place-items:center;text-decoration:none}
+.rail nav{display:flex;flex-direction:column;gap:1.3rem;margin-top:.6rem}
+.rail nav a{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-family:Archivo;font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);padding:.4rem .2rem;border-right:3px solid transparent;transition:color .2s,border-color .2s}
+.rail nav a:hover,.rail nav a.actif{color:var(--bleu);border-color:var(--rouge)}
+.rail .tel-rail{margin-top:auto;writing-mode:vertical-rl;transform:rotate(180deg);font-family:"JetBrains Mono";font-size:.8rem;color:var(--rouge-f);text-decoration:none;font-weight:500}
+main,footer,.ruban{margin-left:var(--rail)}
+.barre{display:none}
+@media (max-width:860px){
+  .rail{display:none}
+  main,footer,.ruban{margin-left:0}
+  body{padding-bottom:74px}
+  .barre{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--blanc);border-top:1px solid var(--filet);box-shadow:0 -6px 20px rgba(17,24,36,.08)}
+  .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;text-decoration:none;font-size:.72rem;font-weight:600;color:var(--encre)}
+  .barre svg{width:22px;height:22px}
+  .barre a.wa{color:var(--vert)}
+  .barre a.app{color:var(--rouge-f)}
+}
+
+/* Hero clair 2 colonnes, tirage encadré */
+.hero{position:relative;overflow:hidden;background:var(--blanc);border-bottom:1px solid var(--filet)}
+.hero .circuit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero-in{position:relative;max-width:1180px;margin:0 auto;padding:4rem 2rem 4.5rem;display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.marque{display:flex;align-items:center;gap:.9rem;margin-bottom:1.6rem}
+.ovale{position:relative;width:92px;height:62px;border-radius:50%;background:linear-gradient(140deg,var(--bleu) 0 52%,var(--rouge) 52% 100%);display:grid;place-items:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),0 6px 18px rgba(11,79,196,.25)}
+.ovale span{font-family:Archivo;font-weight:900;font-size:1.65rem;color:#fff;letter-spacing:.04em;font-style:italic}
+.marque p{font-family:Archivo;font-weight:700;font-size:.92rem;line-height:1.25;color:var(--gris)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.7rem);font-weight:900;margin-bottom:1.1rem}
+.hero h1 em{font-style:normal;color:var(--bleu)}
+.hero h1 strong{color:var(--rouge)}
+.hero .chapo{font-size:1.12rem;color:var(--gris);max-width:34ch;margin-bottom:1.8rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;min-height:50px;padding:.8rem 1.4rem;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:20px;height:20px}
+.btn-plein{background:var(--encre);color:#fff}
+.btn-plein:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(17,24,36,.22)}
+.btn-wa{background:var(--vert);color:#fff}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(18,140,62,.3)}
+.btn-contour{border:2px solid var(--encre);color:var(--encre)}
+.btn-contour:hover{background:var(--encre);color:#fff}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.badge{font-size:.85rem;font-weight:600;padding:.35rem .75rem;border-radius:99px;background:var(--papier);border:1px solid var(--filet)}
+.badge i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.4rem;vertical-align:middle}
+.tirage{justify-self:center;background:#fff;padding:14px 14px 0;border-radius:4px;box-shadow:0 2px 4px rgba(17,24,36,.08),0 22px 50px rgba(17,24,36,.16);transform:rotate(1.6deg);max-width:420px;width:100%}
+.tirage .cadre{aspect-ratio:4/5;overflow:hidden;background:#dde3ec}
+.tirage img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-2%,1%)}}
+.tirage figcaption{font-family:"JetBrains Mono";font-size:.78rem;color:var(--gris);padding:.8rem .2rem 1rem;display:flex;justify-content:space-between;gap:1rem}
+.tirage .pastille{position:absolute}
+.voyant{display:inline-flex;align-items:center;gap:.45rem;color:var(--rouge-f)}
+.voyant::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rouge);animation:clign 2.4s infinite}
+@keyframes clign{0%,60%,100%{opacity:1}70%,90%{opacity:.2}}
+
+/* Faits en ligne */
+.faits{background:var(--encre);color:#fff}
+.faits ul{list-style:none;max-width:1180px;margin:0 auto;padding:1.4rem 2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.faits li{display:flex;align-items:baseline;gap:.7rem;font-size:.98rem;color:#dbe3ee}
+.faits b{font-family:Archivo;font-weight:900;font-size:1.45rem;color:#fff;white-space:nowrap}
+.faits .r{color:#ff8394}
+
+section{padding:5rem 2rem}
+.wrap{max-width:1180px;margin:0 auto}
+.entete{max-width:640px;margin-bottom:2.6rem}
+.entete .mono{color:var(--rouge-f);margin-bottom:.7rem;display:block}
+.entete h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:900;margin-bottom:.8rem}
+.entete p{color:var(--gris)}
+
+/* Prestations */
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.pole{background:var(--blanc);border:1px solid var(--filet);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.pole:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(17,24,36,.1)}
+.pole::before{content:"";position:absolute;left:0;top:0;right:0;height:5px}
+.pole.elec::before{background:var(--rouge)}
+.pole.meca::before{background:var(--bleu)}
+.pole h3{font-size:1.45rem;font-weight:800;margin-bottom:.3rem;display:flex;align-items:center;gap:.7rem}
+.pole h3 svg{width:30px;height:30px;flex:none}
+.pole.elec h3 svg{color:var(--rouge)}
+.pole.meca h3 svg{color:var(--bleu)}
+.pole .lieu{font-size:.9rem;color:var(--gris);margin-bottom:1.2rem}
+.pole ul{list-style:none;display:grid;gap:.65rem}
+.pole li{padding-left:1.6rem;position:relative}
+.pole li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:2px;transform:rotate(45deg)}
+.pole.elec li::before{background:var(--rouge)}
+.pole.meca li::before{background:var(--bleu)}
+.plus{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.plus span{font-size:.92rem;font-weight:600;background:var(--blanc);border:1px dashed #b8c1cf;border-radius:8px;padding:.45rem .85rem}
+.plus .t{border:0;background:none;padding:0;color:var(--gris);font-weight:500}
+
+/* Diagnostic à domicile */
+.diag{background:var(--blanc);border-top:1px solid var(--filet);border-bottom:1px solid var(--filet)}
+.diag-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
+.ecran{background:#0f1520;color:#d7f5e3;border-radius:16px;padding:1.6rem 1.6rem 1.4rem;font-family:"JetBrains Mono",monospace;font-size:.9rem;box-shadow:0 20px 44px rgba(17,24,36,.22);position:relative}
+.ecran .barre-e{display:flex;gap:6px;margin-bottom:1rem}
+.ecran .barre-e i{width:10px;height:10px;border-radius:50%;background:#3a4556}
+.ecran .barre-e i:first-child{background:var(--rouge)}
+.ecran p{margin:.35rem 0;white-space:nowrap;overflow:hidden;border-right:2px solid transparent}
+.ecran .ok{color:#6ee79a}
+.ecran .wait{color:#ffd36b}
+.ecran .prix{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #2a3446;display:flex;justify-content:space-between;align-items:baseline;font-family:Archivo;color:#fff}
+.ecran .prix b{font-size:2.4rem;font-weight:900}
+.ecran .prix span{font-family:Inter;font-size:.85rem;color:#c9d3e2;text-align:right}
+.liste-c{list-style:none;display:grid;gap:.75rem;margin:1.2rem 0 1.6rem}
+.liste-c li{display:flex;gap:.7rem}
+.liste-c svg{flex:none;width:22px;height:22px;color:var(--vert);margin-top:.15rem}
+
+/* Vidange */
+.tarifs{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:860px}
+.tarif{background:var(--blanc);border:1px solid var(--filet);border-radius:16px;padding:1.8rem}
+.tarif h3{font-size:1.15rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.tarif .p{font-family:Archivo;font-weight:900;font-size:2.6rem;color:var(--bleu);margin:.4rem 0 .9rem}
+.tarif.c .p{color:var(--rouge-f)}
+.tarif ul{list-style:none;color:var(--gris);display:grid;gap:.35rem}
+.tarif li::before{content:"+ ";color:var(--encre);font-weight:700}
+.note{font-size:.92rem;color:var(--gris);margin-top:1.2rem;max-width:860px}
+
+/* Galerie */
+.galerie{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 2rem 1.4rem;margin:0 -2rem;scrollbar-width:thin}
+.galerie figure{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:var(--blanc);border-radius:12px;overflow:hidden;border:1px solid var(--filet);transition:transform .25s}
+.galerie figure:hover{transform:translateY(-4px)}
+.galerie .cadre{aspect-ratio:3/4;overflow:hidden}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{padding:.9rem 1rem 1.1rem;font-size:.93rem}
+.galerie figcaption .mono{display:block;color:var(--gris);font-size:.7rem;margin-bottom:.25rem}
+.une{margin-top:2.4rem;background:var(--blanc);border-left:6px solid var(--rouge);border-radius:0 14px 14px 0;padding:1.8rem 2rem;max-width:860px}
+.une blockquote{font-family:Archivo;font-weight:800;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.25;margin:.6rem 0 .8rem}
+.une cite{font-style:normal;font-size:.9rem;color:var(--gris)}
+
+/* Planning */
+.planning{background:var(--blanc);border-top:1px solid var(--filet)}
+.semaine{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-bottom:1.6rem}
+.jour{border:1px solid var(--filet);border-radius:12px;overflow:hidden;text-align:center;background:var(--papier)}
+.jour h3{font-size:1rem;padding:.7rem;background:var(--encre);color:#fff}
+.jour .cr{padding:.75rem .5rem;font-size:.9rem;font-weight:600}
+.jour .at{color:var(--bleu-f);background:#e6eefc}
+.jour .dep{color:var(--rouge-f);background:#fde9ec}
+.legende{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.95rem;color:var(--gris)}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.4rem;vertical-align:-1px}
+
+/* Fêtes */
+.fetes{background:linear-gradient(160deg,#0b3c95,#082a68);color:#fff;position:relative;overflow:hidden}
+.fetes .guirlande{position:absolute;left:0;right:0;top:0;height:40px;pointer-events:none}
+.fetes .entete .mono{color:#ffd36b}
+.fetes .entete p{color:#d6e2f7}
+.fetes-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2.4rem;align-items:center}
+.offre{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:2rem}
+.offre h3{font-size:1.6rem;font-weight:900;margin-bottom:.6rem}
+.offre h3 span{color:#ffd36b}
+.offre ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.offre li{background:#fff;color:var(--bleu-f);font-weight:700;font-size:.9rem;border-radius:8px;padding:.4rem .8rem}
+.offre small{display:block;color:#c9d7f0;font-size:.85rem;margin-top:1rem}
+.oney{border:2px dashed rgba(255,255,255,.4);border-radius:18px;padding:1.6rem;text-align:center}
+.oney b{display:block;font-family:Archivo;font-size:2.4rem;font-weight:900;color:#ffd36b;line-height:1}
+.oney p{color:#e4ecfa;margin-top:.5rem}
+
+/* Devis */
+.devis-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+form.devis{background:var(--blanc);border:1px solid var(--filet);border-radius:16px;padding:1.8rem;display:grid;gap:1rem}
+.devis label{font-size:.88rem;font-weight:600;display:grid;gap:.35rem}
+.devis input,.devis select,.devis textarea{font:inherit;font-size:1rem;border:1.5px solid #c3cbd8;border-radius:10px;padding:.7rem .85rem;background:#fff;color:var(--encre);width:100%}
+.devis input:focus,.devis select:focus,.devis textarea:focus{outline:3px solid rgba(11,79,196,.25);border-color:var(--bleu)}
+.devis .ligne{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.devis button{font:inherit;font-weight:700;border:0;cursor:pointer;min-height:52px;border-radius:10px;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.devis button svg{width:20px;height:20px}
+.coord{display:grid;gap:1.2rem}
+.coord .item{display:flex;gap:1rem;align-items:flex-start;background:var(--blanc);border:1px solid var(--filet);border-radius:14px;padding:1.2rem 1.3rem}
+.coord .item svg{flex:none;width:26px;height:26px;color:var(--bleu)}
+.coord .item b{display:block;font-family:Archivo}
+.coord .item a{font-weight:600}
+
+footer{background:var(--encre);color:#c4cddb;padding:3rem 2rem 2rem;text-align:center;font-size:.92rem}
+footer .ovale{margin:0 auto 1rem;width:70px;height:46px}
+footer .ovale span{font-size:1.25rem}
+footer p{margin:.4rem 0}
+footer .atma-credit{color:#c4cddb}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .hero-in{grid-template-columns:1fr;padding:2.6rem 1.25rem 3rem;gap:2.4rem}
+  .tirage{max-width:340px;transform:rotate(1.2deg)}
+  .faits ul{grid-template-columns:1fr;padding:1.3rem 1.25rem;gap:.8rem}
+  section{padding:3.6rem 1.25rem}
+  .deux,.diag-grid,.tarifs,.fetes-grid,.devis-grid{grid-template-columns:1fr}
+  .galerie{padding:.4rem 1.25rem 1.2rem;margin:0 -1.25rem}
+  .semaine{grid-template-columns:1fr;gap:.5rem}
+  .jour{display:grid;grid-template-columns:96px 1fr 1fr;text-align:left;align-items:stretch}
+  .jour h3{display:flex;align-items:center}
+  .jour .cr{display:flex;align-items:center;font-size:.85rem}
+  .pole{padding:1.5rem}
+  .ecran{font-size:.78rem;padding:1.3rem}
+  .une{padding:1.4rem 1.3rem}
+}
+@media (max-width:400px){.devis .ligne{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour SEA Électronique &amp; Mécanique Automobile</div>
+
+<aside class="rail" aria-label="Navigation">
+  <a class="logo-mini" href="#haut" aria-label="SEA, haut de page">SEA</a>
+  <nav>
+    <a href="#prestations">Prestations</a>
+    <a href="#diagnostic">Diagnostic</a>
+    <a href="#interventions">Interventions</a>
+    <a href="#planning">Planning</a>
+    <a href="#devis">Devis</a>
+  </nav>
+  <a class="tel-rail" href="tel:+262693653588">06 93 65 35 88</a>
+</aside>
+
+<main id="haut">
+<header class="hero">
+  <svg class="circuit" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="pulse" x1="0" x2="1"><stop offset="0" stop-color="#0b4fc4" stop-opacity="0"/><stop offset=".5" stop-color="#0b4fc4"/><stop offset="1" stop-color="#d4142f" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="#c9d3e3" stroke-width="1.4">
+      <path id="c1" d="M0 520 H240 L290 470 H520 L560 510 H760"/>
+      <path id="c2" d="M0 90 H160 L210 140 H420 L450 110 H600"/>
+      <path id="c3" d="M1200 600 H980 L940 560 H820"/>
+      <path id="c4" d="M640 0 V60 L680 100 V200"/>
+    </g>
+    <g fill="#c9d3e3"><circle cx="760" cy="510" r="5"/><circle cx="600" cy="110" r="5"/><circle cx="820" cy="560" r="5"/><circle cx="680" cy="200" r="5"/></g>
+    <g class="flux" fill="none" stroke="url(#pulse)" stroke-width="2.6" stroke-linecap="round">
+      <use href="#c1" style="--l:820;--d:7s"/><use href="#c2" style="--l:660;--d:9s;--r:2s"/><use href="#c3" style="--l:420;--d:6s;--r:1s"/><use href="#c4" style="--l:240;--d:5s;--r:3s"/>
+    </g>
+  </svg>
+  <div class="hero-in">
+    <div class="rv">
+      <div class="marque">
+        <div class="ovale"><span>SEA</span></div>
+        <p>Électronique<br>Mécanique Automobile</p>
+      </div>
+      <h1><em>Électronique</em> &amp; <strong>mécanique</strong> automobile à Saint-Joseph</h1>
+      <p class="chapo">Diagnostic, clés, calculateurs, révision : à l'atelier du 19 rue Juliette Dodu ou directement chez vous, dans tout le Sud, sur rendez-vous.</p>
+      <div class="btns">
+        <a class="btn btn-plein" href="tel:+262693653588"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>06 93 65 35 88</a>
+        <a class="btn btn-wa" href="https://wa.me/262693653588?text=Bonjour%20SEA%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20mon%20v%C3%A9hicule." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>WhatsApp</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><i style="background:var(--bleu)"></i>À l'atelier</span>
+        <span class="badge"><i style="background:var(--rouge)"></i>À domicile, secteur Sud</span>
+        <span class="badge"><i style="background:var(--vert)"></i>Sur rendez-vous</span>
+      </div>
+    </div>
+    <figure class="tirage rv">
+      <div class="cadre"><img src="img/intervention-boite-fusibles.jpg" alt="Intervention sur une boîte à fusibles sous le capot d'un véhicule" width="800" height="1067"></div>
+      <figcaption><span class="voyant">Recherche de panne</span><span>Saint-Joseph · 974</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="faits">
+  <ul>
+    <li><b>55&nbsp;€</b><span>le diagnostic électronique à domicile, dans le Sud</span></li>
+    <li><b class="r">2 en 1</b><span>électronique et mécanique, au même endroit</span></li>
+    <li><b>3 ou 4×</b><span>paiement sans frais avec Oney, sous réserve d'acceptation</span></li>
+  </ul>
+</div>
+
+<section id="prestations">
+  <div class="wrap">
+    <div class="entete rv">
+      <span class="mono">Services Experts Automobiles</span>
+      <h2>Deux savoir-faire pour votre véhicule</h2>
+      <p>Mécanique toutes marques et électronique multimarque : SEA s'occupe aussi bien de votre révision que du voyant qui s'allume.</p>
+    </div>
+    <div class="deux">
+      <article class="pole elec rv">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>Électronique automobile</h3>
+        <p class="lieu">À l'atelier et à domicile</p>
+        <ul>
+          <li>Diagnostic électronique multimarque</li>
+          <li>Programmation et codage de clés, remplacement</li>
+          <li>Réparation de calculateurs et modules</li>
+          <li>Recherche de panne FAP, AdBlue et EGR</li>
+          <li>Codage et adaptation : calculateur, options, fonctions</li>
+        </ul>
+      </article>
+      <article class="pole meca rv">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Mécanique générale</h3>
+        <p class="lieu">À l'atelier</p>
+        <ul>
+          <li>Entretien, révision et vidange</li>
+          <li>Freinage : plaquettes et disques</li>
+          <li>Amortisseurs et train avant</li>
+          <li>Distribution et embrayage</li>
+          <li>Service rapide</li>
+        </ul>
+      </article>
+    </div>
+    <div class="plus rv">
+      <span class="t">Et aussi :</span>
+      <span>Rénovation de phares</span>
+      <span>Nettoyage intérieur</span>
+      <span>Vente de pièces toutes marques</span>
+      <span>Batteries auto</span>
+    </div>
+  </div>
+</section>
+
+<section id="diagnostic" class="diag">
+  <div class="wrap diag-grid">
+    <div class="ecran rv" aria-label="Le diagnostic électronique à domicile en cinq étapes">
+      <div class="barre-e"><i></i><i></i><i></i></div>
+      <p class="l">&gt; Lecture des codes défauts <span class="ok">OK</span></p>
+      <p class="l">&gt; Effacement si approprié <span class="ok">OK</span></p>
+      <p class="l">&gt; Données en temps réel <span class="ok">OK</span></p>
+      <p class="l">&gt; Test des actionneurs <span class="ok">OK</span></p>
+      <p class="l">&gt; Contrôle des fusibles <span class="wait" id="curseur">…</span></p>
+      <div class="prix"><b>55 €</b><span>à domicile<br>secteur Sud</span></div>
+    </div>
+    <div class="rv">
+      <div class="entete" style="margin-bottom:0">
+        <span class="mono">Voyant allumé ? Panne à identifier ?</span>
+        <h2>Le diagnostic électronique vient à vous</h2>
+        <p>SEA se déplace avec son matériel dans le Sud de La Réunion et lit ce que votre véhicule a à dire.</p>
+      </div>
+      <ul class="liste-c">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Lecture des codes défauts et effacement si approprié</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Lecture des données en temps réel</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Tests des actionneurs selon le véhicule</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Contrôle des fusibles</li>
+      </ul>
+      <a class="btn btn-wa" href="https://wa.me/262693653588?text=Bonjour%20SEA%2C%20je%20souhaite%20un%20diagnostic%20%C3%A9lectronique%20%C3%A0%20domicile.%20Commune%20%3A%20%20%2F%20V%C3%A9hicule%20%3A%20" target="_blank" rel="noopener">Demander un diagnostic</a>
+    </div>
+  </div>
+</section>
+
+<section id="vidange">
+  <div class="wrap">
+    <div class="entete rv">
+      <span class="mono">Entretien</span>
+      <h2>Votre vidange au juste prix</h2>
+      <p>Peugeot, Citroën, Volkswagen et de nombreux autres modèles.</p>
+    </div>
+    <div class="tarifs">
+      <article class="tarif rv">
+        <h3>Vidange essentielle</h3>
+        <p class="p">99,90 €</p>
+        <ul><li>Huile moteur</li><li>Filtre à huile</li></ul>
+      </article>
+      <article class="tarif c rv">
+        <h3>Vidange complète</h3>
+        <p class="p">179 €</p>
+        <ul><li>Huile moteur</li><li>Filtre à huile</li><li>Filtre à air</li><li>Filtre habitacle</li></ul>
+      </article>
+    </div>
+    <p class="note rv">Un message suffit pour vérifier la compatibilité avec votre véhicule. Intervention sur rendez-vous.</p>
+  </div>
+</section>
+
+<section id="interventions" style="background:var(--blanc);border-top:1px solid var(--filet)">
+  <div class="wrap">
+    <div class="entete rv">
+      <span class="mono">Sur le terrain</span>
+      <h2>Quelques interventions</h2>
+      <p>Des photos prises par SEA au fil des rendez-vous, à l'atelier comme chez les clients.</p>
+    </div>
+    <div class="galerie" tabindex="0" aria-label="Galerie des interventions, défilement horizontal">
+      <figure><div class="cadre"><img src="img/calculateur-bosch.jpg" alt="Calculateur Bosch démonté, tenu en main devant un véhicule" loading="lazy" width="800" height="1067"></div><figcaption><span class="mono">Électronique</span>Calculateur moteur Bosch</figcaption></figure>
+      <figure><div class="cadre"><img src="img/cle-renault-megane.jpg" alt="Clé Renault tenue en main" loading="lazy" width="800" height="1067"></div><figcaption><span class="mono">Clés</span>Programmation de clé, Renault Mégane 3</figcaption></figure>
+      <figure><div class="cadre"><img src="img/controle-batterie-multimetre.jpg" alt="Multimètre branché sous le capot d'un véhicule blanc" loading="lazy" width="800" height="1067"></div><figcaption><span class="mono">Mesures</span>Contrôle électrique au multimètre</figcaption></figure>
+      <figure><div class="cadre"><img src="img/tableau-de-bord.jpg" alt="Tableau de bord d'un véhicule, contact mis" loading="lazy" width="800" height="1067"></div><figcaption><span class="mono">Essai</span>Contrôle au tableau de bord</figcaption></figure>
+      <figure><div class="cadre"><img src="img/intervention-boite-fusibles.jpg" alt="Mains au travail sur une boîte à fusibles" loading="lazy" width="800" height="1067"></div><figcaption><span class="mono">Recherche de panne</span>Boîte à fusibles et relais</figcaption></figure>
+    </div>
+    <div class="une rv">
+      <span class="mono" style="color:var(--rouge-f)">Intervention du 2 novembre 2026</span>
+      <blockquote>Réparation d'un boîtier FRM2 BMW directement à domicile : diagnostic, réparation électronique et remise en fonctionnement du module.</blockquote>
+      <cite>Le boîtier d'origine retrouve une seconde vie, publié par SEA sur Facebook.</cite>
+    </div>
+  </div>
+</section>
+
+<section id="planning" class="planning">
+  <div class="wrap">
+    <div class="entete rv">
+      <span class="mono">Planning des interventions</span>
+      <h2>Une semaine entre atelier et route</h2>
+      <p>Toutes les interventions se font sur rendez-vous. Pendant les déplacements, l'atelier est fermé : un appel ou un message, et SEA vous propose le bon créneau.</p>
+    </div>
+    <div class="semaine rv">
+      <div class="jour"><h3>Lundi</h3><div class="cr dep">Déplacements</div><div class="cr dep">toute la journée</div></div>
+      <div class="jour"><h3>Mardi</h3><div class="cr at">Matin : atelier</div><div class="cr dep">Après-midi : déplacements</div></div>
+      <div class="jour"><h3>Mercredi</h3><div class="cr at">Matin : atelier</div><div class="cr dep">Après-midi : déplacements</div></div>
+      <div class="jour"><h3>Jeudi</h3><div class="cr at">Matin : atelier</div><div class="cr dep">Après-midi : déplacements</div></div>
+      <div class="jour"><h3>Vendredi</h3><div class="cr at">Matin : atelier</div><div class="cr dep">Après-midi : déplacements</div></div>
+    </div>
+    <div class="legende rv"><span><i style="background:#e6eefc;border:1px solid var(--bleu)"></i>Atelier à Saint-Joseph</span><span><i style="background:#fde9ec;border:1px solid var(--rouge)"></i>Interventions à domicile, secteur Sud</span></div>
+  </div>
+</section>
+
+<section id="fetes" class="fetes">
+  <svg class="guirlande" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 6 Q150 34 300 6 T600 6 T900 6 T1200 6" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+    <g class="ampoules"><circle cx="150" cy="20" r="4" fill="#ffd36b"/><circle cx="450" cy="20" r="4" fill="#ff8394"/><circle cx="750" cy="20" r="4" fill="#ffd36b"/><circle cx="1050" cy="20" r="4" fill="#ff8394"/><circle cx="300" cy="7" r="3" fill="#9cc2ff"/><circle cx="900" cy="7" r="3" fill="#9cc2ff"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="entete rv">
+      <span class="mono">Noël et routes des fêtes</span>
+      <h2>Partez en famille l'esprit léger</h2>
+      <p>Avant les trajets de fin d'année, une révision ou des freins vérifiés, c'est la tranquillité assurée pour tout le monde.</p>
+    </div>
+    <div class="fetes-grid">
+      <div class="offre rv">
+        <h3>Promotion de décembre : <span>diagnostic électronique offert</span>, avec rapport</h3>
+        <p>Pour toute intervention mécanique éligible :</p>
+        <ul><li>Train avant</li><li>Disques &amp; plaquettes</li><li>Révision complète</li></ul>
+        <a class="btn btn-wa" href="https://wa.me/262693653588?text=Bonjour%20SEA%2C%20je%20souhaite%20prendre%20rendez-vous%20avant%20les%20f%C3%AAtes%20(promotion%20de%20d%C3%A9cembre)." target="_blank" rel="noopener">Réserver avant les fêtes</a>
+        <small>Offre valable jusqu'au 31 décembre 2026, selon conditions. Sur rendez-vous.</small>
+      </div>
+      <div class="oney rv">
+        <b>3× ou 4×</b>
+        <p>Entretien et réparation payables en plusieurs fois sans frais avec Oney, sous réserve d'acceptation et des conditions de l'offre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap devis-grid">
+    <div class="rv">
+      <div class="entete">
+        <span class="mono">Devis gratuit</span>
+        <h2>Votre demande en 30 secondes</h2>
+        <p>Indiquez votre véhicule et ce qu'il vous faut : le message part directement sur le WhatsApp de SEA.</p>
+      </div>
+      <div class="coord">
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Atelier</b>19 rue Juliette Dodu, 97480 Saint-Joseph<br><a href="https://www.google.com/maps/search/?api=1&amp;query=19%20rue%20Juliette%20Dodu%2097480%20Saint-Joseph" target="_blank" rel="noopener">Itinéraire</a></div></div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><b>Téléphone, SMS, WhatsApp</b><a href="tel:+262693653588">06 93 65 35 88</a></div></div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><div><b>Facebook</b><a href="https://www.facebook.com/seaelecmeca" target="_blank" rel="noopener">SEA : Électronique - Mécanique Automobile</a></div></div>
+      </div>
+    </div>
+    <form class="devis rv" id="devis-form">
+      <div class="ligne">
+        <label>Marque<input name="marque" placeholder="ex. Peugeot" autocomplete="off"></label>
+        <label>Modèle<input name="modele" placeholder="ex. 208" autocomplete="off"></label>
+      </div>
+      <div class="ligne">
+        <label>Année<input name="annee" inputmode="numeric" placeholder="ex. 2016" autocomplete="off"></label>
+        <label>Immatriculation<input name="immat" placeholder="AB-123-CD" autocomplete="off"></label>
+      </div>
+      <label>Où ?<select name="lieu"><option>À l'atelier de Saint-Joseph</option><option>À domicile (secteur Sud)</option></select></label>
+      <label>Votre demande<textarea name="demande" rows="3" placeholder="ex. voyant moteur allumé, révision, clé à programmer…"></textarea></label>
+      <button type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Envoyer sur WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ovale"><span>SEA</span></div>
+  <p><b style="color:#fff">SEA · Électronique &amp; Mécanique Automobile</b></p>
+  <p>19 rue Juliette Dodu, 97480 Saint-Joseph · <a href="tel:+262693653588">06 93 65 35 88</a></p>
+  <p>Atelier et interventions à domicile dans le Sud de La Réunion, sur rendez-vous.</p>
+  <p style="margin-top:1.4rem;opacity:.8">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de SEA.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a class="app" href="tel:+262693653588"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Appeler</a>
+  <a class="wa" href="https://wa.me/262693653588?text=Bonjour%20SEA%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20mon%20v%C3%A9hicule." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>WhatsApp</a>
+  <a href="#prestations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Prestations</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=19%20rue%20Juliette%20Dodu%2097480%20Saint-Joseph" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Itinéraire</a>
+</nav>
+
+<style>
+.flux use{stroke-dasharray:90 var(--l);stroke-dashoffset:calc(var(--l) + 90);animation:flux var(--d) linear infinite;animation-delay:var(--r,0s)}
+@keyframes flux{to{stroke-dashoffset:-90}}
+.ampoules circle{animation:clign 3s infinite}
+.ampoules circle:nth-child(2n){animation-delay:1.2s}
+</style>
+<script>
+(function(){
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}});},{threshold:.12}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('vu');});
+  // rail : rubrique active
+  var liens=[].slice.call(document.querySelectorAll('.rail nav a'));
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){liens.forEach(function(a){a.classList.toggle('actif',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    liens.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s);});
+  }
+  // écran de diagnostic : dernière ligne qui passe à OK
+  var c=document.getElementById('curseur'),calme=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(c){if(calme){c.textContent='OK';c.className='ok';}else{var n=0;setInterval(function(){if(document.hidden)return;n=(n+1)%4;c.textContent=n===3?'OK':'.'.repeat(n+1);c.className=n===3?'ok':'wait';},700);}}
+  // formulaire devis -> WhatsApp de SEA
+  var f=document.getElementById('devis-form');
+  f.addEventListener('submit',function(ev){ev.preventDefault();
+    var d=new FormData(f),t='Bonjour SEA, je souhaite un devis.\n';
+    [['Véhicule',[d.get('marque'),d.get('modele'),d.get('annee')].filter(Boolean).join(' ')],['Immatriculation',d.get('immat')],['Lieu',d.get('lieu')],['Demande',d.get('demande')]].forEach(function(p){if(p[1])t+=p[0]+' : '+p[1]+'\n';});
+    window.open('https://wa.me/262693653588?text='+encodeURIComponent(t),'_blank','noopener');
+  });
+})();
+</script>
+<script src="/outils/cta.js" data-nom="SEA" defer></script>
+</body>
+</html>

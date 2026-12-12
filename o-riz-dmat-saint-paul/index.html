@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ô Riz D'mat · Cuisine maison, front de mer de Saint-Paul</title>
+<meta name="description" content="Ô Riz D'mat, restaurant halal du front de mer de Saint-Paul : fusion des saveurs, menu éphémère, options végé, sur place ou à emporter, traiteur.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ô Riz D'mat · Front de mer de Saint-Paul">
+<meta property="og:description" content="Fusion des saveurs, menu éphémère, options végé. Cuisine maison faite avec lo kèr, sur place ou à emporter.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/o-riz-dmat-saint-paul/img/assiette-fleurs-frites.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/o-riz-dmat-saint-paul/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Menu : famille 1 (plein écran, bouton « Menu » texte). Signature : citation d'avis + faits en chiffres, vague du front de mer. */
+:root{
+  --vert:#1E6B2A;--vert-logo:#2D8C2D;--vert-nuit:#0F3315;--feuille:#E6F0DF;
+  --creme:#FBF6EC;--sable:#F3EAD8;--rose:#B0124F;--rose-doux:#F7D6E2;--safran:#F2B705;
+  --encre:#1B231B;--gris:#4A544A;
+  --r:18px;--ombre:0 14px 40px rgba(15,51,21,.16)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Karla,system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.12;letter-spacing:-.01em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ruban{background:var(--vert-nuit);color:#F4EFE3;font-size:13.5px;text-align:center;padding:8px 14px;position:relative;z-index:30}
+.ruban b{color:#fff}
+#petales{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* En-tête + menu plein écran */
+.tete{position:absolute;top:38px;left:0;right:0;z-index:20}
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.marque img{width:58px;height:58px;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.marque span{font-family:Fraunces,serif;font-size:21px;font-weight:700}
+.btn-menu{font:700 15px Karla,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(15,51,21,.82);border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;backdrop-filter:blur(6px)}
+.btn-menu:focus-visible,.panneau a:focus-visible,.btn:focus-visible{outline:3px solid var(--safran);outline-offset:3px}
+.panneau{position:fixed;inset:0;z-index:60;background:var(--vert-nuit);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:80px 8vw 40px;clip-path:circle(0% at calc(100% - 60px) 60px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.panneau.ouvert{clip-path:circle(150% at calc(100% - 60px) 60px);visibility:visible}
+.panneau ol{list-style:none;counter-reset:n}
+.panneau li{counter-increment:n;border-bottom:1px solid rgba(255,255,255,.14)}
+.panneau a{display:flex;align-items:baseline;gap:18px;padding:12px 0;text-decoration:none;font-family:Fraunces,serif;font-size:clamp(30px,7vw,60px);line-height:1.1}
+.panneau a::before{content:"0" counter(n);font:700 14px Karla,sans-serif;color:var(--safran);letter-spacing:.1em}
+.panneau a:hover{color:var(--rose-doux)}
+.panneau .fermer{position:absolute;top:22px;right:20px}
+.panneau .bas{margin-top:28px;font-size:15px;color:#DDE8D8}
+.panneau .bas a{display:inline;font:inherit;padding:0;color:#fff}
+.panneau .bas a::before{content:none}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:ken 24s ease-in-out infinite alternate}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,11,.72) 0%,rgba(8,26,11,.18) 30%,rgba(8,26,11,.5) 55%,rgba(8,26,11,.9) 100%)}
+@keyframes ken{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.hero .wrap{padding:150px 0 70px}
+.sur{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;background:rgba(8,26,11,.6);padding:7px 14px;border-radius:999px}
+.hero h1{font-size:clamp(48px,11vw,112px);margin:16px 0 10px;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.hero p.lead{font-size:clamp(18px,2.4vw,23px);max-width:620px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px;list-style:none}
+.puces li{background:rgba(255,255,255,.94);color:var(--vert-nuit);font-weight:700;font-size:14.5px;padding:7px 13px;border-radius:999px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:16.5px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-plein{background:var(--safran);color:#1B1400;box-shadow:0 8px 24px rgba(242,183,5,.35);animation:souffle 3.2s ease-in-out infinite}
+@keyframes souffle{50%{box-shadow:0 8px 34px rgba(242,183,5,.6)}}
+.btn-clair{background:#fff;color:var(--vert-nuit)}
+.btn-vert{background:var(--vert);color:#fff}
+.btn-contour{border:2px solid var(--vert);color:var(--vert)}
+.apparait{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.apparait.vu{opacity:1;transform:none}
+
+/* Vague */
+.vague{display:block;width:100%;height:60px;margin-top:-1px}
+
+/* Sections */
+section{padding:84px 0;position:relative}
+.kicker{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13.5px;color:var(--rose)}
+h2{font-size:clamp(32px,5.4vw,52px);margin:10px 0 18px;color:var(--vert-nuit)}
+.intro{display:grid;gap:44px;align-items:center}
+.intro p{color:var(--gris);font-size:18px;margin-bottom:14px}
+.intro p strong{color:var(--encre)}
+.cadre{border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre);aspect-ratio:4/5}
+.cadre img{width:100%;height:100%;object-fit:cover}
+.lokèr{font-family:Fraunces,serif;font-size:22px;color:var(--vert);border-left:4px solid var(--safran);padding-left:14px;margin-top:20px}
+
+/* Faits + citation */
+.faits{background:var(--vert-nuit);color:#fff;padding:70px 0}
+.citation{font-family:Fraunces,serif;font-size:clamp(25px,4vw,40px);line-height:1.25;text-align:center;max-width:900px;margin:0 auto}
+.citation::before{content:"“";display:block;font-size:80px;line-height:.6;color:var(--safran)}
+.signe{text-align:center;margin-top:16px;color:#CFE0C8;font-size:15px}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px;text-align:center}
+.chiffres b{display:block;font-family:Fraunces,serif;font-size:clamp(30px,5vw,46px);color:var(--safran)}
+.chiffres span{font-size:15px;color:#E3ECDF}
+
+/* Ardoise */
+.carte{background:var(--sable)}
+.ardoise{display:grid;gap:36px;align-items:start}
+.menu-du-jour{background:#163F1C;color:#F6F2E6;border-radius:22px;padding:34px 30px;box-shadow:var(--ombre);position:relative}
+.menu-du-jour h3{font-size:26px;color:#fff;margin-bottom:4px}
+.menu-du-jour .date{color:#BFD6B8;font-size:15px;margin-bottom:22px}
+.menu-du-jour h4{font:700 13px Karla,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--safran);margin:22px 0 10px}
+.menu-du-jour ul{list-style:none}
+.menu-du-jour li{padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.2);font-size:17px}
+.menu-du-jour li:last-child{border-bottom:0}
+.note{font-size:15px;color:var(--gris);margin-top:12px}
+.regles{list-style:none;display:grid;gap:12px;margin-top:20px}
+.regles li{background:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+.regles li::before{content:"";flex:0 0 12px;height:12px;margin-top:7px;border-radius:50% 0;background:var(--rose);transform:rotate(45deg)}
+
+/* Galerie */
+.galerie-tete{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 26px;margin-top:24px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rail figure{flex:0 0 min(78vw,330px);scroll-snap-align:center;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 24px rgba(15,51,21,.12);transition:transform .35s}
+.rail figure:hover{transform:translateY(-6px) rotate(-.6deg)}
+.rail .ph{aspect-ratio:4/5;overflow:hidden}
+.rail img{width:100%;height:100%;object-fit:cover}
+.rail figcaption{padding:12px 16px 15px;font-weight:600;font-size:16px;color:var(--vert-nuit)}
+.indice{font-size:14.5px;color:var(--gris)}
+
+/* Traiteur */
+.traiteur{background:var(--feuille)}
+.duo{display:grid;gap:38px;align-items:center}
+.photos2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photos2 .cadre:nth-child(2){margin-top:44px}
+.traiteur p{color:var(--gris);font-size:18px;margin-bottom:14px}
+.gros{font-family:Fraunces,serif;font-size:56px;color:var(--vert);line-height:1}
+
+/* Fêtes */
+.fetes{background:radial-gradient(circle at 15% 20%,rgba(242,183,5,.16),transparent 40%),radial-gradient(circle at 85% 80%,rgba(176,18,79,.13),transparent 45%),var(--creme)}
+.fetes-boite{display:grid;gap:34px;align-items:center;background:#fff;border-radius:28px;padding:34px;box-shadow:var(--ombre);border:2px solid var(--rose-doux);position:relative;overflow:hidden}
+.guirlande{position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,var(--rose) 0 22px,var(--safran) 22px 44px,var(--vert-logo) 44px 66px)}
+.fetes p{color:var(--gris);font-size:18px;margin-bottom:12px}
+.fetes .actions{margin-top:20px}
+
+/* Avis */
+.avis-grille{display:grid;gap:18px;margin-top:20px}
+.avis{background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 8px 24px rgba(15,51,21,.08);border-top:5px solid var(--vert-logo)}
+.avis p{font-size:17px}
+.avis cite{display:block;margin-top:12px;font-style:normal;font-size:14.5px;color:var(--gris)}
+.etoiles{color:#7A5200;letter-spacing:2px;font-size:15px;margin-bottom:8px}
+
+/* Infos */
+.infos{background:var(--vert-nuit);color:#fff}
+.infos h2{color:#fff}
+.infos .kicker{color:var(--rose-doux)}
+.infos-grille{display:grid;gap:22px;margin-top:10px}
+.bloc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:24px}
+.bloc h3{font-size:22px;margin-bottom:12px;color:var(--safran)}
+.horaires{width:100%;border-collapse:collapse;font-size:16.5px}
+.horaires td{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.horaires td:last-child{text-align:right;font-weight:600}
+.bloc p{color:#E3ECDF;margin-bottom:10px}
+.bloc a:not(.btn){color:#fff;font-weight:700}
+.infos .actions{margin-top:16px}
+
+footer{background:#091F0D;color:#CFDCCB;padding:38px 0 30px;text-align:center;font-size:15px}
+footer img{width:64px;height:64px;border-radius:50%;margin:0 auto 12px}
+footer p{margin-bottom:8px}
+
+@media (min-width:860px){
+  .intro{grid-template-columns:1.05fr .95fr}
+  .ardoise{grid-template-columns:1fr 1fr}
+  .duo{grid-template-columns:1fr 1fr}
+  .fetes-boite{grid-template-columns:1.2fr .8fr;padding:50px}
+  .avis-grille{grid-template-columns:repeat(3,1fr)}
+  .infos-grille{grid-template-columns:1fr 1fr 1fr}
+  .rail{padding-inline:calc((100% - 1120px)/2 + 20px)}
+}
+@media (max-width:520px){
+  body{font-size:16.5px}
+  .marque span{font-size:18px}.marque img{width:50px;height:50px}
+  .btn-menu{padding:11px 18px}
+  .chiffres{grid-template-columns:1fr;gap:22px}
+  .menu-du-jour{padding:28px 20px}
+  .fetes-boite{padding:30px 20px}
+  .btn{width:100%}
+  .hero .actions .btn{width:auto;flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .apparait{opacity:1;transform:none}
+  #petales{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Ô Riz D'mat</div>
+<canvas id="petales" aria-hidden="true"></canvas>
+
+<header class="tete">
+  <div class="wrap">
+    <a class="marque" href="#haut"><img src="img/logo.png" alt="Logo Ô Riz D'mat" width="58" height="58"><span>Ô Riz D'mat</span></a>
+    <button class="btn-menu" id="ouvrir" aria-expanded="false" aria-controls="panneau">Menu</button>
+  </div>
+</header>
+
+<nav class="panneau" id="panneau" aria-label="Rubriques">
+  <button class="btn-menu fermer" id="fermer">Fermer</button>
+  <ol>
+    <li><a href="#cuisine">Notre cuisine</a></li>
+    <li><a href="#menu">Le menu éphémère</a></li>
+    <li><a href="#traiteur">Traiteur &amp; groupes</a></li>
+    <li><a href="#fetes">Noël &amp; les fêtes</a></li>
+    <li><a href="#venir">Réserver &amp; venir</a></li>
+  </ol>
+  <p class="bas">Réservation conseillée : <a href="tel:+262693533483">0693 53 34 83</a></p>
+</nav>
+
+<main id="haut">
+<section class="hero" style="padding:0">
+  <div class="bg"><img src="img/assiette-fleurs-frites.jpg" srcset="img/assiette-fleurs-frites-800.jpg 800w, img/assiette-fleurs-frites.jpg 1400w" sizes="100vw" alt="Une assiette d'Ô Riz D'mat : frites, crudités et fleurs comestibles" fetchpriority="high"></div>
+  <div class="wrap">
+    <span class="sur apparait">📍 Front de mer de Saint-Paul</span>
+    <h1 class="apparait">Ô Riz D'mat</h1>
+    <p class="lead apparait">Cuisine maison, produits frais, fait avec lo kèr. Un menu qui change à chaque service, à savourer face à la mer ou à emporter.</p>
+    <ul class="puces apparait">
+      <li>Fusion des saveurs 🌍</li><li>Menu éphémère ✨</li><li>Options végé 🌱</li><li>100 % halal</li>
+    </ul>
+    <div class="actions apparait">
+      <a class="btn btn-plein" href="tel:+262693533483">Réserver : 0693 53 34 83</a>
+      <a class="btn btn-clair" href="https://wa.me/262693533483?text=Bonjour%2C%20je%20voudrais%20r%C3%A9server%20chez%20%C3%94%20Riz%20D'mat" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="cuisine">
+  <div class="wrap intro">
+    <div>
+      <span class="kicker apparait">Notre cuisine</span>
+      <h2 class="apparait">Chaque assiette fleurit au bord de l'océan</h2>
+      <p class="apparait">Chez Ô Riz D'mat, la cuisine réunionnaise rencontre d'autres horizons : <strong>riz chauffé la morue, rougail saucisse, mine sautée, camarons au coco</strong>, mais aussi magret de canard, filet de dorade pané au safran ou burgers maison. Les desserts et les jus sont faits maison eux aussi.</p>
+      <p class="apparait">Et toujours cette signature que tout le monde remarque : <strong>des fleurs comestibles</strong> qui viennent colorer les assiettes et les verres.</p>
+      <p class="apparait">Depuis bientôt quatre ans, toute la passion de la maison passe dans chaque assiette, pour un moment chaleureux et gourmand au bord du front de mer de Saint-Paul.</p>
+      <p class="lokèr apparait">« Cuisine maison • Produits frais • Fait avec lo kèr »</p>
+    </div>
+    <div class="cadre apparait"><img src="img/poulet-frit-fleurs.jpg" srcset="img/poulet-frit-fleurs-800.jpg 800w, img/poulet-frit-fleurs.jpg 1170w" sizes="(min-width:860px) 520px, 100vw" alt="Poulet croustillant, frites, salade et fleurs comestibles dans une assiette turquoise" loading="lazy" style="object-position:50% 50%"></div>
+  </div>
+</section>
+
+<div class="faits">
+  <div class="wrap">
+    <p class="citation apparait">Vos petits plats, un vrai délice en bouche, une explosion de saveur.</p>
+    <p class="signe">Aurélie T., recommandation sur la page Facebook d'Ô Riz D'mat</p>
+    <div class="chiffres">
+      <div class="apparait"><b>4,9 / 5</b><span>sur Google, 161 avis</span></div>
+      <div class="apparait"><b>96 %</b><span>recommandent sur Facebook</span></div>
+      <div class="apparait"><b>8,8 K</b><span>gourmands suivent la page</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="carte" id="menu">
+  <div class="wrap ardoise">
+    <div>
+      <span class="kicker apparait">Le menu éphémère</span>
+      <h2 class="apparait">Un nouveau menu à chaque service</h2>
+      <p class="note apparait" style="font-size:18px">Le menu du jour est publié chaque matin sur la page Facebook. On choisit ses plats, on réserve, et on profite sur place ou à emporter.</p>
+      <ul class="regles apparait">
+        <li>Merci de préciser les plats pour toutes réservations, sur place comme à emporter.</li>
+        <li>Places limitées : la réservation est conseillée.</li>
+        <li>Samedi soir : réservation à partir de 18h, uniquement par téléphone.</li>
+      </ul>
+      <div class="actions apparait" style="margin-top:24px">
+        <a class="btn btn-vert" href="https://www.facebook.com/Orizdmat/" target="_blank" rel="noopener">Voir le menu du jour</a>
+        <a class="btn btn-contour" href="tel:+262693533483">Réserver mes plats</a>
+      </div>
+    </div>
+    <div class="menu-du-jour apparait">
+      <h3>Ce qui était à l'ardoise</h3>
+      <p class="date">Un menu publié sur la page en novembre 2026</p>
+      <h4>Plats servis riz grains</h4>
+      <ul>
+        <li>Riz chauffé la morue</li>
+        <li>Duo rougail saucisse fumée et boucané aux pommes de terre &amp; son riz jaune</li>
+        <li>Rôti poulet (frais), jus au romarin péi et ail persillé</li>
+        <li>Thon pané &amp; son crémeux poivron rouge citronné</li>
+        <li>Émincé de magret de canard (frais) &amp; sa sauce poivre vert péi</li>
+        <li>Poulet frit aux oignons caramélisés et sésame</li>
+      </ul>
+      <h4>Vegan</h4>
+      <ul><li>Rissolé de papaye verte au lait de coco safrané</li></ul>
+      <h4>Desserts</h4>
+      <ul><li>Moelleux aux chocolats</li><li>Nuage de mangue José (sur place)</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="galerie" style="padding-bottom:60px">
+  <div class="wrap galerie-tete">
+    <div><span class="kicker apparait">En images</span><h2 class="apparait" style="margin-bottom:0">Ça sort de la cuisine</h2></div>
+    <p class="indice">Faites glisser du doigt →</p>
+  </div>
+  <div class="rail" tabindex="0" aria-label="Galerie de plats">
+    <figure><div class="ph"><img src="img/camarons-coco-citron-vert-800.jpg" alt="Camarons poêlés au coco et citron vert" loading="lazy"></div><figcaption>Camarons poêlés coco, citron vert</figcaption></figure>
+    <figure><div class="ph"><img src="img/saute-mine-poulet-800.jpg" alt="Mine sautée au poulet" loading="lazy"></div><figcaption>Sauté mine poulet</figcaption></figure>
+    <figure><div class="ph"><img src="img/poisson-safran-frites-800.jpg" alt="Poisson pané, frites et fleurs comestibles" loading="lazy"></div><figcaption>Poisson pané, frites maison</figcaption></figure>
+    <figure><div class="ph"><img src="img/burger-maison-800.jpg" alt="Burger maison et frites sur planche" loading="lazy"></div><figcaption>Burger maison</figcaption></figure>
+    <figure><div class="ph"><img src="img/poisson-grille-800.jpg" alt="Poisson, citron et fleur comestible" loading="lazy"></div><figcaption>Poisson, citron et fleur</figcaption></figure>
+    <figure><div class="ph"><img src="img/jus-maison-800.jpg" alt="Jus maison décoré d'une fleur" loading="lazy"></div><figcaption>Jus maison fleuri</figcaption></figure>
+    <figure><div class="ph"><img src="img/pistache-fruits-rouges-800.jpg" alt="Dessert pistache et fruits rouges" loading="lazy"></div><figcaption>Pistache fruits rouges</figcaption></figure>
+  </div>
+</section>
+
+<section class="traiteur" id="traiteur">
+  <div class="wrap duo">
+    <div class="photos2">
+      <div class="cadre apparait"><img src="img/traiteur-patates-douces-800.jpg" alt="Barquettes de patate douce rôtie, cacahuètes, fromage frais et herbes" loading="lazy"></div>
+      <div class="cadre apparait"><img src="img/biscuits-fruits-rouges-800.jpg" alt="Tartelettes aux fruits rouges" loading="lazy"></div>
+    </div>
+    <div>
+      <span class="kicker apparait">Traiteur &amp; groupes</span>
+      <h2 class="apparait">Votre événement, notre cuisine</h2>
+      <p class="apparait">Déjeuner d'équipe, réunion, fête de famille : Ô Riz D'mat cuisine aussi pour vos groupes, avec le même soin et les mêmes fleurs dans l'assiette.</p>
+      <p class="apparait">Plats, jus et desserts maison, en barquettes prêtes à partager : il suffit de dire combien vous serez, la maison s'occupe du reste.</p>
+      <div class="actions apparait">
+        <a class="btn btn-vert" href="mailto:orizdmat@outlook.fr?subject=Demande%20de%20devis%20traiteur">Demander un devis par mail</a>
+        <a class="btn btn-contour" href="tel:+262693533483">En parler au téléphone</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fetes" id="fetes">
+  <div class="wrap">
+    <div class="fetes-boite apparait">
+      <div class="guirlande" aria-hidden="true"></div>
+      <div>
+        <span class="kicker">Noël &amp; fin d'année</span>
+        <h2>Les fêtes, version Ô Riz D'mat</h2>
+        <p>Un repas de Noël ou de fin d'année avec les collègues, la famille ou les amis ? La maison prépare un <strong>menu spécial Fêtes</strong> et étudie toutes vos demandes de devis pour cette fin d'année.</p>
+        <p>Pour un groupe, un repas d'équipe ou une table de fête, il suffit d'envoyer votre demande : la maison étudie chaque devis avec soin.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="https://wa.me/262693533483?text=Bonjour%2C%20je%20souhaiterais%20un%20devis%20pour%20un%20repas%20des%20f%C3%AAtes" target="_blank" rel="noopener">Mon devis des fêtes sur WhatsApp</a>
+          <a class="btn btn-contour" href="tel:+262693533483">Appeler le 0693 53 34 83</a>
+        </div>
+      </div>
+      <div class="cadre" style="aspect-ratio:1/1"><img src="img/dessert-chocolat-fleurs-800.jpg" alt="Dessert au chocolat décoré de fleurs comestibles" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <span class="kicker apparait">Ils en parlent</span>
+    <h2 class="apparait">Le beau fait venir, le bon fait revenir</h2>
+    <div class="avis-grille">
+      <blockquote class="avis apparait"><div class="etoiles">★★★★★</div><p>« Un restaurant simple, chaleureux et convivial, où l'on se sent tout de suite à l'aise. »</p><cite>Avis Google, juin 2026</cite></blockquote>
+      <blockquote class="avis apparait"><div class="etoiles">★★★★★</div><p>« La chaleur de l'accueil, la bienveillance des propriétaires, la générosité des assiettes et surtout… le goût ! »</p><cite>Darkaï M., publication Facebook du 5 décembre 2026</cite></blockquote>
+      <blockquote class="avis apparait"><div class="etoiles">★★★★★</div><p>« Excellent fish with chips and salad, plus an edible flower! Friendly service too. »</p><cite>Avis Google</cite></blockquote>
+    </div>
+    <p class="note apparait">Et une belle fierté : le restaurant mis à l'honneur dans le magazine Week'N La Réunion, en mai 2026.</p>
+  </div>
+</section>
+
+<section class="infos" id="venir">
+  <svg class="vague" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;top:-59px;left:0"><path d="M0 40 C240 0 480 60 720 30 S1200 0 1440 34 V60 H0Z" fill="#0F3315"/></svg>
+  <div class="wrap">
+    <span class="kicker">Réserver &amp; venir</span>
+    <h2>Rendez-vous face à la mer</h2>
+    <div class="infos-grille">
+      <div class="bloc">
+        <h3>Horaires</h3>
+        <table class="horaires">
+          <tr><td>Lundi</td><td>12h – 14h</td></tr>
+          <tr><td>Mardi</td><td>Repos</td></tr>
+          <tr><td>Mercredi</td><td>12h – 14h</td></tr>
+          <tr><td>Jeudi</td><td>12h – 14h</td></tr>
+          <tr><td>Vendredi</td><td>Repos</td></tr>
+          <tr><td>Samedi</td><td>12h – 14h · 19h – 21h</td></tr>
+          <tr><td>Dimanche</td><td>12h – 14h</td></tr>
+        </table>
+      </div>
+      <div class="bloc">
+        <h3>Adresse</h3>
+        <p>111 boulevard du Front de Mer<br>97460 Saint-Paul, La Réunion</p>
+        <p>Sur place ou à emporter. Restaurant 100 % halal, options végé.</p>
+        <a class="btn btn-clair" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%94%20Riz%20D'mat%20111%20boulevard%20du%20Front%20de%20Mer%20Saint-Paul" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+      <div class="bloc">
+        <h3>Contact</h3>
+        <p>Téléphone et WhatsApp : <a href="tel:+262693533483">0693 53 34 83</a></p>
+        <p>Mail : <a href="mailto:orizdmat@outlook.fr">orizdmat@outlook.fr</a></p>
+        <p><a href="https://www.facebook.com/Orizdmat/" target="_blank" rel="noopener">Facebook</a></p>
+        <div class="actions"><a class="btn btn-plein" href="tel:+262693533483">Réserver</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.png" alt="" width="64" height="64">
+  <p><b>Ô Riz D'mat</b> · Front de mer de Saint-Paul</p>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Ô Riz D'mat.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(()=>{
+const p=document.getElementById('panneau'),o=document.getElementById('ouvrir'),f=document.getElementById('fermer');
+const set=v=>{p.classList.toggle('ouvert',v);o.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':'';if(v)f.focus();else o.focus()};
+o.onclick=()=>set(true);f.onclick=()=>set(false);
+p.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>set(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('ouvert'))set(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.apparait').forEach(el=>io.observe(el));
+// Pétales de fleurs comestibles
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const c=document.getElementById('petales'),x=c.getContext('2d');let W,H,run=true;
+const cols=['#E05A8A','#F2B705','#9B5DE5','#F48FB1','#FFFFFF'];
+const rs=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+const N=W<600?16:26,P=[];
+const neuf=t=>({x:Math.random()*W,y:t?Math.random()*H:-20,s:5+Math.random()*6,v:.35+Math.random()*.6,a:Math.random()*6.28,va:(Math.random()-.5)*.03,o:Math.random()*6.28,c:cols[Math.random()*cols.length|0]});
+for(let i=0;i<N;i++)P.push(neuf(true));
+const tic=()=>{if(!run)return;x.clearRect(0,0,W,H);
+for(const q of P){q.y+=q.v;q.o+=.012;q.x+=Math.sin(q.o)*.5;q.a+=q.va;if(q.y>H+20)Object.assign(q,neuf(false));
+x.save();x.translate(q.x,q.y);x.rotate(q.a);x.globalAlpha=.5;x.fillStyle=q.c;x.beginPath();x.ellipse(0,0,q.s,q.s*.55,0,0,6.28);x.fill();x.restore()}
+requestAnimationFrame(tic)};tic();
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)tic()});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Ô Riz D&#x27;mat" defer></script>
+</body>
+</html>

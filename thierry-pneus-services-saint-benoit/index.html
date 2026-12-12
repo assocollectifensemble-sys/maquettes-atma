@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<script>document.documentElement.classList.add("js")</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thierry Pneus Service · Pneus et entretien à Saint-Benoît</title>
+<meta name="description" content="Thierry Pneus Service (TPS), chemin Grand Fond à Saint-Benoît : pneus, disques et plaquettes, batterie, huile, essuie-glaces. Ouvert 24h/24. 0692 08 77 67.">
+<meta property="og:title" content="Thierry Pneus Service · Saint-Benoît">
+<meta property="og:description" content="Pneus, freins, batterie, huile : l'atelier TPS du chemin Grand Fond, ouvert 24h/24. 4,7/5 sur Google.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/thierry-pneus-services-saint-benoit/img/og-thierry-pneus.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/thierry-pneus-services-saint-benoit/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#1e1d1f; --anthracite:#2b2a2c; --or:#d9b33b; --or-clair:#f0d26a;
+  --bleu:#123a8c; --bleu-fonce:#0c2866; --blanc:#f6f5f1;--vert:#17723d; --gris:#5b5a5e; --rouge:#c8302c;
+  --rayon:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Barlow,system-ui,sans-serif;background:var(--blanc);color:#232225;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:.01em}
+.wrap{width:min(1120px,92%);margin:0 auto}
+
+/* Ruban maquette */
+.ribbon{background:var(--or);color:var(--noir);font-size:13px;text-align:center;padding:7px 12px;line-height:1.4}
+
+/* En-tête */
+.top{background:var(--noir);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.tps{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:30px;color:var(--or);background:var(--anthracite);border:2px solid var(--or);border-radius:8px;padding:0 10px;line-height:1.25;letter-spacing:.04em}
+.brand small{display:block;font-size:12px;color:#d6d4d8;letter-spacing:.12em;text-transform:uppercase}
+.brand b{font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.02em}
+.top-tel{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:var(--noir);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px;min-height:44px;white-space:nowrap}
+.top-tel svg{width:18px;height:18px}
+
+/* Hero */
+.hero{position:relative;color:#fff;min-height:min(86vh,720px);display:flex;align-items:flex-end;overflow:hidden;background:var(--noir)}
+.hero .bg{position:absolute;inset:0;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:kb 22s ease-in-out infinite alternate;transform-origin:65% 60%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,21,.30) 0%,rgba(20,19,21,.40) 30%,rgba(20,19,21,.84) 68%,rgba(20,19,21,.95) 100%)}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateX(-2%)}}
+.hero-in{position:relative;z-index:2;padding:72px 0 92px}
+.kicker{display:inline-flex;background:rgba(20,19,21,.72);padding:6px 12px;border-radius:6px;align-items:center;gap:8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--or-clair);text-shadow:0 1px 6px rgba(0,0,0,.7);margin-bottom:14px}
+.kicker::before{content:"";width:28px;height:3px;background:var(--or)}
+.hero h1{font-size:clamp(46px,10vw,96px);font-weight:800;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.6);opacity:0;transform:translateY(18px);animation:up .9s .2s ease forwards}
+.hero h1 em{font-style:italic;color:var(--or-clair)}
+.hero p.lead{max-width:560px;font-size:clamp(17px,2.2vw,21px);margin:16px 0 26px;color:#f1f0ee;text-shadow:0 1px 8px rgba(0,0,0,.7);opacity:0;animation:up .9s .45s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;min-height:48px;transition:transform .2s,box-shadow .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.btn-or{background:var(--or);color:var(--noir);animation:souffle 3.2s ease-in-out infinite}
+@keyframes souffle{0%,100%{box-shadow:0 0 0 0 rgba(217,179,59,.55)}50%{box-shadow:0 0 0 10px rgba(217,179,59,0)}}
+.btn-wa{background:var(--vert);color:#fff}
+.btn-ghost{background:rgba(20,19,21,.55);color:#fff;border:1.5px solid rgba(255,255,255,.75)}
+.note{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:15px;background:rgba(20,19,21,.7);padding:7px 14px;border-radius:999px;color:#fff}
+.note b{color:var(--or-clair)}
+#route{position:absolute;left:0;right:0;bottom:0;height:46px;z-index:1;width:100%;pointer-events:none}
+
+/* Onglets-sommaire collants */
+.tabs{position:sticky;top:0;z-index:20;background:var(--anthracite);border-bottom:3px solid var(--or)}
+.tabs ul{list-style:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 4%;max-width:1120px;margin:0 auto}
+.tabs ul::-webkit-scrollbar{display:none}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;color:#f1f0ee;font-weight:600;white-space:nowrap;border:1.5px solid rgba(255,255,255,.28);transition:background .25s,color .25s}
+.tabs a.on,.tabs a:hover{background:var(--or);color:var(--noir);border-color:var(--or)}
+
+/* Sections */
+section{padding:84px 0}
+.sur{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--bleu);font-weight:600;margin-bottom:10px}
+h2{font-size:clamp(34px,6vw,56px);font-weight:800;text-transform:uppercase;color:var(--noir);margin-bottom:18px}
+h2 em{font-style:italic;color:var(--bleu)}
+.intro{max-width:640px;font-size:18px;color:#3a393d}
+
+/* Prestations */
+.presta-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:42px;align-items:start;margin-top:36px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:#fff;border-radius:var(--rayon);padding:22px 20px;border:1px solid #e3e1db;border-top:4px solid var(--bleu);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(18,58,140,.12)}
+.card svg{width:40px;height:40px;color:var(--bleu);margin-bottom:10px}
+.card h3{font-size:24px;font-weight:800;text-transform:uppercase;color:var(--bleu-fonce)}
+.card p{font-size:15.5px;color:#46454a;margin-top:4px}
+.photo-panneau{position:relative}
+.photo-panneau figure{border-radius:var(--rayon);overflow:hidden;aspect-ratio:1/1;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.photo-panneau img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+figcaption,.legende{font-size:13.5px;color:var(--gris);margin-top:10px}
+
+/* Bande sculpture de pneu */
+.tread{height:34px;background:
+  repeating-linear-gradient(115deg,var(--noir) 0 16px,transparent 16px 30px),
+  repeating-linear-gradient(65deg,var(--noir) 0 16px,transparent 16px 30px),var(--anthracite);
+  background-size:60px 100%;animation:roule 3.5s linear infinite}
+@keyframes roule{to{background-position:60px 0,60px 0,0 0}}
+
+/* Signature : avis en grand */
+.citation{background:var(--noir);color:#fff;padding:76px 0;text-align:center}
+.citation blockquote{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:clamp(30px,5.4vw,54px);line-height:1.12;max-width:920px;margin:0 auto}
+.citation blockquote span{color:var(--or-clair)}
+.citation cite{display:block;margin-top:18px;font-style:normal;color:#d6d4d8;font-size:15px}
+
+/* Toujours ouvert */
+.ouvert{background:linear-gradient(180deg,var(--blanc),#ecebe5)}
+.ouvert-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo figure{border-radius:var(--rayon);overflow:hidden;aspect-ratio:9/14;box-shadow:0 14px 30px rgba(0,0,0,.16)}
+.duo figure:nth-child(2){transform:translateY(34px)}
+.duo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.horloge{display:flex;align-items:center;gap:16px;background:var(--anthracite);color:#fff;border-radius:var(--rayon);padding:18px 22px;margin:24px 0 18px;max-width:440px}
+.horloge .big{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;color:var(--or-clair);line-height:1}
+.horloge small{display:block;color:#d6d4d8;font-size:14px}
+.faits{list-style:none;display:grid;gap:10px;margin-top:8px}
+.faits li{display:flex;gap:10px;align-items:flex-start;font-size:17px}
+.faits li::before{content:"";flex:none;width:12px;height:12px;margin-top:8px;border-radius:50%;border:3px solid var(--bleu)}
+
+/* Avis */
+.avis-list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.avis{background:#fff;border-radius:var(--rayon);padding:24px;border:1px solid #e3e1db;position:relative}
+.avis .etoiles{color:#8a6408;letter-spacing:2px;font-size:17px}
+.avis p{margin:8px 0 12px;font-size:16.5px}
+.avis small{color:var(--gris);font-size:13.5px}
+.avis-note{display:flex;align-items:center;gap:14px;margin-top:6px}
+.avis-note b{font-family:"Barlow Condensed",sans-serif;font-size:52px;color:var(--bleu);line-height:1}
+
+/* Noël */
+.noel{background:var(--bleu-fonce);color:#fff;position:relative;overflow:hidden}
+.noel::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(240,210,106,.22),transparent 45%),radial-gradient(circle at 10% 90%,rgba(255,255,255,.08),transparent 40%)}
+.noel .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.noel h2{color:#fff}
+.noel h2 em{color:var(--or-clair)}
+.noel .sur{color:var(--or-clair)}
+.noel p{font-size:18px;color:#eef1f8;max-width:560px}
+.check{list-style:none;margin:20px 0 26px;display:grid;gap:10px}
+.check li{display:flex;gap:12px;align-items:center;font-size:17px}
+.check li svg{width:22px;height:22px;color:var(--or-clair);flex:none}
+.cadeau{background:rgba(255,255,255,.08);border:1.5px dashed rgba(240,210,106,.7);border-radius:20px;padding:28px;text-align:center}
+.cadeau svg{width:120px;height:120px;margin:0 auto 10px}
+.cadeau p{font-size:16px;margin:0 auto}
+.boule{animation:balance 4s ease-in-out infinite;transform-origin:60px 8px}
+@keyframes balance{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+/* Venir */
+.venir-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.bloc{background:#fff;border:1px solid #e3e1db;border-radius:var(--rayon);padding:26px}
+.bloc h3{font-size:26px;text-transform:uppercase;color:var(--bleu-fonce);margin-bottom:10px}
+.bloc p{margin-bottom:10px}
+.bloc .tel{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:38px;color:var(--noir);text-decoration:none}
+.panneau-route{display:inline-block;background:var(--bleu);color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;padding:4px 12px;border-radius:6px;border:2px solid #fff;outline:2px solid var(--bleu);margin-right:8px}
+.carte-svg{width:100%;height:auto;border-radius:10px;margin-top:8px;background:#e9efe4}
+
+footer{background:var(--noir);color:#d6d4d8;text-align:center;padding:38px 6% 96px;font-size:14.5px}
+footer b{color:#fff}
+.atma-credit a{color:inherit}
+
+/* Bouton d'appel flottant (mobile) */
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--or);color:var(--noir);display:none;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:souffle 3.2s ease-in-out infinite}
+.fab svg{width:26px;height:26px}
+
+/* Apparitions */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.vu{opacity:1;transform:none}
+
+@media (max-width:860px){
+  section{padding:64px 0}
+  .presta-grid,.ouvert-grid,.noel .wrap,.venir-grid{grid-template-columns:1fr}
+  .avis-list{grid-template-columns:1fr}
+  .photo-panneau{max-width:440px}
+  .fab{display:flex}
+  .hero .bg img{object-position:72% 50%}
+  .hero .bg{bottom:42%}
+  .hero .bg::after{background:linear-gradient(180deg,rgba(20,19,21,.15) 0%,rgba(20,19,21,.35) 60%,rgba(20,19,21,1) 100%)}
+}
+@media (max-width:480px){
+  .cards{grid-template-columns:1fr}
+  .top-tel span{display:none}
+  .top-tel{padding:10px 13px}
+  .brand b{font-size:17px}
+  .hero-in{padding:56px 0 84px}
+  .btn{flex:1 1 100%;justify-content:center}
+  .duo figure:nth-child(2){transform:translateY(22px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1,.hero p.lead,.rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Thierry Pneus Service</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#haut" aria-label="Thierry Pneus Service, accueil">
+      <span class="tps" aria-hidden="true">TPS</span>
+      <span><b>Thierry Pneus Service</b><small>Saint-Benoît</small></span>
+    </a>
+    <a class="top-tel" href="tel:+262692087767" aria-label="Appeler le 0692 08 77 67">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+      <span>0692 08 77 67</span>
+    </a>
+  </div>
+</header>
+
+<main id="haut">
+<section class="hero" aria-label="Présentation">
+  <div class="bg"><img src="img/atelier-roue.jpg" srcset="img/atelier-roue-800.jpg 800w, img/atelier-roue.jpg 1342w" sizes="100vw" alt="Réparation d'une roue dans l'atelier TPS" width="1342" height="740"></div>
+  <div class="wrap hero-in">
+    <div class="kicker">Chemin Grand Fond · Saint-Benoît</div>
+    <h1>Thierry <em>Pneus</em><br>Service</h1>
+    <p class="lead">Pneus, disques et plaquettes, batterie, huile, essuie-glaces : l'atelier TPS du chemin Grand Fond vous remet sur la route, et il est toujours ouvert.</p>
+    <div class="btns">
+      <a class="btn btn-or" href="tel:+262692087767"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Appeler Thierry</a>
+      <a class="btn btn-wa" href="https://wa.me/262692087767?text=Bonjour%20Thierry%2C%20j%27ai%20besoin%20d%27un%20coup%20de%20main%20pour%20mes%20pneus." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5c-.6-.8-1.3-2.1-1.3-3.4 0-1.3.7-1.9.9-2.2.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg>WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/place/?q=place_id:ChIJIZDV_AZjeCERHvwQPuY6yQs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Itinéraire</a>
+    </div>
+    <div class="note"><b>4,7/5</b> · 12 avis Google · Ouvert 24h/24</div>
+  </div>
+  <canvas id="route" aria-hidden="true"></canvas>
+</section>
+
+<nav class="tabs" aria-label="Sommaire">
+  <ul>
+    <li><a href="#prestations">Prestations</a></li>
+    <li><a href="#ouvert">Toujours ouvert</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#noel">Idée cadeau</a></li>
+    <li><a href="#venir">Venir</a></li>
+  </ul>
+</nav>
+
+<section id="prestations">
+  <div class="wrap">
+    <div class="rv">
+      <p class="sur">Ce que Thierry fait pour votre voiture</p>
+      <h2>Tout ce qui <em>roule</em>, freine et démarre</h2>
+      <p class="intro">La liste est peinte sur l'enseigne, au bord du chemin Grand Fond. Thierry vend, monte et répare vos pneus, et s'occupe du petit entretien qui vous garde sereins sur la route.</p>
+    </div>
+    <div class="presta-grid">
+      <div class="cards">
+        <article class="card rv">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="8"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l6 6M32 32l6 6M38 10l-6 6M16 32l-6 6"/></svg>
+          <h3>Pneus</h3>
+          <p>Vente, montage et réparation de pneus, avec de vrais conseils pour bien choisir le bon.</p>
+        </article>
+        <article class="card rv">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="5"/><path d="M12 13a16 16 0 0 1 9-5M36 35a16 16 0 0 1-9 5"/><rect x="34" y="14" width="8" height="20" rx="3"/></svg>
+          <h3>Disques &amp; plaquettes</h3>
+          <p>Le freinage contrôlé et remis à neuf, pour s'arrêter net et en douceur.</p>
+        </article>
+        <article class="card rv">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="8" y="14" width="32" height="24" rx="3"/><path d="M15 14v-4h6v4M27 14v-4h6v4M14 26h6M17 23v6M28 26h6"/></svg>
+          <h3>Batterie</h3>
+          <p>Une batterie en forme pour démarrer du premier coup, matin comme soir.</p>
+        </article>
+        <article class="card rv">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M24 6c6 9 12 15 12 22a12 12 0 0 1-24 0c0-7 6-13 12-22z"/><path d="M18 30a6 6 0 0 0 6 6"/></svg>
+          <h3>Huile &amp; liquide</h3>
+          <p>Huile moteur et liquide de refroidissement : le moteur respire, même dans les montées.</p>
+        </article>
+        <article class="card rv">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 38c6-14 18-24 36-28"/><path d="M8 40l4-3M14 33l4-3M20 27l4-3M26 21l4-3"/><circle cx="6" cy="39" r="2.5"/></svg>
+          <h3>Essuie-glaces</h3>
+          <p>Des balais neufs pour une vue bien dégagée sous les averses de l'Est.</p>
+        </article>
+        <article class="card rv">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 6a10 10 0 0 0-9 14L7 34a4 4 0 0 0 6 6l14-14a10 10 0 0 0 14-9l-6 6-6-2-2-6z"/></svg>
+          <h3>Mécanique</h3>
+          <p>Un œil de mécanicien sur votre voiture, et des explications claires à chaque étape.</p>
+        </article>
+      </div>
+      <div class="photo-panneau rv">
+        <figure><img src="img/panneau-prestations.jpg" alt="Le panneau Thierry Pneus Service : pneus, disques, plaquettes, balais essuie-glace, huile" width="810" height="810" loading="lazy"></figure>
+        <p class="legende">Le panneau de l'atelier, chemin Grand Fond (photo publiée par TPS).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tread" aria-hidden="true"></div>
+<div class="citation">
+  <div class="wrap rv">
+    <blockquote>« Un grand merci à TPS qui nous a littéralement <span>sauvé notre dimanche</span> après une crevaison ! »</blockquote>
+    <cite>Arthur C., avis Google, visite en septembre 2025</cite>
+  </div>
+</div>
+<div class="tread" aria-hidden="true"></div>
+
+<section id="ouvert" class="ouvert">
+  <div class="wrap ouvert-grid">
+    <div class="rv">
+      <p class="sur">Un pépin sur la route ?</p>
+      <h2>Toujours <em>ouvert</em></h2>
+      <p class="intro">Une crevaison un dimanche, un voyant qui s'allume en rentrant du travail : chez TPS, on décroche et on trouve une solution. Thierry s'adapte aux horaires de ses clients, une vraie chance quand on travaille toute la journée.</p>
+      <div class="horloge">
+        <span class="big">24h/24</span>
+        <span><b>7 jours sur 7</b><small>Un appel au 0692 08 77 67, et Thierry vous dit quand passer.</small></span>
+      </div>
+      <ul class="faits">
+        <li>Artisan installé à Saint-Benoît depuis 2013</li>
+        <li>Atelier au bord du chemin Grand Fond (RD 53)</li>
+        <li>Entrée et parking accessibles en fauteuil roulant</li>
+        <li>Paiement par carte bancaire</li>
+      </ul>
+    </div>
+    <div class="duo rv">
+      <figure><img src="img/enseigne-tps.jpg" alt="L'enseigne TPS et le panneau Thierry Pneus Service au bord de la route" width="810" height="1440" loading="lazy"></figure>
+      <figure><img src="img/enseigne-bord-de-route.jpg" alt="L'enseigne TPS vue depuis le chemin Grand Fond" width="810" height="1440" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <div class="rv">
+      <p class="sur">Ils en parlent</p>
+      <h2>Rapide, <em>humain</em>, de bon conseil</h2>
+      <div class="avis-note"><b>4,7</b><span>sur 5, d'après 12 avis Google</span></div>
+    </div>
+    <div class="avis-list">
+      <article class="avis rv">
+        <div class="etoiles" aria-label="5 étoiles">★★★★★</div>
+        <p>« Rapide, pas chère et réparation impeccable ! Milles mercis »</p>
+        <small>Marylou C., Google, visite en septembre 2026</small>
+      </article>
+      <article class="avis rv">
+        <div class="etoiles" aria-label="5 étoiles">★★★★★</div>
+        <p>« Très professionnel personne super agréable. Je conseil ouvert tout les jours »</p>
+        <small>Vincent J., Google, visite en mai 2026</small>
+      </article>
+      <article class="avis rv">
+        <div class="etoiles" aria-label="5 étoiles">★★★★★</div>
+        <p>« Réactivité, efficacité et bons conseils ! Merci Thierry ! »</p>
+        <small>Claire S., Google, visite en février 2023</small>
+      </article>
+      <article class="avis rv">
+        <div class="etoiles" aria-label="5 étoiles">★★★★★</div>
+        <p>« Nous étions de passage et Thierry a su réparer mon pneu et remettre en état ma voiture, défiant toute concurrence. »</p>
+        <small>Thibaut H., Google, visite en novembre 2023</small>
+      </article>
+      <article class="avis rv">
+        <div class="etoiles" aria-label="5 étoiles">★★★★★</div>
+        <p>« Monsieur m'a tout expliqué comment bien choisir le bon pneu. Très rapport qualité/prix. »</p>
+        <small>kevinjf437, PagesJaunes, avril 2019</small>
+      </article>
+      <article class="avis rv">
+        <div class="etoiles" aria-label="5 étoiles">★★★★★</div>
+        <p>« Service rapide et super efficace, tout ça avec le sourire. Appréciable ! »</p>
+        <small>Alix C., Google, visite en août 2024</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="noel" class="noel">
+  <div class="wrap">
+    <div class="rv">
+      <p class="sur">Pour les fêtes</p>
+      <h2>Partir en vacances <em>l'esprit léger</em></h2>
+      <p>Avant les longues routes des fêtes et les visites en famille, un petit passage chez TPS : vous roulez tranquille jusqu'au réveillon, et au-delà.</p>
+      <ul class="check">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Pneus vérifiés avant de partir</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Freins et batterie en forme</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Essuie-glaces neufs pour la saison des pluies</li>
+      </ul>
+      <a class="btn btn-or" href="https://wa.me/262692087767?text=Bonjour%20Thierry%2C%20je%20voudrais%20passer%20faire%20v%C3%A9rifier%20ma%20voiture%20avant%20les%20f%C3%AAtes." target="_blank" rel="noopener">Prévoir mon passage avant les fêtes</a>
+    </div>
+    <div class="cadeau rv">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <g class="boule"><path d="M60 0v18" stroke="#f0d26a" stroke-width="2"/><circle cx="60" cy="62" r="40" fill="#1e1d1f" stroke="#f0d26a" stroke-width="3"/><circle cx="60" cy="62" r="20" fill="none" stroke="#f0d26a" stroke-width="3"/><g stroke="#f0d26a" stroke-width="3"><path d="M60 22v8M60 94v8M20 62h8M92 62h8M32 34l6 6M82 84l6 6M88 34l-6 6M38 84l-6 6"/></g><circle cx="60" cy="62" r="5" fill="#f0d26a"/><rect x="54" y="16" width="12" height="7" rx="2" fill="#f0d26a"/></g>
+      </svg>
+      <p><b>Une idée cadeau qui roule</b><br>Un proche a besoin de pneus neufs ou d'une batterie ? Demandez à Thierry comment lui faire ce joli cadeau.</p>
+      <p style="margin-top:14px"><a class="btn btn-wa" href="https://wa.me/262692087767?text=Bonjour%20Thierry%2C%20je%20voudrais%20offrir%20un%20passage%20au%20garage%20%C3%A0%20un%20proche%20pour%20No%C3%ABl." target="_blank" rel="noopener">Demander à Thierry</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="venir">
+  <div class="wrap">
+    <div class="rv">
+      <p class="sur">Passer à l'atelier</p>
+      <h2>Venir chez <em>TPS</em></h2>
+    </div>
+    <div class="venir-grid">
+      <div class="bloc rv">
+        <h3>Adresse</h3>
+        <p style="margin-bottom:6px"><span class="panneau-route">RD 53</span></p>
+        <p>24 chemin Grand Fond<br>97470 Saint-Benoît, La Réunion</p>
+        <p><a class="btn btn-ghost" style="color:var(--bleu-fonce);border-color:var(--bleu);background:#fff" href="https://www.google.com/maps/place/?q=place_id:ChIJIZDV_AZjeCERHvwQPuY6yQs" target="_blank" rel="noopener">Ouvrir l'itinéraire</a></p>
+        <svg class="carte-svg" viewBox="0 0 400 170" role="img" aria-label="Plan schématique : l'atelier TPS au bord du chemin Grand Fond">
+          <rect width="400" height="170" fill="#e4ecdc"/>
+          <path d="M-10 130 C90 120 150 60 230 70 S350 40 410 30" stroke="#8d8c90" stroke-width="22" fill="none"/>
+          <path d="M-10 130 C90 120 150 60 230 70 S350 40 410 30" stroke="#fff" stroke-width="2.5" stroke-dasharray="12 10" fill="none"/>
+          <circle cx="232" cy="70" r="15" fill="#1e1d1f" stroke="#d9b33b" stroke-width="4"/>
+          <text x="232" y="75" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-style="italic" font-size="12" fill="#f0d26a">TPS</text>
+          <text x="24" y="160" font-family="Barlow,sans-serif" font-size="13" fill="#2b2a2c">Chemin Grand Fond (RD 53)</text>
+        </svg>
+      </div>
+      <div class="bloc rv">
+        <h3>Téléphone &amp; WhatsApp</h3>
+        <p><a class="tel" href="tel:+262692087767">0692 08 77 67</a></p>
+        <p>Ouvert 24h/24, 7 jours sur 7. Un message ou un appel, et Thierry vous répond.</p>
+        <div class="btns" style="margin-top:14px">
+          <a class="btn btn-or" href="tel:+262692087767">Appeler</a>
+          <a class="btn btn-wa" href="https://wa.me/262692087767?text=Bonjour%20Thierry%2C%20j%27ai%20une%20question%20pour%20ma%20voiture." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        </div>
+        <p style="margin-top:16px"><a style="display:inline-flex;align-items:center;min-height:44px" href="https://www.facebook.com/profile.php?id=100063616387632" target="_blank" rel="noopener">La page Facebook Thierry pneus service</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>Thierry Pneus Service (TPS)</b> · Pneus et entretien automobile · Saint-Benoît, La Réunion</p>
+  <p style="margin-top:8px">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Thierry Pneus Service.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center;margin-top:14px">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<a class="fab" href="tel:+262692087767" aria-label="Appeler Thierry au 0692 08 77 67"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+
+<script>
+(function(){
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Apparitions au défilement
+  var els = document.querySelectorAll('.rv');
+  if (calme || !('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('vu')}); }
+  else {
+    var io = new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target);}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  }
+  // Onglet actif selon la lecture
+  var liens = [].slice.call(document.querySelectorAll('.tabs a'));
+  var secs = liens.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function actif(){
+    var y = window.scrollY + 120, idx = -1;
+    secs.forEach(function(s,i){ if (s && s.offsetTop <= y) idx = i; });
+    liens.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  window.addEventListener('scroll', actif, {passive:true}); actif();
+  // Univers : la route qui défile et des traces de gomme sous le hero
+  var c = document.getElementById('route'); if (!c) return;
+  var ctx = c.getContext('2d'), w, h, off = 0, run = !calme, traces = [];
+  function taille(){ w = c.width = c.offsetWidth * (window.devicePixelRatio||1); h = c.height = 46 * (window.devicePixelRatio||1); }
+  taille(); window.addEventListener('resize', taille);
+  for (var i=0;i<22;i++) traces.push({x:Math.random(), y:Math.random(), l:.02+Math.random()*.05, v:.0006+Math.random()*.0012});
+  function dessine(){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = 'rgba(30,29,31,.92)'; ctx.fillRect(0,h*.18,w,h*.82);
+    ctx.fillStyle = 'rgba(217,179,59,.9)';
+    var pas = 70*(window.devicePixelRatio||1), lg = 38*(window.devicePixelRatio||1);
+    for (var x=-pas + (off % pas); x<w; x+=pas) ctx.fillRect(x, h*.55, lg, h*.1);
+    ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
+    traces.forEach(function(t){ var x = ((t.x + off*t.v/2) % 1) * w; var y = h*.25 + t.y*h*.7; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x + t.l*w, y); ctx.stroke(); });
+  }
+  function boucle(){ if (run) { off += 1.4; dessine(); } requestAnimationFrame(boucle); }
+  dessine(); if (!calme) requestAnimationFrame(boucle);
+  document.addEventListener('visibilitychange', function(){ run = !document.hidden && !calme; });
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Thierry Pneus Service" defer></script>
+</body>
+</html>
