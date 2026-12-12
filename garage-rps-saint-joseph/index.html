@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Garage RPS · Mécanique à domicile sur toute l'île · Saint-Joseph</title>
+<meta name="description" content="Garage RPS, mécanique à domicile sur toute l'île de La Réunion : entretien, révision, pneumatique, distribution, embrayage, diagnostic. VL, VU, 4x4 et moto. Plaine des Grègues, Saint-Joseph.">
+<meta property="og:title" content="Garage RPS · Mécanique à domicile sur toute l'île">
+<meta property="og:description" content="Entretien, révision, pneumatique, distribution, embrayage, diagnostic : le garage vient à vous. VL, VU, 4x4 et moto.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/garage-rps-saint-joseph/img/hero-face-mer.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/garage-rps-saint-joseph/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#17181a; --anthracite:#24262a; --gris:#3a3d42; --creme:#f1e8da; --creme2:#e6d8c2;
+  --tabac:#943a20; --tabac-clair:#d9734f; --jaune:#f2c230; --blanc:#fff; --texte:#1c1d20; --doux:#4a4c50;
+  --rayon:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;line-height:1.08;letter-spacing:.01em}
+.cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+
+/* Ruban */
+.ruban{background:var(--jaune);color:#1a1a1a;text-align:center;font-size:14px;padding:7px 12px;position:relative;z-index:30}
+
+/* En-tête + menu plein écran */
+.entete{position:absolute;top:36px;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.marque img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center;background:#fff;border:2px solid #fff}
+.marque span{font-family:'Archivo Black',sans-serif;font-size:19px;letter-spacing:.04em}
+.btn-menu{font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;background:rgba(23,24,26,.82);color:#fff;border:1.5px solid rgba(255,255,255,.65);border-radius:40px;padding:12px 22px;min-height:46px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.btn-menu i{display:block;width:18px;height:2px;background:var(--jaune);box-shadow:0 6px 0 var(--jaune)}
+.btn-menu:focus-visible,.panneau a:focus-visible,.bouton:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.panneau{position:fixed;inset:0;z-index:50;background:var(--tabac);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8vh 8vw;clip-path:circle(0% at 92% 6%);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.panneau.ouvert{clip-path:circle(150% at 92% 6%);visibility:visible}
+.panneau ol{list-style:none;counter-reset:n}
+.panneau li{counter-increment:n;border-bottom:1px solid rgba(255,255,255,.28)}
+.panneau a{display:flex;align-items:baseline;gap:18px;text-decoration:none;font-family:'Archivo Black',sans-serif;font-size:clamp(30px,7vw,64px);padding:12px 0;line-height:1.1}
+.panneau a::before{content:"0" counter(n);font:700 16px 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#fff;opacity:.9}
+.panneau a:hover{color:var(--jaune)}
+.fermer{position:absolute;top:22px;right:4vw;background:none;border:1.5px solid #fff;color:#fff;border-radius:40px;padding:10px 20px;min-height:46px;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.panneau .pied-panneau{margin-top:28px;font-size:17px}
+.panneau .pied-panneau a{display:inline;font:600 18px 'Barlow',sans-serif;padding:0}
+.panneau .pied-panneau a::before{content:none}
+
+/* Hero */
+.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--noir)}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:35% 60%;animation:kb 22s ease-in-out infinite alternate;transform-origin:30% 60%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,17,.8) 0%,rgba(15,15,17,.35) 28%,rgba(15,15,17,.7) 50%,rgba(15,15,17,.95) 100%)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+#etincelles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero .contenu{position:relative;z-index:2;padding:0 0 64px;width:min(1120px,92vw);margin:0 auto}
+.sur{display:inline-block;color:var(--jaune);font-size:15px;background:rgba(15,15,17,.78);padding:6px 14px;border-radius:30px;text-shadow:none}
+.hero h1{font-size:clamp(40px,8.4vw,92px);margin:12px 0 16px;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+.hero h1 em{font-style:normal;color:var(--jaune)}
+.hero p.lead{font-size:clamp(18px,2.2vw,22px);max-width:640px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:40px;text-decoration:none;font-weight:700;font-size:17px;transition:transform .25s,box-shadow .25s}
+.bouton:hover{transform:translateY(-2px)}
+.b-jaune{background:var(--jaune);color:#17181a;box-shadow:0 8px 24px rgba(242,194,48,.28);animation:respire 3.6s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 8px 34px rgba(242,194,48,.5)}}
+.b-contour{border:2px solid #fff;color:#fff;background:rgba(23,24,26,.6)}
+.b-sombre{background:var(--noir);color:#fff}
+.b-tabac{background:var(--tabac);color:#fff}
+
+/* Route qui défile (signature) */
+.route{height:46px;background:var(--anthracite);position:relative;overflow:hidden}
+.route::after{content:"";position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;background:repeating-linear-gradient(90deg,var(--jaune) 0 46px,transparent 46px 92px);animation:roule 2.6s linear infinite;width:calc(100% + 92px)}
+@keyframes roule{to{transform:translateX(-92px)}}
+
+/* Sections */
+section{padding:84px 0}
+.titre-sec{font-size:clamp(30px,5vw,50px);margin:10px 0 18px}
+.etiquette{color:var(--tabac);font-size:15px}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.intro p{font-size:19px;color:var(--doux);margin-bottom:14px}
+.intro .cadre{border-radius:var(--rayon);overflow:hidden;aspect-ratio:4/3;box-shadow:0 22px 50px rgba(0,0,0,.18);transform:rotate(1.2deg)}
+.intro .cadre img{width:100%;height:100%;object-fit:cover;object-position:center}
+.legende{font-size:14px;color:var(--doux);margin-top:12px}
+.puces{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.puces span{background:var(--noir);color:#fff;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;border-radius:30px}
+
+/* Prestations */
+.prestations{background:var(--noir);color:#fff}
+.prestations .etiquette{color:var(--jaune)}
+.prestations .sous{color:#d9d4cc;max-width:640px;font-size:18px}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.carte{background:var(--anthracite);border:1px solid #393c41;border-radius:var(--rayon);padding:26px 24px;transition:transform .3s,border-color .3s}
+.carte:hover{transform:translateY(-4px);border-color:var(--jaune)}
+.carte svg{width:42px;height:42px;stroke:var(--jaune);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carte h3{font-size:22px;margin:14px 0 8px;color:#fff}
+.carte p{color:#d4cfc6;font-size:16px}
+
+/* Carnet de route */
+.carnet .liste{display:grid;gap:28px;margin-top:40px}
+.etape{display:grid;grid-template-columns:200px 1fr 1fr;gap:28px;align-items:center;background:#fff;border-radius:var(--rayon);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.etape .date{padding:26px;font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tabac);align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-right:2px dashed var(--creme2)}
+.etape .date b{font-family:'Archivo Black',sans-serif;font-size:38px;color:var(--noir);letter-spacing:0;line-height:1}
+.etape blockquote{font-size:21px;font-weight:600;color:var(--noir);padding:20px 0}
+.etape blockquote small{display:block;font-size:14px;font-weight:500;color:var(--doux);margin-top:8px}
+.etape .ph{aspect-ratio:4/3;height:100%;overflow:hidden}
+.etape .ph img{width:100%;height:100%;object-fit:cover}
+
+/* Galerie */
+.galerie{background:var(--creme2)}
+.defile{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 4vw 22px;scrollbar-width:thin}
+.defile figure{flex:0 0 auto;width:min(380px,78vw);scroll-snap-align:center;border-radius:var(--rayon);overflow:hidden;background:#fff;box-shadow:0 12px 26px rgba(0,0,0,.1)}
+.defile figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.defile figure.haut img{aspect-ratio:3/4}
+.defile figcaption{padding:12px 16px;font-size:15px;color:var(--doux)}
+.astuce{text-align:center;font-size:14px;color:var(--doux)}
+
+/* Avis */
+.avis{background:var(--tabac);color:#fff;text-align:center}
+.avis .grand{font-family:'Archivo Black',sans-serif;font-size:clamp(28px,5vw,52px);line-height:1.15;max-width:900px;margin:0 auto}
+.avis .grand::before{content:"“";display:block;font-size:1.8em;line-height:.6;color:var(--jaune)}
+.avis cite{display:block;font-style:normal;margin-top:18px;font-size:16px}
+.avis .second{max-width:720px;margin:44px auto 0;padding-top:34px;border-top:1px solid rgba(255,255,255,.35);font-size:20px}
+
+/* Noël */
+.noel{background:linear-gradient(160deg,#1d2a24,#17181a);color:#fff;position:relative;overflow:hidden}
+.noel .boite{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.noel .etiquette{color:var(--jaune)}
+.noel p{color:#e4e0d8;font-size:18px;margin-bottom:12px}
+.noel .ruban-cadeau{position:relative;border-radius:var(--rayon);overflow:hidden;aspect-ratio:4/5;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.noel .ruban-cadeau img{width:100%;height:100%;object-fit:cover;object-position:center}
+.noel .ruban-cadeau::before,.noel .ruban-cadeau::after{content:"";position:absolute;background:#c0392b;z-index:2;box-shadow:0 0 0 2px rgba(242,194,48,.7)}
+.noel .ruban-cadeau::before{left:0;right:0;top:46%;height:22px}
+.noel .ruban-cadeau::after{top:0;bottom:0;left:58%;width:22px}
+.noel .note{font-size:14px;color:#cfcac2}
+
+/* Contact */
+.contact .grille-c{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+.fiche{background:#fff;border-radius:var(--rayon);padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.fiche dl{display:grid;gap:18px}
+.fiche dt{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tabac)}
+.fiche dd{font-size:18px;font-weight:600}
+.fiche dd a{text-decoration-color:var(--tabac);text-underline-offset:3px}
+.fiche dd small{display:block;font-weight:400;font-size:15px;color:var(--doux)}
+.carte-ile{background:var(--noir);color:#fff;border-radius:var(--rayon);padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.carte-ile svg{width:100%;height:auto;max-height:260px}
+.carte-ile p{color:#dcd6cc}
+
+footer{background:var(--noir);color:#d8d2c8;padding:40px 0 28px;text-align:center;font-size:15px}
+footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 14px;background:#fff}
+footer .atma-credit{margin-top:14px}
+
+/* Apparitions */
+.revele{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.revele.vu{opacity:1;transform:none}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  section{padding:64px 0}
+  .intro,.noel .boite,.contact .grille-c{grid-template-columns:1fr;gap:30px}
+  .grille{grid-template-columns:1fr 1fr}
+  .etape{grid-template-columns:1fr;gap:0}
+  .etape .date{border-right:0;border-bottom:2px dashed var(--creme2);flex-direction:row;align-items:baseline;gap:12px;padding:18px 22px}
+  .etape blockquote{padding:18px 22px}
+  .etape .ph{aspect-ratio:16/10}
+  .noel .ruban-cadeau{aspect-ratio:4/3}
+  .intro .cadre{transform:none}
+}
+@media (max-width:520px){
+  .grille{grid-template-columns:1fr}
+  .marque span{font-size:16px}
+  .marque img{width:44px;height:44px}
+  .entete{padding:12px 4vw}
+  .btn-menu{padding:10px 16px}
+  .actions .bouton{width:100%}
+  .hero .contenu{padding-bottom:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revele{opacity:1;transform:none}
+  #etincelles{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Garage RPS</div>
+
+<header class="entete">
+  <a class="marque" href="#accueil"><img src="img/logo.jpg" alt="Logo Garage RPS" width="52" height="52"><span>GARAGE RPS</span></a>
+  <button class="btn-menu" id="ouvrir" aria-expanded="false" aria-controls="panneau">Menu <i aria-hidden="true"></i></button>
+</header>
+
+<nav class="panneau" id="panneau" aria-label="Menu principal">
+  <button class="fermer" id="fermer">Fermer</button>
+  <ol>
+    <li><a href="#garage">Le garage</a></li>
+    <li><a href="#prestations">Prestations</a></li>
+    <li><a href="#carnet">Carnet de route</a></li>
+    <li><a href="#photos">Photos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+  <p class="pied-panneau">Un rendez-vous ? <a href="tel:+262692736209">0692 73 62 09</a></p>
+</nav>
+
+<main>
+<section class="hero" id="accueil" style="padding:0">
+  <div class="bg"><img src="img/hero-face-mer.jpg" srcset="img/hero-face-mer.jpg 1600w" sizes="100vw" alt="Le camion Garage RPS en intervention devant la mer, capot ouvert sur la voiture d'un client" width="1600" height="1200"></div>
+  <canvas id="etincelles" aria-hidden="true"></canvas>
+  <div class="contenu">
+    <p class="sur cond">Plaine des Grègues · Saint-Joseph · La Réunion</p>
+    <h1>Le garage<br>vient <em>à vous.</em></h1>
+    <p class="lead">Mécanique à domicile sur toute l'île : entretien, révision, pneumatique, distribution, embrayage, diagnostic. Pour VL, VU, 4x4 et moto.</p>
+    <div class="actions">
+      <a class="bouton b-jaune" href="tel:+262692736209">Appeler le 0692 73 62 09</a>
+      <a class="bouton b-contour" href="https://wa.me/262692736209?text=Bonjour%20Garage%20RPS%2C%20je%20voudrais%20un%20rendez-vous%20pour%20mon%20v%C3%A9hicule">Écrire sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="route" aria-hidden="true"></div>
+
+<section id="garage">
+  <div class="wrap intro">
+    <div class="revele">
+      <p class="etiquette cond">Toujours à votre service</p>
+      <h2 class="titre-sec">Votre voiture se répare là où elle est.</h2>
+      <p>Garage RPS, c'est un atelier sur roues. Le camion blanc part de la Plaine des Grègues et rejoint votre véhicule, chez vous, au travail ou au bord de la route, partout sur l'île.</p>
+      <p>Des hauts « vers la fraîcheur » jusqu'au front de mer de La Possession, chaque intervention se termine avec une voiture prête à repartir.</p>
+      <div class="puces"><span>VL</span><span>VU</span><span>4x4</span><span>Moto</span></div>
+    </div>
+    <figure class="revele">
+      <div class="cadre"><img src="img/camion-profil.jpg" alt="Le camion d'intervention Garage RPS sur une route de montagne" width="1600" height="745" style="object-position:30% 60%"></div>
+      <figcaption class="legende">Le camion d'intervention, prêt à prendre la route.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="prestations" id="prestations">
+  <div class="wrap">
+    <p class="etiquette cond">Atelier de réparation automobile</p>
+    <h2 class="titre-sec revele">Six savoir-faire, un seul numéro.</h2>
+    <p class="sous revele">Les prestations annoncées par Garage RPS sur sa page, pour les voitures, utilitaires, 4x4 et motos.</p>
+    <div class="grille">
+      <article class="carte revele"><svg viewBox="0 0 48 48"><path d="M30 6a10 10 0 0 0-9 14L7 34a4 4 0 0 0 6 6l14-14a10 10 0 0 0 14-9l-6 6-6-2-2-6 6-6c-1-.6-2-.9-3-.9z"/></svg><h3>Entretien</h3><p>Le suivi courant de votre véhicule, pour rouler l'esprit tranquille.</p></article>
+      <article class="carte revele"><svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 16h16M16 24h16M16 32h9"/><path d="M30 31l3 3 6-7"/></svg><h3>Révision</h3><p>Les contrôles et remplacements prévus par le carnet du constructeur.</p></article>
+      <article class="carte revele"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="7"/><path d="M24 7v10M24 31v10M7 24h10M31 24h10"/></svg><h3>Pneumatique</h3><p>Pneus et roues, directement sur place.</p></article>
+      <article class="carte revele"><svg viewBox="0 0 48 48"><circle cx="14" cy="16" r="7"/><circle cx="34" cy="16" r="7"/><circle cx="24" cy="36" r="6"/><path d="M8 18l12 22M40 18L28 40M14 9h20"/></svg><h3>Distribution</h3><p>Courroie et chaîne de distribution, un travail de précision.</p></article>
+      <article class="carte revele"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4"/><path d="M24 8v8M24 32v8M8 24h8M32 24h8M13 13l5 5M30 30l5 5M35 13l-5 5M18 30l-5 5"/></svg><h3>Embrayage</h3><p>Remplacement et réglage pour retrouver des passages de vitesse souples.</p></article>
+      <article class="carte revele"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="24" rx="3"/><path d="M12 26l6-8 5 5 5-9 8 12"/><path d="M18 40h12M24 34v6"/></svg><h3>Diagnostic</h3><p>Trouver l'origine de la panne avant de réparer.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="carnet" id="carnet">
+  <div class="wrap">
+    <p class="etiquette cond">Carnet de route</p>
+    <h2 class="titre-sec revele">Quelques journées publiées par Garage RPS</h2>
+    <div class="liste">
+      <article class="etape revele">
+        <p class="date"><b>30</b> septembre 2026</p>
+        <blockquote>« Remplacement radiateur master 3 sur la possession »<small>Publication Facebook de Garage RPS</small></blockquote>
+        <div class="ph"><img src="img/radiateur-master3.jpg" alt="Radiateur en cours de remplacement sur un utilitaire Renault Master" width="1600" height="1200" loading="lazy"></div>
+      </article>
+      <article class="etape revele">
+        <p class="date"><b>28</b> septembre 2026</p>
+        <blockquote>« Commencé un lundi matin en face de la mer, rien meilleurs. Bonne semaine à tous »<small>Publication Facebook de Garage RPS</small></blockquote>
+        <div class="ph"><img src="img/hero-face-mer.jpg" alt="Intervention à domicile face à la mer" width="1600" height="1200" loading="lazy"></div>
+      </article>
+      <article class="etape revele">
+        <p class="date"><b>17</b> février 2026</p>
+        <blockquote>« Je suis où ? »<small>Réponse d'une abonnée : « Dans les hauts vers la fraîcheur »</small></blockquote>
+        <div class="ph"><img src="img/route-des-hauts.jpg" alt="Route sinueuse et falaises verdoyantes vues depuis le camion" width="1291" height="1600" loading="lazy" style="object-position:center 55%"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" id="photos" style="padding-bottom:50px">
+  <div class="wrap">
+    <p class="etiquette cond">Sous le capot</p>
+    <h2 class="titre-sec revele">Le travail, en images</h2>
+  </div>
+  <div class="defile" tabindex="0" aria-label="Galerie de photos, faire défiler horizontalement">
+    <figure><img src="img/moteur.jpg" alt="Compartiment moteur ouvert vu de dessus" width="1600" height="1091"><figcaption>Moteur prêt pour l'intervention</figcaption></figure>
+    <figure><img src="img/culasse.jpg" alt="Culasse démontée avec ses soupapes" width="1600" height="1091"><figcaption>Culasse démontée</figcaption></figure>
+    <figure><img src="img/distribution.jpg" alt="Distribution moteur avec pignons" width="1600" height="672"><figcaption>Distribution</figcaption></figure>
+    <figure class="haut"><img src="img/amortisseur.jpg" alt="Amortisseur jaune monté près du disque de frein" width="704" height="1417"><figcaption>Amortisseur et freinage</figcaption></figure>
+    <figure><img src="img/capot-ouvert.jpg" alt="Voiture bleue capot ouvert pendant une intervention" width="1600" height="1092"><figcaption>Intervention chez un client</figcaption></figure>
+    <figure class="haut"><img src="img/culasse-soupapes.jpg" alt="Gros plan sur les soupapes d'une culasse" width="786" height="1600"><figcaption>Soupapes, au millimètre</figcaption></figure>
+    <figure><img src="img/moteur-dessus.jpg" alt="Bloc moteur vu de dessus" width="1600" height="672"><figcaption>Bloc moteur</figcaption></figure>
+    <figure><img src="img/camion-route.jpg" alt="Le camion Garage RPS stationné sur une route de montagne" width="1600" height="657" style="object-position:35% center"><figcaption>En route vers le prochain client</figcaption></figure>
+  </div>
+  <p class="astuce">Faites glisser pour voir la suite →</p>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap revele">
+    <p class="grand">Un mécanicien de confiance et de qualité. MERCI&nbsp;!</p>
+    <cite>Denis N-A, avis Google, visite en juillet 2026</cite>
+    <p class="second">« merci Cédric franchement vous êtes une personne vraiment la main sur le coeur. bon travail, propre, rapide… »<br><small>Marie F., recommandation sur la page Facebook de Garage RPS</small></p>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="wrap boite">
+    <div class="revele">
+      <p class="etiquette cond">Offrir pour Noël</p>
+      <h2 class="titre-sec">Un cadeau qui roule&nbsp;: une intervention Garage RPS.</h2>
+      <p>Pour un proche qui fait beaucoup de route, offrez un passage du garage chez lui&nbsp;: entretien, révision ou pneus, selon ses besoins.</p>
+      <p>Et pour partir en famille pendant les fêtes l'esprit léger, réservez votre créneau avant les grands trajets.</p>
+      <div class="actions">
+        <a class="bouton b-jaune" href="https://wa.me/262692736209?text=Bonjour%20Garage%20RPS%2C%20je%20voudrais%20offrir%20une%20intervention%20pour%20No%C3%ABl">Offrir une intervention</a>
+        <a class="bouton b-contour" href="https://wa.me/262692736209?text=Bonjour%20Garage%20RPS%2C%20je%20voudrais%20r%C3%A9server%20un%20cr%C3%A9neau%20avant%20les%20f%C3%AAtes">Réserver avant les fêtes</a>
+      </div>
+      <p class="note" style="margin-top:16px">Garage RPS vous répond directement pour la formule et le montant.</p>
+    </div>
+    <div class="ruban-cadeau revele"><img src="img/camion-profil.jpg" alt="Le camion Garage RPS, emballé comme un cadeau" width="1600" height="745" loading="lazy" style="object-position:28% center"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="etiquette cond">Contact</p>
+    <h2 class="titre-sec revele">Un appel, et le garage arrive.</h2>
+    <div class="grille-c">
+      <div class="fiche revele">
+        <dl>
+          <div><dt>Téléphone et WhatsApp</dt><dd><a href="tel:+262692736209">0692 73 62 09</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:garage.rps974@gmail.com">garage.rps974@gmail.com</a></dd></div>
+          <div><dt>Le garage</dt><dd>8 chemin des Artichauts<small>Plaine des Grègues, 97480 Saint-Joseph</small></dd></div>
+          <div><dt>Horaires</dt><dd>Lundi au vendredi, 8h – 17h<small>Samedi, 8h – 12h</small></dd></div>
+          <div><dt>Zone d'intervention</dt><dd>Toute l'île de La Réunion</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="bouton b-tabac" href="tel:+262692736209">Appeler</a>
+          <a class="bouton b-sombre" href="https://www.google.com/maps/place?q=place_id:ChIJb2ti63sNeCERW54_Ht60taU">Itinéraire</a>
+          <a class="bouton b-sombre" href="https://www.facebook.com/profile.php?id=61563268078167">Facebook</a>
+        </div>
+      </div>
+      <div class="carte-ile revele">
+        <svg viewBox="0 0 300 220" role="img" aria-label="Carte stylisée de La Réunion, le garage part de Saint-Joseph et rayonne sur toute l'île">
+          <path d="M70 60 C95 25 170 18 215 35 C255 50 285 90 282 130 C279 170 240 200 190 205 C140 210 85 200 55 170 C25 140 35 95 70 60Z" fill="#2c2f34" stroke="#f2c230" stroke-width="2"/>
+          <g stroke="#f2c230" stroke-width="1.6" stroke-dasharray="5 6" fill="none" opacity=".85">
+            <path d="M178 192 C150 150 120 120 95 70"/><path d="M178 192 C200 140 215 100 230 55"/><path d="M178 192 C120 180 80 160 60 130"/><path d="M178 192 C230 175 262 150 272 120"/>
+          </g>
+          <circle cx="178" cy="192" r="9" fill="#a8452a" stroke="#fff" stroke-width="2"/>
+          <text x="150" y="186" fill="#fff" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" text-anchor="end">SAINT-JOSEPH</text>
+        </svg>
+        <p>Départ de la Plaine des Grègues, interventions partout sur l'île&nbsp;: au bord de la mer comme dans les hauts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.jpg" alt="Logo Garage RPS" width="64" height="64">
+  <p><b>Garage RPS</b> · Mécanique à domicile sur toute l'île · <a href="tel:+262692736209">0692 73 62 09</a></p>
+  <p style="margin-top:8px">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Garage RPS.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(()=>{
+const p=document.getElementById('panneau'),o=document.getElementById('ouvrir'),f=document.getElementById('fermer');
+const set=v=>{p.classList.toggle('ouvert',v);o.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':''; if(v)f.focus();};
+o.onclick=()=>set(true);f.onclick=()=>set(false);
+p.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.revele').forEach(el=>io.observe(el));
+// étincelles d'atelier
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const c=document.getElementById('etincelles'),x=c.getContext('2d');let W,H,pts=[],run=true;
+const rs=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};rs();addEventListener('resize',rs);
+const neuf=()=>({x:W*(.15+Math.random()*.7),y:H*(.55+Math.random()*.4),vx:(Math.random()-.5)*.8,vy:-(.4+Math.random()*1.1),v:1,r:.8+Math.random()*1.6});
+for(let i=0;i<28;i++){const s=neuf();s.v=Math.random();pts.push(s)}
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(t)});
+function t(){if(!run)return;x.clearRect(0,0,W,H);
+ for(const s of pts){s.x+=s.vx;s.y+=s.vy;s.vy+=.004;s.v-=.004;
+  if(s.v<=0){Object.assign(s,neuf())}
+  x.globalAlpha=Math.max(0,s.v)*.75;x.fillStyle=s.r>1.8?'#f2c230':'#ffb070';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}
+ requestAnimationFrame(t)}
+requestAnimationFrame(t);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Garage RPS" defer></script>
+</body>
+</html>
