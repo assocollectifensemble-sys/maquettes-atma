@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Isélya Bien-Être · Massage bien-être sur mesure à l'Entre-Deux</title>
+<meta name="description" content="Isélya Bien-Être, Isabelle Leclair, praticienne en massage bien-être à l'Entre-Deux (La Réunion) : massage sur mesure, ayurvédique, drainage lymphatique, soins du visage Kobido et Myolift. Sur rendez-vous, cartes cadeaux.">
+<meta property="og:title" content="Isélya Bien-Être · Entre-Deux">
+<meta property="og:description" content="Des séances personnalisées pour favoriser la détente, le lâcher-prise et le bien-être, au 107 rue Payet, à l'Entre-Deux.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/iselya-bien-etre-entre-deux/img/og-iselya.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/iselya-bien-etre-entre-deux/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f5f68">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Marcellus&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--turq:#3fbcc8;--turq2:#bfe9ec;--lagon:#0f5f68;--lagon2:#0b4a51;--or:#c9a961;--or-d:#7d6128;--creme:#f8f3ea;--sable:#efe5d3;--ink:#183a3e;--doux:#4f6567;--blanc:#fffdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Mulish,system-ui,Arial,Helvetica;font-weight:400;color:var(--ink);background:var(--creme);line-height:1.7;font-size:17px;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;color:var(--lagon2)}
+h2{font-size:clamp(1.9rem,5.6vw,3rem);margin:.4rem 0 1.1rem}
+h3{font-size:1.32rem}
+.script{font-family:Parisienne,cursive;font-weight:400}
+.surtitre{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--or-d)}
+.wrap{width:min(1120px,90vw);margin:auto}
+section{padding:clamp(4.2rem,9vw,7.5rem) 0;position:relative}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+
+/* ruban */
+.ruban{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--lagon2);color:#d9f2f3;text-align:center;font-size:.76rem;padding:.42rem 1rem;line-height:1.4}
+.ruban b{color:#fff}
+
+/* en-tete + menu plein ecran */
+.tete{position:fixed;top:30px;left:0;right:0;z-index:55;display:flex;justify-content:space-between;align-items:center;padding:.7rem clamp(1rem,4vw,2.4rem);transition:background .4s,box-shadow .4s}
+.tete.colle{background:rgba(248,243,234,.96);box-shadow:0 8px 24px -18px rgba(15,95,104,.6)}
+.marque{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.marque img{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.marque span{font-family:Marcellus,serif;font-size:1.02rem;letter-spacing:.08em;color:#fff;text-shadow:0 1px 10px rgba(5,40,45,.8)}
+.marque span{background:rgba(11,74,81,.6);padding:.25rem .7rem;border-radius:999px}
+.tete.colle .marque span{color:var(--lagon2);text-shadow:none;background:none}
+.bouton-menu{font:700 .8rem Mulish,Arial;letter-spacing:.22em;text-transform:uppercase;min-height:46px;padding:.6rem 1.2rem;border-radius:999px;border:1px solid rgba(255,255,255,.8);background:rgba(11,74,81,.55);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
+.tete.colle .bouton-menu{background:var(--lagon);border-color:var(--lagon)}
+.panneau-menu{position:fixed;inset:0;z-index:70;background:var(--lagon2);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:5rem clamp(1.5rem,8vw,7rem) 3rem;clip-path:circle(0% at 92% 4%);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.panneau-menu.ouvert{clip-path:circle(150% at 92% 4%);visibility:visible}
+.panneau-menu ol{list-style:none}
+.panneau-menu li{border-bottom:1px solid rgba(191,233,236,.22)}
+.panneau-menu a{display:flex;align-items:baseline;gap:1.1rem;padding:.75rem 0;text-decoration:none;font-family:Marcellus,serif;font-size:clamp(1.7rem,6.5vw,3.4rem);color:#fff;transition:color .3s,padding .3s}
+.panneau-menu a small{font:700 .8rem Mulish,Arial;letter-spacing:.2em;color:var(--turq2)}
+.panneau-menu a:hover{color:var(--turq2);padding-left:.6rem}
+.panneau-menu .fermer{position:absolute;top:2.6rem;right:clamp(1rem,4vw,2.4rem);background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:999px;min-height:46px;padding:.5rem 1.2rem;font:700 .8rem Mulish,Arial;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.panneau-menu .pied-menu{margin-top:2rem;color:var(--turq2);font-size:.95rem}
+.panneau-menu .pied-menu a{display:inline;font:600 1rem Mulish,Arial;color:#fff;padding:0}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:50px;padding:.85rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:700;font-size:.93rem;letter-spacing:.04em;transition:transform .3s,background .3s,box-shadow .3s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--lagon);color:#fff;box-shadow:0 14px 30px -14px rgba(11,74,81,.9);animation:respire 5.5s ease-in-out infinite}
+.btn-wa:hover{background:var(--lagon2);transform:translateY(-2px)}
+@keyframes respire{50%{box-shadow:0 14px 44px -8px rgba(63,188,200,.9)}}
+.btn-clair{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(5px)}
+.btn-clair:hover{background:rgba(255,255,255,.3)}
+.btn-ligne{border:1.5px solid var(--lagon);color:var(--lagon2);background:var(--blanc)}
+.btn-ligne:hover{background:var(--turq2)}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* hero (hauteur fixe sur mobile : stable a la capture pleine page) */
+@media(min-width:900px){.hero{min-height:min(100vh,900px)!important}}
+.hero{position:relative;min-height:690px;display:flex;align-items:flex-end;color:#fff;padding:9rem 0 5rem;overflow:hidden}
+.hero .fond{position:absolute;inset:0;overflow:hidden}
+.hero .fond img{width:100%;height:100%;object-fit:cover;object-position:45% 55%;animation:kenburns 28s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.03)}to{transform:scale(1.15) translate(-1.5%,-1%)}}
+.hero .fond::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,42,46,.55) 0%,rgba(6,42,46,.38) 28%,rgba(6,42,46,.72) 58%,rgba(5,36,40,.93) 100%)}
+.hero-in{position:relative;z-index:2}
+.hero .surtitre{color:#fff;display:inline-block;background:rgba(6,42,46,.55);padding:.3rem .8rem;border-radius:999px;text-shadow:none}
+.hero h1{color:#fff;font-size:clamp(1.05rem,3.4vw,1.5rem);letter-spacing:.5em;text-transform:uppercase;margin:.7rem 0 0;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero h1 .script{display:block;font-size:clamp(4.4rem,17vw,8.6rem);letter-spacing:0;text-transform:none;line-height:1;color:#fff;margin-bottom:.1rem}
+.hero .lead{font-size:clamp(1.12rem,3.6vw,1.42rem);max-width:33rem;margin:1.4rem 0 2rem;text-shadow:0 1px 12px rgba(0,0,0,.75)}
+.hero .adr{margin-top:1.5rem;font-size:.9rem;color:#e7f6f7;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.fade{opacity:0;transform:translateY(18px);animation:monte 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.4s}.d3{animation-delay:.65s}.d4{animation-delay:.85s}
+@keyframes monte{to{opacity:1;transform:none}}
+.vague{display:block;width:100%;height:56px;margin-top:-55px;position:relative;z-index:3}
+
+/* revelations */
+.rv{transform:translateY(22px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.vu{transform:none}
+
+/* bienvenue */
+.bienvenue .grille{display:grid;gap:clamp(2rem,5vw,4.5rem);grid-template-columns:1fr;align-items:center}
+@media(min-width:880px){.bienvenue .grille{grid-template-columns:1fr 1.05fr}}
+.cadre-arche{position:relative;border-radius:240px 240px 22px 22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(15,95,104,.6)}
+.cadre-arche img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.photo-wrap{position:relative;max-width:460px;margin:auto;width:100%}
+.photo-wrap .mandala-deco{position:absolute;width:150px;height:150px;right:-30px;bottom:-40px;color:var(--turq);opacity:.9;animation:tourne 60s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@media(max-width:600px){.photo-wrap .mandala-deco{right:-6px;width:110px;height:110px;bottom:-30px}}
+.legende{font-size:.8rem;color:var(--doux);margin-top:.7rem;text-align:center}
+.citation-fb{font-family:Parisienne,cursive;font-size:clamp(1.8rem,5vw,2.4rem);color:var(--lagon);line-height:1.25;margin:.4rem 0 1.2rem}
+.bienvenue p{color:var(--doux);margin-bottom:1rem}
+.bienvenue p strong{color:var(--ink)}
+.atouts{list-style:none;display:grid;gap:.7rem;margin:1.6rem 0 2rem}
+.atouts li{display:flex;gap:.8rem;align-items:flex-start;color:var(--ink)}
+.atouts svg{flex:none;width:26px;height:26px;color:var(--lagon)}
+
+/* phrase qui se revele */
+.phrase{background:var(--lagon2);color:#fff;text-align:center;padding:clamp(3.6rem,8vw,5.5rem) 0}
+.phrase p{font-family:Marcellus,serif;font-size:clamp(1.6rem,5.2vw,3rem);line-height:1.3;max-width:52rem;margin:auto}
+.phrase p span{color:#86bcc0;transition:color .6s ease}
+.phrase p span.on{color:#fff}
+.phrase p span.dore{color:#c2a971}
+.phrase p span.dore.on{color:#f0dcae}
+.phrase small{display:block;margin-top:1.2rem;color:var(--turq2);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase}
+
+/* soins */
+.soins{background:linear-gradient(180deg,var(--creme),var(--sable))}
+.soins .intro{max-width:40rem;color:var(--doux)}
+.cartes{display:grid;gap:1.3rem;margin-top:2.6rem;grid-template-columns:1fr}
+@media(min-width:760px){.cartes{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.cartes{grid-template-columns:repeat(3,1fr)}}
+.carte{background:var(--blanc);border-radius:22px;padding:1.8rem 1.6rem 1.6rem;position:relative;overflow:hidden;border:1px solid rgba(15,95,104,.12);transition:transform .4s,box-shadow .4s}
+.carte:hover{transform:translateY(-5px);box-shadow:0 26px 50px -30px rgba(15,95,104,.55)}
+.carte::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--turq),var(--or))}
+.carte .ico{width:44px;height:44px;color:var(--lagon);margin-bottom:.8rem}
+.carte h3{margin-bottom:.5rem}
+.carte p{color:var(--doux);font-size:.97rem}
+.carte ul{list-style:none;margin:.9rem 0 0;display:grid;gap:.3rem}
+.carte li{font-size:.92rem;color:var(--ink);padding-left:1.2rem;position:relative}
+.carte li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--turq)}
+.carte .mot{font-family:Parisienne,cursive;font-size:1.45rem;color:var(--lagon);margin-top:.9rem;line-height:1.2}
+.tarifs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.tarifs span{background:var(--turq2);color:var(--lagon2);font-weight:700;font-size:.86rem;padding:.35rem .8rem;border-radius:999px}
+.carte.forfait{background:var(--lagon);color:#fff;border-color:var(--lagon)}
+.carte.forfait h3,.carte.forfait p,.carte.forfait .mot{color:#fff}
+.carte.forfait .ico{color:var(--turq2)}
+.carte.forfait .tarifs span{background:#fff;color:var(--lagon2)}
+.note-soins{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;color:var(--ink);font-weight:600;font-size:.95rem}
+.note-soins span{display:inline-flex;align-items:center;gap:.5rem}
+.note-soins svg{width:20px;height:20px;color:var(--or-d)}
+
+/* galerie */
+.galerie{padding-top:0;background:var(--sable)}
+.bande{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:820px){.bande{grid-template-columns:1fr 1.35fr}}
+.bande figure{position:relative;border-radius:22px;overflow:hidden}
+.bande figure img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s ease}
+.bande figure:hover img{transform:scale(1.05)}
+.bande figure:first-child img{object-position:50% 45%}
+.bande figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1.2rem 1rem;background:linear-gradient(180deg,rgba(5,36,40,0),rgba(5,36,40,.85));color:#fff;font-size:.92rem}
+
+/* avis */
+.avis{text-align:center;background:var(--creme)}
+.avis .etoiles{color:var(--or-d);letter-spacing:.3em;font-size:1.2rem}
+.avis blockquote{font-family:Marcellus,serif;font-size:clamp(1.35rem,3.8vw,2.05rem);line-height:1.45;max-width:50rem;margin:1rem auto 1.2rem;color:var(--lagon2)}
+.avis cite{font-style:normal;color:var(--doux);font-size:.9rem}
+.avis .guillemet{font-family:Parisienne,cursive;font-size:5rem;line-height:.5;color:var(--turq);display:block;margin-top:1.4rem}
+
+/* noel */
+.noel{background:radial-gradient(circle at 80% 10%,#16707a 0,var(--lagon2) 55%);color:#fff;overflow:hidden}
+.noel .grille{display:grid;gap:clamp(2rem,5vw,4rem);grid-template-columns:1fr;align-items:center}
+@media(min-width:880px){.noel .grille{grid-template-columns:1.1fr .9fr}}
+.noel h2{color:#fff}
+.noel .surtitre{color:#e9d3a0}
+.noel p{color:#e3f4f5;margin-bottom:1rem;max-width:34rem}
+.noel .dore{font-family:Parisienne,cursive;font-size:clamp(1.8rem,5vw,2.4rem);color:#f0dcae;line-height:1.2;margin:.2rem 0 1rem}
+.carte-cadeau{position:relative;aspect-ratio:1.6/1;max-width:440px;margin:auto;width:100%;border-radius:20px;background:linear-gradient(135deg,#fffdf8,#f3ead8);color:var(--lagon2);box-shadow:0 40px 70px -30px rgba(0,0,0,.7);padding:1.5rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-3deg);animation:flotte 7s ease-in-out infinite;overflow:hidden}
+@keyframes flotte{50%{transform:rotate(-1deg) translateY(-8px)}}
+.carte-cadeau .m{position:absolute;right:-50px;top:-50px;width:190px;height:190px;color:var(--turq);opacity:.55}
+.carte-cadeau .nom{font-family:Parisienne,cursive;font-size:2.3rem;line-height:1;color:var(--lagon)}
+.carte-cadeau .typ{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--or-d)}
+.carte-cadeau .msg{font-size:.92rem;color:var(--ink);max-width:16rem}
+.carte-cadeau .ruban-or{position:absolute;left:0;right:0;top:58%;height:12px;background:linear-gradient(90deg,#b8924a,#e9d3a0,#b8924a);opacity:.85}
+.noel .legende{color:#cfeaec}
+.noel .btn-wa{background:#fff;color:var(--lagon2)}
+.noel .btn-wa:hover{background:var(--turq2)}
+.etoile-noel{position:absolute;color:#e9d3a0;opacity:.5;animation:scintille 3.5s ease-in-out infinite}
+@keyframes scintille{50%{opacity:.15;transform:scale(.8)}}
+
+/* venir */
+.venir .grille{display:grid;gap:clamp(2rem,5vw,4rem);grid-template-columns:1fr;align-items:start}
+@media(min-width:880px){.venir .grille{grid-template-columns:1fr 1fr}}
+.horaires{list-style:none;margin:1.2rem 0 1.6rem;border-top:1px solid rgba(15,95,104,.18)}
+.horaires li{display:flex;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid rgba(15,95,104,.18)}
+.horaires li b{font-weight:600}
+.venir p{color:var(--doux);margin-bottom:.9rem}
+.venir address{font-style:normal;font-size:1.15rem;color:var(--ink);margin:.4rem 0 1rem;font-weight:600}
+.reseaux{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+.panneau-photo{border-radius:22px;overflow:hidden;aspect-ratio:1/1;max-width:480px;width:100%;margin:auto}
+.panneau-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+
+/* pied */
+footer{background:var(--lagon2);color:#d4eff0;text-align:center;padding:3.5rem 0 2.5rem}
+footer img{width:84px;height:84px;border-radius:50%;margin:0 auto 1rem;background:#fff}
+footer .nom{font-family:Parisienne,cursive;font-size:2.4rem;color:#fff;line-height:1}
+footer p{font-size:.9rem;margin:.5rem auto;max-width:40rem}
+footer a{color:#fff}
+.atma-credit{margin-top:1.4rem!important}
+
+canvas#fleurs{position:absolute;inset:0;pointer-events:none;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.fade{opacity:1;transform:none}canvas#fleurs{display:none}.phrase p span{color:#fff}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mandala" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="78" stroke-dasharray="2 5"/><circle cx="100" cy="100" r="16"/><circle cx="100" cy="100" r="6" fill="currentColor"/><g id="petale8"><path d="M100 84 C88 64 90 40 100 26 C110 40 112 64 100 84Z"/><path d="M100 70 C95 60 96 48 100 40 C104 48 105 60 100 70Z"/><circle cx="100" cy="16" r="3" fill="currentColor"/></g><use href="#petale8" transform="rotate(45 100 100)"/><use href="#petale8" transform="rotate(90 100 100)"/><use href="#petale8" transform="rotate(135 100 100)"/><use href="#petale8" transform="rotate(180 100 100)"/><use href="#petale8" transform="rotate(225 100 100)"/><use href="#petale8" transform="rotate(270 100 100)"/><use href="#petale8" transform="rotate(315 100 100)"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
+    <symbol id="i-lotus" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 38c-6-4-8-11-0-24 8 13 6 20 0 24Z"/><path d="M24 38c-9 0-15-5-17-14 8 0 14 4 17 14Z"/><path d="M24 38c9 0 15-5 17-14-8 0-14 4-17 14Z"/><path d="M8 40h32"/></g></symbol>
+    <symbol id="i-goutte" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M24 6c8 11 13 18 13 25a13 13 0 0 1-26 0c0-7 5-14 13-25Z"/><path d="M18 31a6 6 0 0 0 6 6"/></g></symbol>
+    <symbol id="i-vague" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 18c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M6 27c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M6 36c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/></g></symbol>
+    <symbol id="i-visage" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="24" cy="24" rx="13" ry="17"/><path d="M18 22c1.5-1 3-1 4.5 0M25.5 22c1.5-1 3-1 4.5 0M20 31c2.5 2 5.5 2 8 0"/><path d="M4 18l4 2M4 28l4-1M44 18l-4 2M44 28l-4-1"/></g></symbol>
+    <symbol id="i-fleur" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="4"/><path d="M24 20c-3-6-1-12 0-14 1 2 3 8 0 14ZM28 24c6-3 12-1 14 0-2 1-8 3-14 0ZM24 28c3 6 1 12 0 14-1-2-3-8 0-14ZM20 24c-6 3-12 1-14 0 2-1 8-3 14 0Z"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="10" width="34" height="30" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M17 29l5 5 9-9" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></g></symbol>
+    <symbol id="i-cadeau" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9Zm0 0c2-4 6-4 6-1.5S15 9 12 9Z"/></g></symbol>
+    <symbol id="i-feuille" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19l8-8"/></g></symbol>
+    <symbol id="i-etoile" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Isélya Bien-Être</div>
+
+<header class="tete" id="tete">
+  <a class="marque" href="#accueil" aria-label="Isélya Bien-Être, accueil"><img src="img/logo.webp" alt="Logo Isélya Bien-Être, mandala turquoise" width="46" height="46"><span>ISÉLYA</span></a>
+  <button class="bouton-menu" id="ouvrirMenu" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<nav class="panneau-menu" id="menu" aria-label="Menu principal">
+  <button class="fermer" id="fermerMenu">Fermer</button>
+  <ol>
+    <li><a href="#bienvenue"><small>01</small>Bienvenue</a></li>
+    <li><a href="#soins"><small>02</small>Les soins</a></li>
+    <li><a href="#avis"><small>03</small>Un mot doux</a></li>
+    <li><a href="#noel"><small>04</small>Offrir pour Noël</a></li>
+    <li><a href="#venir"><small>05</small>Venir au cabinet</a></li>
+  </ol>
+  <p class="pied-menu">Sur rendez-vous · <a href="tel:+262693654990">0693 65 49 90</a></p>
+</nav>
+
+
+<main>
+<section class="hero" id="accueil">
+  <div class="fond"><img src="img/chambre-bouddha.webp" srcset="img/chambre-bouddha-800.webp 800w, img/chambre-bouddha.webp 1600w" sizes="100vw" alt="La chambre de soin d'Isélya Bien-Être : lit au linge turquoise, tableau de Bouddha, miroirs en rotin" width="1600" height="1361"></div>
+  <canvas id="fleurs" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="surtitre fade d1">Massage bien-être sur mesure · Entre-Deux</p>
+    <h1 class="fade d2"><span class="script">Isélya</span>Bien-Être</h1>
+    <p class="lead fade d3">Des séances personnalisées pour favoriser la détente, le lâcher-prise et le bien-être.</p>
+    <div class="ctas fade d4">
+      <a class="btn btn-wa" href="https://wa.me/262693654990?text=Bonjour%20Isabelle%2C%20je%20souhaite%20r%C3%A9server%20un%20massage%20chez%20Is%C3%A9lya%20Bien-%C3%8Atre." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Réserver sur WhatsApp</a>
+      <a class="btn btn-clair" href="tel:+262693654990"><svg><use href="#i-tel"/></svg>0693 65 49 90</a>
+    </div>
+    <p class="adr fade d4">107 rue Payet, 97414 Entre-Deux · sur rendez-vous au cabinet</p>
+  </div>
+</section>
+<svg class="vague" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path fill="#f8f3ea" d="M0 30 C240 6 480 56 720 34 S1200 4 1440 28 V56 H0Z"/></svg>
+
+<section class="bienvenue" id="bienvenue">
+  <div class="wrap grille">
+    <div class="photo-wrap rv">
+      <div class="cadre-arche"><img src="img/chambre-lit.webp" srcset="img/chambre-lit-900.webp 900w, img/chambre-lit.webp 1200w" sizes="(min-width:880px) 460px, 90vw" alt="La chambre de soin, lit turquoise, fleurs blanches et tableau zen" width="1200" height="1326" loading="lazy"></div>
+      <svg class="mandala-deco" aria-hidden="true"><use href="#mandala"/></svg>
+    </div>
+    <div class="rv">
+      <p class="surtitre">Isabelle Leclair · praticienne</p>
+      <h2>Bienvenue dans mon univers</h2>
+      <p class="citation-fb">« Bienvenue dans mon univers dédié au bien-être et à la relaxation. »</p>
+      <p>Isabelle vous accueille à l'Entre-Deux, à <strong>15 minutes de Saint-Pierre et du Tampon</strong>, dans une chambre de soin lumineuse et apaisante : linge turquoise, rotin, fleurs blanches et décor minimaliste.</p>
+      <p>Chaque massage se construit <strong>avec vous, selon vos envies du moment</strong>, en associant différentes techniques : réflexologie, suédois, tuina, lomi-lomi…</p>
+      <ul class="atouts">
+        <li><svg><use href="#i-feuille"/></svg>Huiles essentielles et huiles végétales biologiques</li>
+        <li><svg><use href="#i-check"/></svg>Sur rendez-vous au cabinet, du lundi au dimanche</li>
+        <li><svg><use href="#i-cadeau"/></svg>Cartes cadeaux disponibles</li>
+      </ul>
+      <a class="btn btn-ligne" href="#soins">Découvrir les soins</a>
+    </div>
+  </div>
+</section>
+
+<section class="phrase" aria-label="La promesse d'Isélya">
+  <div class="wrap">
+    <p id="phraseRevele">Des soins <span class="dore">sur mesure</span> pour un <span class="dore">bien-être global</span>.</p>
+    <small>Prenez soin de vous…</small>
+  </div>
+</section>
+
+<section class="soins" id="soins">
+  <div class="wrap">
+    <p class="surtitre rv">La carte des soins</p>
+    <h2 class="rv">Massages &amp; soins du visage</h2>
+    <p class="intro rv">Les soins et les tarifs publiés par Isélya Bien-Être. Un soin unique, pensé pour vous…</p>
+    <div class="cartes">
+      <article class="carte rv">
+        <svg class="ico"><use href="#i-lotus"/></svg>
+        <h3>Massage personnalisé « Sur Mesure »</h3>
+        <p>Un massage adapté à vos besoins du moment, combinant différentes techniques (réflexologie, suédois, tuina, lomi-lomi…).</p>
+        <ul><li>Soulage les tensions musculaires</li><li>Apaise le mental</li><li>Procure une profonde détente</li></ul>
+        <div class="tarifs"><span>1h · 70 €</span><span>1h30 · 95 €</span></div>
+      </article>
+      <article class="carte rv">
+        <svg class="ico"><use href="#i-goutte"/></svg>
+        <h3>Massage Ayurvédique</h3>
+        <p>Inspiré de la médecine traditionnelle indienne, le massage à l'huile de sésame rééquilibre le corps et l'esprit.</p>
+        <ul><li>Harmonise les énergies</li><li>Procure une profonde relaxation</li></ul>
+        <p class="mot">Idéal en cas de fatigue, stress ou insomnie.</p>
+        <div class="tarifs"><span>1h30 · 95 €</span></div>
+      </article>
+      <article class="carte rv">
+        <svg class="ico"><use href="#i-vague"/></svg>
+        <h3>Drainage Lymphatique</h3>
+        <p>Un massage tout en douceur qui relance la circulation de la lymphe.</p>
+        <ul><li>Soulage jambes lourdes</li><li>Apporte une sensation de légèreté</li></ul>
+        <p class="mot">Un corps plus léger, une sensation de bien-être.</p>
+        <div class="tarifs"><span>1h · 70 €</span></div>
+      </article>
+      <article class="carte rv">
+        <svg class="ico"><use href="#i-fleur"/></svg>
+        <h3>Soin du visage liftant japonais, type Kobido</h3>
+        <p>Un massage ancestral japonais, véritable rituel de beauté qui stimule la circulation, relâche les muscles du visage et redonne éclat et fermeté à la peau.</p>
+        <p class="mot">Un visage plus jeune, plus lumineux.</p>
+        <div class="tarifs"><span>45 min · 65 €</span></div>
+      </article>
+      <article class="carte rv">
+        <svg class="ico"><use href="#i-visage"/></svg>
+        <h3>Soin du visage Myolift</h3>
+        <p>Une technique qui travaille en profondeur les muscles du visage pour un effet lift naturel.</p>
+        <ul><li>Redessine l'ovale du visage</li><li>Ravive l'éclat de la peau</li></ul>
+        <p class="mot">Un visage reposé, tonifié et naturellement lifté.</p>
+        <div class="tarifs"><span>45 min · 65 €</span></div>
+      </article>
+      <article class="carte forfait rv">
+        <svg class="ico"><use href="#i-cal"/></svg>
+        <h3>Forfait 5 séances</h3>
+        <p>Pour installer une vraie routine de bien-être, le massage sur mesure en cinq rendez-vous, valable 6 mois.</p>
+        <div class="tarifs"><span>5 × 1h · 325 €</span><span>5 × 1h30 · 450 €</span></div>
+      </article>
+    </div>
+    <div class="note-soins rv">
+      <span><svg><use href="#i-feuille"/></svg>Huiles essentielles et végétales biologiques</span>
+      <span><svg><use href="#i-cadeau"/></svg>Cartes cadeaux disponibles</span>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" aria-label="En images">
+  <div class="wrap bande">
+    <figure class="rv"><img src="img/massage-dos.webp" srcset="img/massage-dos-900.webp 900w, img/massage-dos.webp 1200w" sizes="(min-width:820px) 45vw, 90vw" alt="Mains de la praticienne pendant un massage du dos, linge turquoise" width="1200" height="1236" loading="lazy"><figcaption>Un massage tout en écoute, sur le linge turquoise de la maison</figcaption></figure>
+    <figure class="rv"><img src="img/jardin-palmiers.webp" srcset="img/jardin-palmiers-700.webp 700w, img/jardin-palmiers.webp 1200w" sizes="(min-width:820px) 55vw, 90vw" alt="Palmiers et montagnes autour du cabinet, à l'Entre-Deux" width="1200" height="800" loading="lazy"><figcaption>Palmiers, ciel bleu et montagnes : l'Entre-Deux tout autour du cabinet</figcaption></figure>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="wrap rv">
+    <p class="surtitre">Avis Google · 5,0 sur 5</p>
+    <span class="guillemet" aria-hidden="true">“</span>
+    <blockquote>Isabelle est une excellente professionnelle, douce, bienveillante et très à l’écoute. Des massages de grande qualité, un véritable moment de détente et de bien-être. Je la recommande les yeux fermés !</blockquote>
+    <p class="etoiles" aria-label="5 étoiles sur 5">★★★★★</p>
+    <cite>Avis publié sur la fiche Google d’Isélya Bien-Être · visite en décembre</cite>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <svg class="etoile-noel" style="width:18px;height:18px;top:12%;left:8%" aria-hidden="true"><use href="#i-etoile"/></svg>
+  <svg class="etoile-noel" style="width:12px;height:12px;top:22%;left:46%;animation-delay:1.2s" aria-hidden="true"><use href="#i-etoile"/></svg>
+  <svg class="etoile-noel" style="width:16px;height:16px;bottom:14%;right:7%;animation-delay:2s" aria-hidden="true"><use href="#i-etoile"/></svg>
+  <div class="wrap grille">
+    <div class="rv">
+      <p class="surtitre">Offrir pour Noël</p>
+      <h2>Une attention délicate sous le sapin</h2>
+      <p class="dore">Un cadeau précieux, un moment inoubliable.</p>
+      <p>Offrez un instant de détente, de douceur et de lâcher-prise à ceux que vous aimez. Les cartes cadeaux Isélya Bien-Être sont disponibles : un message à Isabelle, et le cadeau est prêt.</p>
+      <div class="ctas" style="margin-top:1.6rem">
+        <a class="btn btn-wa" href="https://wa.me/262693654990?text=Bonjour%20Isabelle%2C%20je%20voudrais%20offrir%20une%20carte%20cadeau%20Is%C3%A9lya%20Bien-%C3%8Atre%20pour%20No%C3%ABl." target="_blank" rel="noopener"><svg><use href="#i-cadeau"/></svg>Commander une carte cadeau</a>
+        <a class="btn btn-clair" href="tel:+262693654990"><svg><use href="#i-tel"/></svg>Appeler Isabelle</a>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="carte-cadeau" role="img" aria-label="Illustration d'une carte cadeau Isélya Bien-Être">
+        <svg class="m" aria-hidden="true"><use href="#mandala"/></svg>
+        <div><p class="typ">Carte cadeau</p><p class="nom">Isélya</p></div>
+        <span class="ruban-or" aria-hidden="true"></span>
+        <p class="msg">Un moment de détente, une parenthèse de bien-être…</p>
+      </div>
+      <p class="legende">Illustration</p>
+    </div>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="wrap grille">
+    <div class="rv">
+      <p class="surtitre">Venir au cabinet</p>
+      <h2>Au cœur de l'Entre-Deux</h2>
+      <address>107 rue Payet<br>97414 Entre-Deux, La Réunion</address>
+      <p>Repérez le panneau blanc <strong>ATHLETIK Entre-Deux</strong> : Isélya Bien-Être y figure, juste en dessous. Les séances se font sur rendez-vous.</p>
+      <ul class="horaires">
+        <li><b>Lundi au vendredi</b><span>9h – 18h</span></li>
+        <li><b>Samedi et dimanche</b><span>10h – 18h</span></li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/262693654990?text=Bonjour%20Isabelle%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Prendre rendez-vous</a>
+        <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&query=Is%C3%A9lya%20Bien-%C3%8Atre%20107%20Rue%20Payet%20Entre-Deux" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+      <div class="reseaux">
+        <a class="btn btn-ligne" href="https://www.facebook.com/profile.php?id=61578549452063" target="_blank" rel="noopener">Facebook</a>
+        <a class="btn btn-ligne" href="https://www.instagram.com/iselya974/" target="_blank" rel="noopener">Instagram · iselya974</a>
+      </div>
+    </div>
+    <figure class="rv">
+      <div class="panneau-photo"><img src="img/panneau.webp" alt="Le panneau ATHLETIK Entre-Deux avec Isélya Bien-Être : massage sur mesure, massage ayurvédique, drainage lymphatique, soins du visage" width="800" height="850" loading="lazy"></div>
+      <figcaption class="legende">Le panneau du 107 rue Payet</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.webp" alt="Logo Isélya Bien-Être" width="84" height="84" loading="lazy">
+    <p class="nom">Isélya Bien-Être</p>
+    <p>Isabelle Leclair · praticienne en massage bien-être · 107 rue Payet, 97414 Entre-Deux · <a href="tel:+262693654990">0693 65 49 90</a></p>
+    <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications d'Isélya Bien-Être.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tete=document.getElementById('tete'),menu=document.getElementById('menu'),ouv=document.getElementById('ouvrirMenu'),fer=document.getElementById('fermerMenu');
+  function setMenu(o){menu.classList.toggle('ouvert',o);ouv.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)fer.focus();else ouv.focus()}
+  ouv.onclick=function(){setMenu(true)};fer.onclick=function(){setMenu(false)};
+  menu.querySelectorAll('ol a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('ouvert'))setMenu(false)});
+  function sc(){tete.classList.toggle('colle',scrollY>60)}addEventListener('scroll',sc,{passive:true});sc();
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}else rv.forEach(function(e){e.classList.add('vu')});
+
+  // phrase qui se revele mot a mot
+  var ph=document.getElementById('phraseRevele');
+  (function decoupe(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(m){if(/^\s+$/.test(m)||!m)f.appendChild(document.createTextNode(m));else{var s=document.createElement('span');s.textContent=m;f.appendChild(s)}});n.replaceChild(f,c)}else if(c.nodeType===1&&c.classList.contains('dore')){var t=c.textContent;c.textContent='';t.split(' ').forEach(function(m,i){if(i)c.appendChild(document.createTextNode(' '));var s=document.createElement('span');s.className='dore';s.textContent=m;c.appendChild(s)});c.classList.remove('dore');c.style.opacity=1}})})(ph);
+  var mots=ph.querySelectorAll('span:not([style])');
+  function revele(){var r=ph.getBoundingClientRect(),h=innerHeight,p=Math.min(1,Math.max(0,(h*.9-r.top)/(h*.55)));var k=Math.round(p*mots.length);mots.forEach(function(m,i){m.classList.toggle('on',i<k)})}
+  addEventListener('scroll',revele,{passive:true});revele();
+
+  // fleurs de frangipanier qui flottent
+  var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=document.getElementById('fleurs');
+  if(reduit||!cv.getContext)return;
+  var cx=cv.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),N=innerWidth<700?6:12,F=[],run=true;
+  function taille(){var h=cv.parentNode;W=cv.width=h.offsetWidth*dpr;H=cv.height=h.offsetHeight*dpr}
+  taille();addEventListener('resize',taille);
+  function nf(init){var x0=innerWidth<700?.55:.52;return{x:W*(x0+Math.random()*(1-x0)),y:init?Math.random()*H:-30*dpr,r:(5+Math.random()*7)*dpr,vy:(.25+Math.random()*.45)*dpr,vx:(Math.random()-.5)*.3*dpr,a:Math.random()*6.3,va:(Math.random()-.5)*.012,o:.35+Math.random()*.3,t:Math.random()<.35}}
+  for(var i=0;i<N;i++)F.push(nf(true));
+  function fleur(f){cx.save();cx.translate(f.x,f.y);cx.rotate(f.a);cx.globalAlpha=f.o;for(var k=0;k<5;k++){cx.rotate(1.2566);cx.beginPath();cx.ellipse(0,-f.r*.62,f.r*.36,f.r*.66,0,0,6.3);cx.fillStyle=f.t?'#9fe0e6':'#fffaf0';cx.fill()}cx.beginPath();cx.arc(0,0,f.r*.22,0,6.3);cx.fillStyle='#e9c46a';cx.fill();cx.restore()}
+  function anime(){if(!run)return;cx.clearRect(0,0,W,H);F.forEach(function(f,i){f.y+=f.vy;f.x+=f.vx+Math.sin(f.y/(60*dpr))*.25*dpr;f.a+=f.va;if(f.y>H+30*dpr)F[i]=nf(false);fleur(f)});requestAnimationFrame(anime)}
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(anime)});
+  requestAnimationFrame(anime);
+})();
+</script>
+</body>
+</html>
