@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SB Concept Construction · Construction, rénovation, aménagement · Sainte-Marie</title>
+<meta name="description" content="SB Concept Construction, Sainte-Marie (La Réunion) : construction, aménagement et rénovation complète, de la conception du plan 2D/3D à la réalisation. Offres PITON, LONTAN et LAGON.">
+<meta property="og:title" content="SB Concept Construction · Sainte-Marie">
+<meta property="og:description" content="Construire avec méthode. Réaliser avec passion. Du plan 2D/3D à la remise des clés.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/sb-concept-construction-sainte-marie/img/elevation-parpaings.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/sb-concept-construction-sainte-marie/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E2240; --navy2:#16305A; --ink:#18202E; --gold:#D4A63A; --gold-l:#E9C46A; --gold-d:#6E4F10;
+  --cream:#F6F0E4; --sand:#EADFC8; --line:rgba(14,34,64,.14); --muted:#4A5568;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;letter-spacing:.01em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Ruban */
+.ruban{background:var(--navy);color:#F4EBD6;font-size:13px;text-align:center;padding:8px 14px}
+.ruban b{color:var(--gold-l)}
+
+/* En-tête */
+.top{background:var(--cream);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque img{width:56px;height:56px;object-fit:cover;object-position:50% 40%;border-radius:12px;border:1px solid var(--line);background:#F5F1E8}
+.marque b{font-family:"Barlow Condensed";font-size:22px;color:var(--navy);letter-spacing:.04em;display:block;line-height:1}
+.marque small{font-size:12px;color:var(--gold-d);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.top .tel{font-weight:700;text-decoration:none;color:var(--navy);border:2px solid var(--navy);border-radius:40px;padding:9px 16px;font-size:15px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.top .tel:hover{background:var(--navy);color:#fff}
+
+/* Hero */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:kb 26s ease-in-out infinite alternate;transform-origin:60% 50%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,22,44,.6) 0%,rgba(9,22,44,.5) 30%,rgba(9,22,44,.88) 58%,rgba(9,22,44,.97) 100%)}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateX(-2%)}}
+#poussiere{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.plan{position:absolute;right:4%;top:9%;width:min(360px,42vw);opacity:.85;pointer-events:none}
+.plan path,.plan line,.plan rect{fill:none;stroke:var(--gold-l);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:trace 4.5s ease forwards .4s}
+.plan .cote{stroke:#fff;stroke-width:1;opacity:.65;stroke-dasharray:4 5;animation:none}
+.plan text{fill:#fff;font:600 11px Manrope;opacity:0;animation:apparait 1s ease forwards 4.2s}
+@keyframes trace{to{stroke-dashoffset:0}}
+@keyframes apparait{to{opacity:.85}}
+.hero .contenu{position:relative;padding:120px 0 56px;width:min(1120px,100% - 40px);margin-inline:auto}
+.surtitre{display:inline-block;background:rgba(9,22,44,.78);padding:6px 12px;border-radius:30px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);text-shadow:0 1px 6px rgba(0,0,0,.6);margin-bottom:14px}
+.hero h1{font-size:clamp(42px,8.4vw,86px);font-weight:700;max-width:13ch;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero h1 em{font-style:normal;color:var(--gold-l)}
+.hero h1 span{display:block;opacity:0;transform:translateY(24px);animation:monte .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span+span{animation-delay:.35s}
+@keyframes monte{to{opacity:1;transform:none}}
+.hero p.sous{max-width:56ch;font-size:clamp(16px,2.2vw,19px);margin:18px 0 26px;color:#F2EEE6;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:50px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.or{background:var(--gold);color:#14100A;box-shadow:0 8px 24px rgba(212,166,58,.35);animation:respire 3.2s ease-in-out infinite}
+.btn.clair{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.85);color:#fff;backdrop-filter:blur(4px)}
+.btn.navy{background:var(--navy);color:#fff}
+@keyframes respire{50%{box-shadow:0 8px 34px rgba(212,166,58,.6)}}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Onglets-sommaire collants (famille 7) */
+.onglets{position:sticky;top:0;z-index:30;background:rgba(246,240,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.onglets ul{list-style:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 20px;max-width:1160px;margin:auto}
+.onglets ul::-webkit-scrollbar{display:none}
+.onglets a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:40px;text-decoration:none;font-weight:700;font-size:14px;color:var(--navy);border:1.5px solid var(--line);white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.onglets a.actif{background:var(--navy);color:#fff;border-color:var(--navy)}
+.onglets a:focus-visible,.btn:focus-visible,.top .tel:focus-visible{outline:3px solid var(--gold-d);outline-offset:3px}
+
+/* Chiffres (signature E) */
+.chiffres{background:var(--navy);color:#fff;padding:34px 0;position:relative;overflow:hidden}
+.chiffres::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(233,196,106,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(233,196,106,.08) 1px,transparent 1px);background-size:28px 28px}
+.chiffres .grille{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.chiffres .c b{font-family:"Barlow Condensed";font-size:clamp(34px,5vw,50px);color:var(--gold-l);display:block;line-height:1}
+.chiffres .c span{font-size:14px;color:#E6E0D2}
+
+section{padding:84px 0}
+.titre-sec{margin-bottom:34px}
+.titre-sec .k{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-d)}
+.titre-sec h2{font-size:clamp(34px,5.4vw,56px);color:var(--navy);margin-top:6px}
+.titre-sec p{max-width:62ch;color:var(--muted);margin-top:12px;font-size:17px}
+
+/* Offres */
+.lagon{position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:28px;aspect-ratio:1600/837;background:var(--navy)}
+.lagon img{width:100%;height:100%;object-fit:cover}
+.lagon figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 18px;background:rgba(9,22,44,.88);color:#F4EFE4;font-size:13px}
+.offres{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.offre{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;position:relative;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.offre:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,34,64,.12)}
+.offre .badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--sand);color:var(--navy);padding:5px 11px;border-radius:30px;align-self:flex-start}
+.offre h3{font-size:44px;color:var(--navy);margin:14px 0 4px;letter-spacing:.06em}
+.offre .type{font-weight:700;color:var(--gold-d);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.offre p{color:var(--muted);margin:12px 0 20px;flex:1}
+.offre .prix{border-top:1px dashed var(--line);padding-top:16px}
+.offre .prix b{font-family:"Barlow Condensed";font-size:34px;color:var(--navy)}
+.offre .prix small{display:block;color:var(--muted);font-size:14px}
+.offre.phare{background:var(--navy);color:#fff;border-color:var(--navy)}
+.offre.phare h3,.offre.phare .prix b{color:#fff}
+.offre.phare p,.offre.phare .prix small{color:#DCD6C8}
+.offre.phare .type{color:var(--gold-l)}
+.offre.phare .badge{background:var(--gold);color:#14100A}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+
+/* Méthode */
+.methode{background:#fff}
+.etapes{position:relative;display:grid;gap:0;max-width:780px}
+.etapes::before{content:"";position:absolute;left:27px;top:10px;bottom:10px;width:2px;background:var(--sand)}
+.etapes .fil{position:absolute;left:27px;top:10px;width:2px;height:0;background:var(--gold);transition:height .2s linear}
+.etape{position:relative;display:grid;grid-template-columns:56px 1fr;gap:18px;padding:16px 0}
+.etape .n{width:56px;height:56px;border-radius:50%;background:var(--cream);border:2px solid var(--gold);display:grid;place-items:center;font-family:"Barlow Condensed";font-size:24px;font-weight:700;color:var(--navy);position:relative;z-index:1}
+.etape h3{font-size:26px;color:var(--navy);letter-spacing:.03em;margin-top:6px}
+.etape p{color:var(--muted)}
+.cite{margin-top:40px;padding:26px 28px;border-left:4px solid var(--gold);background:var(--cream);border-radius:0 var(--r) var(--r) 0;max-width:780px}
+.cite p{font-size:19px;color:var(--navy);font-weight:600}
+.cite small{display:block;margin-top:8px;color:var(--muted)}
+.valeurs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.valeurs span{border:1.5px solid var(--navy);color:var(--navy);border-radius:40px;padding:8px 16px;font-weight:700;font-size:14px}
+
+/* Du plan au chantier */
+.plan3d{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-bottom:40px}
+.plan3d figure{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.plan3d figure img{width:100%;height:auto;aspect-ratio:965/692;border-radius:10px}
+.plan3d .txt h3{font-size:34px;color:var(--navy)}
+.plan3d .txt p{color:var(--muted);margin-top:10px}
+.plan3d .txt .post{margin-top:16px;background:var(--navy);color:#F3EEE2;border-radius:14px;padding:16px 18px;font-size:15px}
+.plan3d .txt .post b{color:var(--gold-l)}
+.defile{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.defile figure{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.defile figure .cadre{aspect-ratio:4/3;overflow:hidden}
+.defile figure:first-child{grid-row:span 2}
+.defile figure:first-child .cadre{aspect-ratio:auto;flex:1;min-height:0;position:relative}
+.defile figure:first-child img{position:absolute;inset:0}
+.defile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.defile figure:hover img{transform:scale(1.05)}
+.defile figcaption{padding:12px 16px 16px;font-size:14px;color:var(--muted)}
+.defile figcaption b{display:block;color:var(--navy);font-size:16px}
+.astuce{display:none;font-size:13px;color:var(--muted);margin-top:4px}
+
+/* Finitions */
+.finitions{background:var(--sand)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trio figure{border-radius:var(--r);overflow:hidden;background:#fff}
+.trio .cadre{aspect-ratio:3/4;overflow:hidden}
+.trio img{width:100%;height:100%;object-fit:cover}
+.trio figcaption{padding:12px 16px;font-weight:700;color:var(--navy)}
+
+/* Avis */
+.avis{background:var(--navy);color:#fff;text-align:center;padding:70px 0}
+.avis blockquote{font-family:"Barlow Condensed";font-size:clamp(30px,5vw,50px);line-height:1.15;max-width:22ch;margin:auto}
+.avis blockquote::before{content:"“";display:block;color:var(--gold-l);font-size:80px;line-height:.6;margin-bottom:10px}
+.avis small{display:block;margin-top:16px;color:#D9D3C4;font-size:14px}
+
+/* Fêtes */
+.fetes{position:relative;overflow:hidden;background:linear-gradient(160deg,#102A4E,#0B1D38);color:#fff}
+.fetes .etoiles{position:absolute;inset:0;pointer-events:none}
+.fetes .etoiles i{position:absolute;width:6px;height:6px;background:var(--gold-l);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.55;animation:scint 3s ease-in-out infinite}
+@keyframes scint{50%{opacity:.15;transform:scale(.6)}}
+.fetes .boite{position:relative;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;border:1px solid rgba(233,196,106,.45);border-radius:24px;padding:40px 36px;background:rgba(255,255,255,.04)}
+.fetes .k{color:var(--gold-l)}
+.fetes h2{font-size:clamp(34px,5vw,52px);margin:8px 0 12px}
+.fetes p{color:#E6E0D2;max-width:56ch}
+.guirlande{position:absolute;top:0;left:0;right:0;height:26px}
+
+/* Contact */
+.contact .grille{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.carte{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.carte h3{font-size:30px;color:var(--navy);margin-bottom:14px}
+.ligne{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ligne:last-child{border:0}
+.ligne svg{width:22px;height:22px;flex:none;color:var(--gold-d);margin-top:3px}
+.ligne a{font-weight:700;text-decoration:none;color:var(--navy);word-break:break-word}
+.ligne a:hover{text-decoration:underline}
+.ligne small{display:block;color:var(--muted)}
+.carte.cta{background:var(--navy);color:#fff;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.carte.cta h3{color:#fff}
+.carte.cta p{color:#DDD7C9}
+
+footer{background:#0A1830;color:#CFC9BB;padding:36px 0 26px;font-size:14px;text-align:center}
+footer p+p{margin-top:8px}
+.atma-credit{margin-top:14px}
+
+/* Apparitions */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .offres,.trio,.contact .grille,.plan3d{grid-template-columns:1fr}
+  .chiffres .grille{grid-template-columns:repeat(2,1fr)}
+  .fetes .boite{grid-template-columns:1fr;padding:30px 22px}
+  .plan{width:200px;right:-14px;top:5%;opacity:.55}
+  .trio .cadre{aspect-ratio:4/3}
+  .defile{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 16px;margin-inline:-20px}
+  .defile figure{flex:0 0 78%;scroll-snap-align:start}
+  .defile figure:first-child .cadre{aspect-ratio:4/3;flex:none}
+  .astuce{display:block}
+}
+@media (max-width:480px){
+  section{padding:64px 0}
+  .marque b{font-size:19px}
+  .marque img{width:48px;height:48px}
+  .top .tel{padding:8px 12px;font-size:14px}
+  .top .tel .t{display:none}
+  .hero .contenu{padding-top:150px}
+  .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 span{opacity:1;transform:none}
+  .plan path,.plan line,.plan rect{stroke-dashoffset:0}
+  .plan text{opacity:.85}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour SB Concept Construction</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#accueil" aria-label="SB Concept Construction, accueil">
+      <img src="img/logo.jpg" alt="Logo SB Concept Construction" width="56" height="56">
+      <span><b>SB CONCEPT CONSTRUCTION</b><small>Construction · Rénovation · Aménagement</small></span>
+    </a>
+    <a class="tel" href="tel:+262692530572" aria-label="Appeler le 0692 53 05 72"><span class="t">0692&nbsp;53&nbsp;05&nbsp;72</span><span aria-hidden="true">&nbsp;☎</span></a>
+  </div>
+</header>
+
+<section class="hero" id="accueil" style="padding:0">
+  <div class="bg">
+    <img width="1400" height="1050" src="img/elevation-parpaings.jpg" srcset="img/elevation-parpaings-800.jpg 800w, img/elevation-parpaings.jpg 1400w" sizes="100vw" alt="Élévation des murs en parpaings sur un chantier SB Concept Construction, à flanc de colline">
+  </div>
+  <canvas id="poussiere" aria-hidden="true"></canvas>
+  <svg class="plan" viewBox="0 0 360 300" aria-hidden="true">
+    <rect x="40" y="130" width="230" height="130"/>
+    <path d="M28 138 L155 50 L282 138"/>
+    <rect x="70" y="170" width="50" height="40"/>
+    <rect x="185" y="170" width="50" height="90"/>
+    <line x1="40" y1="282" x2="270" y2="282" class="cote"/>
+    <line x1="296" y1="130" x2="296" y2="260" class="cote"/>
+    <text x="118" y="298">plan 2D / 3D</text>
+  </svg>
+  <div class="contenu">
+    <span class="surtitre">Sainte-Marie · La Réunion</span>
+    <h1><span>Construire avec méthode.</span><span><em>Réaliser avec passion.</em></span></h1>
+    <p class="sous">Construction, aménagement et rénovation complète, de la conception du plan 2D/3D à la réalisation. Un interlocuteur unique jusqu'à la remise des clés.</p>
+    <div class="btns">
+      <a class="btn or" href="https://wa.me/262692530572?text=Bonjour%2C%20je%20souhaite%20un%20devis%20gratuit%20pour%20mon%20projet%20de%20construction%20ou%20de%20r%C3%A9novation." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Devis gratuit sur WhatsApp</a>
+      <a class="btn clair" href="tel:+262692530572">Appeler le 0692 53 05 72</a>
+    </div>
+  </div>
+</section>
+
+<nav class="onglets" aria-label="Sommaire">
+  <ul>
+    <li><a href="#offres">Les 3 offres</a></li>
+    <li><a href="#methode">La méthode</a></li>
+    <li><a href="#chantiers">Du plan au chantier</a></li>
+    <li><a href="#finitions">Finitions</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="chiffres">
+  <div class="wrap grille">
+    <div class="c rv"><b>3</b><span>offres : PITON, LONTAN, LAGON</span></div>
+    <div class="c rv"><b>5</b><span>étapes prises en charge</span></div>
+    <div class="c rv"><b>2D/3D</b><span>votre plan, avant le premier parpaing</span></div>
+    <div class="c rv"><b>A&nbsp;→&nbsp;Z</b><span>de l'étude à la remise des clés</span></div>
+  </div>
+</div>
+
+<section id="offres">
+  <div class="wrap">
+    <div class="titre-sec rv">
+      <span class="k">Votre maison à La Réunion</span>
+      <h2>3 offres pour la maison qui vous ressemble</h2>
+      <p>Qualité, sérénité, sur-mesure : du prêt à finir au clé en main avec piscine, SB Concept Construction vous accompagne dans votre projet, selon vos envies et votre budget.</p>
+    </div>
+    <figure class="lagon rv">
+      <img width="1600" height="837" src="img/offre-lagon-visuel.jpg" srcset="img/offre-lagon-visuel-800.jpg 800w, img/offre-lagon-visuel.jpg 1600w" sizes="(max-width:1160px) 100vw, 1120px" alt="Maison contemporaine avec piscine à la tombée du jour" loading="lazy">
+      <figcaption>Maison avec piscine, photo publiée par SB Concept Construction (juin 2026)</figcaption>
+    </figure>
+    <div class="offres">
+      <article class="offre rv">
+        <span class="badge">Offre 1</span>
+        <h3>PITON</h3>
+        <span class="type">Prêt à finir</span>
+        <p>Pour ceux qui veulent bâtir leur projet à leur rythme.</p>
+        <div class="prix"><b>1 000 €/m²</b><small>soit 100 000 € pour 100 m²</small></div>
+      </article>
+      <article class="offre phare rv">
+        <span class="badge">Offre 2</span>
+        <h3>LONTAN</h3>
+        <span class="type">Clé en main</span>
+        <p>Une maison terminée, prête pour le confort et la tranquillité au quotidien.</p>
+        <div class="prix"><b>1 200 €/m²</b><small>soit 120 000 € pour 100 m²</small></div>
+      </article>
+      <article class="offre rv">
+        <span class="badge">Offre 3</span>
+        <h3>LAGON</h3>
+        <span class="type">Clé en main + piscine</span>
+        <p>Une maison prête à vivre avec une piscine, pour profiter pleinement de La Réunion.</p>
+        <div class="prix"><b>1 400 €/m²</b><small>soit 140 000 € pour 100 m²</small></div>
+      </article>
+    </div>
+    <p class="note rv">Tarifs tels que publiés par SB Concept Construction. Devis gratuit et sans engagement, adapté à votre terrain.</p>
+  </div>
+</section>
+
+<section class="methode" id="methode">
+  <div class="wrap">
+    <div class="titre-sec rv">
+      <span class="k">Nous prenons en charge chaque étape</span>
+      <h2>Donnons vie à vos idées</h2>
+      <p>Un accompagnement complet pour des projets de construction et d'aménagement sur mesure, pensés pour durer.</p>
+    </div>
+    <div class="etapes" id="etapes">
+      <span class="fil" id="fil"></span>
+      <div class="etape rv"><span class="n">01</span><div><h3>Étude personnalisée</h3><p>Analyse de vos besoins et de votre terrain.</p></div></div>
+      <div class="etape rv"><span class="n">02</span><div><h3>Permis de construire</h3><p>Gestion complète de votre dossier.</p></div></div>
+      <div class="etape rv"><span class="n">03</span><div><h3>Dossier assainissement</h3><p>Conception et mise en conformité SPANC.</p></div></div>
+      <div class="etape rv"><span class="n">04</span><div><h3>Estimation détaillée</h3><p>Une vision claire de votre budget.</p></div></div>
+      <div class="etape rv"><span class="n">05</span><div><h3>Suivi de chantier</h3><p>Un interlocuteur unique jusqu'à la livraison.</p></div></div>
+    </div>
+    <div class="cite rv">
+      <p>« De la première réflexion jusqu'à la remise des clés, nous sommes à vos côtés pour vous simplifier chaque étape. »</p>
+      <small>SB Concept Construction, « Construire en toute confiance », 28 juin 2026</small>
+    </div>
+    <div class="valeurs rv">
+      <span>Savoir-faire et expérience</span><span>Accompagnement de A à Z</span><span>Matériaux de qualité</span><span>Entreprise locale</span><span>Finitions soignées</span>
+    </div>
+  </div>
+</section>
+
+<section id="chantiers">
+  <div class="wrap">
+    <div class="titre-sec rv">
+      <span class="k">Du plan au chantier</span>
+      <h2>Votre projet, notre expertise, notre engagement</h2>
+    </div>
+    <div class="plan3d">
+      <figure class="rv"><img width="965" height="692" src="img/perspectives-3d-villa-f4.jpg" alt="Quatre perspectives 3D d'une villa, extraites du dossier de permis de construire" loading="lazy"></figure>
+      <div class="txt rv">
+        <h3>Le plan d'abord, en 2D et en 3D</h3>
+        <p>La conception du plan 2D/3D fait partie de l'accompagnement : votre future maison se découvre sous tous les angles, puis le dossier de permis suit.</p>
+        <div class="post"><b>20 juin 2026</b> · « Permis de construire validé. Villa type F4 120 m². Lancement de la construction. »</div>
+      </div>
+    </div>
+    <div class="defile" tabindex="0" aria-label="Photos de chantiers, faire défiler">
+      <figure class="v rv"><div class="cadre"><img width="1000" height="1332" src="img/terrassement-colline.jpg" srcset="img/terrassement-colline-800.jpg 800w, img/terrassement-colline.jpg 1000w" sizes="380px" alt="Terrassement d'une parcelle en pente, avec étaiement bois" loading="lazy"></div><figcaption><b>Terrassement</b>Juin 2026, un terrain en pente se prépare.</figcaption></figure>
+      <figure class="v rv"><div class="cadre"><img width="800" height="1065" src="img/fondations-soubassement.jpg" alt="Soubassement en parpaings et fondations sur un terrain en pente" loading="lazy"></div><figcaption><b>Fondations</b>Juin 2026, le soubassement prend place.</figcaption></figure>
+      <figure class="rv"><div class="cadre"><img width="1400" height="1050" src="img/elevation-parpaings.jpg" srcset="img/elevation-parpaings-800.jpg 800w, img/elevation-parpaings.jpg 1400w" sizes="380px" alt="Élévation des murs en parpaings avec étais rouges" loading="lazy"></div><figcaption><b>Élévation</b>Août 2026, « Progress ».</figcaption></figure>
+      <figure class="rv"><div class="cadre"><img width="1400" height="1050" src="img/gros-oeuvre-structure.jpg" srcset="img/gros-oeuvre-structure-800.jpg 800w, img/gros-oeuvre-structure.jpg 1400w" sizes="380px" alt="Gros œuvre d'un bâtiment en parpaings, structure en place" loading="lazy"></div><figcaption><b>Gros œuvre</b>Août 2026, les murs montent.</figcaption></figure>
+      <figure class="rv"><div class="cadre"><img width="1400" height="1050" src="img/chantier-sainte-suzanne.jpg" srcset="img/chantier-sainte-suzanne-800.jpg 800w, img/chantier-sainte-suzanne.jpg 1400w" sizes="380px" alt="Rue résidentielle à Sainte-Suzanne, au démarrage d'un chantier particulier" loading="lazy"></div><figcaption><b>Chantier à Sainte-Suzanne</b>25 août 2026, démarrage d'un chantier particulier.</figcaption></figure>
+    </div>
+    <p class="astuce">Faites glisser pour suivre le chantier →</p>
+  </div>
+</section>
+
+<section class="finitions" id="finitions">
+  <div class="wrap">
+    <div class="titre-sec rv">
+      <span class="k">Finitions soignées</span>
+      <h2>Jusqu'au dernier détail</h2>
+      <p>Chambre, dressing, escalier : des intérieurs terminés, publiés par l'équipe en juin 2026.</p>
+    </div>
+    <div class="trio">
+      <figure class="rv"><div class="cadre"><img width="1000" height="1333" src="img/chambre-finitions.jpg" srcset="img/chambre-finitions-800.jpg 800w, img/chambre-finitions.jpg 1000w" sizes="(max-width:860px) 72vw, 360px" alt="Chambre terminée, parquet bois, murs blancs et suspension en osier" loading="lazy"></div><figcaption>Chambre lumineuse</figcaption></figure>
+      <figure class="rv"><div class="cadre"><img width="1000" height="1333" src="img/dressing-sur-mesure.jpg" srcset="img/dressing-sur-mesure-800.jpg 800w, img/dressing-sur-mesure.jpg 1000w" sizes="(max-width:860px) 72vw, 360px" alt="Dressing aménagé avec étagères et tiroirs" loading="lazy"></div><figcaption>Dressing aménagé</figcaption></figure>
+      <figure class="rv"><div class="cadre"><img width="1000" height="1333" src="img/escalier-interieur.jpg" srcset="img/escalier-interieur-800.jpg 800w, img/escalier-interieur.jpg 1000w" sizes="(max-width:860px) 72vw, 360px" alt="Escalier intérieur avec main courante noire" loading="lazy"></div><figcaption>Escalier intérieur</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="avis">
+  <div class="wrap rv">
+    <blockquote>Équipe sérieuse et à l'écoute du début à la fin.</blockquote>
+    <small>Avis client publié sur la page Facebook de SB Concept Construction</small>
+  </div>
+</div>
+
+<section class="fetes" id="fetes">
+  <svg class="guirlande" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q150 26 300 4 T600 4 T900 4 T1200 4" fill="none" stroke="#E9C46A" stroke-opacity=".5" stroke-width="1.5"/></svg>
+  <div class="etoiles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="boite rv">
+      <div>
+        <span class="k" style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700">Pendant les fêtes</span>
+        <h2>Autour de la table, on dessine la maison de demain</h2>
+        <p>Les fêtes en famille sont le bon moment pour parler du projet : une maison PITON, LONTAN ou LAGON, une rénovation, un aménagement. Envoyez vos idées à SB Concept Construction et démarrez l'année avec une étude personnalisée et votre devis gratuit.</p>
+      </div>
+      <a class="btn or" href="https://wa.me/262692530572?text=Bonjour%2C%20pendant%20les%20f%C3%AAtes%20nous%20avons%20parl%C3%A9%20de%20notre%20projet%20de%20maison%20en%20famille.%20Pouvons-nous%20en%20discuter%20%3F" target="_blank" rel="noopener">Parler de mon projet</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="titre-sec rv">
+      <span class="k">Contactez-nous</span>
+      <h2>Concrétisons votre projet</h2>
+    </div>
+    <div class="grille">
+      <div class="carte rv">
+        <h3>Sébastien Boyer<small style="display:block;font-family:Manrope;font-size:14px;color:var(--muted);font-weight:600;margin-top:4px">SB Concept Construction</small></h3>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><div><a href="tel:+262692530572">0692 53 05 72</a><small>Appel ou WhatsApp</small></div></div>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><div><a href="mailto:sbconceptconstruction@gmail.com">sbconceptconstruction@gmail.com</a><small>Pour vos plans et photos de terrain</small></div></div>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><a href="https://www.google.com/maps/search/?api=1&query=72+route+de+l%27Esp%C3%A9rance+97438+Sainte-Marie+La+R%C3%A9union" target="_blank" rel="noopener">72 route de l'Espérance<br>97438 Sainte-Marie</a><small>La Réunion</small></div></div>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8Z"/></svg><div><a href="https://www.facebook.com/p/SB-Concept-Construction-61553560432151/" target="_blank" rel="noopener">Page Facebook</a><small>Les chantiers en cours, en photos et en reels</small></div></div>
+      </div>
+      <div class="carte cta rv">
+        <h3>Demandez votre devis gratuit</h3>
+        <p>Sans engagement : racontez votre projet, votre terrain, vos envies. Construction, rénovation, aménagement : le premier échange est simple et sans engagement.</p>
+        <a class="btn or" href="https://wa.me/262692530572?text=Bonjour%2C%20je%20souhaite%20un%20devis%20gratuit%20pour%20mon%20projet." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        <a class="btn clair" href="tel:+262692530572">Appeler le 0692 53 05 72</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:#fff">SB CONCEPT CONSTRUCTION</b> · Construction, rénovation, aménagement · Sainte-Marie, La Réunion</p>
+    <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de SB Concept Construction.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Apparitions
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// Onglets actifs
+const liens=[...document.querySelectorAll('.onglets a')];
+const secs=liens.map(a=>document.querySelector(a.getAttribute('href')));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){liens.forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+e.target.id));const a=liens.find(a=>a.classList.contains('actif'));if(a){const u=a.parentElement.parentElement;u.scrollTo({left:a.offsetLeft-(u.clientWidth-a.offsetWidth)/2,behavior:reduit?'auto':'smooth'})}}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&io2.observe(s));
+// Fil de la méthode
+const et=document.getElementById('etapes'),fil=document.getElementById('fil');
+function majFil(){const r=et.getBoundingClientRect(),h=innerHeight*.6;const p=Math.min(1,Math.max(0,(h-r.top)/r.height));fil.style.height=(p*(r.height-20))+'px'}
+addEventListener('scroll',majFil,{passive:true});majFil();
+// Étoiles des fêtes
+const et2=document.querySelector('.fetes .etoiles');
+for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*3)+'s';const k=4+Math.random()*6;s.style.width=s.style.height=k+'px';et2.appendChild(s)}
+// Poussière de chantier (hero)
+if(reduit)return;
+const c=document.getElementById('poussiere'),x=c.getContext('2d');let W,H,P=[],run=true;
+function taille(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+taille();addEventListener('resize',taille);
+for(let i=0;i<30;i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.00008+Math.random()*.00022,d:Math.random()*6.28,o:.15+Math.random()*.35});
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(boucle)});
+function boucle(){if(!run)return;x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.0003;if(p.y<-.02){p.y=1.02;p.x=Math.random()}x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.28);x.fillStyle='rgba(233,206,150,'+p.o+')';x.fill()}requestAnimationFrame(boucle)}
+requestAnimationFrame(boucle);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="SB Concept Construction" defer></script>
+</body>
+</html>

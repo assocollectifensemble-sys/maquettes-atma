@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chez Maz by Madi · Snack au cœur de Saint-Pierre</title>
+<meta name="description" content="Pizza pâte fine, salades, grillades et sandwichs, sur place ou à emporter, 45A rue François de Mahy à Saint-Pierre.">
+<meta property="og:title" content="Chez Maz by Madi · Snack au cœur de Saint-Pierre">
+<meta property="og:description" content="Pizza pâte fine, mais aussi salade, grillade, sandwich… sur place ou à emporter, en plein centre-ville de Saint-Pierre.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/chez-maz-by-madi-saint-pierre/img/og-chez-maz.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/chez-maz-by-madi-saint-pierre/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bois:#2b1b10; --bois2:#3d2817; --bois3:#56391f;
+  --jaune:#ffc700; --jaune2:#ffd84d; --creme:#fbf4e6; --papier:#f4ead6;
+  --encre:#1d140d; --gris:#5b4b3e; --blanc:#fff; --rouge:#a82a17;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--encre);background:var(--encre);line-height:1.6;overflow-x:hidden;padding-bottom:62px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Ruban */
+.ribbon{background:var(--encre);color:#f3e7cf;font-size:13px;text-align:center;padding:8px 14px;line-height:1.4}
+.ribbon b{color:var(--jaune)}
+
+/* En-tête — famille 6 « index éditorial » */
+.top{position:sticky;top:0;z-index:40;background:rgba(43,27,16,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,199,0,.18)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex-shrink:0}
+.marque img{width:auto;height:40px}
+.index{display:flex;gap:4px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.index::-webkit-scrollbar{display:none}
+.index a{position:relative;display:flex;align-items:baseline;gap:6px;padding:12px 10px;min-height:44px;text-decoration:none;color:#f3e7cf;font-size:15px;white-space:nowrap}
+.index a small{font-family:Anton,sans-serif;color:var(--jaune);font-size:12px;letter-spacing:.06em}
+.index a svg{position:absolute;left:8px;right:8px;bottom:4px;width:calc(100% - 16px);height:8px;opacity:0;transition:opacity .3s}
+.index a svg path{stroke:var(--jaune);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset .6s ease}
+.index a.actif svg,.index a:hover svg{opacity:1}
+.index a.actif svg path,.index a:hover svg path{stroke-dashoffset:0}
+.index a:focus-visible,.btn:focus-visible,.barre a:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.btn.tel-top{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 50%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,20,13,.62) 0%,rgba(29,20,13,.6) 25%,rgba(29,20,13,.88) 48%,rgba(29,20,13,.96) 100%)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+#vapeur{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.hero .wrap{padding:90px 0 64px}
+.sur{display:inline-flex;background:rgba(29,20,13,.78);padding:7px 14px 7px 12px;border-radius:999px;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--jaune2);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.sur::before{content:"";width:34px;height:2px;background:var(--jaune)}
+.hero h1{font-family:Anton,sans-serif;font-weight:400;line-height:.92;margin:14px 0 6px;font-size:clamp(64px,15vw,150px);letter-spacing:.01em;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.hero h1 .c{color:#fff;display:block;font-size:.55em}
+.hero h1 .m{color:var(--jaune)}
+.hero .by{font-family:Caveat,cursive;font-size:clamp(34px,6vw,52px);color:#fff;margin:-4px 0 18px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.hero p.accroche{max-width:560px;font-size:clamp(18px,2.4vw,21px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.75)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.jaune{background:var(--jaune);color:var(--encre);box-shadow:0 8px 26px rgba(255,199,0,.35);animation:souffle 3.2s ease-in-out infinite}
+.btn.clair{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.75)}
+.btn.sombre{background:var(--encre);color:#fff}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+@keyframes souffle{0%,100%{box-shadow:0 8px 26px rgba(255,199,0,.3)}50%{box-shadow:0 8px 38px rgba(255,199,0,.6)}}
+.puces{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:15px;color:#f6ecd6}
+.puces span{display:flex;align-items:center;gap:8px}
+.puces i{width:8px;height:8px;border-radius:50%;background:var(--jaune);display:inline-block}
+
+/* Citation (signature de transition) */
+.citation{background:var(--bois);color:#fff;padding:64px 0 70px;position:relative;
+  background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 2px,transparent 2px 64px),linear-gradient(180deg,var(--bois) 0%,var(--bois2) 100%)}
+.citation blockquote{font-family:Caveat,cursive;font-size:clamp(30px,4.6vw,48px);line-height:1.2;max-width:900px;margin:0 auto;text-align:center;color:#fff}
+.citation blockquote em{font-style:normal;color:var(--jaune)}
+.citation cite{display:block;text-align:center;margin-top:16px;font-style:normal;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#e9dcc2}
+.dechire{display:block;width:100%;height:26px}
+
+/* Sections */
+section{padding:84px 0}
+.num{font-family:Anton,sans-serif;color:var(--rouge);font-size:15px;letter-spacing:.12em}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(38px,6vw,62px);line-height:1;margin:6px 0 16px;letter-spacing:.01em}
+h2 .j{color:var(--bois3);font-family:Caveat,cursive;font-weight:700;font-size:.7em;margin-left:6px}
+.intro{max-width:640px;color:var(--gris);font-size:18px}
+
+/* La carte */
+#carte{background:var(--creme)}
+.familles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 40px}
+.fam{background:#fff;border-radius:var(--r);padding:22px 20px;border:1px solid #eadcc2;transition:transform .25s,box-shadow .25s}
+.fam:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(61,40,23,.12)}
+.fam b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;letter-spacing:.02em;color:var(--encre)}
+.fam.vedette{background:var(--encre);color:#fff;border-color:var(--encre)}
+.fam.vedette b{color:var(--jaune)}
+.fam p{font-size:15px;color:inherit;opacity:.9;margin-top:4px}
+.plats{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.plat{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bois);color:#fff;grid-column:span 4}
+.plat.large{grid-column:span 8}
+.plat figure{aspect-ratio:4/3;overflow:hidden}
+.plat.haut figure{aspect-ratio:4/5}
+.plat img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.plat:hover img{transform:scale(1.06)}
+.plat .leg{padding:16px 18px 18px}
+.plat .leg b{display:block;font-size:18px}
+.plat .leg span{font-size:14px;color:#e8dbc1}
+.plat .tag{position:absolute;top:14px;left:14px;background:var(--jaune);color:var(--encre);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.note-carte{margin-top:26px;font-size:15px;color:var(--gris)}
+
+/* En images : galerie au doigt */
+#images{background:var(--papier);padding-bottom:70px}
+.galerie{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 18px;margin:0 -20px;scrollbar-width:thin}
+.galerie figure{flex:0 0 min(78%,360px);scroll-snap-align:center;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(61,40,23,.12)}
+.galerie .cadre{aspect-ratio:1/1;overflow:hidden}
+.galerie img{width:100%;height:100%;object-fit:cover}
+.galerie figcaption{padding:12px 16px;font-size:14px;color:var(--gris)}
+.galerie figcaption b{color:var(--encre)}
+.glisse{font-size:14px;color:var(--gris);display:flex;align-items:center;gap:8px}
+
+/* Horaires */
+#horaires{background:var(--bois);color:#fff;
+  background-image:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 2px,transparent 2px 72px),linear-gradient(160deg,var(--bois2),var(--bois))}
+#horaires .num{color:var(--jaune)}
+#horaires h2 .j{color:var(--jaune2)}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start;margin-top:20px}
+.ardoise{background:rgba(0,0,0,.28);border:1.5px solid rgba(255,199,0,.4);border-radius:var(--r);padding:26px 26px 18px}
+.ardoise .ligne{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.22);font-size:18px}
+.ardoise .ligne:last-child{border-bottom:0}
+.ardoise .ligne b{font-weight:700}
+.ardoise .ligne span{font-family:Anton,sans-serif;letter-spacing:.04em;color:var(--jaune);font-size:20px;text-align:right}
+.ardoise .ligne.repos span{color:#e9dcc2;font-family:"DM Sans";font-size:16px;font-weight:500}
+.aujourdhui{display:inline-block;margin-left:8px;font-size:12px;background:transparent;color:#ffc700;border:1.5px solid #ffc700;padding:2px 9px;border-radius:999px;vertical-align:middle;font-weight:700}
+.infos-h p{color:#f1e6d0;margin-bottom:14px;font-size:17px}
+.infos-h .pastille{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.infos-h .pastille svg{width:26px;height:26px;flex-shrink:0;color:var(--jaune)}
+
+/* Avis */
+#avis{background:var(--creme)}
+.note-g{display:flex;align-items:center;gap:16px;margin:10px 0 30px;flex-wrap:wrap}
+.note-g .gros{font-family:Anton,sans-serif;font-size:64px;line-height:1;color:var(--encre)}
+.etoiles{color:#8a5a00;font-size:22px;letter-spacing:3px}
+.avis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.carte-avis{background:#fff;border-radius:var(--r);padding:24px;border:1px solid #eadcc2;position:relative}
+.carte-avis::before{content:"“";position:absolute;top:-6px;right:18px;font-family:Anton,sans-serif;font-size:80px;color:var(--jaune);line-height:1}
+.carte-avis p{font-size:16.5px;color:var(--encre)}
+.carte-avis footer{margin-top:14px;font-size:14px;color:var(--gris)}
+
+/* Fêtes */
+#fetes{background:linear-gradient(135deg,#3a1610 0%,#2b1b10 100%);color:#fff;position:relative;overflow:hidden}
+#fetes .num{color:var(--jaune)}
+.fete-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.fete-grid p{color:#f1e6d0;font-size:18px;margin-bottom:12px}
+.ticket{background:var(--creme);color:var(--encre);border-radius:20px;padding:30px 28px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35);transform:rotate(-1.5deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:28px;height:28px;border-radius:50%;background:#311a10;transform:translateY(-50%)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.ticket .t1{font-family:Caveat,cursive;font-size:30px;color:var(--rouge);line-height:1}
+.ticket .t2{font-family:Anton,sans-serif;font-size:40px;line-height:1.05;margin:6px 0 10px}
+.ticket .t3{font-size:15px;color:var(--gris);border-top:2px dashed #d8c6a4;padding-top:12px;margin-top:12px}
+.ticket .illu{font-size:12px;color:var(--gris);text-align:right;margin-top:8px;font-style:italic}
+.guirlande{position:absolute;top:0;left:0;width:100%;height:34px;pointer-events:none}
+
+/* Venir */
+#venir{background:var(--papier)}
+.vgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:stretch}
+.coord{background:#fff;border-radius:var(--r);padding:28px;border:1px solid #eadcc2}
+.coord .l{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #f0e4cc;align-items:flex-start}
+.coord .l:last-of-type{border-bottom:0}
+.coord .l svg{width:24px;height:24px;color:var(--rouge);flex-shrink:0;margin-top:2px}
+.coord .l a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--jaune)}
+.coord .l small{display:block;color:var(--gris);font-size:14px}
+.carto{border-radius:var(--r);overflow:hidden;min-height:340px;background:#e6d7bb;border:1px solid #eadcc2}
+.carto iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+/* Pied */
+.pied{background:var(--encre);color:#e9dcc2;padding:46px 0 96px;text-align:center;font-size:14px}
+.pied img{height:54px;width:auto;margin:0 auto 14px}
+.pied p{margin:6px 0}
+.pied a{color:var(--jaune)}
+
+/* Barre basse mobile */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(3,1fr);background:var(--encre);border-top:2px solid var(--jaune)}
+.barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.barre a svg{width:22px;height:22px;color:var(--jaune)}
+.barre a.wa{background:var(--jaune);color:var(--encre)}
+.barre a.wa svg{color:var(--encre)}
+
+/* Apparitions */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.vu{opacity:1;transform:none}
+.apparait{opacity:0;transform:translateY(18px);animation:monte .9s ease forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}
+@keyframes monte{to{opacity:1;transform:none}}
+
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .pied{padding-bottom:30px}
+  .barre{display:none}
+  .btn.tel-top{display:inline-flex;min-height:44px;padding:8px 18px;font-size:15px}
+}
+@media (max-width:899px){
+  .top .wrap{flex-wrap:wrap;gap:0;min-height:0;padding-top:8px}
+  .marque img{height:34px}
+  .top nav{width:100%;min-width:0}
+  .index{width:100%;margin:0;padding-bottom:2px}
+  .index a{padding:10px 10px;font-size:14px}
+  .familles{grid-template-columns:repeat(2,1fr)}
+  .plat,.plat.large{grid-column:span 12}
+  .hgrid,.fete-grid,.vgrid{grid-template-columns:1fr}
+  .avis{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .ticket{transform:none}
+}
+@media (max-width:520px){
+  .index{justify-content:space-between}
+  .index a{padding:10px 3px;font-size:13px;gap:2px}
+  .index a small{font-size:10px}
+}
+@media (max-width:420px){
+  .index a small{display:none}
+  .hero .wrap{padding:70px 0 46px}
+  .btn{width:100%}
+  .fam{padding:18px 16px}
+  .fam b{font-size:22px}
+  .ardoise{padding:18px 18px 10px}
+  .ardoise .ligne{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.apparait{opacity:1;transform:none}
+  #vapeur{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Chez Maz by Madi</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#accueil" aria-label="Chez Maz by Madi, accueil"><img src="img/logo-chez-maz.webp" alt="Logo Chez Maz by Madi" width="480" height="221"></a>
+    <nav aria-label="Sommaire">
+      <ul class="index">
+        <li><a href="#carte"><small>01</small>La carte<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 25 2, 50 7, 98 3"/></svg></a></li>
+        <li><a href="#images"><small>02</small>En images<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 25 2, 50 7, 98 3"/></svg></a></li>
+        <li><a href="#horaires"><small>03</small>Horaires<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 25 2, 50 7, 98 3"/></svg></a></li>
+        <li><a href="#avis"><small>04</small>Avis<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 25 2, 50 7, 98 3"/></svg></a></li>
+        <li><a href="#venir"><small>05</small>Venir<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 25 2, 50 7, 98 3"/></svg></a></li>
+      </ul>
+    </nav>
+    <a class="btn jaune tel-top" href="tel:+262693066605">0693 06 66 05</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil" style="padding:0">
+  <div class="bg"><img src="img/pates-coriandre.webp" srcset="img/pates-coriandre-800.webp 800w, img/pates-coriandre.webp 1600w" sizes="100vw" alt="Assiette de pâtes à la sauce tomate et coriandre fraîche, publiée par Chez Maz" width="1600" height="1200" fetchpriority="high"></div>
+  <canvas id="vapeur" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="sur apparait">Snack · centre-ville de Saint-Pierre</span>
+    <h1 class="apparait d1"><span class="c">Chez</span><span class="m">Maz</span></h1>
+    <p class="by apparait d2">by Madi</p>
+    <p class="accroche apparait d3">Pizza pâte fine, mais aussi salade, grillade, sandwich… sur place ou à emporter.</p>
+    <div class="ctas apparait d4">
+      <a class="btn jaune" href="tel:+262693066605"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Commander au 0693 06 66 05</a>
+      <a class="btn clair" href="#carte">Voir la carte</a>
+    </div>
+    <div class="puces apparait d4">
+      <span><i></i>Sur place</span><span><i></i>À emporter</span><span><i></i>45A rue François de Mahy</span>
+    </div>
+  </div>
+</section>
+
+<div class="citation">
+  <blockquote class="rv">« Les meilleurs <em>tenders</em> de l'île pour ma part, fait minute, bien croustillant et surtout <em>fait maison</em>. »</blockquote>
+  <cite class="rv">Ayad M. · avis Google</cite>
+</div>
+<svg class="dechire" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true" style="background:var(--creme);margin-top:-1px"><path d="M0 0 H1200 V8 L1170 18 L1130 6 L1090 20 L1040 8 L1000 22 L950 7 L905 19 L860 5 L815 21 L770 9 L720 20 L680 6 L630 19 L590 8 L540 22 L500 6 L455 18 L410 7 L360 21 L320 8 L270 19 L230 6 L180 20 L140 8 L95 19 L50 6 L0 16 Z" fill="#3d2817"/></svg>
+
+<section id="carte">
+  <div class="wrap">
+    <span class="num">01 · LA CARTE</span>
+    <h2 class="rv">Ce qui sort de la cuisine <span class="j">de Madi</span></h2>
+    <p class="intro rv">Une spécialité, la pizza pâte fine, et tout ce qui fait le bonheur d'une pause déjeuner au centre-ville : salades fraîches, grillades et sandwichs, à savourer sur place ou à emporter.</p>
+
+    <div class="familles">
+      <div class="fam vedette rv"><b>Pizza</b><p>Pâte fine, la spécialité de la maison.</p></div>
+      <div class="fam rv"><b>Salades</b><p>Salade du chef, crevette ananas, jambon de poulet…</p></div>
+      <div class="fam rv"><b>Grillades</b><p>Brochette de bœuf frais, poulet grillé, frites et salade.</p></div>
+      <div class="fam rv"><b>Sandwichs</b><p>À croquer sur place ou à emporter.</p></div>
+    </div>
+
+    <div class="plats">
+      <article class="plat large rv">
+        <span class="tag">Grillade</span>
+        <figure><img src="img/poulet-grille-frites.webp" srcset="img/poulet-grille-frites-800.webp 800w, img/poulet-grille-frites.webp 1100w" sizes="(max-width:899px) 100vw, 740px" alt="Poulet grillé doré, frites et salade dans une assiette jaune" width="1100" height="706" loading="lazy" style="object-position:50% 50%"></figure>
+        <div class="leg"><b>Poulet grillé, frites, salade</b><span>Publié sur la page Chez Maz</span></div>
+      </article>
+      <article class="plat rv">
+        <span class="tag">Grillade</span>
+        <figure><img src="img/brochette-boeuf.webp" alt="Brochettes de bœuf grillées, frites et salade" width="756" height="648" loading="lazy"></figure>
+        <div class="leg"><b>Brochette de bœuf frais</b><span>« pour émerveiller vos papilles »</span></div>
+      </article>
+      <article class="plat haut rv">
+        <span class="tag">Salade</span>
+        <figure><img src="img/salade-du-chef.webp" alt="Salade du chef : laitue, maïs, tomates, olives noires" width="900" height="852" loading="lazy"></figure>
+        <div class="leg"><b>Salade du chef</b><span>Fraîche et généreuse</span></div>
+      </article>
+      <article class="plat haut rv">
+        <span class="tag">Salade</span>
+        <figure><img src="img/salade-crevette-ananas.webp" alt="Salade crevette ananas, tomates et olives" width="605" height="729" loading="lazy"></figure>
+        <div class="leg"><b>Salade crevette ananas</b><span>Légère, à déguster sur place</span></div>
+      </article>
+      <article class="plat haut rv">
+        <span class="tag">Du moment</span>
+        <figure><img src="img/pates-vue-dessus.webp" srcset="img/pates-vue-dessus-800.webp 800w, img/pates-vue-dessus.webp 900w" sizes="(max-width:899px) 100vw, 360px" alt="Assiette de pâtes sauce tomate et coriandre, vue de dessus" width="900" height="1200" loading="lazy"></figure>
+        <div class="leg"><b>Assiette du moment</b><span>Publiée en septembre 2025</span></div>
+      </article>
+    </div>
+    <p class="note-carte rv">Les plats du jour et les nouveautés sont annoncés sur <a href="https://www.facebook.com/chezmaz974" target="_blank" rel="noopener">notre page Facebook</a>. Un appel au <a href="tel:+262693066605">0693 06 66 05</a> pour connaître la carte du jour.</p>
+  </div>
+</section>
+
+<section id="images">
+  <div class="wrap">
+    <span class="num">02 · EN IMAGES</span>
+    <h2 class="rv">Des assiettes qui donnent faim</h2>
+    <p class="glisse rv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Faites glisser pour tout voir</p>
+    <div class="galerie" tabindex="0" aria-label="Galerie des plats">
+      <figure><div class="cadre"><img src="img/brochette-boeuf.webp" alt="Brochette de bœuf, frites et salade" loading="lazy" width="756" height="648"></div><figcaption><b>Brochette de bœuf frais, frites, salade</b><br>« N'hésitez pas à réserver »</figcaption></figure>
+      <figure><div class="cadre"><img src="img/salade-du-chef.webp" alt="Salade du chef" loading="lazy" width="900" height="852"></div><figcaption><b>Salade du chef</b><br>Une salade légère à venir déguster sur place</figcaption></figure>
+      <figure><div class="cadre"><img src="img/poulet-grille-frites.webp" alt="Poulet grillé et frites" loading="lazy" width="1100" height="706"></div><figcaption><b>Poulet grillé, frites, salade</b><br>Sur place ou à emporter</figcaption></figure>
+      <figure><div class="cadre"><img src="img/salade-crevette-ananas.webp" alt="Salade crevette ananas" loading="lazy" width="605" height="729"></div><figcaption><b>Salade crevette ananas</b><br>Publiée sur la page Chez Maz</figcaption></figure>
+      <figure><div class="cadre"><img src="img/pates-coriandre.webp" alt="Pâtes à la coriandre" loading="lazy" width="1600" height="1200"></div><figcaption><b>Assiette du moment</b><br>Septembre 2025</figcaption></figure>
+      <figure><div class="cadre" style="background:#111;display:flex;align-items:center"><img src="img/logo-chez-maz.webp" alt="Logo Chez Maz by Madi" loading="lazy" width="480" height="221" style="height:auto;object-fit:contain"></div><figcaption><b>Chez Maz by Madi</b><br>45A rue François de Mahy, Saint-Pierre</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="horaires">
+  <div class="wrap">
+    <span class="num">03 · HORAIRES</span>
+    <h2 class="rv">On vous attend <span class="j">avec plaisir !</span></h2>
+    <div class="hgrid">
+      <div class="ardoise rv" id="ardoise">
+        <div class="ligne" data-j="1 2 3"><b>Lundi → mercredi</b><span>9 h – 20 h</span></div>
+        <div class="ligne" data-j="4"><b>Jeudi</b><span>9 h – 14 h</span></div>
+        <div class="ligne" data-j="5 6"><b>Vendredi → samedi</b><span>9 h – 20 h 30</span></div>
+        <div class="ligne repos" data-j="0"><b>Dimanche</b><span>Jour de repos</span></div>
+      </div>
+      <div class="infos-h rv">
+        <div class="pastille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p style="margin:0">Le jeudi, le snack vous accueille désormais le midi, de 9 h à 14 h.</p></div>
+        <div class="pastille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 5v4M15 5v4"/></svg><p style="margin:0">Braderie, Ramadan, jours de fête : les horaires spéciaux sont annoncés sur notre page Facebook.</p></div>
+        <div class="pastille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><p style="margin:0">Sur place ou à emporter, en plein centre-ville de Saint-Pierre.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <span class="num">04 · AVIS</span>
+    <h2 class="rv">Ils en parlent mieux que nous</h2>
+    <div class="note-g rv"><span class="gros">4,6</span><div><div class="etoiles" aria-label="4,6 sur 5">★★★★★</div><span style="color:var(--gris);font-size:15px">37 avis sur Google</span></div></div>
+    <div class="avis">
+      <blockquote class="carte-avis rv"><p>Petit snack sympa pour des moments gourmands en famille, calme, propre, appétissant avec des prix très abordables pour un max de plaisirs gustatifs.</p><footer>Cédric G. · avis Google</footer></blockquote>
+      <blockquote class="carte-avis rv"><p>Très bon rapport qualité prix pour les américains bouchons […], mon préféré à Saint Pierre !</p><footer>Selena · avis Google</footer></blockquote>
+      <blockquote class="carte-avis rv"><p>Les meilleurs tacos de saint pierre. Bon et rapide.</p><footer>Meissane S. · avis Google</footer></blockquote>
+      <blockquote class="carte-avis rv"><p>1er test, américain poulet croustillant vraiment pas mal. Bon rapport qualité prix.</p><footer>Ark_hdi · avis Google</footer></blockquote>
+      <blockquote class="carte-avis rv"><p>Pour la pause repas faut s’y arrêter, sandwich varié, bon accueil, nickel 👌</p><footer>Amicale Futsal · avis Google</footer></blockquote>
+      <blockquote class="carte-avis rv"><p>Service agréable, rapide. Je recommande.</p><footer>Nina N. · recommandation Facebook</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="fetes">
+  <svg class="guirlande" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q 150 34 300 4 T 600 4 T 900 4 T 1200 4" stroke="#ffc700" stroke-width="1.5" fill="none" opacity=".6"/><g fill="#ffc700"><circle cx="150" cy="19" r="4"/><circle cx="450" cy="19" r="4"/><circle cx="750" cy="19" r="4"/><circle cx="1050" cy="19" r="4"/></g><g fill="#fbf4e6" opacity=".8"><circle cx="300" cy="5" r="3"/><circle cx="600" cy="5" r="3"/><circle cx="900" cy="5" r="3"/></g></svg>
+  <div class="wrap">
+    <div class="fete-grid">
+      <div>
+        <span class="num">FÊTES DE FIN D'ANNÉE</span>
+        <h2 class="rv">Les fêtes, <span class="j" style="color:var(--jaune2)">chez Maz</span></h2>
+        <p class="rv">Un repas d'équipe avant les congés, une grande tablée en famille, une pause gourmande entre deux courses de Noël en centre-ville&nbsp;: pizzas, grillades, salades et sandwichs vous attendent, sur place ou à emporter.</p>
+        <p class="rv">Pour une commande de groupe, un petit message au snack et on en parle avec plaisir.</p>
+        <div class="ctas rv">
+          <a class="btn jaune" href="https://wa.me/262693066605?text=Bonjour%20Chez%20Maz%2C%20je%20voudrais%20passer%20une%20commande%20pour%20les%20f%C3%AAtes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.3z"/></svg>Commander sur WhatsApp</a>
+          <a class="btn clair" href="tel:+262693066605">Appeler le snack</a>
+        </div>
+      </div>
+      <div class="ticket rv" aria-label="Ticket de commande illustré">
+        <div class="t1">Bon de commande</div>
+        <div class="t2">Repas de fêtes<br>chez Maz</div>
+        <div>Pizza pâte fine · grillades · salades · sandwichs</div>
+        <div class="t3">Sur place ou à emporter · 45A rue François de Mahy, Saint-Pierre</div>
+        <div class="illu">Illustration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="venir">
+  <div class="wrap">
+    <span class="num">05 · VENIR</span>
+    <h2 class="rv">En plein centre-ville <span class="j">de Saint-Pierre</span></h2>
+    <div class="vgrid">
+      <div class="coord rv">
+        <div class="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><a href="https://www.google.com/maps/search/?api=1&query=Chez+Maz+by+Madi+45A+rue+Fran%C3%A7ois+de+Mahy+Saint-Pierre" target="_blank" rel="noopener">45A rue François de Mahy</a><small>97410 Saint-Pierre, La Réunion</small></div></div>
+        <div class="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><a href="tel:+262693066605">0693 06 66 05</a><small>Commandes et renseignements</small></div></div>
+        <div class="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><a href="mailto:chezmazbymadi@gmail.com">chezmazbymadi@gmail.com</a><small>Par e-mail</small></div></div>
+        <div class="l"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.8.2-1.3 1.4-1.3H17V1.2C16.6 1.1 15.5 1 14.3 1 11.8 1 10 2.6 10 5.4V8H7v3.6h3V23h4V11.6h3l.5-3.6H14z"/></svg><div><a href="https://www.facebook.com/chezmaz974" target="_blank" rel="noopener">facebook.com/chezmaz974</a><small>Plats du jour, horaires spéciaux, nouveautés</small></div></div>
+        <div class="ctas"><a class="btn sombre" href="https://www.google.com/maps/dir/?api=1&destination=-21.3399578,55.4753104" target="_blank" rel="noopener">Itinéraire</a></div>
+      </div>
+      <div class="carto rv"><iframe title="Plan d'accès Chez Maz by Madi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=-21.3399578,55.4753104&z=17&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <img src="img/logo-chez-maz.webp" alt="Chez Maz by Madi" width="480" height="221" loading="lazy">
+    <p>Chez Maz by Madi · 45A rue François de Mahy, Saint-Pierre · <a href="tel:+262693066605">0693 06 66 05</a></p>
+    <p style="opacity:.85;margin-top:14px">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Chez Maz by Madi.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.9;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+262693066605"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=-21.3399578,55.4753104" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Itinéraire</a>
+  <a class="wa" href="https://wa.me/262693066605" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.3z"/></svg>WhatsApp</a>
+</nav>
+
+<script>
+(()=>{
+  const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Apparitions
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>reduit?el.classList.add('vu'):io.observe(el));
+  // Index éditorial : rubrique active
+  const liens=[...document.querySelectorAll('.index a')];
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){liens.forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+  ['carte','images','horaires','avis','venir'].forEach(id=>{const s=document.getElementById(id);s&&so.observe(s)});
+  // Jour courant sur l'ardoise (heure de La Réunion)
+  try{
+    const j=new Date(new Date().toLocaleString('en-US',{timeZone:'Indian/Reunion'})).getDay();
+    document.querySelectorAll('#ardoise .ligne').forEach(l=>{if(l.dataset.j.split(' ').includes(String(j))){l.querySelector('b').insertAdjacentHTML('beforeend','<span class="aujourdhui">aujourd\u2019hui</span>')}});
+  }catch(e){}
+  // Univers : vapeur chaude qui monte de l'assiette
+  const c=document.getElementById('vapeur'); if(!c||reduit) return;
+  const x=c.getContext('2d'); let W,H,vol=[],actif=true;
+  const taille=()=>{const r=c.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height};
+  taille(); addEventListener('resize',taille);
+  const N=Math.min(28,Math.round(W/40));
+  const neuf=(init)=>({x:W*(.15+Math.random()*.7),y:init?H*(.4+Math.random()*.6):H+20,r:30+Math.random()*60,v:.25+Math.random()*.45,o:0,max:.05+Math.random()*.07,ph:Math.random()*6.28,amp:.3+Math.random()*.6});
+  for(let i=0;i<N;i++) vol.push(neuf(true));
+  document.addEventListener('visibilitychange',()=>{actif=!document.hidden;if(actif)requestAnimationFrame(boucle)});
+  function boucle(t){
+    if(!actif) return;
+    x.clearRect(0,0,W,H);
+    for(const p of vol){
+      p.y-=p.v; p.ph+=.012; p.x+=Math.sin(p.ph)*p.amp; p.r+=.06;
+      const vie=p.y/H; p.o=Math.min(p.max,p.o+.0015)*(vie>.15?1:vie/.15);
+      const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+      g.addColorStop(0,`rgba(255,245,225,${p.o})`); g.addColorStop(1,'rgba(255,245,225,0)');
+      x.fillStyle=g; x.beginPath(); x.arc(p.x,p.y,p.r,0,6.283); x.fill();
+      if(p.y<-p.r) Object.assign(p,neuf(false));
+    }
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Chez Maz by Madi" defer></script>
+</body>
+</html>

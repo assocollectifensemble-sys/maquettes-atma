@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autobahn Garage · Mécanique et lignes d'échappement sur mesure à Saint-Denis</title>
+<meta name="description" content="Autobahn Garage, Saint-Denis : mécanique automobile générale, spécialiste des véhicules allemands, lignes d'échappement sur mesure, optimisation châssis et moteur, reprogrammation.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Autobahn Garage · Saint-Denis">
+<meta property="og:description" content="Mécanique générale, spécialiste véhicules allemands, lignes d'échappement sur mesure.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/autobahn-garage-saint-denis/img/atelier-pont-elevateur.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/autobahn-garage-saint-denis/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0d0d0f; --anthracite:#17181c; --gris:#24262c; --acier:#9aa0aa;
+  --rouge:#e0262f; --or:#f5b800; --bleu:#1f4fa0; --blanc:#f4f4f2;
+  --titre:'Big Shoulders Display',Impact,sans-serif; --texte:'Barlow',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--blanc);font-family:var(--texte);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.drapeau{height:6px;background:linear-gradient(90deg,#000 0 33.3%,var(--rouge) 33.3% 66.6%,var(--or) 66.6%)}
+
+/* ===== Menu : pilule flottante centrée (famille 4) ===== */
+.pilule{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;
+  background:rgba(13,13,15,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 8px 6px 14px;transition:padding .3s,gap .3s;max-width:94vw}
+.pilule .marque{font-family:var(--titre);font-weight:900;letter-spacing:.08em;font-size:1.05rem;text-decoration:none;white-space:nowrap}
+.pilule .marque b{color:#ff5a61}
+.pilule nav{display:flex;gap:2px}
+.pilule nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 14px;border-radius:999px;transition:background .2s;white-space:nowrap}
+.pilule nav a:hover{background:rgba(255,255,255,.1)}
+.pilule .appel{background:var(--rouge);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;white-space:nowrap;font-size:.92rem}
+.pilule.reduite{padding:4px 6px 4px 12px}
+.pilule.reduite nav a{padding:8px 10px}
+.bouton-menu{display:none;background:none;border:0;color:var(--blanc);font:600 .95rem var(--texte);padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+
+/* ===== Hero ===== */
+.hero-autobahn{position:relative;min-height:clamp(620px,100svh,940px);display:flex;align-items:flex-end;padding:120px 0 70px;isolation:isolate;overflow:hidden}
+.hero-autobahn .fond{position:absolute;inset:0;z-index:-2}
+.hero-autobahn .fond img{width:100%;height:100%;object-fit:cover;object-position:60% 45%;transform:scale(1.06);animation:respire 18s ease-in-out infinite alternate}
+@keyframes respire{to{transform:scale(1.14) translateX(-1.5%)}}
+.hero-autobahn .voile-autobahn{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.82) 45%,rgba(8,8,10,.35) 100%),linear-gradient(0deg,rgba(8,8,10,.95) 0%,rgba(8,8,10,0) 45%)}
+.hero-autobahn .lignes{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:-1;
+  background:repeating-linear-gradient(90deg,var(--blanc) 0 60px,transparent 60px 110px);opacity:.55;animation:route 1.4s linear infinite}
+@keyframes route{to{background-position:-110px 0}}
+.panneau-a{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px}
+.panneau-a span.a{background:var(--bleu);color:#fff;border:3px solid #fff;border-radius:8px;font:900 1.3rem var(--titre);padding:2px 12px;letter-spacing:.04em}
+.panneau-a span.t{font-weight:600;color:#e9e9e6;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.hero-autobahn h1{font-family:var(--titre);font-weight:900;font-size:clamp(3.1rem,11vw,8.6rem);line-height:.88;letter-spacing:.01em;text-transform:uppercase}
+.hero-autobahn h1 em{font-style:normal;color:var(--rouge)}
+.hero-autobahn .sous{max-width:560px;margin:22px 0 30px;font-size:1.15rem;color:#ededea}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:0 10px 30px rgba(224,38,47,.35)}
+.btn-wa{background:#12703a;color:#fff}
+.btn-clair{background:transparent;border:2px solid rgba(255,255,255,.7);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+.compteur{position:absolute;right:4vw;bottom:80px;width:150px;opacity:.9}
+@media(max-width:860px){.compteur{display:none}}
+
+/* ===== Mots géants qui s'allument (option B) ===== */
+.mots{background:var(--anthracite);padding:70px 0}
+.mots ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.mots li{font-family:var(--titre);font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,8.5vw,6.4rem);line-height:.98;color:#8a8f99;transition:color .5s,text-shadow .5s}
+.mots li.allume{color:var(--blanc);text-shadow:0 0 28px rgba(245,184,0,.35)}
+.mots li.allume:nth-child(2){color:var(--or)}
+.mots li.allume:nth-child(3){color:#ff5b63}
+.mots .note{margin-top:20px;color:#c9ccd2;max-width:620px}
+
+/* ===== Sections ===== */
+section{padding:90px 0}
+.surtitre{display:inline-block;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:var(--or);margin-bottom:12px}
+h2{font-family:var(--titre);font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,6vw,3.8rem);line-height:.95;margin-bottom:18px}
+.intro{max-width:640px;color:#d6d8dc;font-size:1.08rem}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.carte{background:var(--gris);border-radius:10px;padding:28px 24px;border-top:4px solid var(--rouge);position:relative;overflow:hidden}
+.carte:nth-child(3n+2){border-top-color:var(--or)}
+.carte:nth-child(3n){border-top-color:#fff}
+.carte .num{font-family:var(--titre);font-weight:900;font-size:3rem;color:#80858f;position:absolute;right:16px;top:6px}
+.carte h3{font-family:var(--titre);font-weight:800;font-size:1.6rem;text-transform:uppercase;margin-bottom:8px;letter-spacing:.02em}
+.carte p{color:#cfd2d8;font-size:.98rem}
+@media(max-width:900px){.services{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.services{grid-template-columns:1fr}}
+
+/* Sur mesure */
+.surmesure{background:linear-gradient(180deg,var(--noir),#141519)}
+.duo{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.duo figure{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:3/4}
+.duo figure img{width:100%;height:100%;object-fit:cover}
+.duo figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));font-size:.9rem;color:#eee}
+.chiffre{display:flex;gap:28px;margin:26px 0;flex-wrap:wrap}
+.chiffre div{border-left:3px solid var(--or);padding-left:14px}
+.chiffre strong{display:block;font-family:var(--titre);font-weight:900;font-size:2.6rem;line-height:1}
+.chiffre span{color:#c9ccd2;font-size:.92rem}
+blockquote.client{font-size:1.15rem;border-left:4px solid var(--rouge);padding:6px 0 6px 18px;color:#f0f0ee;font-style:italic;margin-top:10px}
+@media(max-width:860px){.duo{grid-template-columns:1fr;gap:30px}.duo figure{aspect-ratio:4/5}}
+
+/* Carnet d'atelier */
+.carnet{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.billet{background:var(--anthracite);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.06)}
+.billet .photo{aspect-ratio:4/3;overflow:hidden}
+.billet .photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.billet:hover .photo img{transform:scale(1.05)}
+.billet .corps{padding:20px 20px 24px}
+.billet time{display:inline-block;background:var(--bleu);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:10px}
+.billet h3{font-family:var(--titre);font-weight:800;font-size:1.5rem;text-transform:uppercase;line-height:1.05;margin-bottom:8px}
+.billet p{color:#cfd2d8;font-size:.96rem}
+@media(max-width:900px){.carnet{grid-template-columns:1fr}}
+
+/* Galerie */
+.galerie{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4vw 20px;margin-top:34px;scrollbar-width:thin}
+.galerie figure{flex:0 0 min(340px,78vw);scroll-snap-align:start;border-radius:10px;overflow:hidden;aspect-ratio:3/4;position:relative;background:#111}
+.galerie figure.large{flex-basis:min(480px,86vw);aspect-ratio:4/3}
+.galerie img{width:100%;height:100%;object-fit:cover}
+.galerie figcaption{position:absolute;left:10px;bottom:10px;background:rgba(10,10,12,.85);padding:5px 10px;border-radius:4px;font-size:.82rem;font-weight:600}
+.astuce{color:#b9bcc3;font-size:.9rem}
+
+/* Noël */
+.noel{background:radial-gradient(circle at 85% 20%,rgba(245,184,0,.18),transparent 45%),linear-gradient(135deg,#2a0b0e,#120708);border-top:1px solid rgba(245,184,0,.3);border-bottom:1px solid rgba(245,184,0,.3)}
+.noel .boite{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.cadeau{width:150px;height:150px}
+.noel h2{color:#fff}
+.noel h2 em{font-style:normal;color:var(--or)}
+.noel p{max-width:640px;color:#efe3d6;margin-bottom:22px}
+@media(max-width:700px){.noel .boite{grid-template-columns:1fr;gap:16px}.cadeau{width:100px;height:100px}}
+
+/* Contact */
+.contact .grille{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
+.bloc{background:var(--anthracite);border-radius:10px;padding:28px;border:1px solid rgba(255,255,255,.07)}
+.bloc h3{font-family:var(--titre);font-weight:800;text-transform:uppercase;font-size:1.5rem;margin-bottom:12px}
+.bloc p{color:#d4d6db;margin-bottom:8px}
+.bloc a.lien{color:#fff;font-weight:600;text-decoration-color:var(--rouge);text-underline-offset:4px;word-break:break-word}
+.bloc .actions{margin-top:18px}
+.plan{position:relative;border-radius:10px;overflow:hidden;min-height:300px;background:#101114}
+.plan svg{width:100%;height:100%;display:block}
+@media(max-width:860px){.contact .grille{grid-template-columns:1fr}}
+
+footer{padding:40px 0 110px;color:#9ea2aa;font-size:.88rem;text-align:center}
+footer img{width:120px;margin:0 auto 14px;border-radius:6px}
+
+/* Apparition */
+.monte{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.monte.vu{opacity:1;transform:none}
+
+/* ===== Barre basse de téléphone (mobile) ===== */
+.barre-basse{display:none}
+@media(max-width:760px){
+  body{font-size:16px}
+  section{padding:68px 0}
+  .pilule{padding:4px 4px 4px 14px;gap:4px}
+  .pilule nav{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);flex-direction:column;background:rgba(13,13,15,.96);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:8px;min-width:220px}
+  .pilule.ouverte nav{display:flex}
+  .pilule nav a{padding:13px 16px;font-size:1rem}
+  .bouton-menu{display:inline-block}
+  .pilule .appel{display:none}
+  .barre-basse{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(13,13,15,.96);border-top:1px solid rgba(255,255,255,.12);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .barre-basse a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;text-decoration:none;font-size:.78rem;font-weight:600;color:#fff;border-radius:8px}
+  .barre-basse a:first-child{background:var(--rouge)}
+  .barre-basse svg{width:22px;height:22px}
+  .hero-autobahn{padding:110px 0 60px}
+  .hero-autobahn .voile-autobahn{background:linear-gradient(0deg,rgba(8,8,10,.97) 0%,rgba(8,8,10,.86) 55%,rgba(8,8,10,.6) 100%)}
+  .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.monte{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="pilule" id="pilule">
+  <a class="marque" href="#haut">AUTO<b>BAHN</b></a>
+  <button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Menu principal">
+    <a href="#atelier">L'atelier</a>
+    <a href="#sur-mesure">Sur mesure</a>
+    <a href="#carnet">Carnet</a>
+    <a href="#cadeau">Cadeau</a>
+    <a href="#venir">Venir</a>
+  </nav>
+  <a class="appel" href="tel:+262692282264">0692 28 22 64</a>
+</header>
+
+<main id="haut">
+<section class="hero-autobahn" aria-label="Accueil">
+  <div class="fond"><img src="img/atelier-pont-elevateur.jpg" alt="Une voiture blanche sur le pont élévateur de l'atelier Autobahn, sol rouge et murs sombres" width="1600" height="1200" fetchpriority="high"></div>
+  <div class="voile-autobahn"></div>
+  <div class="lignes"></div>
+  <svg class="compteur" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3"/>
+    <path d="M22 88 A52 52 0 1 1 98 88" fill="none" stroke="#f5b800" stroke-width="5" stroke-linecap="round" stroke-dasharray="250" stroke-dashoffset="250"><animate attributeName="stroke-dashoffset" from="250" to="40" dur="2.4s" fill="freeze"/></path>
+    <line x1="60" y1="60" x2="60" y2="20" stroke="#e0262f" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="-130 60 60" to="95 60 60" dur="2.4s" fill="freeze"/></line>
+    <circle cx="60" cy="60" r="6" fill="#fff"/>
+    <text x="60" y="96" text-anchor="middle" fill="#fff" font-family="Big Shoulders Display,Impact" font-weight="800" font-size="13">SAINT-DENIS</text>
+  </svg>
+  <div class="wrap">
+    <div class="panneau-a"><span class="a">A</span><span class="t">Saint-Denis · rue Saint-Joseph Ouvrier</span></div>
+    <h1>Autobahn<br><em>Garage</em></h1>
+    <p class="sous">Mécanique automobile générale, spécialiste des véhicules allemands. Lignes d'échappement sur mesure, optimisation châssis et moteur, reprogrammation.</p>
+    <div class="actions">
+      <a class="btn btn-rouge" href="tel:+262692282264"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler l'atelier</a>
+      <a class="btn btn-wa" href="https://wa.me/262692282264?text=Bonjour%20Autobahn%20Garage%2C%20je%20voudrais%20un%20rendez-vous%20pour%20mon%20v%C3%A9hicule."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.4-.12-.56.12-.64.8-.79.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.72-1.33a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84s-.4-.42-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.86 4.86 0 0 0 1 2.58 11.1 11.1 0 0 0 4.25 3.76c1.58.68 2.2.74 3 .62a2.55 2.55 0 0 0 1.68-1.18 2.08 2.08 0 0 0 .14-1.18c-.06-.1-.23-.16-.48-.28z"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="drapeau" aria-hidden="true"></div>
+
+<section class="mots" aria-label="Le métier en quatre mots">
+  <div class="wrap">
+    <ul id="mots">
+      <li>Mécanique</li>
+      <li>Échappement</li>
+      <li>Châssis</li>
+      <li>Reprogrammation</li>
+    </ul>
+    <p class="note">Quatre mots tirés de la présentation de l'atelier, pour tout ce qui roule : de l'entretien courant aux projets les plus pointus.</p>
+  </div>
+</section>
+
+<section id="atelier">
+  <div class="wrap">
+    <span class="surtitre">L'atelier</span>
+    <h2>Une maison pour vos allemandes</h2>
+    <p class="intro">Rouvert officiellement le 1er septembre 2026, l'atelier de la rue Saint-Joseph Ouvrier accueille toutes les voitures, avec un savoir-faire tout particulier pour les véhicules allemands. Une ambiance à la cool, du travail sérieux.</p>
+    <div class="services">
+      <article class="carte monte"><span class="num">01</span><h3>Mécanique générale</h3><p>Entretien, réparations, diagnostic : votre voiture du quotidien entre de bonnes mains.</p></article>
+      <article class="carte monte"><span class="num">02</span><h3>Véhicules allemands</h3><p>La spécialité de la maison, avec un œil exercé sur les mécaniques d'outre-Rhin.</p></article>
+      <article class="carte monte"><span class="num">03</span><h3>Lignes sur mesure</h3><p>Lignes d'échappement réalisées à l'atelier, du silencieux au full tube, selon votre envie.</p></article>
+      <article class="carte monte"><span class="num">04</span><h3>Châssis &amp; moteur</h3><p>Optimisation châssis et moteur pour une voiture qui vous ressemble.</p></article>
+      <article class="carte monte"><span class="num">05</span><h3>Reprogrammation</h3><p>Reprogrammation moteur, pour tirer le meilleur de votre mécanique.</p></article>
+      <article class="carte monte"><span class="num">06</span><h3>Achat &amp; vente</h3><p>Achat et vente de véhicules : parlez-nous de votre projet.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="surmesure" id="sur-mesure">
+  <div class="wrap duo">
+    <figure class="monte"><img src="img/ligne-echappement.jpg" alt="Ligne d'échappement vue de dessous, voiture sur le pont" width="1000" height="1332" loading="lazy"><figcaption>Une ligne vue de dessous, à l'atelier</figcaption></figure>
+    <div>
+      <span class="surtitre">Le sur-mesure est de retour</span>
+      <h2>« Il faut que ça dégage »</h2>
+      <p class="intro">Depuis le 22 octobre 2026, l'atelier a officiellement repris la réalisation de lignes sur mesure, avec de nouvelles machines et un coup de main intact. Premier chantier : un full tube duplex arrière en 89 mm sur une 335d, à la demande d'un client fidèle.</p>
+      <div class="chiffre">
+        <div><strong>89 mm</strong><span>full tube duplex arrière</span></div>
+        <div><strong>100 %</strong><span>de recommandations (8 avis Facebook)</span></div>
+      </div>
+      <blockquote class="client">« Je recommande, très pro, propre et rapide ! Ils s'y connaissent dans le domaine. »<br><small>David M., avis Facebook</small></blockquote>
+      <div class="actions" style="margin-top:26px"><a class="btn btn-rouge" href="https://wa.me/262692282264?text=Bonjour%2C%20j'ai%20un%20projet%20de%20ligne%20sur%20mesure.">Parler de votre ligne</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="carnet">
+  <div class="wrap">
+    <span class="surtitre">Carnet d'atelier</span>
+    <h2>Les dernières nouvelles</h2>
+    <p class="intro">Ce qui se passe au garage, raconté sur la page Facebook.</p>
+    <div class="carnet">
+      <article class="billet monte">
+        <div class="photo"><img src="img/echappement-dessous.jpg" alt="Dessous de caisse et échappement d'une voiture sur le pont" width="700" height="932" loading="lazy"></div>
+        <div class="corps"><time datetime="2026-10-30">30 octobre 2026</time><h3>Full black sur un X2</h3><p>Suppression du silencieux, diffuseur et embout full black : des clients d'il y a plus de quatre ans revenus pour le même service.</p></div>
+      </article>
+      <article class="billet monte">
+        <div class="photo"><img src="img/moteur-detail.jpg" alt="Mécanique d'une voiture rouge vue de dessous, drapeau allemand à l'atelier" width="900" height="675" loading="lazy"></div>
+        <div class="corps"><time datetime="2026-09-22">22 septembre 2026</time><h3>Le bi-masse expliqué</h3><p>Le pourquoi du comment du volant bi-masse, en vidéo, avec un nouveau bras à l'atelier : Matys.</p></div>
+      </article>
+      <article class="billet monte">
+        <div class="photo"><img src="img/atelier-sol-rouge.jpg" alt="Intérieur de l'atelier Autobahn, sol rouge et outillage" width="700" height="934" loading="lazy"></div>
+        <div class="corps"><time datetime="2026-09-18">18 septembre 2026</time><h3>Made in Autobahn</h3><p>Un bac de dégraissage entièrement fait maison, fabriqué à l'atelier. De bonne heure, de bonne humeur.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Galerie" style="padding-top:20px">
+  <div class="wrap"><span class="surtitre">En images</span><h2>Sur le pont</h2><p class="astuce">Faites glisser pour voir les photos de l'atelier.</p></div>
+  <div class="galerie" tabindex="0" aria-label="Photos de l'atelier, défilement horizontal">
+    <figure class="large"><img src="img/atelier-pont-elevateur.jpg" alt="Voiture blanche sur le pont élévateur" width="900" height="675" loading="lazy"><figcaption>Sur le pont</figcaption></figure>
+    <figure><img src="img/atelier-drapeau.jpg" alt="Atelier avec le drapeau allemand et une voiture levée" width="700" height="934" loading="lazy"><figcaption>Les couleurs de la maison</figcaption></figure>
+    <figure class="large"><img src="img/berline-noire.jpg" alt="Berline noire garée devant l'atelier" width="900" height="675" loading="lazy"><figcaption>Prête à repartir</figcaption></figure>
+    <figure><img src="img/ligne-echappement.jpg" alt="Ligne d'échappement vue de dessous" width="700" height="932" loading="lazy"><figcaption>Ligne d'échappement</figcaption></figure>
+    <figure class="large"><img src="img/moteur-detail.jpg" alt="Mécanique vue de dessous sur une voiture rouge" width="900" height="675" loading="lazy"><figcaption>Mécanique</figcaption></figure>
+    <figure><img src="img/atelier-sol-rouge.jpg" alt="Intérieur de l'atelier au sol rouge" width="700" height="934" loading="lazy"><figcaption>L'atelier</figcaption></figure>
+  </div>
+</section>
+
+<section class="noel" id="cadeau">
+  <div class="wrap boite">
+    <svg class="cadeau" viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="14" y="40" width="72" height="50" rx="4" fill="#e0262f"/>
+      <rect x="10" y="30" width="80" height="14" rx="3" fill="#b81d25"/>
+      <rect x="45" y="30" width="10" height="60" fill="#f5b800"/>
+      <path d="M50 30 C38 10 22 18 30 28 Z M50 30 C62 10 78 18 70 28 Z" fill="#f5b800"/>
+      <circle cx="50" cy="65" r="13" fill="none" stroke="#fff" stroke-width="3"/><circle cx="50" cy="65" r="3" fill="#fff"/>
+      <line x1="50" y1="65" x2="58" y2="58" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <span class="surtitre">Pour les fêtes</span>
+      <h2>Un cadeau pour un <em>passionné</em>&nbsp;?</h2>
+      <p>Un entretien, une ligne sur mesure, un petit plus pour sa voiture : imaginons ensemble le bon cadeau pour celui ou celle qui aime sa mécanique. Écrivez à l'atelier, on vous dit ce qui est possible.</p>
+      <a class="btn btn-wa" href="https://wa.me/262692282264?text=Bonjour%2C%20je%20cherche%20une%20id%C3%A9e%20cadeau%20pour%20un%20passionn%C3%A9%20d'auto.">Demander une idée cadeau</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="venir">
+  <div class="wrap">
+    <span class="surtitre">Venir à l'atelier</span>
+    <h2>Rue Saint-Joseph Ouvrier</h2>
+    <p class="intro">Le plus simple : un appel ou un message WhatsApp pour caler votre passage.</p>
+    <div class="grille">
+      <div class="bloc monte">
+        <h3>Autobahn Garage</h3>
+        <p>84 bis rue Saint-Joseph Ouvrier<br>97400 Saint-Denis, La Réunion</p>
+        <p>Téléphone et WhatsApp : <a class="lien" href="tel:+262692282264">0692 28 22 64</a></p>
+        <p>E-mail : <a class="lien" href="mailto:autobahn_garage@hotmail.com">autobahn_garage@hotmail.com</a></p>
+        <p>Actualités : <a class="lien" href="https://www.facebook.com/2148729732060639" target="_blank" rel="noopener">page Facebook Autobahn garage</a></p>
+        <div class="actions">
+          <a class="btn btn-rouge" href="https://www.google.com/maps/search/?api=1&amp;query=84%20bis%20rue%20Saint-Joseph%20Ouvrier%2097400%20Saint-Denis%20R%C3%A9union" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn btn-clair" href="tel:+262692282264">Appeler</a>
+        </div>
+      </div>
+      <div class="plan monte" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="300" fill="#121317"/>
+          <g stroke="#2a2d34" stroke-width="14" fill="none" stroke-linecap="round">
+            <path d="M-20 210 C80 190 160 230 260 200 S380 150 430 160"/>
+            <path d="M120 -20 C130 80 110 180 140 320"/>
+            <path d="M300 -20 C290 90 320 200 300 320"/>
+          </g>
+          <g stroke="#3a3e47" stroke-width="2" stroke-dasharray="10 10" fill="none">
+            <path d="M-20 210 C80 190 160 230 260 200 S380 150 430 160"/>
+          </g>
+          <path d="M0 40 C100 60 200 20 400 50" stroke="#1f4fa0" stroke-width="22" fill="none" opacity=".55"/>
+          <text x="330" y="36" fill="#8fb0e8" font-family="Barlow" font-size="12" font-weight="600">océan</text>
+          <g transform="translate(212 150)">
+            <circle r="26" fill="#e0262f" opacity=".25"><animate attributeName="r" values="14;34;14" dur="2.4s" repeatCount="indefinite"/></circle>
+            <path d="M0 18 C-14 0 -16 -8 -16 -12 A16 16 0 1 1 16 -12 C16 -8 14 0 0 18Z" fill="#e0262f" stroke="#fff" stroke-width="2"/>
+            <circle cy="-12" r="6" fill="#fff"/>
+          </g>
+          <rect x="140" y="232" width="156" height="34" rx="6" fill="#1f4fa0" stroke="#fff" stroke-width="2"/>
+          <text x="218" y="254" text-anchor="middle" fill="#fff" font-family="Big Shoulders Display,Impact" font-size="16" font-weight="800">SAINT-DENIS</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="drapeau" aria-hidden="true"></div>
+<footer>
+  <img src="img/logo.jpg" alt="Logo Autobahn" width="960" height="701" loading="lazy">
+  <p>Autobahn Garage · 84 bis rue Saint-Joseph Ouvrier, 97400 Saint-Denis · 0692 28 22 64</p>
+  <p>Maquette offerte par Aurélie et Jonathan, ATMA Digital, avec les photos et les informations publiées par l'atelier.</p>
+</footer>
+
+<nav class="barre-basse" aria-label="Actions rapides">
+  <a href="tel:+262692282264"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
+  <a href="https://wa.me/262692282264"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=84%20bis%20rue%20Saint-Joseph%20Ouvrier%2097400%20Saint-Denis%20R%C3%A9union"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Itinéraire</a>
+</nav>
+
+<script>
+(function(){
+  var p=document.getElementById('pilule'),b=document.getElementById('bouton-menu');
+  b.addEventListener('click',function(){var o=p.classList.toggle('ouverte');b.setAttribute('aria-expanded',o);b.textContent=o?'Fermer':'Menu';});
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){p.classList.remove('ouverte');b.setAttribute('aria-expanded','false');b.textContent='Menu';});});
+  window.addEventListener('scroll',function(){p.classList.toggle('reduite',window.scrollY>80);},{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.monte').forEach(function(el){io.observe(el);});
+  var mots=document.querySelectorAll('#mots li');
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){mots.forEach(function(m,i){setTimeout(function(){m.classList.add('allume');},350*i);});io2.disconnect();}});},{threshold:.3});
+  io2.observe(document.getElementById('mots'));
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Autobahn Garage" defer></script>
+</body>
+</html>
