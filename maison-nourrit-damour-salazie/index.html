@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maison Nourrit D'amour · Location de vacances à Grand Ilet, Salazie</title>
+<meta name="description" content="Maison rose de 115 m² au cœur du cirque de Salazie, à Grand Ilet : 3 chambres, 8 personnes, terrasse, jardin et vue sur les montagnes. À partir de 189 € la nuit.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maison Nourrit D'amour · Grand Ilet, Salazie">
+<meta property="og:description" content="Une parenthèse hors du temps au cœur du cirque de Salazie : 3 chambres, 8 personnes, terrasse et jardin face aux montagnes.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/maison-nourrit-damour-salazie/img/og-maison-nourrit-damour.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/maison-nourrit-damour-salazie/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#e8a9a0;--rose-fonce:#a8505c;--rose-pale:#fbeeea;
+  --fougere:#2f5d3a;--fougere-nuit:#17301f;--bois:#8b6f47;
+  --brume:#f6f2ee;--encre:#1f2a24;--gris:#56605a;--blanc:#fff;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Karla,system-ui,sans-serif;color:var(--encre);background:var(--brume);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.08}
+h2{font-size:clamp(34px,6vw,54px);color:var(--fougere-nuit)}
+h2 em{font-style:italic;color:var(--rose-fonce)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--rose-fonce)}
+section{padding:90px 0}
+
+/* ruban */
+.ruban{background:var(--fougere-nuit);color:#f3e9e4;font-size:13.5px;text-align:center;padding:9px 14px;position:relative;z-index:30}
+.ruban b{color:#fff}
+
+/* en-tete + menu plein ecran (famille 1) */
+.tete{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 22px}
+.marque{font-family:Cormorant,serif;font-size:24px;font-weight:700;color:#fff;text-decoration:none;text-shadow:0 2px 10px rgba(0,0,0,.6);line-height:1}
+.marque small{display:block;font-family:Karla,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-top:4px;color:#fff}
+.btn-menu{font:700 14px Karla,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(23,48,31,.72);border:1px solid rgba(255,255,255,.55);border-radius:40px;padding:12px 20px;min-height:44px;cursor:pointer;backdrop-filter:blur(6px)}
+.btn-menu:focus-visible,.panneau a:focus-visible,.btn:focus-visible{outline:3px solid #ffd7cf;outline-offset:3px}
+.panneau{position:fixed;inset:0;z-index:60;background:var(--fougere-nuit);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:40px 8vw;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.panneau.ouvert{opacity:1;visibility:visible}
+.panneau ol{list-style:none}
+.panneau li{overflow:hidden}
+.panneau a{display:flex;align-items:baseline;gap:18px;text-decoration:none;font-family:Cormorant,serif;font-size:clamp(36px,8vw,66px);font-weight:600;line-height:1.25;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1),color .2s}
+.panneau.ouvert a{transform:none}
+.panneau li:nth-child(2) a{transition-delay:.05s}.panneau li:nth-child(3) a{transition-delay:.1s}.panneau li:nth-child(4) a{transition-delay:.15s}.panneau li:nth-child(5) a{transition-delay:.2s}.panneau li:nth-child(6) a{transition-delay:.25s}
+.panneau a span{font:700 14px Karla,sans-serif;color:#f2b8ae;letter-spacing:.1em}
+.panneau a:hover{color:#f2b8ae}
+.fermer{position:absolute;top:22px;right:22px}
+.panneau p{margin-top:34px;color:#e9ddd8;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;margin-top:0}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;animation:kb 26s ease-in-out infinite alternate}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,20,.74) 0%,rgba(15,30,20,.66) 22%,rgba(15,30,20,.74) 42%,rgba(15,30,20,.86) 62%,rgba(15,30,20,.94) 100%)}
+@media(min-width:900px){
+  .hero{background:var(--fougere-nuit);align-items:center}
+  .hero .bg{left:auto;width:56%;border-radius:0 0 0 200px;overflow:hidden}
+  .hero .bg::after{background:linear-gradient(90deg,rgba(23,48,31,.55),rgba(23,48,31,0) 35%),linear-gradient(180deg,rgba(15,30,20,.55),rgba(15,30,20,0) 25%)}
+  .hero .contenu{padding:120px 0 80px}
+  .hero .contenu>*{max-width:560px}
+  #brume{left:44%;width:56%}
+}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+#brume{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .contenu{position:relative;z-index:2;padding:0 0 70px}
+.hero .kicker{display:inline-block;color:#ffe3dc;background:rgba(15,30,20,.78);padding:6px 12px;border-radius:30px;text-shadow:none}
+.hero h1{font-size:clamp(52px,11vw,112px);margin:12px 0 14px;text-shadow:0 3px 24px rgba(0,0,0,.55);opacity:0;transform:translateY(24px);animation:monte 1.2s .3s forwards}
+.hero h1 em{font-style:italic;color:#ffd7cf}
+.hero p.sous{max-width:560px;font-size:19px;text-shadow:0 1px 10px rgba(0,0,0,.8);opacity:0;animation:monte 1.2s .7s forwards}
+@keyframes monte{to{opacity:1;transform:none}}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.puces li{list-style:none;font-size:14px;font-weight:700;background:rgba(15,30,20,.7);border:1px solid rgba(255,255,255,.35);padding:7px 14px;border-radius:30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:13px 24px;border-radius:40px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn-rose{background:#f4c3ba;color:var(--fougere-nuit)}
+.btn-rose.respire{animation:respire 3.4s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 0 0 10px rgba(244,195,186,.18)}}
+.btn-clair{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.75)}
+.btn-vert{background:var(--fougere);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* intro maison */
+.maison{display:grid;gap:46px;align-items:center}
+@media(min-width:900px){.maison{grid-template-columns:1.05fr 1fr}}
+.cadre{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;box-shadow:0 24px 50px -24px rgba(31,42,36,.5)}
+.cadre img{width:100%;height:100%;object-fit:cover}
+.maison-texte p{margin-top:18px;color:#36403a}
+.maison-texte .lettrine::first-letter{font-family:Cormorant,serif;font-size:64px;float:left;line-height:.8;margin:8px 10px 0 0;color:var(--rose-fonce);font-weight:700}
+.chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+@media(min-width:560px){.chiffres{grid-template-columns:repeat(4,1fr)}}
+.chiffres div{background:#fff;border-radius:14px;padding:14px 10px;text-align:center;border:1px solid #eadfd9}
+.chiffres b{display:block;font-family:Cormorant,serif;font-size:36px;color:var(--fougere);line-height:1}
+.chiffres span{font-size:13.5px;color:var(--gris)}
+
+/* mots sur photo (option F) */
+.mots{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:0}
+.mots .ph{position:absolute;inset:0}
+.mots .ph img{width:100%;height:115%;max-width:1024px;margin:0 auto;object-fit:cover;object-position:60% 40%;will-change:transform}
+.mots .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 55%,rgba(14,28,19,.82),rgba(14,28,19,.6) 60%,rgba(14,28,19,.5))}
+.mots .wrap{position:relative;z-index:2}
+.mots p.grand{font-family:Cormorant,serif;font-size:clamp(34px,6.4vw,70px);line-height:1.12;max-width:900px;font-weight:500;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.mots .m{display:inline-block;opacity:.0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+.mots.vu .m{opacity:1;transform:none}
+.mots .m em{color:#ffd7cf}
+.mots small{display:block;margin-top:22px;font-size:14px;letter-spacing:.08em;color:#f1e6e2;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+
+@media(min-width:1000px){.mots{width:min(1024px,100% - 40px);margin:40px auto;border-radius:24px;min-height:640px}.mots .wrap{width:auto;padding:0 60px}}
+/* pieces : galerie au doigt */
+.pieces{background:#fff}
+.entete{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.entete p{max-width:460px;color:var(--gris)}
+.galerie{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 22px;scrollbar-width:thin;scroll-padding-left:20px}
+@media(min-width:1160px){.galerie{padding-left:calc((100% - 1120px)/2);scroll-padding-left:calc((100% - 1120px)/2)}}
+.galerie figure{flex:0 0 min(78vw,420px);scroll-snap-align:start;cursor:zoom-in}
+.galerie .cadre{aspect-ratio:4/3;box-shadow:none;border-radius:14px}
+.galerie .cadre img{transition:transform .6s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{margin-top:10px;font-weight:700;font-size:15px}
+.galerie figcaption span{display:block;font-weight:400;color:var(--gris);font-size:14px}
+.indice{font-size:13.5px;color:var(--gris);text-align:center}
+.visio{position:fixed;inset:0;z-index:70;background:rgba(10,18,13,.94);display:none;align-items:center;justify-content:center;padding:20px}
+.visio.ouvert{display:flex}
+.visio img{width:auto;max-width:100%;max-height:82vh;border-radius:10px}
+.visio button{position:absolute;top:16px;right:16px}
+
+/* confort */
+.confort{display:grid;gap:40px}
+@media(min-width:900px){.confort{grid-template-columns:1fr 1.3fr}}
+.liste{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.liste{grid-template-columns:1fr 1fr}}
+.liste li{list-style:none;display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;border:1px solid #eadfd9;transition:transform .2s,border-color .2s}
+.liste li:hover{transform:translateX(4px);border-color:var(--rose)}
+.liste svg{width:22px;height:22px;flex:none;color:var(--fougere)}
+.note-maison{margin-top:22px;color:var(--gris);font-size:15px}
+
+/* signature : avis grand corps */
+.citation{background:var(--rose-pale);text-align:center;padding:80px 0;position:relative}
+.citation blockquote{font-family:Cormorant,serif;font-style:italic;font-size:clamp(30px,5.4vw,52px);line-height:1.15;color:var(--fougere-nuit);max-width:880px;margin:0 auto}
+.citation cite{display:block;margin-top:18px;font-style:normal;font-size:14px;color:#5c4b47;letter-spacing:.06em}
+.filet{display:block;width:120px;height:20px;margin:0 auto 26px;color:var(--rose-fonce)}
+
+/* avis */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:30px}
+.score b{font-family:Cormorant,serif;font-size:72px;color:var(--fougere);line-height:1}
+.score span{color:var(--gris)}
+.avis{display:grid;gap:16px}
+@media(min-width:760px){.avis{grid-template-columns:repeat(3,1fr)}}
+.avis figure{background:#fff;border-radius:16px;padding:24px;border:1px solid #eadfd9;transition:transform .25s,box-shadow .25s}
+.avis figure:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(31,42,36,.4)}
+.avis blockquote{font-size:16.5px}
+.avis figcaption{margin-top:12px;font-size:13.5px;color:var(--gris)}
+.attentions{margin-top:30px;background:var(--fougere);color:#fff;border-radius:var(--r);padding:26px 26px;display:grid;gap:8px}
+.attentions h3{font-size:30px;color:#fff}
+.attentions p{color:#eef3ee}
+
+/* tarifs */
+.tarifs{background:#fff}
+.grille-tarifs{display:grid;gap:14px;margin-top:10px}
+@media(min-width:760px){.grille-tarifs{grid-template-columns:repeat(3,1fr)}}
+.saison{border-radius:16px;padding:24px;border:1px solid #eadfd9;background:var(--brume)}
+.saison.haute{background:var(--fougere-nuit);color:#fff;border-color:transparent}
+.saison h3{font-size:28px}
+.saison .prix{font-family:Cormorant,serif;font-size:50px;font-weight:700;color:var(--rose-fonce);line-height:1.1;margin:6px 0}
+.saison.haute .prix{color:#f4c3ba}
+.saison p{font-size:15px}
+.saison.haute p{color:#e6ede7}
+.pratique{display:grid;gap:12px;margin-top:22px}
+@media(min-width:760px){.pratique{grid-template-columns:repeat(3,1fr)}}
+.pratique div{padding:16px 18px;border-left:3px solid var(--rose);background:var(--brume);border-radius:0 12px 12px 0;font-size:15.5px}
+.pratique b{display:block;color:var(--fougere-nuit)}
+
+/* noel */
+.noel{background:linear-gradient(160deg,#17301f,#24442e);color:#fff;position:relative;overflow:hidden}
+.noel .wrap{position:relative;z-index:2;display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.noel .wrap{grid-template-columns:1.1fr 1fr}}
+.noel h2{color:#fff}
+.noel h2 em{color:#f4c3ba}
+.noel .kicker{color:#f4c3ba}
+.noel p{margin:16px 0;color:#edf2ee}
+.noel .cadre{aspect-ratio:4/3}
+.etoiles{position:absolute;inset:0;pointer-events:none}
+.etoiles i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9c9;opacity:.5;animation:scint 4s ease-in-out infinite}
+@keyframes scint{50%{opacity:.08}}
+.ruban-noel{display:inline-block;background:#f4c3ba;color:var(--fougere-nuit);font-weight:700;font-size:13px;padding:6px 12px;border-radius:30px;margin-bottom:12px}
+
+/* venir */
+.venir{display:grid;gap:30px}
+@media(min-width:900px){.venir{grid-template-columns:1fr 1fr}}
+.carte{border-radius:var(--r);overflow:hidden;min-height:320px;border:1px solid #eadfd9;background:#e9e4df}
+.carte iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.coord{display:grid;gap:12px;margin-top:22px}
+.coord a,.coord div{display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;border:1px solid #eadfd9;min-height:56px}
+.coord svg{width:22px;height:22px;color:var(--rose-fonce);flex:none}
+.coord b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+
+/* pied */
+footer{background:var(--fougere-nuit);color:#e9ddd8;padding:46px 0 110px;text-align:center;font-size:15px}
+footer .marque{text-shadow:none;font-size:30px}
+footer p{margin-top:10px}
+.atma-credit a{color:inherit}
+
+/* barre basse mobile */
+.barre{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(23,48,31,.94);border-radius:20px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(130%);transition:transform .4s}
+.barre.vue{transform:none}
+.barre a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:8px 4px;border-radius:14px;min-height:48px}
+.barre a:first-child{background:#f4c3ba;color:var(--fougere-nuit)}
+.barre svg{width:20px;height:20px}
+@media(min-width:900px){.barre{display:none}footer{padding-bottom:46px}}
+
+/* apparitions */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
+.rv.vu{opacity:1;transform:none}
+
+/* transition brume entre sections */
+.brume-sep{height:70px;margin-top:-70px;position:relative;z-index:3;background:linear-gradient(180deg,rgba(246,242,238,0),var(--brume));pointer-events:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.mots .m,.hero h1,.hero p.sous{opacity:1!important;transform:none!important}
+  #brume{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Maison Nourrit D'amour</div>
+
+
+
+<nav class="panneau" id="panneau" aria-label="Sommaire">
+  <button class="btn-menu fermer" id="fermer">Fermer</button>
+  <ol>
+    <li><a href="#maison"><span>01</span>La maison</a></li>
+    <li><a href="#pieces"><span>02</span>Les pièces</a></li>
+    <li><a href="#confort"><span>03</span>Le confort</a></li>
+    <li><a href="#avis"><span>04</span>Les avis</a></li>
+    <li><a href="#tarifs"><span>05</span>Tarifs</a></li>
+    <li><a href="#venir"><span>06</span>Venir &amp; réserver</a></li>
+  </ol>
+  <p>7 impasse Cimendef, Grand Ilet, 97433 Salazie · 06 92 63 45 92</p>
+</nav>
+
+<main id="haut">
+<section class="hero" aria-label="Accueil">
+  <header class="tete">
+  <a class="marque" href="#haut">Maison Nourrit D'amour<small>Grand Ilet · Salazie</small></a>
+  <button class="btn-menu" id="ouvrir" aria-expanded="false" aria-controls="panneau">Menu</button>
+</header>
+  <div class="bg"><img src="img/facade-rose-jardin.jpg" alt="La maison rose de la Maison Nourrit D'amour, son jardin et sa fougère, au pied des montagnes de Grand Ilet" fetchpriority="high"></div>
+  <canvas id="brume" aria-hidden="true"></canvas>
+  <div class="wrap contenu">
+    <p class="kicker">Location de vacances · cirque de Salazie</p>
+    <h1>Maison <em>Nourrit D'amour</em></h1>
+    <p class="sous">Perchée au cœur du cirque de Salazie, une parenthèse hors du temps, bercée par les reliefs majestueux et la nature omniprésente.</p>
+    <ul class="puces"><li>3 chambres</li><li>8 personnes</li><li>115 m²</li><li>9,6/10 sur Booking.com</li></ul>
+    <div class="actions">
+      <a class="btn btn-rose respire" href="https://wa.me/262692634592?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20vos%20disponibilit%C3%A9s%20%C3%A0%20la%20Maison%20Nourrit%20D'amour" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.6-1-1.8-1-3.4s.8-2.3 1.1-2.7a1.1 1.1 0 0 1 .8-.4h.6c.2 0 .4 0 .6.5l.9 2.1a.5.5 0 0 1 0 .5l-.4.6-.5.5c-.2.2-.3.4-.1.7a8 8 0 0 0 1.5 1.9 7.3 7.3 0 0 0 2.1 1.3c.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3a2.4 2.4 0 0 1-.1 1.4Z"/></svg>Demander mes dates</a>
+      <a class="btn btn-clair" href="tel:+262692634592"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>06 92 63 45 92</a>
+    </div>
+  </div>
+</section>
+
+<section id="maison">
+  <div class="wrap maison">
+    <div class="cadre rv"><img src="img/terrasse-facade-rose.jpg" alt="La terrasse couverte de la maison rose, plafond en bois et fauteuils" loading="lazy"></div>
+    <div class="maison-texte rv">
+      <p class="kicker">01 · La maison</p>
+      <h2>Une maison rose, <em>au calme des Hauts</em></h2>
+      <p class="lettrine">À Grand Ilet, loin de l'agitation, la Maison Nourrit D'amour vous accueille dans un environnement authentique et apaisant. Le logement, soigneusement aménagé, offre confort et convivialité dans une ambiance chaleureuse et enveloppante.</p>
+      <p>Toute la maison est pour vous : trois chambres dont deux familiales, une cuisine équipée, un salon, et dehors la terrasse, lieu idéal pour savourer l'air frais des Hauts et admirer les paysages environnants.</p>
+      <div class="chiffres">
+        <div><b>3</b><span>chambres</span></div>
+        <div><b>8</b><span>personnes</span></div>
+        <div><b>115</b><span>m² habitables</span></div>
+        <div><b>15 h</b><span>arrivée</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mots" id="mots" aria-label="L'esprit du lieu">
+  <div class="ph"><img src="img/vue-cirque-jardin.jpg" alt="Le jardin de la maison face aux montagnes verdoyantes du cirque de Salazie" loading="lazy" id="parallaxe"></div>
+  <div class="wrap">
+    <p class="grand"><span class="m">Les montagnes</span> <span class="m"><em>verdoyantes</em>,</span> <span class="m">les brumes légères</span> <span class="m">et le chant</span> <span class="m">des oiseaux</span> <span class="m">composent</span> <span class="m"><em>un décor unique.</em></span></p>
+    <small>Le jardin de la maison, face aux reliefs de Grand Ilet</small>
+  </div>
+</section>
+
+<section class="pieces" id="pieces">
+  <div class="wrap entete rv">
+    <div><p class="kicker">02 · Les pièces</p><h2>Entrez, <em>installez-vous</em></h2></div>
+    <p>Plafonds en bois, touches de couleur, équipements neufs : faites le tour de la maison avant même d'arriver.</p>
+  </div>
+  <div class="galerie" id="galerie">
+    <figure><div class="cadre"><img src="img/sejour-salle-a-manger.jpg" alt="Le séjour avec la grande table en bois et les portes-fenêtres" loading="lazy"></div><figcaption>Le séjour<span>Grande table en bois, salon télévision</span></figcaption></figure>
+    <figure><div class="cadre"><img src="img/cuisine.jpg" alt="La cuisine équipée avec plan de travail en bois" loading="lazy"></div><figcaption>La cuisine<span>Four, micro-ondes, lave-vaisselle</span></figcaption></figure>
+    <figure><div class="cadre"><img src="img/chambre-plafond-bois.jpg" alt="Chambre avec lit double, plafond en bois et rideaux rouges" loading="lazy"></div><figcaption>Chambre sous le bois<span>Lit double, linge de maison inclus</span></figcaption></figure>
+    <figure><div class="cadre"><img src="img/chambre-jaune.jpg" alt="Chambre avec parure de lit jaune et coussins colorés" loading="lazy"></div><figcaption>Chambre soleil<span>Coussins colorés, lumière chaude</span></figcaption></figure>
+    <figure><div class="cadre"><img src="img/chambre-lit-simple.jpg" alt="Chambre claire avec lit simple et tapis rond" loading="lazy"></div><figcaption>Chambre claire<span>Lit bébé sur demande</span></figcaption></figure>
+    <figure><div class="cadre"><img src="img/salle-de-bain.jpg" alt="Salle de bain avec douche et carrelage noir et blanc" loading="lazy"></div><figcaption>La salle de bain<span>Serviettes incluses</span></figcaption></figure>
+  </div>
+  <p class="indice">Faites glisser pour visiter · touchez une photo pour l'agrandir</p>
+</section>
+
+<div class="visio" id="visio" role="dialog" aria-label="Photo agrandie"><button class="btn-menu" id="visio-fermer">Fermer</button><img src="img/cuisine.jpg" alt=""></div>
+
+<section id="confort">
+  <div class="wrap confort">
+    <div class="rv">
+      <p class="kicker">03 · Le confort</p>
+      <h2>Tout est prêt <em>pour vous</em></h2>
+      <p class="note-maison">Les espaces de vie sont pensés pour profiter du séjour en toute autonomie. En couple, en solo ou pour une escapade ressourçante, le lieu invite à ralentir et à se reconnecter à l'essentiel.</p>
+      <p class="note-maison">On vous accueille en français et en créole.</p>
+    </div>
+    <ul class="liste rv">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg>Wifi et internet offerts</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg>Terrasse et salon de jardin</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12M12 12c0-5 4-8 8-8 0 5-3 8-8 8ZM12 15c0-4-3-6-7-6 0 4 3 6 7 6Z"/></svg>Jardin face aux montagnes</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>Parking privé</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h4"/></svg>Four, micro-ondes, lave-vaisselle</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01"/></svg>Lave-linge privatif</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18v-6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v6M2 14h20M5 9V5h14v4"/></svg>Linge de lit et serviettes inclus</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg>Salon télévision</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10a8 8 0 0 1 16 0v10M4 15h16"/></svg>Lit bébé / parapluie</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 20 6-12 4 7 3-4 5 9Z"/></svg>Sentiers de randonnée tout proches</li>
+    </ul>
+  </div>
+</section>
+
+<div class="citation" aria-label="Avis d'une voyageuse">
+  <svg class="filet" viewBox="0 0 120 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 10h44M76 10h44"/><path d="M60 3c-4 6-4 8 0 14 4-6 4-8 0-14Z"/></svg>
+  <div class="wrap">
+    <blockquote class="rv">« Tout est parfait!!! Notre 2 ème séjour dans cette maison et on reviendra. »</blockquote>
+    <cite>Avis d'une voyageuse venue de France, Booking.com</cite>
+  </div>
+</div>
+
+<section id="avis">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">04 · Les avis</p>
+      <h2>Ils s'y sont <em>sentis bien</em></h2>
+      <div class="score"><b>9,6</b><span>« Exceptionnel » sur Booking.com, d'après 39 commentaires<br>Confort 9,9 · Équipements 9,9 · Propreté 9,8</span></div>
+    </div>
+    <div class="avis">
+      <figure class="rv"><blockquote>« La maison est moderne . Les équipements sont neufs . Tout était très propre . »</blockquote><figcaption>Voyageuse de La Réunion · Booking.com</figcaption></figure>
+      <figure class="rv"><blockquote>« Hôtes très accueillants, paysage magnifique au calme . on a passé trois jours exceptionnel. Merci a vous. »</blockquote><figcaption>Voyageur de La Réunion · Booking.com</figcaption></figure>
+      <figure class="rv"><blockquote>« Logement très propre, très confortable et bien équipé. Jardin agréable et décoration soignée. »</blockquote><figcaption>Voyageuse de La Réunion · Booking.com</figcaption></figure>
+    </div>
+    <div class="attentions rv">
+      <h3>Les petites attentions de l'accueil</h3>
+      <p>Les voyageurs en parlent avec le sourire : « La corbeille de fruits à notre arrivée et les oeufs et en plus une bouteille de rhum arrangé ». Une maison qui porte bien son nom.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">05 · Tarifs</p>
+      <h2>La maison entière, <em>à la nuit</em></h2>
+    </div>
+    <div class="grille-tarifs">
+      <div class="saison rv"><h3>Basse saison</h3><div class="prix">189 €</div><p>par nuit · du 1er février au 30 avril</p></div>
+      <div class="saison rv"><h3>Moyenne saison</h3><div class="prix">199 €</div><p>par nuit · en mai, puis d'octobre à novembre</p></div>
+      <div class="saison haute rv"><h3>Haute saison</h3><div class="prix">219 €</div><p>par nuit · de juin à septembre, et du 1er décembre au 31 janvier</p></div>
+    </div>
+    <div class="pratique rv">
+      <div><b>Arrivée &amp; départ</b>Arrivée à partir de 15 h, départ avant 10 h</div>
+      <div><b>Règlement</b>Espèces, paiement en ligne ou virement bancaire</div>
+      <div><b>Bon à savoir</b>Maison non-fumeur ; nos amis les animaux restent à la maison</div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="etoiles" id="etoiles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="ruban-noel">Offrir pour Noël</span>
+      <h2>Offrez quelques nuits <em>dans les Hauts</em></h2>
+      <p>Une idée cadeau qui se vit : un séjour à la Maison Nourrit D'amour, pour des parents, des amis, une famille entière. Les brumes de Grand Ilet, la terrasse face aux montagnes, la grande table pour se retrouver.</p>
+      <p>Les fêtes de fin d'année se passent aussi ici : la maison accueille jusqu'à 8 personnes, du 1er décembre au 31 janvier au tarif de 219 € la nuit.</p>
+      <div class="actions">
+        <a class="btn btn-rose" href="https://wa.me/262692634592?text=Bonjour%2C%20je%20voudrais%20offrir%20un%20s%C3%A9jour%20%C3%A0%20la%20Maison%20Nourrit%20D'amour%20pour%20No%C3%ABl" target="_blank" rel="noopener">Offrir un séjour</a>
+        <a class="btn btn-clair" href="https://wa.me/262692634592?text=Bonjour%2C%20je%20voudrais%20r%C3%A9server%20la%20maison%20pour%20les%20f%C3%AAtes" target="_blank" rel="noopener">Réserver pour les fêtes</a>
+      </div>
+    </div>
+    <div class="cadre rv"><img src="img/sejour-salle-a-manger.jpg" alt="La grande table du séjour, prête pour un repas en famille" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="venir">
+  <div class="wrap venir">
+    <div class="rv">
+      <p class="kicker">06 · Venir &amp; réserver</p>
+      <h2>Rendez-vous <em>à Grand Ilet</em></h2>
+      <p class="note-maison">Au cœur du cirque de Salazie : moments de repos, randonnées à proximité, découverte du charme préservé de Salazie.</p>
+      <div class="coord">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.038694,55.462512" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Adresse</b>7 impasse Cimendef, Grand Ilet, 97433 Salazie</span></a>
+        <a href="tel:+262692634592"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span><b>Téléphone &amp; WhatsApp</b>06 92 63 45 92</span></a>
+        <a href="mailto:isabelle.d12@hotmail.fr?subject=S%C3%A9jour%20%C3%A0%20la%20Maison%20Nourrit%20D'amour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg><span><b>E-mail</b>isabelle.d12@hotmail.fr</span></a>
+      </div>
+    </div>
+    <div class="carte rv"><iframe title="Carte de Grand Ilet, Salazie" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=55.447%2C-21.048%2C55.478%2C-21.029&amp;layer=mapnik&amp;marker=-21.038694%2C55.462512"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="marque">Maison Nourrit D'amour</div>
+    <p>Location de vacances · 7 impasse Cimendef, Grand Ilet, 97433 Salazie · <a href="tel:+262692634592">06 92 63 45 92</a></p>
+    <p style="font-size:13.5px;opacity:.85">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Maison Nourrit D'amour.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<nav class="barre" id="barre" aria-label="Actions rapides">
+  <a href="https://wa.me/262692634592?text=Bonjour%2C%20je%20voudrais%20conna%C3%AEtre%20vos%20disponibilit%C3%A9s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Mes dates</a>
+  <a href="tel:+262692634592"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>Appeler</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.038694,55.462512" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Itinéraire</a>
+</nav>
+
+<script>
+(()=>{
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// menu plein ecran
+const pan=document.getElementById('panneau'),ouv=document.getElementById('ouvrir'),fer=document.getElementById('fermer');
+const bascule=o=>{pan.classList.toggle('ouvert',o);ouv.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)fer.focus()};
+ouv.onclick=()=>bascule(true);fer.onclick=()=>bascule(false);
+pan.querySelectorAll('a').forEach(a=>a.onclick=()=>bascule(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'){bascule(false);vis.classList.remove('ouvert')}});
+// apparitions
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.mots').forEach(el=>io.observe(el));
+document.querySelectorAll('.mots .m').forEach((m,i)=>m.style.transitionDelay=(i*.18)+'s');
+// barre basse
+const barre=document.getElementById('barre'),hero=document.querySelector('.hero');
+new IntersectionObserver(([e])=>barre.classList.toggle('vue',!e.isIntersecting),{threshold:.2}).observe(hero);
+// visionneuse
+const vis=document.getElementById('visio'),vimg=vis.querySelector('img');
+document.querySelectorAll('#galerie figure').forEach(f=>f.onclick=()=>{const i=f.querySelector('img');vimg.src=i.src;vimg.alt=i.alt;vis.classList.add('ouvert')});
+vis.onclick=e=>{if(e.target!==vimg)vis.classList.remove('ouvert')};
+// etoiles de fete
+const et=document.getElementById('etoiles');
+for(let i=0;i<22;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';et.appendChild(s)}
+if(calme)return;
+// parallaxe douce
+const px=document.getElementById('parallaxe'),mots=document.getElementById('mots');
+addEventListener('scroll',()=>{const r=mots.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){px.style.transform='translateY('+(-r.top*.12-40)+'px)'}},{passive:true});
+// brume des Hauts qui passe sur le hero
+const c=document.getElementById('brume'),x=c.getContext('2d');let W,H,run=true;
+const taille=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};taille();addEventListener('resize',taille);
+const nappes=Array.from({length:14},()=>({x:Math.random()*1.4-.2,y:.25+Math.random()*.5,r:.18+Math.random()*.22,v:.00006+Math.random()*.00012,a:.05+Math.random()*.07}));
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(boucle)});
+function boucle(){if(!run)return;x.clearRect(0,0,W,H);
+ for(const n of nappes){n.x+=n.v;if(n.x-n.r>1.2)n.x=-.4;const cx=n.x*W,cy=n.y*H,rr=n.r*Math.max(W,H);
+  const g=x.createRadialGradient(cx,cy,0,cx,cy,rr);g.addColorStop(0,'rgba(240,244,240,'+n.a+')');g.addColorStop(1,'rgba(240,244,240,0)');
+  x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,rr,rr*.38,0,0,6.3);x.fill()}
+ requestAnimationFrame(boucle)}
+boucle();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Maison Nourrit D&#x27;amour" defer></script>
+</body>
+</html>
