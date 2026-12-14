@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zamy Délices · Box apéritifs faites maison au Tampon</title>
+<meta name="description" content="Samoussas, nems, mini pizzas, mini burgers : les bouchées faites maison de Zamy Délices, en box pour vos apéros, fêtes et événements, secteur Sud.">
+<meta property="og:title" content="Zamy Délices · Le goût qui fait la différence !">
+<meta property="og:description" content="Bouchées faites maison avec passion et box apéritifs pour vos fêtes, au Tampon et dans le Sud.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/zamy-delices-le-tampon/img/mini-burgers-box.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/zamy-delices-le-tampon/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#17110c; --noir2:#241a12; --orange:#f28c1b; --orange-vif:#ff9d2e; --orange-fonce:#a44c05;
+  --creme:#fff7ec; --creme2:#fdebd3; --texte:#2b1f15; --gris:#5f5046; --blanc:#fff;
+  --rayon:22px; --ombre:0 14px 36px rgba(23,17,12,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Fredoka',sans-serif;line-height:1.12;font-weight:700}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Ruban */
+.ruban{background:var(--noir);color:#f5e6d3;font-size:13px;text-align:center;padding:8px 14px;line-height:1.4}
+.ruban b{color:var(--orange-vif)}
+
+/* HERO */
+.hero{position:relative;min-height:min(92vh,780px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--noir)}
+.hero .bg{position:absolute;inset:0;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:kb 26s ease-in-out infinite alternate;transform-origin:60% 40%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,12,.88) 0%,rgba(23,17,12,.7) 16%,rgba(23,17,12,.45) 34%,rgba(23,17,12,.78) 62%,rgba(23,17,12,.94) 100%)}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-2%,1%)}}
+#graines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero .haut{position:absolute;top:18px;left:0;right:0;z-index:3}
+.hero .haut .wrap{display:flex;align-items:center;gap:12px}
+.logo{width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid var(--orange);box-shadow:0 6px 18px rgba(0,0,0,.4);flex:none;background:#000}
+.logo img{width:100%;height:100%;object-fit:cover}
+.marque{font-family:'Fredoka';font-weight:600;font-size:20px;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.marque small{display:block;text-shadow:0 1px 6px rgba(0,0,0,.9);font-family:'Nunito Sans';font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ffd4a3}
+.hero .contenu{position:relative;z-index:2;padding:150px 0 54px}
+.sur{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#ffcf99;background:rgba(23,17,12,.6);padding:6px 12px;border-radius:99px;border:1px solid rgba(242,140,27,.5)}
+.hero h1{font-size:clamp(38px,8.4vw,78px);margin:16px 0 14px;max-width:13ch;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.hero h1 em{font-style:normal;color:var(--orange-vif)}
+.hero p.lead{font-size:clamp(17px,2.3vw,21px);max-width:560px;color:#fff3e3;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:13px 24px;border-radius:99px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--orange);color:var(--noir);box-shadow:0 10px 26px rgba(242,140,27,.42);animation:respire 3.2s ease-in-out infinite}
+.btn-wa:hover{transform:translateY(-2px);background:var(--orange-vif)}
+.btn-ghost{background:rgba(23,17,12,.55);color:#fff;border:2px solid rgba(255,255,255,.75)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+@keyframes respire{0%,100%{box-shadow:0 10px 26px rgba(242,140,27,.42)}50%{box-shadow:0 10px 34px rgba(242,140,27,.7)}}
+.puces{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;font-weight:700;color:#ffe2bf}
+.puces span::before{content:"●";color:var(--orange);margin-right:7px;font-size:10px;vertical-align:2px}
+
+/* Onglets-sommaire collants (famille 7) */
+.onglets{position:sticky;top:0;z-index:20;background:rgba(23,17,12,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(242,140,27,.35)}
+.onglets ul{list-style:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 20px;max-width:1120px;margin:0 auto}
+.onglets ul::-webkit-scrollbar{display:none}
+.onglets a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;white-space:nowrap;text-decoration:none;font-weight:800;font-size:15px;color:#f3e3cf;border:1.5px solid rgba(255,255,255,.22);transition:background .25s,color .25s,border-color .25s}
+.onglets a:hover{border-color:var(--orange)}
+.onglets a.actif{background:var(--orange);color:var(--noir);border-color:var(--orange)}
+.onglets a:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+section{padding:76px 0}
+.titre-sec{max-width:680px;margin-bottom:34px}
+.titre-sec .kicker{font-family:'Caveat',cursive;font-size:28px;color:var(--orange-fonce);line-height:1}
+.titre-sec h2{font-size:clamp(30px,5vw,46px);margin:6px 0 12px;color:var(--noir)}
+.titre-sec p{color:var(--gris);font-size:17px}
+
+/* Box */
+#box{background:var(--creme)}
+.grille-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.carte-box{position:relative;background:#fff;border-radius:var(--rayon);padding:26px 24px 24px;box-shadow:var(--ombre);border-top:6px solid var(--c,var(--orange));transition:transform .3s,box-shadow .3s}
+.carte-box:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(23,17,12,.2)}
+.carte-box .nom{font-family:'Fredoka';font-weight:700;font-size:28px;color:var(--noir);letter-spacing:.02em}
+.carte-box .tag{font-family:'Caveat',cursive;font-size:23px;color:var(--orange-fonce);line-height:1.15;margin:2px 0 14px;min-height:27px}
+.carte-box .prix{position:absolute;top:20px;right:20px;width:68px;height:68px;border-radius:50%;background:var(--noir);color:var(--orange-vif);display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:23px;transform:rotate(-8deg)}
+.carte-box ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.carte-box li{font-size:14px;font-weight:700;background:var(--creme2);color:#5a3410;padding:5px 11px;border-radius:99px}
+.carte-box .kids{display:inline-block;margin-bottom:10px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--orange);color:var(--noir);padding:3px 10px;border-radius:99px}
+.note-box{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.note-box div{background:var(--noir);color:#f6e7d4;border-radius:16px;padding:16px 18px;font-weight:700;font-size:15px}
+.note-box b{display:block;color:var(--orange-vif);font-family:'Fredoka';font-size:19px;font-weight:600}
+.source{margin-top:16px;font-size:13px;color:var(--gris)}
+
+/* Bouchées / galerie */
+#bouchees{background:var(--noir);color:#f6e7d4}
+#bouchees .titre-sec h2{color:#fff}
+#bouchees .titre-sec .kicker{color:var(--orange-vif)}
+#bouchees .titre-sec p{color:#e5d2bc}
+.galerie{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.galerie figure{position:relative;border-radius:18px;overflow:hidden;background:#000;grid-column:span 2}
+.galerie figure.large{grid-column:span 4}
+.galerie figure img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.galerie figure.large img{aspect-ratio:auto;min-height:100%}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(180deg,transparent,rgba(10,7,4,.9));color:#fff;font-weight:800;font-size:15px}
+.galerie figcaption small{display:block;font-weight:600;color:#ffd4a3;font-size:12.5px}
+
+/* Citation (signature de transition) */
+.citation{background:var(--orange);color:var(--noir);padding:58px 0;text-align:center;position:relative;overflow:hidden}
+.citation blockquote{font-family:'Fredoka';font-weight:600;font-size:clamp(24px,4.4vw,40px);line-height:1.25;max-width:880px;margin:0 auto}
+.citation cite{display:block;margin-top:14px;font-style:normal;font-weight:800;font-size:15px;color:#3a2109}
+
+/* Occasions */
+.occasions{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.occ{background:#fff;border-radius:var(--rayon);padding:24px;box-shadow:var(--ombre)}
+.occ .ico{width:52px;height:52px;border-radius:16px;background:var(--creme2);display:grid;place-items:center;font-size:26px;margin-bottom:12px}
+.occ h3{font-size:21px;color:var(--noir);margin-bottom:6px}
+.occ p{color:var(--gris);font-size:15.5px}
+.occ p.date{margin-top:8px;font-size:13px;font-weight:800;color:var(--orange-fonce)}
+.etiquettes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
+.etiquettes span{font-family:'Caveat',cursive;font-size:27px;font-weight:700;color:var(--noir);background:#fff;border:2px dashed var(--orange);padding:4px 18px;border-radius:12px;transform:rotate(var(--r,-2deg))}
+
+/* Noël */
+#fetes{background:linear-gradient(160deg,#20160e,#2e1f12);color:#fbecd9;position:relative;overflow:hidden}
+#fetes .etoiles{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.fetes-grille{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+#fetes .titre-sec h2{color:#fff}
+#fetes .titre-sec .kicker{color:var(--orange-vif)}
+#fetes .titre-sec p{color:#efdcc6}
+.fetes-photo{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);transform:rotate(1.5deg);border:6px solid #fff7ec}
+.fetes-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 70%}
+.fetes-liste{list-style:none;margin:6px 0 24px;display:grid;gap:10px}
+.fetes-liste li{padding-left:30px;position:relative;font-weight:700}
+.fetes-liste li::before{content:"✦";position:absolute;left:4px;color:var(--orange-vif)}
+
+/* Avis */
+.avis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.avis figure{background:#fff;border-radius:var(--rayon);padding:24px;box-shadow:var(--ombre);position:relative}
+.avis figure::before{content:"“";position:absolute;top:-6px;left:16px;font-family:'Fredoka';font-size:72px;color:var(--orange);line-height:1}
+.avis blockquote{margin-top:22px;font-size:16.5px;color:var(--texte)}
+.avis figcaption{margin-top:14px;font-weight:800;font-size:14px;color:var(--orange-fonce)}
+.avis figcaption small{display:block;font-weight:600;color:var(--gris)}
+
+/* Commander */
+#commander{background:var(--creme2)}
+.cmd{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.cmd-carte{background:var(--noir);color:#f6e7d4;border-radius:26px;padding:32px;box-shadow:var(--ombre)}
+.cmd-carte h3{font-size:28px;color:#fff;margin-bottom:6px}
+.cmd-carte p{color:#e8d5bf}
+.ligne{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);text-decoration:none;min-height:44px}
+.ligne:last-child{border-bottom:0}
+.ligne .i{width:44px;height:44px;border-radius:14px;background:rgba(242,140,27,.16);display:grid;place-items:center;flex:none;color:var(--orange-vif)}
+.ligne .i svg{width:22px;height:22px}
+.ligne b{display:block;color:#fff;font-size:17px}
+.ligne span{font-size:14px;color:#e0ccb5}
+.cmd-etapes{list-style:none;counter-reset:e;display:grid;gap:16px}
+.cmd-etapes li{counter-increment:e;background:#fff;border-radius:18px;padding:18px 18px 18px 70px;position:relative;box-shadow:0 8px 22px rgba(23,17,12,.08)}
+.cmd-etapes li::before{content:counter(e);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:var(--orange);color:var(--noir);font-family:'Fredoka';font-weight:700;font-size:20px;display:grid;place-items:center}
+.cmd-etapes b{display:block;font-family:'Fredoka';font-size:19px;font-weight:600;color:var(--noir)}
+.cmd-etapes span{color:var(--gris);font-size:15px}
+
+footer{background:var(--noir);color:#e6d3bd;padding:40px 0 26px;text-align:center;font-size:14px}
+footer .logo{margin:0 auto 12px;width:72px;height:72px}
+footer p{margin:6px 0}
+footer a{color:var(--orange-vif)}
+.atma-credit{color:#d8c5ae}
+
+/* Apparitions */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .galerie{grid-template-columns:1fr 1fr}
+  .galerie figure,.galerie figure.large{grid-column:span 1}
+  .galerie figure.large{grid-column:span 2}
+  .galerie figure.large img{aspect-ratio:16/9;min-height:0}
+  .fetes-grille,.cmd{grid-template-columns:1fr}
+  .fetes-photo{transform:none}
+}
+@media (max-width:520px){
+  section{padding:58px 0}
+  .wrap{width:calc(100% - 32px)}
+  .hero .contenu{padding:130px 0 40px}
+  .galerie{grid-template-columns:1fr}
+  .galerie figure.large{grid-column:span 1}
+  .galerie figure img,.galerie figure.large img{aspect-ratio:4/3}
+  .btn{width:100%;justify-content:center}
+  .carte-box .nom{font-size:25px}
+  .cmd-carte{padding:24px 20px}
+  .ligne b{font-size:16px;word-break:break-word}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  #graines{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Zamy Délices</div>
+
+<header class="hero" id="haut">
+  <div class="bg"><img src="img/mini-burgers-box.jpg" srcset="img/mini-burgers-box-800.jpg 800w, img/mini-burgers-box.jpg 1400w" sizes="100vw" alt="Une grande box de mini burgers aux graines de sésame, piqués de cure-dents, préparés par Zamy Délices"></div>
+  <canvas id="graines" aria-hidden="true"></canvas>
+  <div class="haut"><div class="wrap">
+    <div class="logo"><img src="img/logo.jpg" alt="Logo Zamy Délices"></div>
+    <div class="marque">ZAMY DÉLICES<small>Traiteur · Secteur Sud</small></div>
+  </div></div>
+  <div class="contenu wrap">
+    <span class="sur">Fait maison, avec passion</span>
+    <h1>Le goût qui fait <em>la différence !</em></h1>
+    <p class="lead">Samoussas, nems, mini pizzas, mini burgers et bien plus : des bouchées faites maison, réunies en box pour vos apéros, vos fêtes et tous vos événements.</p>
+    <div class="boutons">
+      <a class="btn btn-wa" href="https://wa.me/262692468004?text=Bonjour%20Zamy%20D%C3%A9lices%2C%20je%20voudrais%20commander%20une%20box%20ap%C3%A9ritif" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        Commander sur WhatsApp</a>
+      <a class="btn btn-ghost" href="#box">Découvrir les box</a>
+    </div>
+    <div class="puces"><span>Box personnalisées</span><span>Surgelés disponibles</span><span>Livraison sur demande</span></div>
+  </div>
+</header>
+
+<nav class="onglets" aria-label="Sommaire">
+  <ul>
+    <li><a href="#box">Les box</a></li>
+    <li><a href="#bouchees">Nos bouchées</a></li>
+    <li><a href="#occasions">Vos occasions</a></li>
+    <li><a href="#fetes">Les fêtes</a></li>
+    <li><a href="#avis">Ils se sont régalés</a></li>
+    <li><a href="#commander">Commander</a></li>
+  </ul>
+</nav>
+
+<main>
+<section id="box">
+  <div class="wrap">
+    <div class="titre-sec rv">
+      <div class="kicker">Du petit apéro au grand moment de partage</div>
+      <h2>Trouvez LA box qui vous ressemble</h2>
+      <p>Six box apéritives pour toutes les envies et toutes les occasions. Et si vous rêvez d'un assortiment bien à vous : composez votre box personnalisée, vous choisissez, Zamy Délices prépare.</p>
+    </div>
+    <div class="grille-box">
+      <article class="carte-box rv" style="--c:#f28c1b">
+        <div class="prix">20€</div>
+        <div class="nom">ZAM'CROQ</div>
+        <div class="tag">Les petites envies font les grands moments !</div>
+        <ul><li>Samoussas</li><li>Wan tan</li><li>Mini pizzas</li><li>Mini croque monsieur</li><li>Mini hot-dogs</li><li>Mini burgers</li></ul>
+      </article>
+      <article class="carte-box rv" style="--c:#e0661a">
+        <div class="prix">30€</div>
+        <div class="nom">ZAM'MIAM</div>
+        <div class="tag">Un concentré de gourmandise !</div>
+        <ul><li>Samoussas</li><li>Wan tan</li><li>Mini pizzas</li><li>Mini croque monsieur</li><li>Nems</li><li>Mini hot-dogs</li><li>Mini burgers</li></ul>
+      </article>
+      <article class="carte-box rv" style="--c:#c9502a">
+        <div class="prix">50€</div>
+        <div class="nom">ZAM'APÉRO</div>
+        <div class="tag">Le plaisir de l'apéro en grand format !</div>
+        <ul><li>Samoussas</li><li>Wan tan</li><li>Mini pizzas</li><li>Nems</li><li>Mini croque monsieur</li><li>Mini hot-dogs</li><li>Mini burgers</li><li>Piments farcis</li></ul>
+      </article>
+      <article class="carte-box rv" style="--c:#b8312f">
+        <div class="prix">70€</div>
+        <div class="nom">ZAM'FÊTE</div>
+        <div class="tag">Parce que les bons moments se partagent !</div>
+        <ul><li>Samoussas</li><li>Wan tan</li><li>Mini pizzas</li><li>Nems</li><li>Mini croque monsieur</li><li>Mini hot-dogs</li><li>Mini burgers</li><li>Piments farcis</li></ul>
+      </article>
+      <article class="carte-box rv" style="--c:#17110c">
+        <div class="prix">90€</div>
+        <div class="nom">ZAM'MAX</div>
+        <div class="tag">Pour les grandes occasions !</div>
+        <ul><li>Samoussas</li><li>Mini pizzas</li><li>Nems</li><li>Mini hot-dogs</li><li>Wan tan</li><li>Mini burgers</li><li>Piments farcis</li><li>Beignets divers (piment, manioc, banane)</li></ul>
+      </article>
+      <article class="carte-box rv" style="--c:#f5b335">
+        <div class="prix">35€</div>
+        <span class="kids">Spécial kids</span>
+        <div class="nom">ZAM'MINI ♥</div>
+        <div class="tag">Le bonheur des petits gourmands !</div>
+        <ul><li>Mini burgers</li><li>Mini hot-dogs</li><li>Mini pizzas</li><li>Nuggets de poulet</li></ul>
+      </article>
+    </div>
+    <div class="note-box rv">
+      <div><b>Box personnalisée</b>Composez votre assortiment selon vos envies.</div>
+      <div><b>Surgelés disponibles</b>Pour les avoir sous la main le jour J.</div>
+      <div><b>Livraison sur demande</b>Au Tampon, secteur Sud.</div>
+    </div>
+  </div>
+</section>
+
+<section id="bouchees">
+  <div class="wrap">
+    <div class="titre-sec rv">
+      <div class="kicker">Préparé avec amour, partagé avec plaisir</div>
+      <h2>Nos bouchées, en vrai</h2>
+      <p>Les photos des commandes préparées ces derniers mois pour les clients de Zamy Délices : anniversaires, vins d'honneur, apéros entre amis.</p>
+    </div>
+    <div class="galerie">
+      <figure class="large rv"><img src="img/mini-burgers-garnis.jpg" srcset="img/mini-burgers-garnis-800.jpg 800w, img/mini-burgers-garnis.jpg 1400w" sizes="(max-width:860px) 100vw, 740px" alt="Plateau de mini burgers garnis de salade et chou rouge" loading="lazy"><figcaption>Mini burgers garnis<small>Décembre 2026</small></figcaption></figure>
+      <figure class="rv"><img src="img/plateau-fleuri.jpg" srcset="img/plateau-fleuri-800.jpg 365w, img/plateau-fleuri.jpg 638w" sizes="(max-width:520px) 100vw, 370px" alt="Plateau de bouchées décoré de rubans roses et orange" loading="lazy" style="object-position:50% 70%"><figcaption>Le plateau de fête<small>Décembre 2026</small></figcaption></figure>
+      <figure class="rv"><img src="img/assortiment-bouchees.jpg" srcset="img/assortiment-bouchees-800.jpg 800w, img/assortiment-bouchees.jpg 1400w" sizes="(max-width:520px) 100vw, 370px" alt="Box d'assortiment : nems poulet, samoussas thon et mini pizzas jambon poulet" loading="lazy"><figcaption>Nems, samoussas &amp; mini pizzas<small>Commande du jour, octobre 2026</small></figcaption></figure>
+      <figure class="rv"><img src="img/mini-pizzas-olives.jpg" srcset="img/mini-pizzas-olives-800.jpg 365w, img/mini-pizzas-olives.jpg 638w" sizes="(max-width:520px) 100vw, 370px" alt="Mini pizzas jambon poulet aux olives noires dans leur boîte" loading="lazy" style="object-position:50% 75%"><figcaption>Mini pizzas jambon poulet<small>Anniversaire, 31 octobre 2026</small></figcaption></figure>
+      <figure class="rv"><img src="img/samoussas-boites.jpg" srcset="img/samoussas-boites-800.jpg 800w, img/samoussas-boites.jpg 1400w" sizes="(max-width:520px) 100vw, 370px" alt="Deux boîtes de samoussas dorés" loading="lazy"><figcaption>Samoussas dorés<small>Novembre 2026</small></figcaption></figure>
+      <figure class="large rv"><img src="img/mini-pizzas-plateaux.jpg" srcset="img/mini-pizzas-plateaux-800.jpg 800w, img/mini-pizzas-plateaux.jpg 1400w" sizes="(max-width:860px) 100vw, 740px" alt="Plateaux de mini pizzas et de bouchées prêts pour une fête" loading="lazy"><figcaption>Des plateaux prêts à partager<small>Décembre 2026</small></figcaption></figure>
+      <figure class="rv"><img src="img/mini-burgers-poulet.jpg" srcset="img/mini-burgers-poulet-800.jpg 800w, img/mini-burgers-poulet.jpg 1400w" sizes="(max-width:520px) 100vw, 370px" alt="Mini burgers de poulet étiquetés Zamy Délices" loading="lazy"><figcaption>Mini burgers de poulet<small>Box apéritifs, août 2026</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="citation">
+  <div class="wrap rv">
+    <blockquote>« Un grand merci pour votre réactivité… et ce sourire à la livraison… aussi délicieux que vos produits ! »</blockquote>
+    <cite>Une cliente, sur la page Facebook de Zamy Délices · 25 octobre 2026</cite>
+  </div>
+</div>
+
+<section id="occasions">
+  <div class="wrap">
+    <div class="titre-sec rv">
+      <div class="kicker">Anniversaire, mariage ou toute autre occasion ?</div>
+      <h2>Zamy Délices s'invite à vos événements</h2>
+      <p>De quoi régaler petits et grands, quelle que soit la fête.</p>
+    </div>
+    <div class="occasions">
+      <div class="occ rv"><div class="ico" aria-hidden="true">🎂</div><h3>Anniversaires</h3><p>Samoussas, mini pizzas, wraps et bien d'autres gourmandises pour souffler les bougies, même en double !</p><p class="date">Octobre 2026</p></div>
+      <div class="occ rv"><div class="ico" aria-hidden="true">🕊️</div><h3>Baptêmes</h3><p>De jolies gourmandises pour un moment si précieux en famille.</p><p class="date">Novembre 2026</p></div>
+      <div class="occ rv"><div class="ico" aria-hidden="true">💍</div><h3>Vins d'honneur</h3><p>Les apéritifs d'un mariage, pour une journée si importante. Vive les mariés !</p><p class="date">Décembre 2026</p></div>
+      <div class="occ rv"><div class="ico" aria-hidden="true">🧸</div><h3>Fêtes des tout-petits</h3><p>Des petites gourmandises préparées pour régaler les enfants d'une maison d'assistantes maternelles.</p><p class="date">Décembre 2026</p></div>
+      <div class="occ rv"><div class="ico" aria-hidden="true">🥂</div><h3>Apéros &amp; soirées</h3><p>En famille ou entre amis, une box à poser au centre de la table et chacun se sert.</p><p class="date">Toute l'année</p></div>
+    </div>
+    <div class="etiquettes rv" aria-label="Les mots de Zamy Délices">
+      <span style="--r:-3deg">Fait maison</span><span style="--r:2deg">Avec passion</span><span style="--r:-1deg">Des saveurs à partager</span><span style="--r:3deg">Le plaisir de vous régaler</span>
+    </div>
+  </div>
+</section>
+
+<section id="fetes">
+  <svg class="etoiles" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><g fill="#f28c1b"><circle cx="30" cy="40" r="1.6"/><circle cx="120" cy="22" r="1.2"/><circle cx="210" cy="60" r="1.8"/><circle cx="330" cy="30" r="1.3"/><circle cx="370" cy="120" r="1.6"/><circle cx="60" cy="200" r="1.3"/><circle cx="260" cy="250" r="1.5"/><circle cx="160" cy="280" r="1.1"/></g></svg>
+  <div class="wrap fetes-grille">
+    <div class="rv">
+      <div class="titre-sec">
+        <div class="kicker">Pour les fêtes de fin d'année</div>
+        <h2>Un Noël gourmand avec Zamy Délices</h2>
+        <p>Le repas de famille, l'apéro du réveillon ou la fête de Noël des tout-petits : réservez vos box et laissez Zamy Délices préparer les bouchées.</p>
+      </div>
+      <ul class="fetes-liste">
+        <li>Les six box apéritives, du ZAM'CROQ au ZAM'MAX</li>
+        <li>Une box personnalisée, composée selon vos envies</li>
+        <li>Surgelés disponibles et livraison sur demande</li>
+      </ul>
+      <a class="btn btn-wa" href="https://wa.me/262692468004?text=Bonjour%20Zamy%20D%C3%A9lices%2C%20je%20voudrais%20r%C3%A9server%20une%20box%20pour%20les%20f%C3%AAtes" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Réserver ma box des fêtes</a>
+    </div>
+    <div class="fetes-photo rv"><img src="img/box-etagees.jpg" srcset="img/box-etagees-800.jpg 365w, img/box-etagees.jpg 638w" sizes="(max-width:860px) 100vw, 520px" alt="Box de samoussas, bouchées et wraps prêtes pour une fête" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <div class="titre-sec rv">
+      <div class="kicker">Mot pour mot</div>
+      <h2>Ils se sont régalés</h2>
+      <p>Les messages laissés par les clients sous les publications de Zamy Délices.</p>
+    </div>
+    <div class="avis">
+      <figure class="rv"><blockquote>Mille merci à toi Vanessa pour ces délicieuses friandises qui ont été très apprécié par les grands et petits. Au top ! Vive ZAMY DÉLICES !</blockquote><figcaption>Une cliente<small>Noël des tout-petits · 13 décembre 2026</small></figcaption></figure>
+      <figure class="rv"><blockquote>Merci beaucoup pour les samoussas té bien bon tout le monde la adoré, merci encore et a très bientôt</blockquote><figcaption>Une cliente<small>Samoussas · 15 novembre 2026</small></figcaption></figure>
+      <figure class="rv"><blockquote>Merci à vous pour superbe apéro</blockquote><figcaption>Une cliente<small>Apéro · 12 octobre 2026</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="commander">
+  <div class="wrap cmd">
+    <div class="rv">
+      <div class="titre-sec">
+        <div class="kicker">À vos commandes !</div>
+        <h2>Commander, c'est facile</h2>
+        <p>Zamy Délices prend vos commandes par WhatsApp et Messenger, pour Le Tampon et tout le secteur Sud.</p>
+      </div>
+      <ol class="cmd-etapes">
+        <li><b>Choisissez votre box</b><span>Une des six box, ou une box personnalisée selon vos envies.</span></li>
+        <li><b>Envoyez un message</b><span>Le nombre d'invités, la date, vos préférences.</span></li>
+        <li><b>Régalez vos invités</b><span>Retrait, livraison sur demande ou version surgelée.</span></li>
+      </ol>
+    </div>
+    <div class="cmd-carte rv">
+      <h3>Zamy Délices</h3>
+      <p>Traiteur fait maison · Le Tampon, secteur Sud</p>
+      <div style="margin-top:14px">
+        <a class="ligne" href="https://wa.me/262692468004?text=Bonjour%20Zamy%20D%C3%A9lices%2C%20je%20voudrais%20commander%20une%20box%20ap%C3%A9ritif" target="_blank" rel="noopener"><div class="i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></div><div><b>WhatsApp</b><span>0692 46 80 04</span></div></a>
+        <a class="ligne" href="tel:+262692468004"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><b>Appeler</b><span>0692 46 80 04</span></div></a>
+        <a class="ligne" href="https://www.facebook.com/61591463760757" target="_blank" rel="noopener"><div class="i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.7.2-1.2 1.3-1.2H17V2.2c-.3 0-1.3-.2-2.5-.2C12 2 10.6 3.4 10.6 6v2H8v3.3h2.6V22H14V11.3h2.7L17 8z"/></svg></div><div><b>Facebook &amp; Messenger</b><span>ZAMY DÉLICES</span></div></a>
+        <a class="ligne" href="mailto:zamydelices@gmail.com"><div class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><div><b>E-mail</b><span>zamydelices@gmail.com</span></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo"><img src="img/logo.jpg" alt="" loading="lazy"></div>
+  <p><b style="color:#fff">ZAMY DÉLICES</b> — Des saveurs à partager, des moments à savourer.</p>
+  <p>Le Tampon · secteur Sud · <a href="tel:+262692468004">0692 46 80 04</a></p>
+  <p style="margin-top:16px;font-size:13px;opacity:.85">Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Zamy Délices.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(function(){
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Apparitions au scroll
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || reduit) { els.forEach(function(e){e.classList.add('vu')}); }
+  else {
+    var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('vu'); io.unobserve(x.target);} }); }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  }
+  // Onglet actif qui suit la lecture
+  var liens = [].slice.call(document.querySelectorAll('.onglets a'));
+  var secs = liens.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function maj(){
+    var y = window.scrollY + 140, i = -1;
+    secs.forEach(function(s,k){ if(s && s.offsetTop <= y) i = k; });
+    liens.forEach(function(a,k){ a.classList.toggle('actif', k===i); });
+    if(i>=0){ var a=liens[i], ul=a.parentNode.parentNode; var g=a.offsetLeft-ul.clientWidth/2+a.clientWidth/2; if(Math.abs(ul.scrollLeft-g)>30) ul.scrollLeft=g; }
+  }
+  window.addEventListener('scroll', maj, {passive:true}); maj();
+
+  // Univers : graines de sésame et miettes dorées qui flottent dans le hero
+  if (reduit) return;
+  var c = document.getElementById('graines'), ctx = c.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio||1, 2), p = [], actif = true, N = window.innerWidth < 600 ? 20 : 32;
+  function taille(){ W = c.clientWidth; H = c.clientHeight; c.width = W*dpr; c.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function graine(init){ return { x: Math.random()*W, y: init ? Math.random()*H : -10, v: .25+Math.random()*.45, d: (Math.random()-.5)*.3, r: Math.random()*Math.PI, vr: (Math.random()-.5)*.02, s: 2+Math.random()*2.6, o: .25+Math.random()*.4, t: Math.random()<.7 }; }
+  taille(); for (var i=0;i<N;i++) p.push(graine(true));
+  window.addEventListener('resize', taille);
+  document.addEventListener('visibilitychange', function(){ actif = !document.hidden; if(actif) requestAnimationFrame(boucle); });
+  function boucle(){
+    if(!actif) return;
+    ctx.clearRect(0,0,W,H);
+    p.forEach(function(g,k){
+      g.y += g.v; g.x += g.d + Math.sin(g.y/60)*.15; g.r += g.vr;
+      if (g.y > H+10) p[k] = graine(false);
+      ctx.save(); ctx.translate(g.x,g.y); ctx.rotate(g.r); ctx.globalAlpha = g.o;
+      ctx.fillStyle = g.t ? '#fff1d6' : '#f28c1b';
+      ctx.beginPath(); ctx.ellipse(0,0,g.s,g.s*.55,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+    });
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Zamy Délices" defer></script>
+</body>
+</html>

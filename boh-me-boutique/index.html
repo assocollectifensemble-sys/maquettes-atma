@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bohème Boutique · Prêt-à-porter et accessoires, Saint-Denis</title>
+<meta name="description" content="Bohème, boutique de prêt-à-porter et accessoires pour femmes au 97 rue Jules Auber à Saint-Denis : un brin d'originalité pour vos vêtements, bijoux et accessoires.">
+<meta property="og:title" content="Bohème Boutique · Saint-Denis">
+<meta property="og:description" content="Un brin d'originalité pour les vêtements, bijoux et accessoires. 97 rue Jules Auber, Saint-Denis.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/boh-me-boutique/img/robe-longue-sable.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/boh-me-boutique/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#f3b3cc; --rose-pale:#fbe3ec; --rose-fonce:#a8325f; --encre:#1f1a1d; --gris:#5a4f55;
+  --creme:#fbf6f2; --sable:#e9dccb; --bleu:#1d4fa3; --blanc:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Jost,system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose-fonce);outline-offset:3px}
+.ruban{background:var(--encre);color:#fff;text-align:center;font-size:13px;padding:8px 14px}
+.ruban b{color:var(--rose)}
+
+/* --- Menu famille 6 : index éditorial --- */
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,246,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--sable)}
+.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 22px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marque img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.marque span{font-weight:600;letter-spacing:.22em;font-size:17px}
+nav.index ol{list-style:none;display:flex;gap:4px;counter-reset:p}
+nav.index li{counter-increment:p}
+nav.index a{position:relative;display:inline-flex;align-items:baseline;gap:6px;text-decoration:none;font-size:15px;padding:12px 10px;min-height:44px}
+nav.index a::before{content:"p." counter(p,decimal-leading-zero);font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose-fonce);font-size:14px}
+nav.index a svg{position:absolute;left:8px;right:8px;bottom:6px;width:calc(100% - 16px);height:9px;opacity:0;transition:opacity .3s}
+nav.index a svg path{stroke:var(--rose-fonce);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset .6s ease}
+nav.index a.actif svg,nav.index a:hover svg{opacity:1}
+nav.index a.actif svg path,nav.index a:hover svg path{stroke-dashoffset:0}
+@media(max-width:820px){
+  .top .in{flex-wrap:wrap;padding:8px 14px;gap:4px}
+  nav.index{width:100%;overflow-x:auto;scrollbar-width:none}
+  nav.index::-webkit-scrollbar{display:none}
+  nav.index ol{gap:0;white-space:nowrap}
+  nav.index a{font-size:14px;padding:10px 9px}
+}
+
+/* --- Hero éditorial --- */
+.hero{position:relative;max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 22px 70px}
+.hero .txt{position:relative;z-index:2}
+.surtitre{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-fonce);font-weight:600}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(46px,7vw,88px);line-height:.98;margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--rose-fonce)}
+.hero p.lead{font-size:18px;color:var(--gris);max-width:30em}
+.boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:40px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(168,50,95,.22)}
+.btn.plein{background:var(--rose-fonce);color:#fff}
+.btn.ligne{border:1.5px solid var(--encre);color:var(--encre)}
+.respire{animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 0 0 8px rgba(168,50,95,.12)}}
+.hero .visuel{position:relative}
+.tache{position:absolute;inset:-6% -8% -10% -4%;background:radial-gradient(ellipse at 40% 40%,var(--rose) 0,rgba(243,179,204,.55) 45%,rgba(243,179,204,0) 70%);filter:blur(6px);border-radius:46% 54% 60% 40%/50% 44% 56% 50%;z-index:0}
+.cadre{position:relative;z-index:1;aspect-ratio:4/5;overflow:hidden;border-radius:220px 220px 18px 18px;box-shadow:0 30px 60px rgba(31,26,29,.18)}
+.cadre img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translate(-1%,-2%)}}
+.etiq-photo{position:absolute;z-index:2;right:-6px;bottom:26px;background:var(--blanc);padding:10px 16px;border-radius:12px;font-family:Caveat,cursive;font-size:22px;color:var(--rose-fonce);transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.apparait{opacity:0;transform:translateY(18px);animation:monte .9s .15s ease forwards}
+@keyframes monte{to{opacity:1;transform:none}}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;gap:34px;padding:34px 18px 54px}
+  .hero .visuel{max-width:420px;margin:auto;width:100%}
+  .etiq-photo{right:4px}
+  .tache{inset:-4% 0 -8% 0}
+}
+canvas#petales{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+section{position:relative;z-index:2}
+.sec{max-width:1180px;margin:auto;padding:84px 22px}
+.num{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose-fonce);font-size:20px}
+h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(34px,5vw,56px);line-height:1.05;margin:6px 0 18px}
+.chapo{font-size:18px;color:var(--gris);max-width:40em}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.vu{opacity:1;transform:none}
+
+/* Étiquettes à la main (mots de leurs publications) */
+.mots{background:var(--rose-pale);padding:46px 18px}
+.mots ul{list-style:none;max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}
+.mots li{font-family:Caveat,cursive;font-size:clamp(22px,3vw,30px);background:#fff;color:var(--encre);padding:6px 18px 8px;border-radius:6px;box-shadow:0 4px 0 var(--rose);transition:transform .3s}
+.mots li:nth-child(odd){transform:rotate(-2deg)}
+.mots li:nth-child(even){transform:rotate(2deg)}
+.mots li:hover{transform:rotate(0) scale(1.06)}
+
+/* Univers */
+.univers{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.univers .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.univers .duo figure{aspect-ratio:3/4;overflow:hidden;border-radius:14px}
+.univers .duo figure:nth-child(2){margin-top:46px}
+.univers .duo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .8s}
+.univers .duo figure:hover img{transform:scale(1.05)}
+.points{list-style:none;margin-top:24px;display:grid;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start}
+.points li::before{content:"";flex:none;width:12px;height:12px;margin-top:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px var(--rose-pale)}
+@media(max-width:820px){.univers{grid-template-columns:1fr;gap:34px}}
+
+/* Vitrine / coups de cœur */
+.vitrine{background:var(--encre);color:#fff}
+.vitrine .chapo{color:#e8dde2}
+.vitrine .num{color:var(--rose)}
+.cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.carte{background:#2a2327;border-radius:16px;overflow:hidden;transition:transform .35s}
+.carte:hover{transform:translateY(-6px)}
+.carte figure{aspect-ratio:4/5;overflow:hidden}
+.carte img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.carte .c{padding:16px 18px 20px}
+.carte .d{font-size:13px;color:var(--rose);letter-spacing:.08em;text-transform:uppercase}
+.carte h3{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.15;margin:6px 0 8px}
+.carte p{font-size:15px;color:#e8dde2}
+@media(max-width:1000px){.cartes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cartes{grid-template-columns:1fr}}
+
+/* Galerie défilante au doigt */
+.galerie{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 22px 24px;scrollbar-width:thin}
+.galerie figure{flex:0 0 min(70vw,280px);scroll-snap-align:start}
+.galerie .ph{aspect-ratio:4/5;overflow:hidden;border-radius:14px}
+.galerie img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.galerie figcaption{font-family:Caveat,cursive;font-size:22px;color:var(--rose-fonce);margin-top:6px}
+.glisse{max-width:1180px;margin:auto;padding:0 22px;font-size:14px;color:#e8dde2}
+
+/* Avis */
+.avis{text-align:center;padding:90px 22px;background:linear-gradient(180deg,var(--creme),var(--rose-pale))}
+.avis blockquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,4.2vw,46px);line-height:1.2;max-width:900px;margin:auto}
+.avis blockquote::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--rose-fonce)}
+.avis cite{display:block;margin-top:18px;font-style:normal;color:var(--gris);font-size:15px}
+.avis .autre{margin-top:34px;font-size:18px;color:var(--encre)}
+.avis .note{display:inline-block;margin-top:24px;background:#fff;border-radius:30px;padding:8px 18px;font-weight:600;font-size:15px}
+
+/* Noël */
+.noel{background:var(--rose-fonce);color:#fff;overflow:hidden}
+.noel .sec{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.noel .num{color:#ffd9e7}
+.noel p{font-size:18px;color:#fff3f7}
+.noel .btn.blanc{background:#fff;color:var(--rose-fonce)}
+.noel .btn.ligne-b{border:1.5px solid #fff;color:#fff}
+.noel figure{aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid rgba(255,255,255,.22)}
+.noel figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.etoiles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 20%,#ffe9f1 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 14%,#ffe9f1 50%,transparent 51%),radial-gradient(2px 2px at 62% 82%,#ffe9f1 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 70%,#ffe9f1 50%,transparent 51%),radial-gradient(2px 2px at 90% 56%,#ffe9f1 50%,transparent 51%);opacity:.7;animation:scint 4s ease-in-out infinite alternate}
+@keyframes scint{to{opacity:.25}}
+@media(max-width:820px){.noel .sec{grid-template-columns:1fr}.noel figure{max-width:280px;margin:auto;width:100%}}
+
+/* Venir */
+.venir{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+.fiche{background:#fff;border-radius:18px;padding:30px;box-shadow:0 18px 40px rgba(31,26,29,.07)}
+.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;margin-top:10px}
+.fiche dt{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose-fonce);font-size:19px}
+.fiche dd a{font-weight:500}
+.carte-map{border-radius:18px;overflow:hidden;min-height:320px;background:var(--sable)}
+.carte-map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+@media(max-width:820px){.venir{grid-template-columns:1fr}.fiche{padding:24px 20px}.fiche dl{grid-template-columns:1fr;gap:2px 0}.fiche dd{margin-bottom:12px}}
+
+footer{position:relative;z-index:2;background:var(--encre);color:#d9ccd2;text-align:center;padding:40px 20px 26px;font-size:14px}
+footer .m{font-weight:600;letter-spacing:.24em;color:#fff;font-size:18px;margin-bottom:6px}
+footer p{margin:6px 0}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}.apparait{opacity:1;transform:none}
+  canvas#petales{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Bohème Boutique</div>
+
+<header class="top">
+  <div class="in">
+    <a class="marque" href="#accueil" aria-label="Bohème Boutique, accueil"><img src="img/logo.jpg" alt="Logo Bohème, prêt-à-porter et accessoires" width="46" height="46"><span>BOHÈME</span></a>
+    <nav class="index" aria-label="Sommaire">
+      <ol>
+        <li><a href="#univers">L'univers<svg viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 50 8, 98 3"/></svg></a></li>
+        <li><a href="#vitrine">Coups de cœur<svg viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 50 8, 98 3"/></svg></a></li>
+        <li><a href="#avis">Avis<svg viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 50 8, 98 3"/></svg></a></li>
+        <li><a href="#offrir">Offrir<svg viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 50 8, 98 3"/></svg></a></li>
+        <li><a href="#venir">Venir<svg viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 50 8, 98 3"/></svg></a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<canvas id="petales" aria-hidden="true"></canvas>
+
+<section class="hero" id="accueil">
+  <div class="txt apparait">
+    <p class="surtitre">Prêt-à-porter &amp; accessoires · Saint-Denis</p>
+    <h1>Une allure bohème, <em>une élégance naturelle</em></h1>
+    <p class="lead">Un brin d'originalité pour les vêtements, bijoux et accessoires qui vous sont proposés : la boutique de mode féminine du 97 rue Jules Auber.</p>
+    <div class="boutons">
+      <a class="btn plein respire" href="https://wa.me/262692747225?text=Bonjour%20Boh%C3%A8me%2C%20j%27ai%20vu%20une%20pi%C3%A8ce%20qui%20me%20pla%C3%AEt%20sur%20votre%20site">Écrire sur WhatsApp</a>
+      <a class="btn ligne" href="#venir">Venir à la boutique</a>
+    </div>
+  </div>
+  <div class="visuel apparait">
+    <div class="tache" aria-hidden="true"></div>
+    <div class="cadre"><img src="img/robe-longue-sable.jpg" alt="Robe longue sable au tombé fluide, en boutique chez Bohème" width="800" height="773"></div>
+    <div class="etiq-photo">la robe longue sable</div>
+  </div>
+</section>
+
+<div class="mots" aria-label="Les mots de Bohème">
+  <ul>
+    <li>Un brin d'originalité</li>
+    <li>Bohème chic</li>
+    <li>Féminine et élégante</li>
+    <li>Tombé fluide et aérien</li>
+    <li>Couleur et caractère</li>
+    <li>#ModeReunion</li>
+  </ul>
+</div>
+
+<section id="univers">
+  <div class="sec univers">
+    <div class="reveal">
+      <span class="num">p.01 — L'univers</span>
+      <h2>Des pièces choisies pour vos plus belles occasions… et pour tous les jours</h2>
+      <p class="chapo">Chaque semaine, Bohème présente un nouveau « look du jour » : une robe fleurie pour la saison des mariages, une chemise bleu roi qui se porte aussi bien avec un pantalon chic qu'avec un jean, un ensemble chic et raffiné pour sortir.</p>
+      <ul class="points">
+        <li>Prêt-à-porter féminin : robes longues, robes midi, jupes, chemises, ensembles</li>
+        <li>Bijoux et accessoires pour compléter la tenue</li>
+        <li>Un accueil chaleureux en boutique, au cœur de Saint-Denis</li>
+      </ul>
+    </div>
+    <div class="duo reveal">
+      <figure><img src="img/robe-midi-menthe.jpg" alt="Robe midi menthe ceinturée de noir" loading="lazy" width="665" height="623"></figure>
+      <figure><img src="img/robe-midi-corail.jpg" alt="Robe midi corail ceinturée de noir" loading="lazy" width="665" height="623"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="vitrine" id="vitrine">
+  <div class="sec">
+    <div class="reveal">
+      <span class="num">p.02 — Coups de cœur</span>
+      <h2>À retrouver chez Bohème</h2>
+      <p class="chapo">Quelques pièces présentées récemment sur la page de la boutique, avec leurs propres mots.</p>
+    </div>
+    <div class="cartes">
+      <article class="carte reveal">
+        <figure><img src="img/jupe-florale-volume.jpg" alt="Jupe longue à imprimé floral portée avec un top noir" loading="lazy" width="665" height="433"></figure>
+        <div class="c"><span class="d">12 décembre 2026</span><h3>La jupe longue fleurie</h3><p>« Au volume généreux et à l'imprimé floral délicatement coloré. »</p></div>
+      </article>
+      <article class="carte reveal">
+        <figure><img src="img/robe-longue-sable.jpg" alt="Robe longue sable asymétrique à fines bretelles" loading="lazy" width="800" height="773"></figure>
+        <div class="c"><span class="d">17 novembre 2026</span><h3>La robe longue sable</h3><p>« Son jeu de superpositions, sa coupe asymétrique et ses fines bretelles. »</p></div>
+      </article>
+      <article class="carte reveal">
+        <figure><img src="img/chemise-bleu-roi.jpg" alt="Chemise bleu roi à motifs géométriques" loading="lazy" width="800" height="587"></figure>
+        <div class="c"><span class="d">11 septembre 2026</span><h3>La chemise bleu roi</h3><p>« Parfaite pour apporter une touche de couleur et de caractère à vos looks. »</p></div>
+      </article>
+      <article class="carte reveal">
+        <figure><img src="img/robe-longue-rayures.jpg" alt="Robe longue à rayures noires et blanches" loading="lazy" width="800" height="787"></figure>
+        <div class="c"><span class="d">4 septembre 2026</span><h3>La robe longue à rayures</h3><p>« Une pièce intemporelle, facile à porter. »</p></div>
+      </article>
+    </div>
+  </div>
+  <p class="glisse">Faites glisser pour voir d'autres tenues →</p>
+  <div class="galerie" tabindex="0" aria-label="Galerie de tenues Bohème">
+    <figure><div class="ph"><img src="img/ensemble-sequins-bordeaux.jpg" alt="Ensemble à sequins bordeaux" loading="lazy" width="800" height="690"></div><figcaption style="color:var(--rose)">sequins bordeaux</figcaption></figure>
+    <figure><div class="ph"><img src="img/robe-bleu-roi-volants.jpg" alt="Robe bleu roi à volants" loading="lazy" width="665" height="623"></div><figcaption style="color:var(--rose)">bleu roi à volants</figcaption></figure>
+    <figure><div class="ph"><img src="img/robe-imprime-rouge.jpg" alt="Robe à imprimé rouge et blanc" loading="lazy" width="665" height="663"></div><figcaption style="color:var(--rose)">imprimé rouge</figcaption></figure>
+    <figure><div class="ph"><img src="img/robe-fleurie-jaune.jpg" alt="Tenue fleurie jaune" loading="lazy" width="664" height="501"></div><figcaption style="color:var(--rose)">fleurs jaunes</figcaption></figure>
+    <figure><div class="ph"><img src="img/robe-longue-bordeaux.jpg" alt="Robe longue bordeaux fluide" loading="lazy" width="665" height="623"></div><figcaption style="color:var(--rose)">longue et bordeaux</figcaption></figure>
+    <figure><div class="ph"><img src="img/jupe-culotte-chocolat.jpg" alt="Jupe-culotte chocolat portée avec un top crème" loading="lazy" width="800" height="842"></div><figcaption style="color:var(--rose)">chocolat et crème</figcaption></figure>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="reveal">
+    <span class="num">p.03 — Ce qu'en disent les clientes</span>
+    <blockquote>Vêtements de bonne coupe, sympas, colorés... prix raisonnables et accueil très agréable</blockquote>
+    <cite>Virginie F., avis sur la page Facebook de Bohème</cite>
+    <p class="autre">« J’y suis allé pour la première fois, j'ai trouvé mon bonheur et la dame est très sympathique » <span style="color:var(--gris);font-size:15px">— Virginie C.</span></p>
+    <span class="note">Recommandé par 100 % des avis Facebook (6 avis)</span>
+  </div>
+</section>
+
+<section class="noel" id="offrir">
+  <div class="etoiles" aria-hidden="true"></div>
+  <div class="sec">
+    <div class="reveal">
+      <span class="num">p.04 — Offrir pour Noël</span>
+      <h2>Une robe, un bijou, un accessoire qui lui ressemble</h2>
+      <p>Pour une maman, une sœur, une amie : venez choisir chez Bohème la pièce qui fera briller ses fêtes. Envoyez-nous un petit message, on vous aide à trouver l'idée cadeau parfaite.</p>
+      <div class="boutons">
+        <a class="btn blanc" href="https://wa.me/262692747225?text=Bonjour%20Boh%C3%A8me%2C%20je%20cherche%20une%20id%C3%A9e%20cadeau%20pour%20No%C3%ABl">Demander une idée cadeau</a>
+        <a class="btn ligne-b" href="tel:+262692747225">Appeler la boutique</a>
+      </div>
+    </div>
+    <figure class="reveal"><img src="img/ensemble-sequins-bordeaux.jpg" alt="Ensemble à sequins bordeaux pour les fêtes" loading="lazy" width="800" height="690"></figure>
+  </div>
+</section>
+
+<section id="venir">
+  <div class="sec">
+    <div class="reveal">
+      <span class="num">p.05 — Venir à la boutique</span>
+      <h2>Au 97 rue Jules Auber</h2>
+    </div>
+    <div class="venir">
+      <div class="fiche reveal">
+        <dl>
+          <dt>Adresse</dt><dd>97 rue Jules Auber<br>97400 Saint-Denis, La Réunion<br><a href="https://www.google.com/maps/search/?api=1&amp;query=97+rue+Jules+Auber+97400+Saint-Denis+R%C3%A9union">Ouvrir l'itinéraire</a></dd>
+          <dt>Téléphone</dt><dd><a href="tel:+262692747225">0692 74 72 25</a> (appel ou WhatsApp)</dd>
+          <dt>E-mail</dt><dd><a href="mailto:bohemereunion@gmail.com">bohemereunion@gmail.com</a></dd>
+          <dt>Facebook</dt><dd><a href="https://www.facebook.com/bohemereunion">Bohème Boutique</a> · les nouveautés chaque semaine</dd>
+        </dl>
+        <div class="boutons">
+          <a class="btn plein" href="https://wa.me/262692747225?text=Bonjour%20Boh%C3%A8me%2C%20quels%20sont%20vos%20horaires%20cette%20semaine%20%3F">Demander les horaires</a>
+        </div>
+      </div>
+      <div class="carte-map reveal">
+        <iframe title="Plan d'accès Bohème, 97 rue Jules Auber, Saint-Denis" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=55.4476%2C-20.8815%2C55.4576%2C-20.8745&amp;layer=mapnik&amp;marker=-20.878014%2C55.452637"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="m">BOHÈME</div>
+  <p>Prêt-à-porter et accessoires · 97 rue Jules Auber, Saint-Denis</p>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Bohème Boutique.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(function(){
+  var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // apparition au scroll
+  var els=document.querySelectorAll(".reveal");
+  if('IntersectionObserver' in window&&!reduit){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('vu')});
+  // rubrique active soulignée à la main
+  var liens=[].slice.call(document.querySelectorAll('nav.index a'));
+  var secs=liens.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function actif(){var y=scrollY+140,k=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)k=i});liens.forEach(function(a,i){a.classList.toggle('actif',i===k)})}
+  addEventListener('scroll',actif,{passive:true});actif();
+  // pétales roses façon aquarelle (univers du logo)
+  if(reduit)return;
+  var c=document.getElementById('petales'),x=c.getContext('2d'),W,H,P=[],N=innerWidth<700?14:24,on=true;
+  function taille(){W=c.width=innerWidth;H=c.height=innerHeight}
+  taille();addEventListener('resize',taille);
+  var teintes=['243,179,204','232,143,181','233,220,203'];
+  for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:5+Math.random()*7,v:.25+Math.random()*.45,a:Math.random()*6.28,s:.004+Math.random()*.01,t:teintes[i%3],o:.18+Math.random()*.22});
+  document.addEventListener('visibilitychange',function(){on=!document.hidden;if(on)requestAnimationFrame(boucle)});
+  function boucle(){
+    if(!on)return;
+    x.clearRect(0,0,W,H);
+    P.forEach(function(p){
+      p.y+=p.v;p.a+=p.s;p.x+=Math.sin(p.a)*.5;
+      if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+      x.save();x.translate(p.x,p.y);x.rotate(p.a);
+      x.fillStyle='rgba('+p.t+','+p.o+')';
+      x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,6.28);x.fill();x.restore();
+    });
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Bohème Boutique" defer></script>
+</body>
+</html>
