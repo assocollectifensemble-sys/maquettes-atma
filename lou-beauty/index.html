@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lou Beauty · Institut de beauté à Sainte-Marie</title>
+<meta name="description" content="Lou Beauty, institut de beauté au 55 bis rue Desbassyns à Sainte-Marie : onglerie, épilations, sourcils, microshading, soins du visage et du corps, avec Valérie.">
+<meta property="og:title" content="Lou Beauty · Institut de beauté à Sainte-Marie">
+<meta property="og:description" content="Onglerie, épilations, sourcils, soins visage et corps, avec Valérie, au 55 bis rue Desbassyns.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/lou-beauty/img/og-lou-beauty.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/lou-beauty/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#f8f1ea; --sable:#efe3d8; --poudre:#e9d3ca; --rose:#97493f;
+  --or:#a8803f; --or-clair:#d8bb85; --taupe:#5b4336; --encre:#2c211b; --blanc:#fffdfa;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Ruban */
+.ruban{background:var(--encre);color:#f3e7d6;font-size:13px;text-align:center;padding:8px 14px}
+.ruban b{color:var(--or-clair)}
+
+/* En-tête (famille 3 : logo seul + barre basse téléphone) */
+.top{position:sticky;top:0;z-index:30;background:rgba(248,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(110,85,70,.15)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marque img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--or-clair)}
+.marque span{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;letter-spacing:.02em}
+.marque span i{color:var(--rose);font-style:italic}
+.liens{display:flex;gap:26px;font-size:15px}
+.liens a{text-decoration:none;color:var(--taupe);font-weight:500;padding:10px 0;position:relative}
+.liens a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:1px;background:var(--or);transition:right .3s}
+.liens a:hover::after{right:0}
+.liens .rdv{background:var(--encre);color:#fff;padding:10px 18px;border-radius:999px}
+.liens .rdv::after{display:none}
+
+.barre{display:none}
+@media (max-width:820px){
+  .liens{display:none}
+  body{padding-bottom:74px}
+  .barre{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--encre);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:#f6ead9;text-decoration:none;font-size:12px;font-weight:500;border-radius:12px}
+  .barre a:active{background:rgba(255,255,255,.08)}
+  .barre svg{width:22px;height:22px;stroke:var(--or-clair);fill:none;stroke-width:1.7}
+  .barre a.wa{background:#8c3f36;color:#fff}
+  .barre a.wa svg{stroke:#fff}
+}
+
+/* Hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:35% 50%;animation:kb 26s ease-in-out infinite alternate}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,15,.35) 0%,rgba(30,20,15,.55) 40%,rgba(30,20,15,.86) 100%)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+#paillettes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero .contenu{position:relative;z-index:2;padding:0 0 64px}
+.sur{display:inline-block;background:rgba(30,20,15,.6);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#f3dfbf;border:1px solid rgba(243,223,191,.6);padding:6px 14px;border-radius:999px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(54px,12vw,116px);margin:18px 0 6px;text-shadow:0 2px 20px rgba(0,0,0,.45)}
+.hero h1 i{color:#f0d3a8;font-weight:500}
+.hero p.lead{font-size:clamp(17px,2.4vw,21px);max-width:560px;color:#fbf3ea;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.or{background:#f0d3a8;color:var(--encre);box-shadow:0 8px 30px rgba(240,211,168,.35)}
+.btn.or{animation:respire 3.4s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 8px 40px rgba(240,211,168,.6)}}
+.btn.ligne{border:1.5px solid rgba(255,255,255,.85);color:#fff;background:rgba(30,20,15,.35)}
+.btn.sombre{background:var(--encre);color:#fff}
+.btn.rose{background:var(--rose);color:#fff}
+.note{margin-top:22px;font-size:15px;color:#f8ecdc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.note b{color:#f0d3a8}
+
+/* Sections */
+section{padding:88px 0}
+.kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:600}
+h2{font-size:clamp(36px,6vw,56px);margin:10px 0 18px}
+h2 i{color:var(--rose);font-weight:500}
+.intro{max-width:640px;color:var(--taupe);font-size:18px}
+
+.apropos .grille{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.apropos p{color:var(--taupe);margin-bottom:14px;font-size:17px}
+.atouts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}
+.atouts li{background:var(--blanc);border:1px solid var(--poudre);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--taupe)}
+.portrait{position:relative;max-width:300px;margin-inline:auto;width:100%}
+.portrait .cadre{aspect-ratio:1/1;border-radius:50% 50% var(--r) var(--r);overflow:hidden;box-shadow:0 30px 60px -30px rgba(44,33,27,.5)}
+.portrait .cadre img{width:100%;height:100%;object-fit:cover}
+.portrait figcaption{font-size:13px;color:var(--taupe);text-align:center;margin-top:10px;font-style:italic}
+
+/* Signature : citation d'avis */
+.citation{background:var(--encre);color:#f6ead9;text-align:center;padding:76px 0}
+.citation blockquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,4.6vw,46px);line-height:1.25;max-width:900px;margin:auto}
+.citation cite{display:block;margin-top:16px;font-style:normal;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--or-clair)}
+
+/* Prestations */
+.prest{background:var(--sable)}
+.cartes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
+.cat{background:var(--blanc);border-radius:var(--r);border:1px solid rgba(151,73,63,.2);transition:box-shadow .3s}
+.cat:hover{box-shadow:0 20px 40px -28px rgba(44,33,27,.45)}
+.tete{padding:22px 24px 8px}
+.tete h3{font-size:27px}
+.tete small{display:block;font-size:14px;color:var(--taupe)}
+.tarifs{list-style:none;padding:0 24px 20px}
+.tarifs li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px dashed rgba(110,85,70,.25);font-size:15.5px}
+.tarifs li span:last-child{white-space:nowrap;font-weight:600;color:var(--taupe)}
+.tarifs em{display:block;font-size:13px;color:var(--taupe);font-style:normal;opacity:.9}
+.prest .bas{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prest .bas p{font-size:14px;color:var(--taupe)}
+
+/* Nouveauté */
+.nouveau .boite{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.nouveau .photo{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden}
+.nouveau .photo img{width:100%;height:100%;object-fit:cover}
+.nouveau blockquote{border-left:3px solid var(--or);padding-left:18px;color:var(--taupe);font-size:17px;margin:16px 0}
+.prix{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--rose)}
+
+/* Galerie */
+.galerie{padding-bottom:70px}
+.defile{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 20px 18px;scrollbar-width:thin}
+.defile figure{flex:0 0 auto;width:min(300px,74vw);scroll-snap-align:center}
+.defile .img{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--sable)}
+.defile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.defile figure:hover img{transform:scale(1.05)}
+.defile figcaption{font-size:14px;color:var(--taupe);margin-top:8px}
+.galerie .indice{font-size:14px;color:var(--taupe);text-align:center}
+
+/* Noël */
+.noel{background:radial-gradient(circle at 20% 10%,#f6e6d4 0,transparent 55%),linear-gradient(160deg,#efdcd2,#e3c7bd);position:relative;overflow:hidden}
+.noel .carte{position:relative;background:var(--blanc);border-radius:28px;padding:44px;max-width:860px;margin:auto;box-shadow:0 40px 80px -40px rgba(44,33,27,.5);border:1px solid rgba(168,128,63,.35)}
+.noel .carte::before{content:"";position:absolute;inset:10px;border:1px dashed rgba(168,128,63,.45);border-radius:20px;pointer-events:none}
+.offre{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;background:var(--creme);border-radius:14px;padding:18px 22px;margin:20px 0}
+.offre b{font-size:18px}
+.offre .prix{font-size:34px}
+.fetes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 26px}
+.fetes li{background:var(--sable);border-radius:12px;padding:12px;text-align:center;font-size:14px;color:var(--taupe)}
+.fetes li b{display:block;color:var(--encre);font-size:15px}
+.etoile{position:absolute;color:var(--or);opacity:.5;font-size:22px}
+
+/* Avis */
+.avis .liste{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.avis article{background:var(--blanc);border-radius:var(--r);padding:26px;border:1px solid var(--poudre)}
+.avis .etoiles{color:#7d5f27;letter-spacing:3px}
+.avis p{margin:10px 0 14px;font-size:16px}
+.avis small{color:var(--taupe);font-size:13px}
+.score{display:flex;gap:30px;flex-wrap:wrap;margin-top:10px}
+.score div{font-size:15px;color:var(--taupe)}
+.score b{font-family:"Cormorant Garamond",serif;font-size:44px;color:var(--encre);display:block;line-height:1}
+
+/* Venir */
+.venir{background:var(--encre);color:#f3e7d6}
+.venir .kicker{color:var(--or-clair)}
+.venir h2 i{color:#e9b9a9}
+.venir .grille{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.venir p{color:#e9dccb}
+.horaires{list-style:none;margin-top:8px}
+.horaires li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(243,231,214,.15);font-size:16px}
+.horaires li.ferme span:last-child{color:#c9b6a3}
+.astuce{background:rgba(240,211,168,.1);border:1px solid rgba(240,211,168,.3);border-radius:14px;padding:16px 18px;margin:20px 0;font-size:15px}
+.venir .btn.ligne{background:transparent}
+.reseaux{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.reseaux a{border:1px solid rgba(243,231,214,.4);border-radius:999px;padding:10px 18px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+
+footer{background:#1d1612;color:#d9c9b6;text-align:center;padding:34px 20px 30px;font-size:14px}
+footer p{margin-bottom:8px}
+
+/* Apparitions */
+.rv{transform:translateY(22px);transition:transform .9s ease}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:820px){
+  section{padding:66px 0}
+  .apropos .grille,.nouveau .boite,.venir .grille{grid-template-columns:1fr;gap:34px}
+  .cartes,.avis .liste{grid-template-columns:1fr}
+  .portrait{max-width:340px;margin:auto}
+  .noel .carte{padding:30px 22px}
+  .fetes{grid-template-columns:1fr}
+  .hero{min-height:84vh}
+  .hero .contenu{padding-bottom:44px}
+  .nouveau .photo{aspect-ratio:1/1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  #paillettes{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Lou Beauty</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#accueil" aria-label="Lou Beauty, accueil">
+      <img src="img/logo-lou-beauty.webp" alt="Logo illustré de Lou Beauty" width="40" height="40">
+      <span>Lou <i>Beauty</i></span>
+    </a>
+    <nav class="liens" aria-label="Navigation principale">
+      <a href="#institut">L'institut</a>
+      <a href="#prestations">Prestations</a>
+      <a href="#galerie">Créations</a>
+      <a href="#offrir">Offrir</a>
+      <a href="#venir">Venir</a>
+      <a class="rdv" href="https://booksy.com/fr-fr/49423_lou-beauty_instituts-de-beaute_102698_la-grande-montee" target="_blank" rel="noopener">Prendre rendez-vous</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+262693464105"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Appeler</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Lou+Beauty+55+bis+Rue+Desbassyns+97438+Sainte-Marie" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Itinéraire</a>
+  <a href="#prestations"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-3-6 3z"/></svg>Tarifs</a>
+  <a class="wa" href="https://wa.me/262693464105?text=Bonjour%20Val%C3%A9rie%2C%20je%20souhaiterais%20un%20rendez-vous%20chez%20Lou%20Beauty." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
+</nav>
+
+<main id="accueil">
+  <section class="hero" style="padding:0">
+    <div class="bg"><img src="img/institut-table-manucure.webp" alt="L'espace manucure lumineux de Lou Beauty, étagères de vernis et grandes baies vitrées" width="1168" height="657" fetchpriority="high"></div>
+    <canvas id="paillettes" aria-hidden="true"></canvas>
+    <div class="wrap contenu">
+      <span class="sur">Institut de beauté · Sainte-Marie</span>
+      <h1>Lou <i>Beauty</i></h1>
+      <p class="lead">Ongles, épilations, sourcils, soins du visage et du corps : un moment rien qu'à vous avec Valérie, au 55 bis rue Desbassyns.</p>
+      <div class="cta">
+        <a class="btn or" href="https://booksy.com/fr-fr/49423_lou-beauty_instituts-de-beaute_102698_la-grande-montee" target="_blank" rel="noopener">Réserver en ligne</a>
+        <a class="btn ligne" href="#prestations">Voir les prestations</a>
+      </div>
+      <p class="note"><b>4,9/5</b> · 61 avis clientes sur Booksy</p>
+    </div>
+  </section>
+
+  <section class="apropos" id="institut">
+    <div class="wrap grille">
+      <div class="rv">
+        <span class="kicker">L'institut</span>
+        <h2>Un cocon <i>lumineux</i> à Sainte-Marie</h2>
+        <p>Chez Lou Beauty, Valérie vous accueille dans un institut clair et chaleureux, ouvert sur la verdure, avec ses étagères de vernis aux mille couleurs.</p>
+        <p>Ici, on vient pour une pose de gel, un forfait épilation, une restructuration des sourcils ou un soin du visage… et on repart détendue. Les clientes parlent d'un « havre de détente, agencé avec beaucoup de goût ».</p>
+        <ul class="atouts">
+          <li>Places de parking devant l'institut</li>
+          <li>Accessible aux personnes handicapées</li>
+          <li>Cartes bancaires acceptées</li>
+          <li>Programme de fidélité</li>
+          <li>Cartes cadeaux</li>
+        </ul>
+      </div>
+      <figure class="portrait rv">
+        <div class="cadre"><img src="img/logo-lou-beauty.webp" alt="Illustration de la marque Lou Beauty, avec son enseigne lumineuse" width="600" height="600" loading="lazy"></div>
+        <figcaption>L'univers Lou Beauty, illustration de la marque</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="citation">
+    <div class="wrap rv">
+      <blockquote>« Valérie est une fée 🧚‍♀️ pour que chaque femme se sentent belles ! »</blockquote>
+      <cite>Avis Google · décembre 2024</cite>
+    </div>
+  </div>
+
+  <section class="prest" id="prestations">
+    <div class="wrap">
+      <div class="rv">
+        <span class="kicker">Prestations &amp; tarifs</span>
+        <h2>Prendre soin de <i>vous</i>, de la tête aux pieds</h2>
+        <p class="intro">Une sélection de la carte publiée par Lou Beauty.</p>
+      </div>
+      <div class="cartes">
+        <div class="cat rv">
+          <div class="tete"><h3>Onglerie</h3><small>Gel, capsules, semi-permanent, déco</small></div>
+          <ul class="tarifs">
+            <li><span>Gel sur ongle naturel</span><span>55,00 €</span></li>
+            <li><span>Capsules américaines</span><span>55,00 €</span></li>
+            <li><span>Extension gel</span><span>65,00 €</span></li>
+            <li><span>Remplissage 3/4 semaines</span><span>50,00 €</span></li>
+            <li><span>Pose de semi-permanent mains</span><span>34,90 €</span></li>
+            <li><span>Pose de semi-permanent pieds</span><span>29,90 €</span></li>
+            <li><span>Forfait mains et pieds semi-permanent</span><span>59,90 €</span></li>
+            <li><span>Gel sur pied</span><span>50,00 €</span></li>
+            <li><span>French · Baby-boomer</span><span>5,00 € · 10,00 €</span></li>
+          </ul>
+        </div>
+        <div class="cat rv">
+          <div class="tete"><h3>Épilations</h3><small>Femme, homme et forfaits</small></div>
+          <ul class="tarifs">
+            <li><span>Sourcils</span><span>12,00 €</span></li>
+            <li><span>Lèvres</span><span>10,00 €</span></li>
+            <li><span>Aisselles</span><span>12,00 €</span></li>
+            <li><span>Jambes entières</span><span>30,00 €</span></li>
+            <li><span>Maillot semi-intégral / intégral</span><span>29,90 €</span></li>
+            <li><span>Forfait simple<em>Sourcils ou lèvres / aisselles / maillot simple / jambes entières</em></span><span>35,00 €</span></li>
+            <li><span>Forfait échancré</span><span>45,00 €</span></li>
+            <li><span>Forfait intégral</span><span>50,00 €</span></li>
+            <li><span>Homme : torse · dos entier</span><span>20,00 € · 30,00 €</span></li>
+          </ul>
+        </div>
+        <div class="cat rv">
+          <div class="tete"><h3>Sourcils &amp; regard</h3><small>Restructuration, microshading, nano brows</small></div>
+          <ul class="tarifs">
+            <li><span>Restructuration simple</span><span>15,00 €</span></li>
+            <li><span>Restructuration et coloration</span><span>30,00 €</span></li>
+            <li><span>Lash lift coréen / rehaussement de cils</span><span>59,90 €</span></li>
+            <li><span>Microshading<em>Effet poudré et structuré, finition élégante et homogène</em></span><span>275,00 €</span></li>
+            <li><span>Nano HAIR stroke<em>Un effet poils à poils naturel</em></span><span>350,00 €</span></li>
+            <li><span>Nano combo</span><span>395,00 €</span></li>
+          </ul>
+        </div>
+        <div class="cat rv">
+          <div class="tete"><h3>Soins visage &amp; corps</h3><small>Skincare coréen, massages, spa des pieds</small></div>
+          <ul class="tarifs">
+            <li><span>Soin visage classique 1h</span><span>65,00 €</span></li>
+            <li><span>Soin visage spécifique</span><span>79,90 €</span></li>
+            <li><span>Skincare coréen<em>Fil de soie, collagène, acide hyaluronique, vitamine C et thé vert</em></span><span>99,90 €</span></li>
+            <li><span>Massage 30 min · 1h</span><span>49,90 € · 79,90 €</span></li>
+            <li><span>Gommage corps entier</span><span>39,90 €</span></li>
+            <li><span>Spa des pieds</span><span>39,90 €</span></li>
+            <li><span>Soins des mains</span><span>29,90 €</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bas rv">
+        <a class="btn sombre" href="https://booksy.com/fr-fr/49423_lou-beauty_instituts-de-beaute_102698_la-grande-montee" target="_blank" rel="noopener">Toute la carte et les créneaux</a>
+        <p>Tarifs publiés par Lou Beauty sur Booksy, décembre 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="nouveau">
+    <div class="wrap boite">
+      <div class="photo rv"><img src="img/ongles-blanc-strass-gypsophile.webp" alt="Ongles blancs nacrés ornés de strass, posés sur un bouquet de gypsophile" width="1000" height="916" loading="lazy"></div>
+      <div class="rv">
+        <span class="kicker">Nouvelle prestation</span>
+        <h2>Le lash lift <i>coréen</i></h2>
+        <blockquote>« Sublimez vos cils naturels grâce à cette technique coréenne qui leur apporte une jolie courbure, un effet lifté et un regard plus ouvert. 🤎 Offrez à votre regard une touche de douceur et d'intensité. »</blockquote>
+        <p class="prix">59,90 €</p>
+        <p style="color:var(--taupe);margin-bottom:20px">Rehaussement de cils, environ 1 h.</p>
+        <a class="btn rose" href="https://booksy.com/fr-fr/49423_lou-beauty_instituts-de-beaute_102698_la-grande-montee" target="_blank" rel="noopener">Réserver mon lash lift</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="galerie" id="galerie" style="padding-top:20px">
+    <div class="wrap rv">
+      <span class="kicker">Les créations</span>
+      <h2>Des ongles qui <i>racontent</i> quelque chose</h2>
+      <p class="intro">Du nude tout doux aux palmiers et flamants roses : quelques poses réalisées à l'institut.</p>
+    </div>
+    <div class="defile" tabindex="0" aria-label="Galerie de créations, faire défiler">
+      <figure><div class="img"><img src="img/ongles-palmiers-flamants.webp" alt="Nail art tropical, palmiers et flamants roses" width="770" height="1000" loading="lazy"></div><figcaption>Palmiers et flamants roses</figcaption></figure>
+      <figure><div class="img"><img src="img/ongles-bleu-marine-rose.webp" alt="Ongles bleu marine et rose poudré" width="1000" height="814" loading="lazy"></div><figcaption>Bleu marine et rose poudré</figcaption></figure>
+      <figure><div class="img"><img src="img/ongles-nude-paillettes.webp" alt="Ongles nude et paillettes" width="1000" height="898" loading="lazy"></div><figcaption>Nude et paillettes</figcaption></figure>
+      <figure><div class="img"><img src="img/ongles-turquoise-fuchsia.webp" alt="Ongles turquoise et fuchsia à motifs graphiques" width="667" height="1000" loading="lazy"></div><figcaption>Turquoise et fuchsia</figcaption></figure>
+      <figure><div class="img"><img src="img/ongles-menthe-paillettes.webp" alt="Ongles menthe à paillettes" width="757" height="1000" loading="lazy"></div><figcaption>Menthe pailletée</figcaption></figure>
+      <figure><div class="img"><img src="img/ongles-mauve-irise.webp" alt="Ongles mauve irisé" width="760" height="1000" loading="lazy"></div><figcaption>Mauve irisé</figcaption></figure>
+      <figure><div class="img"><img src="img/ongles-pois-rouges.webp" alt="Ongles nude à pois rouges et petites fleurs" width="1000" height="563" loading="lazy" style="object-position:50% 50%"></div><figcaption>Pois rouges et petites fleurs</figcaption></figure>
+    </div>
+    <p class="indice">Faites glisser pour voir la suite →</p>
+  </section>
+
+  <section class="noel" id="offrir">
+    <span class="etoile" style="top:40px;left:8%">✦</span><span class="etoile" style="top:120px;right:10%">✧</span><span class="etoile" style="bottom:60px;left:14%">✧</span>
+    <div class="wrap">
+      <div class="carte rv">
+        <span class="kicker">Offrir pour Noël</span>
+        <h2>Un moment de <i>douceur</i> à glisser sous le sapin</h2>
+        <p style="color:var(--taupe)">Pour une maman, une sœur, une amie : offrez une parenthèse chez Lou Beauty. L'institut propose des cartes cadeaux et une offre de fêtes.</p>
+        <div class="offre">
+          <div><b>Offre de Noël</b><br><span style="color:var(--taupe)">Soin visage 1h et modelage corps de 30 min</span></div>
+          <span class="prix">89,90 €</span>
+        </div>
+        <p style="font-weight:600;margin-top:6px">Horaires élargis pendant les fêtes</p>
+        <ul class="fetes">
+          <li><b>Mercredi 16 déc.</b>9h00 – 19h30</li>
+          <li><b>Vendredi 18 déc.</b>9h00 – 20h30</li>
+          <li><b>Samedi 19 déc.</b>8h30 – 18h30</li>
+        </ul>
+        <div class="cta" style="margin-top:0">
+          <a class="btn rose" href="https://wa.me/262693464105?text=Bonjour%20Val%C3%A9rie%2C%20je%20voudrais%20offrir%20une%20carte%20cadeau%20Lou%20Beauty%20pour%20No%C3%ABl." target="_blank" rel="noopener">Offrir une carte cadeau</a>
+          <a class="btn sombre" href="https://booksy.com/fr-fr/49423_lou-beauty_instituts-de-beaute_102698_la-grande-montee" target="_blank" rel="noopener">Réserver l'offre de Noël</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis" id="avis">
+    <div class="wrap">
+      <div class="rv">
+        <span class="kicker">Elles en parlent</span>
+        <h2>La parole aux <i>clientes</i></h2>
+        <div class="score">
+          <div><b>4,9/5</b>61 avis sur Booksy</div>
+          <div><b>5/5</b>avis Google</div>
+        </div>
+      </div>
+      <div class="liste">
+        <article class="rv"><div class="etoiles">★★★★★</div><p>« Toujours un réel plaisir de partager un moment chez Lou Beauty un simple rdv devient un moment de convivialité de rire et de détente. »</p><small>Gasp · Booksy · 10 déc. 2026</small></article>
+        <article class="rv"><div class="etoiles">★★★★★</div><p>« C'est toujours un plaisir de retrouver Valérie, je lui fais une totale confiance. J'adore sa bonne humeur et son sourire. »</p><small>Cliente D. · Booksy · 26 nov. 2026</small></article>
+        <article class="rv"><div class="etoiles">★★★★★</div><p>« Une vraie professionnelle, avec un travail de qualité. Si vous voulez être à l'aise et en plus ressortir comblée, c'est The place to Be! »</p><small>Cliente T. · Booksy · 4 déc. 2026</small></article>
+        <article class="rv"><div class="etoiles">★★★★★</div><p>« Incroyable, à l'écoute, le temps passe trop vite à chaque fois ! Merci Valérie 🫶🏽 »</p><small>Krista · Booksy · 25 nov. 2026</small></article>
+        <article class="rv"><div class="etoiles">★★★★★</div><p>« Une vraie professionnelle qui répond toujours aux demandes, mêmes les plus extravagantes ^^ »</p><small>Avis Google · déc. 2024</small></article>
+        <article class="rv"><div class="etoiles">★★★★★</div><p>« Ravie de l'accueil, du travail soigné de Valérie ! L'institut décoré avec goût et la cerise sur le gâteau : des places de parkings ! »</p><small>Avis Google · déc. 2024</small></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="venir" id="venir">
+    <div class="wrap grille">
+      <div class="rv">
+        <span class="kicker">Venir à l'institut</span>
+        <h2>55 bis rue <i>Desbassyns</i></h2>
+        <p>97438 Sainte-Marie. L'institut se trouve rue Desbassyns, après l'école primaire Desbassyns, 4 maisons après la station-service Engen.</p>
+        <div class="astuce">Le petit conseil de Lou Beauty : vérifiez sur Maps ou Waze que l'itinéraire vous mène bien rue Desbassyns (et non chemin des Bassins).</div>
+        <div class="cta">
+          <a class="btn or" href="https://www.google.com/maps/search/?api=1&amp;query=Lou+Beauty+55+bis+Rue+Desbassyns+97438+Sainte-Marie" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn ligne" href="tel:+262693464105">0693 46 41 05</a>
+        </div>
+        <div class="reseaux">
+          <a href="https://www.instagram.com/loubeauty974/" target="_blank" rel="noopener">Instagram @loubeauty974</a>
+          <a href="https://www.facebook.com/loubeauty/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://booksy.com/fr-fr/49423_lou-beauty_instituts-de-beaute_102698_la-grande-montee" target="_blank" rel="noopener">Booksy</a>
+        </div>
+      </div>
+      <div class="rv">
+        <h3 style="font-size:30px;margin-bottom:6px">Horaires</h3>
+        <ul class="horaires">
+          <li class="ferme"><span>Lundi</span><span>Fermé</span></li>
+          <li><span>Mardi</span><span>9h00 – 18h00</span></li>
+          <li><span>Mercredi</span><span>9h00 – 16h00</span></li>
+          <li><span>Jeudi</span><span>9h00 – 18h00</span></li>
+          <li><span>Vendredi</span><span>9h00 – 18h00</span></li>
+          <li><span>Samedi</span><span>8h30 – 14h00</span></li>
+          <li class="ferme"><span>Dimanche</span><span>Fermé</span></li>
+        </ul>
+        <p style="font-size:14px;margin-top:14px">Fermetures des fêtes : 25 décembre, 1er et 2 janvier.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Lou Beauty · Institut de beauté · 55 bis rue Desbassyns, 97438 Sainte-Marie · <a href="tel:+262693464105">0693 46 41 05</a></p>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Lou Beauty.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(function(){
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12}) : null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('vu')});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.getElementById('paillettes'),x=c.getContext('2d'),P=[],W,H,run=true,d=Math.min(devicePixelRatio||1,2);
+  function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  size();addEventListener('resize',size);
+  var n=W<600?18:30;
+  for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,v:.15+Math.random()*.35,p:Math.random()*6.28,s:.01+Math.random()*.03});
+  function f(){
+    if(!run)return;
+    x.clearRect(0,0,W,H);
+    P.forEach(function(q){
+      q.y-=q.v;q.p+=q.s;q.x+=Math.sin(q.p)*.25;
+      if(q.y<-8){q.y=H+8;q.x=Math.random()*W}
+      var a=.25+.45*(Math.sin(q.p*2)+1)/2;
+      x.fillStyle='rgba(240,211,168,'+a.toFixed(2)+')';
+      x.beginPath();x.arc(q.x,q.y,q.r,0,6.28);x.fill();
+      if(q.r>1.8){x.strokeStyle='rgba(255,240,215,'+(a*.6).toFixed(2)+')';x.lineWidth=.6;x.beginPath();x.moveTo(q.x-q.r*2.6,q.y);x.lineTo(q.x+q.r*2.6,q.y);x.moveTo(q.x,q.y-q.r*2.6);x.lineTo(q.x,q.y+q.r*2.6);x.stroke()}
+    });
+    requestAnimationFrame(f);
+  }
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)f()});
+  f();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Lou Beauty" defer></script>
+</body>
+</html>
