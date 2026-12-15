@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couleur Chrome · Motos & VW air cooled à Saint-Pierre depuis 1999</title>
+<meta name="description" content="Couleur Chrome, atelier de passionnés à Saint-Pierre (La Réunion) : entretien, réparation, import et préparation de motos et VW air cooled depuis 1999. Produits Restom disponibles.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Couleur Chrome · Motos & VW air cooled, Saint-Pierre">
+<meta property="og:description" content="L'atelier des passionnés : entretien, réparation, import et préparation de motos et VW air cooled depuis 1999.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/couleur-chrome-saint-pierre/img/combis-bay-window.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/couleur-chrome-saint-pierre/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Shrikhand&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#f3ead7; --papier:#fbf6ea; --encre:#1c1712; --brun:#3a2a1d;
+  --orange:#c4511d; --orange-fonce:#9c3a10; --moutarde:#e0a526; --turquoise:#1f6b75; --chrome:#c9ccd1;
+  --rayures:linear-gradient(180deg,var(--orange) 0 33.3%,var(--moutarde) 33.3% 66.6%,var(--brun) 66.6% 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turquoise);outline-offset:3px}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.wrap>*,.grille>*,.projet>*,.cartes>*,.images>*,.faits li{min-width:0}
+h1,h2,h3{overflow-wrap:break-word}
+h1,h2,h3{font-family:"Bowlby One SC",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em}
+.script{font-family:Shrikhand,cursive;font-weight:400}
+
+/* ===== Menu famille 2 « rail latéral » : rail vertical à gauche sur bureau, logo seul en haut + barre basse 4 icônes sur mobile ===== */
+.top{background:var(--encre);color:var(--papier)}
+.logo{display:flex;align-items:baseline;gap:.45rem;text-decoration:none}
+.logo .script{font-size:1.65rem;color:var(--moutarde);line-height:1}
+.logo b{font-family:"Bowlby One SC";font-weight:400;font-size:1.05rem;letter-spacing:.08em;color:var(--papier)}
+@media (min-width:821px){
+  body{padding-left:84px}
+  .top{position:fixed;left:0;top:0;bottom:0;width:84px;z-index:40;border-right:6px solid transparent;border-image:linear-gradient(90deg,var(--orange) 0 33.3%,var(--moutarde) 33.3% 66.6%,var(--brun) 66.6% 100%) 1}
+  .top .wrap{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
+  .logo{writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row;align-items:center}
+  .logo .script{font-size:1.5rem}
+  .top nav{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .top nav a{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:.06em;padding:14px 10px;border-radius:999px;color:var(--papier);min-width:44px}
+  .top nav a:hover,.top nav a:focus-visible{background:#ffffff1f;color:var(--moutarde)}
+  .top nav a.tel{background:var(--orange);color:#fff;margin-top:10px}
+  .top nav a.tel:hover{background:var(--orange-fonce);color:#fff}
+}
+.barre{display:none}
+@media (max-width:820px){
+  .top{position:sticky;top:0;z-index:40;border-bottom:6px solid transparent;border-image:var(--rayures) 1}
+  .top nav{display:none}
+  .top .wrap{display:flex;align-items:center;justify-content:center;min-height:60px}
+  .barre{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--encre);border-top:5px solid transparent;border-image:var(--rayures) 1;padding-bottom:env(safe-area-inset-bottom)}
+  .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;color:var(--papier);text-decoration:none;font-size:.74rem;font-weight:700;letter-spacing:.02em}
+  .barre a svg{width:22px;height:22px}
+  .barre a.wa{background:var(--orange);color:#fff}
+  body{padding-bottom:70px}
+}
+
+/* ===== Hero ===== */
+.hero{background:var(--encre);color:var(--papier);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding:64px 0 72px}
+.hero .sur{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--moutarde)}
+.hero .sur::before{content:"";width:34px;height:12px;background:var(--rayures)}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.6rem);margin:18px 0 6px;color:var(--papier)}
+.hero h1 .script{display:block;font-size:.62em;color:var(--moutarde);letter-spacing:0;margin-top:8px;text-transform:none}
+.hero p.chapo{font-size:1.12rem;max-width:34rem;color:#efe4cf;margin-top:16px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:1rem;border:2px solid transparent;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px}
+.btn.plein{background:var(--orange);color:#fff}
+.btn.plein:hover{background:var(--orange-fonce)}
+.btn.contour{border-color:var(--papier);color:var(--papier)}
+.btn.sombre{background:var(--encre);color:var(--papier)}
+.hero figure{position:relative}
+.hero figure .cadre{border-radius:18px;overflow:hidden;aspect-ratio:4/3;border:5px solid var(--papier);box-shadow:14px 14px 0 var(--orange)}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero figcaption{font-size:.88rem;color:#e9dcc3;margin-top:22px;font-style:italic}
+.badge{position:absolute;top:-26px;right:-14px;width:118px;height:118px;border-radius:50%;background:var(--moutarde);color:var(--encre);display:grid;place-items:center;text-align:center;font-family:"Bowlby One SC";font-size:.82rem;line-height:1.05;transform:rotate(10deg);box-shadow:0 6px 0 var(--brun)}
+.badge strong{display:block;font-size:1.7rem}
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;padding:40px 0 52px;gap:36px}
+  .badge{width:96px;height:96px;font-size:.7rem;top:-20px;right:-4px}
+  .badge strong{font-size:1.35rem}
+  .hero figure .cadre{box-shadow:8px 8px 0 var(--orange)}
+}
+
+/* ===== Bande de faits (signature) ===== */
+.faits{background:var(--papier);border-block:2px solid var(--encre)}
+.faits ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.faits li{padding:26px 18px;text-align:center;border-left:2px dashed #3a2a1d55}
+.faits li:first-child{border-left:0}
+.faits b{display:block;font-family:"Bowlby One SC";font-weight:400;font-size:clamp(1.7rem,3.4vw,2.5rem);color:var(--orange-fonce);line-height:1}
+.faits span{font-size:.92rem;color:var(--brun);font-weight:500}
+@media (max-width:820px){.faits ul{grid-template-columns:1fr 1fr}.faits li{padding:20px 10px}.faits b{font-size:1.55rem}.faits span{font-size:.84rem}.faits li:nth-child(3){border-left:0}.faits li{border-top:2px dashed #3a2a1d55}.faits li:nth-child(-n+2){border-top:0}}
+
+/* ===== Sections ===== */
+section{padding:84px 0}
+.titre{display:flex;align-items:flex-end;gap:18px;margin-bottom:34px;flex-wrap:wrap}
+.titre .num{font-family:Shrikhand;font-size:2.4rem;color:var(--orange);line-height:1}
+.titre h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+.titre p{flex-basis:100%;max-width:44rem;color:var(--brun);font-size:1.05rem}
+@media (max-width:820px){section{padding:60px 0}}
+
+/* Atelier */
+.atelier .grille{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.atelier blockquote{font-family:Shrikhand;font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.25;color:var(--encre);border-left:10px solid transparent;border-image:var(--rayures) 1;padding-left:22px;margin-bottom:22px}
+.atelier p+p{margin-top:14px}
+.atelier .photo{border-radius:16px;overflow:hidden;aspect-ratio:1/1;border:4px solid var(--encre)}
+.atelier .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.atelier .legende{font-size:.88rem;color:var(--brun);margin-top:10px;font-style:italic}
+@media (max-width:820px){.atelier .grille{grid-template-columns:1fr;gap:30px}}
+
+/* Prestations */
+.presta{background:var(--encre);color:var(--papier)}
+.presta .titre p{color:#e6d9bf}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.carte{background:#2a221a;border-radius:16px;padding:26px 24px;border-top:6px solid var(--moutarde)}
+.carte:nth-child(2){border-top-color:var(--orange)}
+.carte:nth-child(3){border-top-color:var(--turquoise)}
+.carte:nth-child(5){border-top-color:var(--orange)}
+.carte:nth-child(6){border-top-color:var(--turquoise)}
+.carte h3{font-size:1.3rem;margin-bottom:8px;color:var(--papier)}
+.carte p{color:#e6d9bf;font-size:.98rem}
+.carte svg{width:38px;height:38px;color:var(--moutarde);margin-bottom:14px}
+@media (max-width:920px){.cartes{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.cartes{grid-template-columns:1fr}}
+
+/* Réalisations */
+.projet{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:70px}
+.projet:last-child{margin-bottom:0}
+.projet:nth-child(even) .images{order:2}
+.projet .images{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.projet .images .f{border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#d8ccb3}
+.projet .images .f.large{grid-column:1/-1;aspect-ratio:16/10}
+.projet .images img{width:100%;height:100%;object-fit:cover}
+.projet .tag{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--turquoise);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.projet:nth-child(2) .tag{background:var(--orange-fonce)}
+.projet:nth-child(3) .tag{background:var(--brun)}
+.projet:nth-child(4) .tag{background:var(--orange-fonce)}
+.projet h3{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:12px}
+.projet p{color:#2b2119}
+.projet .cite{margin-top:14px;font-style:italic;color:var(--brun);border-left:4px solid var(--moutarde);padding-left:14px}
+@media (max-width:820px){.projet{grid-template-columns:1fr;gap:20px;margin-bottom:54px}.projet:nth-child(even) .images{order:0}}
+
+/* Restom */
+.restom{background:var(--papier);border-block:2px solid var(--encre)}
+.restom .grille{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.restom .photo{border-radius:16px;overflow:hidden;aspect-ratio:4/3;border:4px solid var(--encre)}
+.restom .legende-r{font-size:.88rem;color:var(--brun);margin-top:10px;font-style:italic}
+.restom .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.puces{list-style:none;margin:18px 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+.puces li{background:var(--creme);border:2px solid var(--encre);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem}
+@media (max-width:820px){.restom .grille{grid-template-columns:1fr;gap:28px}}
+
+/* Noël */
+.noel{background:var(--orange-fonce);color:#fff;position:relative;overflow:hidden}
+.noel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff0d 0 18px,transparent 18px 36px);pointer-events:none}
+.noel .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.noel h2{font-size:clamp(1.9rem,4.4vw,3rem);color:#fff}
+.noel h2 .script{display:block;color:#ffe3a8;font-size:.62em;margin-bottom:6px}
+.noel p{margin-top:14px;font-size:1.06rem;color:#fff3e4;max-width:38rem}
+.noel .idees{list-style:none;display:grid;gap:12px}
+.noel .idees li{background:#ffffff1c;border:2px solid #ffffff55;border-radius:14px;padding:14px 18px;font-weight:700}
+.noel .btn{margin-top:24px;background:#fff;color:var(--orange-fonce)}
+@media (max-width:820px){.noel .wrap{grid-template-columns:1fr}}
+
+/* Avis */
+.avis .grille{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.avis figure{background:var(--papier);border:2px solid var(--encre);border-radius:18px;padding:30px;box-shadow:8px 8px 0 var(--moutarde)}
+.avis blockquote{font-family:Shrikhand;font-size:1.32rem;line-height:1.35;color:var(--encre)}
+.avis figcaption{margin-top:14px;font-weight:700;color:var(--brun);font-size:.95rem}
+.avis .note{margin-top:26px;font-weight:700;color:var(--brun)}
+@media (max-width:820px){.avis .grille{grid-template-columns:1fr}}
+
+/* Rendez-vous */
+.rdv ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rdv li{border-top:6px solid var(--encre);padding-top:16px}
+.rdv time{display:block;font-family:"Bowlby One SC";font-size:1.15rem;color:var(--orange-fonce)}
+.rdv h3{font-family:Archivo;font-weight:800;font-size:1.1rem;margin:6px 0}
+.rdv p{color:#2b2119;font-size:.97rem}
+@media (max-width:820px){.rdv ul{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:var(--encre);color:var(--papier)}
+.contact .grille{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact .titre p{color:#e6d9bf}
+.contact dl{display:grid;gap:18px}
+.contact dt{font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--moutarde)}
+.contact dd{font-size:1.08rem;color:#f5ecd9}
+.contact dd a{text-decoration-color:var(--moutarde);text-underline-offset:4px}
+.appel{background:#2a221a;border-radius:16px;padding:26px 24px;border-left:8px solid var(--moutarde)}
+.appel .gros{font-family:"Bowlby One SC";font-size:1.3rem;color:var(--papier);margin-bottom:10px}
+.appel p+p{margin-top:10px}
+.appel p{color:#f5ecd9}
+.appel a{color:var(--moutarde);font-weight:800}
+.horaires{width:100%;border-collapse:collapse;background:#2a221a;border-radius:16px;overflow:hidden}
+.horaires td{padding:12px 18px;border-bottom:1px solid #ffffff14;color:#f5ecd9}
+.horaires td:last-child{text-align:right;font-weight:700}
+.horaires tr.ferme td:last-child{color:#d9c9a8;font-weight:500}
+.contact .petit{font-size:.88rem;color:#d9c9a8;margin-top:12px}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media (max-width:820px){.contact .grille{grid-template-columns:1fr}}
+
+footer{background:#120e0a;color:#d9c9a8;padding:30px 0;font-size:.9rem;border-top:6px solid transparent;border-image:var(--rayures) 1}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#f3ead7}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Couleur Chrome, accueil"><span class="script">Couleur Chrome</span><b>974</b></a>
+    <nav aria-label="Navigation principale">
+      <a href="#atelier">L'atelier</a>
+      <a href="#prestations">Prestations</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#restom">Restom</a>
+      <a href="#contact">Contact</a>
+      <a class="tel" href="tel:+262692611781">06 92 61 17 81</a>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <span class="sur">Saint-Pierre · La Réunion</span>
+        <h1 id="h1">Motos &amp; VW air cooled<span class="script">l'atelier des passionnés</span></h1>
+        <p class="chapo">L'équipe Couleur Chrome s'occupe de l'entretien, de la réparation, de l'import et de la préparation de vos motos et VW air cooled. Nous lé la depuis 1999.</p>
+        <div class="ctas">
+          <a class="btn plein" href="tel:+262692611781"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler l'atelier</a>
+          <a class="btn contour" href="#realisations">Voir nos réalisations</a>
+        </div>
+      </div>
+      <figure>
+        <div class="cadre"><img src="img/combis-bay-window.jpg" width="1273" height="540" alt="Trois combis Volkswagen Bay Window alignés devant l'atelier : T2a, T2ab et T2b"></div>
+        <div class="badge" aria-hidden="true"><div>depuis<strong>1999</strong></div></div>
+        <figcaption>Les 3 générations de Bay Window alignées dans l'ordre : T2a, T2ab puis T2b.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="faits" aria-label="Couleur Chrome en chiffres">
+    <ul class="wrap">
+      <li><b>1999</b><span>l'atelier ouvre ses portes</span></li>
+      <li><b>1776 cm³</b><span>le moteur du buggy « hot wheels »</span></li>
+      <li><b>124 ci</b><span>le Street Bob passé en gros pistons</span></li>
+      <li><b>100 %</b><span>de recommandations sur Facebook (20 avis)</span></li>
+    </ul>
+  </div>
+
+  <section class="atelier" id="atelier" aria-labelledby="t-atelier">
+    <div class="wrap grille">
+      <div class="reveal">
+        <div class="titre"><span class="num">01</span><h2 id="t-atelier">L'atelier</h2></div>
+        <blockquote>« Un moteur bien assemblé, c'est surtout ce qui ne se voit pas. »</blockquote>
+        <p>Chez Couleur Chrome, chaque véhicule a un nom et une histoire. Combis, Cox, buggys, motos anglaises, japonaises ou américaines : on les révise, on les répare, on les transforme au goût de chaque propriétaire.</p>
+        <p>Une partie du métier, c'est aussi de vous trouver des pépites selon vos envies, votre budget et l'usage que vous en aurez, puis de les faire venir en conteneur jusqu'à l'atelier.</p>
+        <p>Passion, précision et ce brin de folie qu'on adore : bienvenue dans notre monde de passionnés.</p>
+      </div>
+      <div class="reveal">
+        <div class="photo"><img src="img/servante-relookee.jpg" width="526" height="525" loading="lazy" alt="Servante d'atelier relookée aux couleurs de Couleur Chrome"></div>
+        <p class="legende">Même les servantes sont relookées chez Couleur Chrome !</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="presta" id="prestations" aria-labelledby="t-presta">
+    <div class="wrap">
+      <div class="titre reveal"><span class="num">02</span><h2 id="t-presta">La moto &amp; l'auto de A à Z</h2><p>Révision, réparation, rénovation, transformation : un seul atelier pour faire vivre vos anciennes, du simple entretien au projet complet.</p></div>
+      <div class="cartes">
+        <article class="carte reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><h3>Entretien &amp; réparation</h3><p>Révisions, diagnostics et réparations pour motos et VW air cooled, avec l'œil d'un spécialiste des anciennes.</p></article>
+        <article class="carte reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7V4h8v3M8 17v3M16 17v3M4 12h16"/></svg><h3>Moteurs sur mesure</h3><p>Moteurs VW refaits avec les tôles de guidage d'air remises en état, préparations gros cubes, V8 de Mustang remonté à neuf.</p></article>
+        <article class="carte reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17h2l2-5h6l3 5h5M7 12l2-4h4"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/></svg><h3>Préparation &amp; custom</h3><p>Café racer, bobber, buggy « street/racing » : des projets uniques, pensés avec vous et finis dans le détail.</p></article>
+        <article class="carte reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 16h20l-2 4H4zM4 16V9h7v7M11 12h6l3 4"/><path d="M6 9V6h3v3"/></svg><h3>Import en conteneur</h3><p>Recherche de la pépite qui vous ressemble, import depuis la métropole, révision et transformation à son arrivée.</p></article>
+        <article class="carte reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><h3>Rénovation</h3><p>Traitement de la rouille, rénovation, protection : vos anciennes retrouvent leur éclat avec les produits Restom.</p></article>
+        <article class="carte reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18l-2 12H5z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg><h3>Pièces &amp; produits</h3><p>Pièces pour VW et motos anciennes, et toute la gamme Restom disponible à l'atelier.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="realisations" aria-labelledby="t-real">
+    <div class="wrap">
+      <div class="titre reveal"><span class="num">03</span><h2 id="t-real">Sorties d'atelier</h2><p>Quelques projets partagés sur notre page, racontés avec nos mots.</p></div>
+
+      <article class="projet reveal">
+        <div class="images">
+          <div class="f large"><img src="img/buggy-profil.jpg" width="590" height="435" loading="lazy" alt="Buggy bleu candy reconstruit par Couleur Chrome, vu de trois quarts"></div>
+          <div class="f"><img src="img/buggy-avant.jpg" width="590" height="361" loading="lazy" alt="Avant du buggy bleu avec ses phares ronds"></div>
+          <div class="f"><img src="img/buggy-arriere.jpg" width="590" height="518" loading="lazy" alt="Arrière du buggy avec le moteur 1776 cm³ apparent"></div>
+        </div>
+        <div>
+          <span class="tag">Buggy · 2021</span>
+          <h3>Un buggy « street/racing » au look hot wheels</h3>
+          <p>La ligne directrice : simple, bien fini et efficace. Peinture candy, roues de tailles différentes, un 1776 cm³ d'une centaine de chevaux pour 550 kg, châssis renforcé, disques, barre stabilisatrice à l'arrière et trains roulants réglés aux petits oignons.</p>
+          <p class="cite">« S'il vous donne envie, n'hésitez pas à nous contacter, nous pouvons vous en réaliser un sur mesure ! »</p>
+        </div>
+      </article>
+
+      <article class="projet reveal">
+        <div class="images">
+          <div class="f"><img src="img/cox-bleue-1776.jpg" width="589" height="394" loading="lazy" alt="Coccinelle Volkswagen bleue restaurée par l'atelier"></div>
+          <div class="f"><img src="img/cox-bleue-feux-us.jpg" width="590" height="344" loading="lazy" alt="Arrière de la Cox bleue avec feux style US et échappement Vintage Speed"></div>
+        </div>
+        <div>
+          <span class="tag">Cox · 1776 cc</span>
+          <h3>Les derniers détails qui font la différence</h3>
+          <p>Une Cox refaite à l'atelier, sublimée par un bel échappement Vintage Speed pour son 1776 cc et de jolis feux style US. Un « avant/après » qui parle de lui-même.</p>
+        </div>
+      </article>
+
+      <article class="projet reveal">
+        <div class="images">
+          <div class="f large"><img src="img/street-bob-pistons.jpg" width="590" height="443" loading="lazy" alt="Pistons et pièces moteur du Street Bob en cours de préparation"></div>
+          <div class="f"><img src="img/street-bob-moteur.jpg" width="590" height="443" loading="lazy" alt="Moteur du Street Bob ouvert sur l'établi"></div>
+          <div class="f"><img src="img/moteur-vw-toles.jpg" width="443" height="590" loading="lazy" alt="Moteur VW air cooled avec ses tôles de culasses"></div>
+        </div>
+        <div>
+          <span class="tag">Moteurs</span>
+          <h3>Street Bob : de 107 à 124 ci</h3>
+          <p>Un joint de culasse à reprendre sur ce Street Bob de 2018 ? Quitte à démonter, passage en (très) gros pistons : de 1750 à 2032 cm³, avec arbre à cames et pompe à huile neufs.</p>
+          <p class="cite">Côté VW, nous modifions les tôles de reproduction pour chacun des moteurs que nous réalisons : l'air circule mieux autour des culasses, et le moteur dure.</p>
+        </div>
+      </article>
+
+      <article class="projet reveal">
+        <div class="images">
+          <div class="f"><img src="img/mustang-1965.jpg" width="590" height="344" loading="lazy" alt="Ford Mustang coupé de 1965 à l'atelier"></div>
+          <div class="f"><img src="img/mustang-moteur.jpg" width="550" height="590" loading="lazy" alt="Moteur V8 de la Mustang remonté à neuf"></div>
+        </div>
+        <div>
+          <span class="tag">Mustang 1965</span>
+          <h3>Huit cylindres qui s'en donnent à cœur joie</h3>
+          <p>Le moteur de cette Mustang coupé de 1965 méritait une seconde vie : un moteur entièrement refait, et un premier démarrage où les 8 cylindres chantent, pour notre plus grand bonheur et celui de son propriétaire.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="restom" id="restom" aria-labelledby="t-restom">
+    <div class="wrap grille">
+      <div class="reveal">
+        <div class="titre"><span class="num">04</span><h2 id="t-restom">Les produits Restom sont là</h2></div>
+        <p>La référence en traitement et restauration pour vos véhicules, disponible chez Couleur Chrome. Un projet moto, Cox, VW, ancienne, youngtimer ou resto en cours ? Passez votre commande à l'atelier.</p>
+        <ul class="puces"><li>Protection</li><li>Rénovation</li><li>Traitement réservoir</li><li>Dérouillant phosphatant</li></ul>
+        <a class="btn sombre" href="tel:+262692611781">Infos &amp; commandes : 06 92 61 17 81</a>
+      </div>
+      <div class="reveal"><div class="photo"><img src="img/combi-charge.jpg" width="590" height="441" loading="lazy" alt="Le combi de l'atelier, chargé de pièces et de produits Restom"></div>
+        <p class="legende-r">Le combi de l'atelier, rempli de pièces, de produits Restom et de nouveaux outils.</p></div>
+    </div>
+  </section>
+
+  <section class="noel" id="noel" aria-labelledby="t-noel">
+    <div class="wrap">
+      <div>
+        <h2 id="t-noel"><span class="script">Pour les fêtes</span>Un cadeau qui sent bon l'huile et le chrome</h2>
+        <p>Un passionné de moto, de Cox ou de combi dans votre entourage ? Un produit Restom pour sa restauration, une pièce dénichée à l'atelier, ou une révision pour reprendre la route en beauté : appelez-nous, on vous conseille avec plaisir.</p>
+        <a class="btn" href="tel:+262692611781">Préparer un cadeau avec l'atelier</a>
+      </div>
+      <ul class="idees">
+        <li>Un produit Restom pour sa resto en cours</li>
+        <li>Une pièce pour sa moto ou sa VW</li>
+        <li>Une révision avant les balades de l'été</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="avis" aria-labelledby="t-avis">
+    <div class="wrap">
+      <div class="titre reveal"><span class="num">05</span><h2 id="t-avis">Ils en parlent</h2></div>
+      <div class="grille">
+        <figure class="reveal"><blockquote>« Garage hors du temps, bienvenue dans les seventies. Accueil chaleureux. »</blockquote><figcaption>Jean D., avis Facebook</figcaption></figure>
+        <figure class="reveal"><blockquote>« Le Taulier n'est pas avare de conseils, même avec d'autres entreprises. Il parle vrai et efficace. »</blockquote><figcaption>Tupa Team, avis Facebook</figcaption></figure>
+      </div>
+      <p class="note">Recommandé à 100 % sur Facebook (20 avis).</p>
+    </div>
+  </section>
+
+  <section class="rdv" aria-labelledby="t-rdv">
+    <div class="wrap">
+      <div class="titre reveal"><span class="num">06</span><h2 id="t-rdv">On se retrouve sur les rassemblements</h2><p>Brocantes, montées historiques, Journées du patrimoine : l'atelier aime partager la passion, papoter mécanique et chiner des pièces.</p></div>
+      <ul>
+        <li class="reveal"><time datetime="2026-09-20">20 sept. 2026</time><h3>Journées européennes du patrimoine</h3><p>Sur le port de Saint-Pierre, à l'invitation du Club 4C, avec de chouettes véhicules et du bon son.</p></li>
+        <li class="reveal"><time datetime="2026-08-09">9 août 2026</time><h3>Brocante &amp; marché de l'automobile</h3><p>Place des Laves à Piton Sainte-Rose, avec les brocanteurs des laves.</p></li>
+        <li class="reveal"><time datetime="2025-04-27">27 avril 2025</time><h3>Brocante moto</h3><p>Au parc du 20 décembre à Saint-Leu : combi chargé, moto bichonnée, pièces sélectionnées.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="t-contact">
+    <div class="wrap">
+      <div class="titre"><span class="num">07</span><h2 id="t-contact">Passer à l'atelier</h2><p>Un projet, une panne, une envie de pépite ? Micka et l'équipe vous accueillent à Saint-Pierre.</p></div>
+      <div class="grille">
+        <dl>
+          <div><dt>Téléphone</dt><dd><a href="tel:+262692611781">06 92 61 17 81</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:couleur.chrome@wanadoo.fr">couleur.chrome@wanadoo.fr</a></dd></div>
+          <div><dt>Atelier</dt><dd>Saint-Pierre (97410), La Réunion</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/551559611651691" target="_blank" rel="noopener">Couleur Chrome</a></dd></div>
+        </dl>
+        <div>
+          <div class="appel">
+            <p class="gros">Un coup de fil avant de passer</p>
+            <p>L'atelier a déménagé en 2024 : appelez Micka au <a href="tel:+262692611781">06 92 61 17 81</a>, il vous indique le chemin et le meilleur moment pour venir.</p>
+            <p>Vous pouvez aussi écrire sur Messenger, par e-mail ou sur WhatsApp : on vous répond avec plaisir.</p>
+          </div>
+          <div class="ctas">
+            <a class="btn plein" href="https://wa.me/262692611781" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+            <a class="btn contour" href="mailto:couleur.chrome@wanadoo.fr">Envoyer un e-mail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Couleur Chrome · Motos &amp; VW air cooled · Saint-Pierre, La Réunion</span>
+    <span>Une journée sans rire est une journée perdue.</span>
+  </div>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="tel:+262692611781"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Appeler</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
+  <a href="#prestations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Prestations</a>
+  <a class="wa" href="https://wa.me/262692611781" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.2.3 0 .6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+</nav>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Couleur Chrome" defer></script>
+</body>
+</html>

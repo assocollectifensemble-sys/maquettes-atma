@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Domitile Artisanat · Souvenirs de la Réunion et d'ailleurs · Trois-Mares, Le Tampon</title>
+<meta name="description" content="Boutique d'art et d'artisanat à Trois-Mares, Le Tampon : kayamb, bertel, pilon, paniers tressés, lampes, porte-stylos, accroche-clés, tee-shirts, miroirs.">
+<meta property="og:title" content="Domitile Artisanat · Souvenirs de la Réunion et d'ailleurs">
+<meta property="og:description" content="Kayamb, bertel, pilon, paniers tressés… au 522 rue Hubert Delisle, Trois-Mares, Le Tampon.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/domitile-artisanat-le-tampon/img/paniers-en-cascade-boutique.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/domitile-artisanat-le-tampon/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@600&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rouge:#a3271c; --rouge-f:#7d1c14; --jaune:#f2b632; --paille:#d8b47a;
+  --creme:#fbf5ea; --sable:#f3e7d1; --brun:#3a2416; --brun-2:#5b3a22; --texte:#2b1b10;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito Sans",system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 .5em;color:var(--brun)}
+h2{font-size:clamp(1.8rem,4.6vw,2.8rem)}
+.wrap{width:min(1120px,100% - 2.5rem);margin:0 auto}
+.main-visible:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+
+/* ruban */
+.ruban{background:var(--brun);color:#fbeedb;text-align:center;font-size:.86rem;padding:.5rem 1rem}
+.ruban b{color:var(--jaune)}
+
+/* canvas brins */
+#brins{position:fixed;inset:0;pointer-events:none;z-index:1}
+
+/* entête + pilule flottante (famille 4) */
+.entete{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.marque{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.marque strong{font-family:Fraunces,serif;font-size:1.65rem;color:var(--rouge);letter-spacing:.01em}
+.marque span{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brun-2);margin-top:.3rem;font-weight:800}
+.entete .tel{font-weight:800;text-decoration:none;color:var(--brun);border-bottom:2px solid var(--jaune);padding:.6rem 0;min-height:44px;display:inline-flex;align-items:center}
+.pilule{position:fixed;top:.9rem;left:50%;transform:translateX(-50%) translateY(-140%);z-index:20;
+  background:rgba(58,36,22,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;
+  box-shadow:0 10px 30px rgba(58,36,22,.25);transition:transform .45s cubic-bezier(.2,.8,.2,1),padding .3s;padding:.35rem}
+.pilule.vue{transform:translateX(-50%) translateY(0)}
+.pilule ul{list-style:none;margin:0;padding:0;display:flex;gap:.15rem}
+.pilule a{display:flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;text-decoration:none;color:#fbeedb;font-weight:700;font-size:.92rem;white-space:nowrap;transition:background .25s,color .25s}
+.pilule a:hover,.pilule a.actif{background:var(--jaune);color:var(--brun)}
+
+/* hero split */
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:1.5rem 0 4.5rem}
+.sur{font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;color:var(--rouge);margin:0 0 1rem}
+.hero h1{font-size:clamp(2.4rem,6.2vw,4.4rem);opacity:0;transform:translateY(18px);animation:monte 1s .15s forwards}
+.hero h1 em{font-style:normal;color:var(--rouge);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.16em;background:var(--jaune);z-index:-1;border-radius:4px}
+.hero p.chapo{font-size:1.12rem;max-width:34em;color:var(--brun-2);opacity:0;animation:monte 1s .4s forwards}
+.boutons{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem;opacity:0;animation:monte 1s .6s forwards}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.4rem;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(58,36,22,.18)}
+.btn-r{background:var(--rouge);color:#fff}
+.btn-j{background:var(--jaune);color:var(--brun)}
+.btn-c{background:transparent;color:var(--brun);border:2px solid var(--brun)}
+.respire{animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 0 0 8px rgba(163,39,28,.12)}}
+@keyframes monte{to{opacity:1;transform:none}}
+.hero .cadre{position:relative;border-radius:200px 200px 18px 18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -20px rgba(58,36,22,.45);border:6px solid #fff}
+.hero .cadre img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.etiquette-photo{position:absolute;left:-1.2rem;bottom:2rem;background:var(--jaune);color:var(--brun);font-family:Caveat,cursive;font-size:1.45rem;padding:.35rem 1rem;border-radius:6px;transform:rotate(-4deg);box-shadow:0 8px 18px rgba(58,36,22,.2)}
+.hero .fig{position:relative}
+
+/* étiquettes à la main (mots C) */
+.mots{position:relative;z-index:2;background:var(--sable);padding:3.2rem 0;border-top:1px solid #ead8b8;border-bottom:1px solid #ead8b8}
+.mots p.intro{text-align:center;font-family:Caveat,cursive;font-size:1.6rem;color:var(--rouge-f);margin:0 0 1.2rem}
+.mots ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1rem}
+.mots li{position:relative;background:#fffaf0;border:1.5px solid var(--paille);padding:.5rem 1.1rem .5rem 1.6rem;border-radius:4px 14px 14px 4px;font-family:Caveat,cursive;font-size:1.5rem;color:var(--brun);box-shadow:0 3px 0 #e6d2ad;transition:transform .25s}
+.mots li::before{content:"";position:absolute;left:.55rem;top:50%;width:.5rem;height:.5rem;margin-top:-.25rem;border-radius:50%;background:var(--creme);border:1.5px solid var(--brun-2)}
+.mots li:nth-child(odd){transform:rotate(-2deg)}.mots li:nth-child(3n){transform:rotate(2.5deg)}
+.mots li:hover{transform:rotate(0) translateY(-3px)}
+
+/* sections */
+section{position:relative;z-index:2;padding:5rem 0}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.lead{font-size:1.1rem;color:var(--brun-2)}
+.cite-fb{border-left:4px solid var(--jaune);padding:.4rem 0 .4rem 1rem;margin:1.4rem 0;font-family:Fraunces,serif;font-size:1.2rem;color:var(--brun)}
+.cite-fb small{display:block;font-family:"Nunito Sans",sans-serif;font-size:.82rem;color:var(--brun-2);margin-top:.3rem}
+.photo{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -18px rgba(58,36,22,.45)}
+.photo img{width:100%;height:auto}
+.photo figcaption,.legende{font-size:.82rem;color:var(--brun-2);padding:.6rem .2rem 0}
+.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;align-items:end}
+.duo .photo:last-child{margin-bottom:2.5rem}
+.cadre-43{aspect-ratio:4/3;overflow:hidden}.cadre-43 img{width:100%;height:100%;object-fit:cover}
+.cadre-34{aspect-ratio:3/4;overflow:hidden}.cadre-34 img{width:100%;height:100%;object-fit:cover}
+
+/* frise tressée (signature) */
+.frise{position:relative;z-index:2;height:34px;background:
+  repeating-linear-gradient(45deg,var(--paille) 0 10px,transparent 10px 20px),
+  repeating-linear-gradient(-45deg,#c79a5a 0 10px,var(--sable) 10px 20px);opacity:.75}
+
+/* galerie créations */
+.creations{background:var(--brun);color:#f6ead6}
+.creations h2{color:#fff}
+.creations .lead{color:#ecdcc2}
+.galerie{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,31%);gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.5rem 0 1rem;scrollbar-width:thin;scrollbar-color:var(--jaune) transparent}
+.galerie figure{margin:0;scroll-snap-align:start;background:#4a2f1c;border-radius:16px;overflow:hidden;transition:transform .3s}
+.galerie figure:hover{transform:translateY(-6px) rotate(-.6deg)}
+.galerie .img{aspect-ratio:3/4;overflow:hidden}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{padding:.8rem 1rem 1rem;font-size:.92rem;color:#f2e4cc}
+.galerie figcaption b{display:block;font-family:Fraunces,serif;font-size:1.1rem;color:var(--jaune);font-weight:700}
+.astuce{font-size:.85rem;color:#e2cfae}
+
+/* fêtes */
+.fetes .liste{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem}
+.carte{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(58,36,22,.5);transition:transform .3s}
+.carte:hover{transform:translateY(-5px)}
+.carte .img{aspect-ratio:4/3;overflow:hidden}
+.carte img{width:100%;height:100%;object-fit:cover}
+.carte .txt{padding:1.1rem 1.2rem 1.3rem}
+.date{display:inline-block;background:var(--jaune);color:var(--brun);font-weight:800;font-size:.8rem;padding:.2rem .7rem;border-radius:999px;margin-bottom:.6rem}
+.carte h3{font-size:1.25rem}
+.carte p{margin:0;font-size:.95rem;color:var(--brun-2)}
+
+/* avis */
+.avis{background:var(--rouge);color:#fff;text-align:center;padding:4.5rem 0}
+.avis blockquote{margin:0 auto;max-width:820px;font-family:Fraunces,serif;font-size:clamp(1.4rem,3.6vw,2.2rem);line-height:1.3}
+.avis .qui{margin-top:1rem;font-size:.95rem;color:#ffe6c4}
+.avis .chiffres{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem 2.5rem;margin-top:2.2rem}
+.avis .chiffres div{font-size:.92rem;color:#ffe9cc}
+.avis .chiffres strong{display:block;font-family:Fraunces,serif;font-size:2rem;color:var(--jaune)}
+.avis .creole{margin:2.4rem auto 0;max-width:640px;font-family:Caveat,cursive;font-size:1.7rem;color:#fff3dd}
+.avis .creole small{display:block;font-family:"Nunito Sans",sans-serif;font-size:.82rem;color:#ffe2bd}
+
+/* noël */
+.noel{background:linear-gradient(180deg,var(--creme),#f6ead3)}
+.noel .boite{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;background:#fffaf1;border:2px dashed var(--paille);border-radius:26px;padding:2.5rem}
+.noel .ruban-cadeau{position:absolute;top:-16px;left:2rem;background:var(--rouge);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:.45rem 1rem;border-radius:999px}
+.noel h2 span{color:var(--rouge)}
+.noel ul{padding-left:1.1rem;margin:.6rem 0 0;color:var(--brun-2)}
+.noel li{margin:.25rem 0}
+.etoiles{position:absolute;right:1.5rem;top:1.2rem;width:70px;opacity:.85}
+
+/* venir */
+.venir .infos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.8rem}
+.bloc{background:#fff;border-radius:16px;padding:1.4rem;border-top:5px solid var(--jaune)}
+.bloc h3{font-size:1.1rem}
+.bloc p{margin:.2rem 0;color:var(--brun-2)}
+.bloc a{font-weight:800;color:var(--rouge-f)}
+.carte-plan{margin-top:1.4rem;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 14px 30px -18px rgba(58,36,22,.5)}
+.carte-plan{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;padding:1.6rem;text-decoration:none;background:
+  repeating-linear-gradient(45deg,rgba(216,180,122,.28) 0 12px,transparent 12px 24px),
+  repeating-linear-gradient(-45deg,rgba(199,154,90,.22) 0 12px,#fffaf1 12px 24px)}
+.carte-plan .pin{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(58,36,22,.2)}
+.carte-plan .plan-txt{flex:1 1 220px;background:#fffaf1;padding:.6rem .9rem;border-radius:10px;color:var(--brun-2)}
+.carte-plan .plan-txt b{display:block;font-family:Fraunces,serif;font-size:1.2rem;color:var(--brun)}
+
+footer{position:relative;z-index:2;background:var(--brun);color:#ecdcc2;text-align:center;padding:2.5rem 1.2rem 2rem;font-size:.9rem}
+footer a{color:var(--jaune)}
+
+.apparait{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.apparait.ok{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero,.deux,.noel .boite{grid-template-columns:1fr}
+  .hero{gap:2rem;padding-top:.5rem}
+  .hero .fig{max-width:440px;margin:0 auto;width:100%}
+  .fetes .liste,.venir .infos{grid-template-columns:1fr}
+  .galerie{grid-auto-columns:78%}
+  .entete .tel{display:none}
+  .pilule{transform:translateX(-50%) translateY(0);top:auto;bottom:.8rem;max-width:calc(100% - 1.4rem)}
+  .pilule ul{overflow-x:auto;scrollbar-width:none}
+  .pilule a{padding:0 .8rem;font-size:.86rem}
+  footer{padding-bottom:5.5rem}
+  .etiquette-photo{left:.6rem}
+}
+@media (max-width:420px){
+  .pilule a{padding:0 .62rem;font-size:.8rem}
+  .noel .boite{padding:2rem 1.2rem}
+  section{padding:3.8rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1,.hero p.chapo,.boutons,.apparait{opacity:1;transform:none}
+  #brins{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Domitile Artisanat</div>
+<canvas id="brins" aria-hidden="true"></canvas>
+
+<nav class="pilule" aria-label="Menu principal">
+  <ul>
+    <li><a href="#boutique">Boutique</a></li>
+    <li><a href="#creations">Créations</a></li>
+    <li><a href="#fetes">Les fêtes</a></li>
+    <li><a href="#noel">Noël</a></li>
+    <li><a href="#venir">Venir</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <header class="entete">
+    <a class="marque" href="#"><strong>Domitile</strong><span>Artisanat · Trois-Mares</span></a>
+    <a class="tel" href="tel:+262692693126">0692 69 31 26</a>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <p class="sur">Boutique d'art et d'artisanat · Le Tampon</p>
+      <h1>Souvenirs de <em>la Réunion</em> et d'ailleurs</h1>
+      <p class="chapo">Kayamb, bertel, pilon, paniers tressés, lampes, porte-stylos, accroche-clés, tee-shirts, miroirs… Toute l'île à emporter, au 522 rue Hubert Delisle, à Trois-Mares.</p>
+      <div class="boutons">
+        <a class="btn btn-r respire" href="tel:+262692693126">Appeler la boutique</a>
+        <a class="btn btn-j" href="https://wa.me/262692693126?text=Bonjour%20Domitile%20Artisanat%2C%20j%27ai%20une%20question%20sur%20la%20boutique" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-c" href="#venir">Venir à Trois-Mares</a>
+      </div>
+    </div>
+    <div class="fig">
+      <div class="cadre">
+        <img src="img/paniers-en-cascade-boutique.jpg" srcset="img/paniers-en-cascade-boutique-800.jpg 800w, img/paniers-en-cascade-boutique.jpg 1000w" sizes="(max-width:900px) 92vw, 46vw" alt="Deux présentoirs de paniers tressés en cascade dans la boutique Domitile Artisanat">
+      </div>
+      <span class="etiquette-photo">tressé à la main</span>
+    </div>
+  </div>
+  </main>
+</div>
+
+<div class="mots apparait" aria-label="Ce que l'on trouve chez Domitile">
+  <div class="wrap">
+    <p class="intro">Sur l'enseigne et dans les rayons</p>
+    <ul>
+      <li>Kayamb</li><li>Bertel</li><li>Pilon</li><li>Paniers</li><li>Lampes</li><li>Meubles teck</li><li>Accroche-clés</li><li>Porte-stylo</li><li>Tee-shirts</li><li>Miroirs</li><li>Produits locaux</li>
+    </ul>
+  </div>
+</div>
+
+<section id="boutique">
+  <div class="wrap deux">
+    <div class="apparait">
+      <p class="sur">La boutique</p>
+      <h2>Le coin péi de Trois-Mares</h2>
+      <p class="lead">Chez Domitile Artisanat, on vient chercher le souvenir qui raconte l'île : un kayamb pour le rythme, un bertel pour la route, un pilon pour la cuisine, un panier tressé pour le marché.</p>
+      <p>La boutique vous accueille au 522 rue Hubert Delisle, à Trois-Mares, et l'équipe part aussi à la rencontre des Réunionnais sur les grandes fêtes de l'île. Et pour celles et ceux qui veulent apprendre le geste : des cours de tressage sur demande.</p>
+      <blockquote class="cite-fb">« Votre magasin préféré au Trois Mares reste ouvert aux horaires habituels »<small>Domitile Artisanat, sur sa page Facebook, octobre 2025</small></blockquote>
+    </div>
+    <div class="duo apparait">
+      <figure class="photo cadre-34"><img src="img/colonne-trois-paniers.jpg" srcset="img/colonne-trois-paniers-800.jpg 800w, img/colonne-trois-paniers.jpg 900w" sizes="(max-width:900px) 52vw, 26vw" alt="Colonne de trois paniers tressés sur une armature en bambou" style="object-position:50% 45%"></figure>
+      <figure class="photo cadre-34"><img src="img/etagere-paniers-rouges.jpg" srcset="img/etagere-paniers-rouges-800.jpg 800w, img/etagere-paniers-rouges.jpg 1000w" sizes="(max-width:900px) 44vw, 22vw" alt="Étagère en bois garnie de trois paniers tressés rouges"></figure>
+    </div>
+  </div>
+</section>
+
+<div class="frise" aria-hidden="true"></div>
+
+<section id="creations" class="creations">
+  <div class="wrap">
+    <p class="sur" style="color:var(--jaune)">Les créations</p>
+    <h2>Fibres, bois et rythme</h2>
+    <p class="lead">Quelques pièces vues sur la page de Domitile Artisanat, telles qu'elles attendent en rayon ou sur le stand.</p>
+    <div class="galerie" tabindex="0" aria-label="Galerie de créations, faire défiler">
+      <figure><div class="img"><img src="img/stand-paniers-enseigne.jpg" srcset="img/stand-paniers-enseigne-800.jpg 800w, img/stand-paniers-enseigne.jpg 900w" sizes="(max-width:900px) 78vw, 31vw" alt="Paniers tressés sur présentoirs en fer forgé devant l'enseigne Domitile" loading="lazy"></div><figcaption><b>Les paniers sur arceaux</b>Présentés sous l'enseigne, publication du 18 mai 2026</figcaption></figure>
+      <figure><div class="img"><img src="img/djembes-boutique.jpg" srcset="img/djembes-boutique-800.jpg 800w, img/djembes-boutique.jpg 1400w" sizes="(max-width:900px) 78vw, 31vw" alt="Deux tambours en bois et peau empilés dans la boutique" loading="lazy"></div><figcaption><b>Les tambours</b>Bois, peau et cordes, en boutique, janvier 2026</figcaption></figure>
+      <figure><div class="img"><img src="img/table-paniers-tresses.jpg" srcset="img/table-paniers-tresses-800.jpg 800w, img/table-paniers-tresses.jpg 1400w" sizes="(max-width:900px) 78vw, 31vw" alt="Table garnie d'une rangée de paniers tressés à anses" loading="lazy" style="object-position:50% 60%"></div><figcaption><b>Les paniers à anses</b>Toute une tablée, publication du 26 novembre 2026</figcaption></figure>
+      <figure><div class="img"><img src="img/chapeaux-et-paniers.jpg" alt="Chapeaux de paille, paniers et suspensions tressées sous le chapiteau" loading="lazy"></div><figcaption><b>Chapeaux et suspensions</b>Sur le stand, publication du 15 août 2026</figcaption></figure>
+      <figure><div class="img"><img src="img/stand-paniers-fete-fraise.jpg" srcset="img/stand-paniers-fete-fraise-800.jpg 800w, img/stand-paniers-fete-fraise.jpg 1000w" sizes="(max-width:900px) 78vw, 31vw" alt="Stand garni de paniers, sacs tressés et textiles colorés sous un chapiteau blanc" loading="lazy" style="object-position:50% 65%"></div><figcaption><b>Sacs, paniers et tissus</b>Le stand du 2 octobre 2026</figcaption></figure>
+    </div>
+    <p class="astuce">Faites glisser pour voir la suite →</p>
+  </div>
+</section>
+
+<div class="frise" aria-hidden="true"></div>
+
+<section id="fetes" class="fetes">
+  <div class="wrap">
+    <p class="sur">Sur la route des fêtes</p>
+    <h2>On se retrouve au stand</h2>
+    <p class="lead">La boutique voyage : l'équipe installe son chapiteau là où l'île fait la fête.</p>
+    <div class="liste">
+      <article class="carte apparait">
+        <div class="img"><img src="img/stand-chapiteau-paniers.jpg" srcset="img/stand-chapiteau-paniers-800.jpg 800w, img/stand-chapiteau-paniers.jpg 1000w" sizes="(max-width:900px) 92vw, 33vw" alt="Chapiteau blanc garni de paniers et de sacs tressés" loading="lazy" style="object-position:50% 60%"></div>
+        <div class="txt"><span class="date">2, 3 et 4 octobre 2026</span><h3>Fête de la Fraise</h3><p>Au Domaine Vidot, à Mont-Vert-les-Hauts : « Venez nous retrouver, découvrir nos créations et partager avec nous ce beau moment de fête et de convivialité ! »</p></div>
+      </article>
+      <article class="carte apparait">
+        <div class="img"><img src="img/stand-fauteuils-rotin.jpg" alt="Stand sous chapiteau avec fauteuils en rotin, paniers et plantes" loading="lazy" style="object-position:50% 55%"></div>
+        <div class="txt"><span class="date">15 et 16 août 2026</span><h3>Fête de la Plaine</h3><p>À la Plaine-des-Cafres : « L'équipe de Domitile Artisanat sera ravie de vous accueillir et de partager ce beau moment avec vous. »</p></div>
+      </article>
+      <article class="carte apparait">
+        <div class="img"><img src="img/boutique-trois-mares.jpg" srcset="img/boutique-trois-mares-800.jpg 800w, img/boutique-trois-mares.jpg 1400w" sizes="(max-width:900px) 92vw, 33vw" alt="Intérieur de la boutique, présentoir central et murs garnis d'objets artisanaux" loading="lazy"></div>
+        <div class="txt"><span class="date">Du 10 au 19 octobre 2025</span><h3>Les Florilèges</h3><p>Au parc Jean de Cambiaire, au Tampon : « Un florilège de prix irrésistible vous attend ! » pendant que la boutique de Trois-Mares gardait ses horaires habituels.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="avis" aria-label="Ils en parlent">
+  <div class="wrap apparait">
+    <blockquote>« Personnel bien accueillant et produit de qualité qui représente bien notre île 🌋 »</blockquote>
+    <p class="qui">Sabrina, recommandation sur la page Facebook de Domitile Artisanat</p>
+    <div class="chiffres">
+      <div><strong>4,7 / 5</strong>sur Google (12 avis)</div>
+      <div><strong>92 %</strong>de recommandations sur Facebook</div>
+      <div><strong>1,3 K</strong>abonnés sur Facebook</div>
+    </div>
+    <p class="creole">« En plus n'a jolis paniers po mettre les fraises dedans »<small>Annie Rose, en commentaire de l'annonce de la Fête de la Fraise 2026</small></p>
+  </div>
+</section>
+
+<section id="noel" class="noel">
+  <div class="wrap">
+    <div class="boite apparait">
+      <span class="ruban-cadeau">Offrir pour Noël</span>
+      <svg class="etoiles" viewBox="0 0 80 60" aria-hidden="true"><g fill="#f2b632"><path d="M20 4l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M58 20l2 5 5 .5-4 3.4 1.3 5-4.3-2.6-4.3 2.6 1.3-5-4-3.4 5-.5z" opacity=".7"/><circle cx="40" cy="48" r="3" fill="#a3271c"/></g></svg>
+      <div>
+        <h2>Un morceau de <span>La Réunion</span> sous le sapin</h2>
+        <p class="lead">Pour celles et ceux qui vivent loin, pour les amis de passage ou pour se faire plaisir : un souvenir péi choisi avec l'équipe.</p>
+        <ul>
+          <li>un kayamb ou un tambour pour les musiciens</li>
+          <li>un bertel ou un panier tressé pour les gourmands du marché</li>
+          <li>un porte-stylo, un accroche-clés ou un tee-shirt à glisser dans la valise</li>
+        </ul>
+        <div class="boutons" style="opacity:1;animation:none">
+          <a class="btn btn-r" href="https://wa.me/262692693126?text=Bonjour%20Domitile%20Artisanat%2C%20je%20cherche%20une%20id%C3%A9e%20cadeau%20p%C3%A9i%20pour%20No%C3%ABl" target="_blank" rel="noopener">Demander une idée cadeau</a>
+          <a class="btn btn-c" href="tel:+262692693126">Appeler la boutique</a>
+        </div>
+      </div>
+      <figure class="photo cadre-43"><img src="img/etagere-paniers-boutique.jpg" srcset="img/etagere-paniers-boutique-800.jpg 800w, img/etagere-paniers-boutique.jpg 1000w" sizes="(max-width:900px) 92vw, 44vw" alt="Étagère de paniers tressés et fauteuils en rotin dans la boutique" loading="lazy" style="object-position:50% 55%"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="venir" class="venir">
+  <div class="wrap">
+    <p class="sur">Venir à la boutique</p>
+    <h2>522 rue Hubert Delisle, Trois-Mares</h2>
+    <div class="infos">
+      <div class="bloc apparait"><h3>Adresse</h3><p>522 rue Hubert Delisle<br>Trois-Mares, 97430 Le Tampon</p><p><a href="https://www.google.com/maps/dir/?api=1&destination=Domitile%20Artisanat%2C%20522%20rue%20Hubert%20Delisle%2C%2097430%20Le%20Tampon" target="_blank" rel="noopener">Itinéraire →</a></p></div>
+      <div class="bloc apparait"><h3>Horaires</h3><p>Du lundi au samedi<br>9 h – 17 h 30</p><p style="font-size:.85rem">Le dimanche, on se repose</p></div>
+      <div class="bloc apparait"><h3>Contact</h3><p><a href="tel:+262692693126">0692 69 31 26</a></p><p><a href="https://wa.me/262692693126" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.facebook.com/domitile.artisanat974/" target="_blank" rel="noopener">Facebook</a></p></div>
+    </div>
+    <a class="carte-plan apparait" href="https://www.google.com/maps/dir/?api=1&destination=Domitile%20Artisanat%2C%20522%20rue%20Hubert%20Delisle%2C%2097430%20Le%20Tampon" target="_blank" rel="noopener">
+      <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path fill="#a3271c" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+      <span class="plan-txt"><b>Domitile Artisanat</b>522 rue Hubert Delisle · Trois-Mares · Le Tampon</span>
+      <span class="btn btn-r">Ouvrir l'itinéraire</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p><strong style="color:#fff;font-family:Fraunces,serif;font-size:1.2rem">Domitile Artisanat</strong><br>Souvenirs de la Réunion et d'ailleurs · 522 rue Hubert Delisle, Trois-Mares, Le Tampon · <a href="tel:+262692693126">0692 69 31 26</a></p>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Domitile Artisanat.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// apparitions
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ok');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.apparait').forEach(el=>reduit?el.classList.add('ok'):io.observe(el));
+// pilule : apparaît au défilement (bureau), rubrique active
+const pil=document.querySelector('.pilule');
+const liens=[...pil.querySelectorAll('a')];
+const secs=liens.map(a=>document.querySelector(a.getAttribute('href')));
+function maj(){
+  pil.classList.toggle('vue',scrollY>260);
+  let act=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.45)act=i});
+  liens.forEach((a,i)=>a.classList.toggle('actif',i===act));
+}
+addEventListener('scroll',maj,{passive:true});maj();
+// brins de paille qui tombent
+if(reduit)return;
+const c=document.getElementById('brins'),x=c.getContext('2d');let W,H,brins=[],on=true;
+function taille(){W=c.width=innerWidth;H=c.height=innerHeight}
+taille();addEventListener('resize',taille);
+const teintes=['rgba(216,180,122,','rgba(199,154,90,','rgba(242,182,50,'];
+const N=innerWidth<700?16:28;
+for(let i=0;i<N;i++)brins.push(nv(true));
+function nv(d){return{x:Math.random()*W,y:d?Math.random()*H:-30,l:10+Math.random()*18,a:Math.random()*6.28,va:(Math.random()-.5)*.02,vy:.25+Math.random()*.5,o:.18+Math.random()*.25,t:teintes[(Math.random()*3)|0],p:Math.random()*6.28}}
+function boucle(){
+  if(on){x.clearRect(0,0,W,H);
+  for(const b of brins){b.y+=b.vy;b.p+=.012;b.x+=Math.sin(b.p)*.35;b.a+=b.va;
+    if(b.y>H+30)Object.assign(b,nv(false));
+    x.save();x.translate(b.x,b.y);x.rotate(b.a);x.strokeStyle=b.t+b.o+')';x.lineWidth=2;x.lineCap='round';
+    x.beginPath();x.moveTo(-b.l/2,0);x.quadraticCurveTo(0,-3,b.l/2,0);x.stroke();x.restore();}}
+  requestAnimationFrame(boucle);
+}
+document.addEventListener('visibilitychange',()=>{on=!document.hidden});
+boucle();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Domitile Artisanat" defer></script>
+</body>
+</html>

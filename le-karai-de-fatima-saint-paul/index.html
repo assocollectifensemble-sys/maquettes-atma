@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Le Karaï de Fatima · Cuisine créole, chinoise et indienne · Saint-Paul</title>
+<meta name="description" content="Le Karaï de Fatima, restaurant halal au 58 rue Suffren à Saint-Paul : cuisine traditionnelle créole, chinoise et indienne, menu du jour, livraison et formules traiteur.">
+<meta property="og:title" content="Le Karaï de Fatima · Saint-Paul">
+<meta property="og:description" content="Cuisine traditionnelle créole, chinoise et indienne, certifiée halal, au cœur de ville de Saint-Paul.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/le-karai-de-fatima-saint-paul/img/hero-carry-pintade.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/le-karai-de-fatima-saint-paul/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#C4D65E; --lime-soft:#E9F0BE; --vert:#1E3A12; --vert-2:#2D5016;
+  --curry:#B4520F; --curry-vif:#E58A2B; --creme:#FBF8EE; --encre:#1C2414; --gris:#4D5546;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;color:var(--vert)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Ruban maquette */
+.ruban{background:var(--vert);color:#F3F7DA;font-size:13px;text-align:center;padding:8px 14px}
+.ruban b{color:var(--lime)}
+
+/* En-tête */
+.top{background:var(--lime);border-bottom:3px solid var(--vert-2)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(22px,5vw,30px);color:var(--vert);text-decoration:none;letter-spacing:.2px;line-height:1}
+.logo small{display:block;font-family:"Nunito Sans",sans-serif;font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--vert-2);margin-top:4px}
+.badge-halal{display:inline-flex;align-items:center;gap:6px;background:var(--vert);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.badge-halal svg{width:16px;height:16px}
+
+/* Hero */
+.hero{position:relative;background:var(--vert);color:#fff;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:56px 0 70px}
+.hero .txt{position:relative;z-index:2}
+.sur{display:inline-block;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(36px,6.4vw,64px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);color:#EEF2E2;margin:18px 0 26px;max-width:34ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-lime{background:var(--lime);color:var(--vert);box-shadow:0 8px 22px rgba(196,214,94,.25)}
+.btn-ghost{border:2px solid #fff;color:#fff}
+.btn-vert{background:var(--vert);color:#fff}
+.btn svg{width:18px;height:18px}
+.respire{animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{0%,100%{box-shadow:0 0 0 0 rgba(196,214,94,.45)}50%{box-shadow:0 0 0 10px rgba(196,214,94,0)}}
+.hero .photo{position:relative;z-index:2;justify-self:end;width:min(440px,100%)}
+.hero .cadre{position:relative;aspect-ratio:4/5;border-radius:220px 220px 26px 26px;overflow:hidden;border:6px solid var(--lime);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.hero .cadre img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-2%,-1%)}}
+.etiquette{position:absolute;left:-14px;bottom:28px;background:var(--creme);color:var(--vert);border-radius:14px;padding:10px 16px;font-weight:800;font-family:"Baloo 2",sans-serif;font-size:18px;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:rotate(-3deg)}
+.etiquette span{display:block;font-family:"Nunito Sans";font-weight:600;font-size:12px;color:var(--gris)}
+#vapeur{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .vague{position:absolute;left:0;right:0;bottom:-1px;height:44px;z-index:3;color:var(--creme)}
+
+/* Onglets-sommaire collants (famille 7) */
+.onglets{position:sticky;top:0;z-index:20;background:rgba(251,248,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid #E2E3CF}
+.onglets .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.onglets .wrap::-webkit-scrollbar{display:none}
+.onglets a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--vert);background:#fff;border:1.5px solid #D5DAB2;transition:background .2s,color .2s}
+.onglets a.actif,.onglets a:hover{background:var(--vert);color:#fff;border-color:var(--vert)}
+.onglets a:focus-visible,.btn:focus-visible{outline:3px solid var(--curry-vif);outline-offset:3px}
+
+section{padding:76px 0}
+.titre-sec{max-width:640px;margin-bottom:34px}
+.titre-sec .sur{color:var(--curry)}
+.titre-sec h2{font-size:clamp(30px,4.6vw,46px)}
+.titre-sec p{color:var(--gris);margin-top:10px;font-size:17px}
+
+/* Menu du jour */
+.jour{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.ardoise{background:var(--vert);color:#F1F5DF;border-radius:var(--r);padding:34px 30px;position:relative;overflow:hidden}
+.ardoise h3{color:var(--lime);font-size:28px;margin-bottom:6px}
+.ardoise .date{font-size:14px;color:#CBD6A8;margin-bottom:22px}
+.ardoise ul{list-style:none;display:grid;gap:14px}
+.ardoise li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(196,214,94,.4);padding-bottom:12px;font-size:18px;font-weight:600}
+.ardoise li b{color:var(--lime);white-space:nowrap}
+.ardoise .note{margin-top:22px;font-size:15px;color:#E3EACB}
+.ardoise .note strong{color:#fff}
+.livraison{background:#fff;border-radius:var(--r);padding:30px;border:2px solid var(--lime);display:flex;flex-direction:column;gap:14px}
+.livraison h3{font-size:26px}
+.livraison p{color:var(--gris)}
+.horloge{display:flex;align-items:center;gap:14px;background:var(--lime-soft);border-radius:14px;padding:14px 16px;font-weight:700;color:var(--vert)}
+.horloge svg{flex:0 0 40px;height:40px}
+.tels{display:flex;flex-wrap:wrap;gap:8px}
+.tels a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--creme);border:1.5px solid #D5DAB2;text-decoration:none;font-weight:700;color:var(--vert)}
+
+/* Galerie */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.galerie figure{position:relative;border-radius:16px;overflow:hidden;background:#E7E8D6;aspect-ratio:4/5}
+.galerie figure.large{grid-column:span 2;aspect-ratio:auto}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galerie figure:hover img{transform:scale(1.06)}
+.galerie figcaption{position:absolute;left:10px;bottom:10px;background:rgba(20,36,12,.86);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+
+/* Trois cuisines */
+.cuisines{background:var(--lime)}
+.cuisines .titre-sec .sur{color:var(--vert-2)}
+.cuisines .titre-sec p{color:#2F3A22}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.carte{background:var(--creme);border-radius:var(--r);padding:28px 24px;box-shadow:0 12px 28px rgba(30,58,18,.12);transition:transform .25s}
+.carte:hover{transform:translateY(-4px) rotate(-.4deg)}
+.carte .ico{width:54px;height:54px;border-radius:50%;background:var(--vert);display:grid;place-items:center;margin-bottom:14px}
+.carte .ico svg{width:28px;height:28px}
+.carte h3{font-size:26px;margin-bottom:10px}
+.carte ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.carte li{background:#fff;border:1.5px solid #DCE3B0;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600;color:var(--vert)}
+.cuisines .mention{margin-top:22px;font-size:14px;color:#2F3A22}
+
+/* Avis (signature) */
+.avis{background:var(--creme);padding:70px 0}
+.avis blockquote{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:clamp(26px,4.4vw,42px);line-height:1.2;color:var(--vert);text-align:center;max-width:900px;margin:0 auto}
+.avis blockquote::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--curry-vif);margin-bottom:10px}
+.avis cite{display:block;text-align:center;margin-top:16px;font-style:normal;color:var(--gris);font-weight:600}
+.chiffres{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
+.chiffres div{background:#fff;border-radius:16px;padding:14px 22px;text-align:center;border:1.5px solid #E0E2C9;min-width:150px}
+.chiffres b{display:block;font-family:"Baloo 2";font-size:30px;color:var(--curry)}
+.chiffres span{font-size:14px;color:var(--gris)}
+.avis2{max-width:640px;margin:26px auto 0;text-align:center;color:var(--gris);font-style:italic}
+
+/* Traiteur */
+.traiteur{background:#fff}
+.formules{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.formule{border-radius:var(--r);padding:28px 24px;border:2px solid #E0E2C9;background:var(--creme);display:flex;flex-direction:column;gap:12px}
+.formule.mise{background:var(--vert);border-color:var(--vert);color:#EAF0D6}
+.formule.mise h3{color:var(--lime)}
+.formule .prix{font-family:"Baloo 2";font-weight:800;font-size:34px;color:var(--curry)}
+.formule.mise .prix{color:#fff}
+.formule .prix small{font-size:15px;font-family:"Nunito Sans";font-weight:600}
+.formule h4{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--curry);margin-top:4px}
+.formule.mise h4{color:var(--lime)}
+.formule p{font-size:15.5px}
+.cond{margin-top:24px;background:var(--lime-soft);border-radius:14px;padding:16px 20px;color:var(--vert);font-weight:600}
+
+/* Noël */
+.noel{position:relative;background:linear-gradient(160deg,#16300C 0%,#24451A 60%,#2D5016 100%);color:#EEF3DC;overflow:hidden}
+.noel .titre-sec h2{color:#fff}
+.noel .titre-sec .sur{color:var(--lime)}
+.noel .titre-sec p{color:#DDE6C4}
+.noel .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;position:relative;z-index:2}
+.noel ul{list-style:none;display:grid;gap:12px;margin:6px 0 26px}
+.noel li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.noel li::before{content:"";flex:0 0 12px;height:12px;margin-top:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.noel .cadre{aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:6px solid var(--lime);max-width:400px;margin-inline:auto}
+.noel .cadre img{width:100%;height:100%;object-fit:cover}
+.guirlande{position:absolute;left:0;right:0;top:0;height:30px;z-index:1}
+.guirlande i{position:absolute;top:10px;width:8px;height:8px;border-radius:50%;background:var(--lime);opacity:.85;animation:clign 2.4s ease-in-out infinite}
+@keyframes clign{50%{opacity:.25}}
+
+/* Venir */
+.venir .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.bloc{background:#fff;border-radius:var(--r);padding:28px;border:1.5px solid #E0E2C9}
+.bloc h3{font-size:24px;margin-bottom:12px}
+.ligne{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #EEEFE0}
+.ligne:last-child{border-bottom:0}
+.ligne svg{flex:0 0 22px;height:22px;margin-top:2px;color:var(--curry)}
+.ligne a{font-weight:700;color:var(--vert)}
+.carte-plan{border-radius:var(--r);overflow:hidden;min-height:320px;border:1.5px solid #E0E2C9}
+.carte-plan iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+
+footer{background:var(--vert);color:#DDE6C4;padding:40px 0 28px;text-align:center;font-size:15px}
+footer .logo{color:var(--lime);display:inline-block;margin-bottom:8px}
+footer p{margin-top:8px}
+footer a{color:#fff}
+
+.rev{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rev.vu{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero .grid{grid-template-columns:1fr;gap:34px;padding:40px 0 64px}
+  .hero .photo{justify-self:center}
+  .jour,.venir .grid,.noel .grid{grid-template-columns:1fr}
+  .cartes,.formules{grid-template-columns:1fr}
+  .galerie{grid-template-columns:repeat(2,1fr)}
+  .galerie figure.large{grid-column:span 2;aspect-ratio:4/3}
+}
+@media (max-width:420px){
+  .badge-halal{padding:7px 11px;font-size:13px}
+  .etiquette{left:6px}
+  section{padding:60px 0}
+  .ardoise,.livraison,.bloc{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rev{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Le Karaï de Fatima</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil">Le Karaï de Fatima<small>Saint-Paul · Cœur de ville</small></a>
+    <span class="badge-halal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Restaurant halal</span>
+  </div>
+</header>
+
+<main id="accueil">
+<section class="hero" style="padding:0">
+  <canvas id="vapeur" aria-hidden="true"></canvas>
+  <div class="wrap grid">
+    <div class="txt rev">
+      <span class="sur">58 rue Suffren · Saint-Paul</span>
+      <h1>Cuisine traditionnelle <em>créole, chinoise</em> et <em>indienne</em></h1>
+      <p class="lead">Un menu du jour qui change chaque jour, des carrys mijotés, des plats sautés au wok, sur place, à emporter ou livrés.</p>
+      <div class="btns">
+        <a class="btn btn-lime respire" href="tel:+262692349909"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0692 34 99 09</a>
+        <a class="btn btn-ghost" href="#menu-du-jour">Le menu du jour</a>
+      </div>
+    </div>
+    <div class="photo rev">
+      <div class="cadre"><img src="img/hero-carry-pintade.jpg" alt="Carry pintade du Karaï de Fatima, parsemé d'oignons verts" width="720" height="921"></div>
+      <div class="etiquette">Carry pintade<span>publié sur leur page, juin 2026</span></div>
+    </div>
+  </div>
+  <svg class="vague" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 28c120-18 240-18 360 0s240 18 360 0 240-18 360 0 240 18 360 0v16H0z"/></svg>
+</section>
+
+<nav class="onglets" aria-label="Sommaire">
+  <div class="wrap">
+    <a href="#menu-du-jour">Menu du jour</a>
+    <a href="#marmites">Les plats</a>
+    <a href="#cuisines">Trois cuisines</a>
+    <a href="#traiteur">Traiteur</a>
+    <a href="#fetes">Les fêtes</a>
+    <a href="#venir">Venir</a>
+  </div>
+</nav>
+
+<section id="menu-du-jour">
+  <div class="wrap">
+    <div class="titre-sec rev">
+      <span class="sur">Chaque jour, une nouvelle marmite</span>
+      <h2>Le menu du jour</h2>
+      <p>Le Karaï de Fatima annonce ses plats du jour sur sa page Facebook. Exemple tiré d'une publication récente :</p>
+    </div>
+    <div class="jour">
+      <div class="ardoise rev">
+        <h3>Mardi 3 novembre</h3>
+        <p class="date">Menu du jour publié sur la page du Karaï</p>
+        <ul>
+          <li>Saucisse bringelle <b>8 € / 10 €</b></li>
+          <li>Escalopes de poulet à l'ail <b>du jour</b></li>
+        </ul>
+        <p class="note">Riz, grains et piment, comme à la maison. <strong>58 rue Suffren</strong>, en plein cœur de ville.</p>
+      </div>
+      <div class="livraison rev">
+        <h3>Livré chez vous</h3>
+        <div class="horloge">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="#1E3A12" stroke-width="3"/><path d="M20 10v10l6 4" stroke="#B4520F" stroke-width="3" stroke-linecap="round"/></svg>
+          <span>Appelez avant 10 h 30 pour être livré le midi</span>
+        </div>
+        <p>Pour les livraisons, le Karaï indique plusieurs numéros sur sa page :</p>
+        <div class="tels">
+          <a href="tel:+262692581010">0692 58 10 10</a>
+          <a href="tel:+262692191389">0692 19 13 89</a>
+          <a href="tel:+262692850150">0692 85 01 50</a>
+          <a href="tel:+262692850160">0692 85 01 60</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="marmites" style="padding-top:20px">
+  <div class="wrap">
+    <div class="titre-sec rev">
+      <span class="sur">Dans les marmites</span>
+      <h2>Des plats généreux, servis chauds</h2>
+      <p>Toutes ces photos viennent des publications du Karaï de Fatima.</p>
+    </div>
+    <div class="galerie">
+      <figure class="large rev"><img src="img/chop-suey.jpg" alt="Plat sauté au poulet, haricots verts et carottes, en plat inox" loading="lazy" width="1200" height="1600" style="object-position:50% 45%"><figcaption>Sauté du jour</figcaption></figure>
+      <figure class="rev"><img src="img/saute-mines.jpg" alt="Sauté mines aux légumes" loading="lazy" width="720" height="921"><figcaption>Sauté mines</figcaption></figure>
+      <figure class="rev"><img src="img/bouchons.jpg" alt="Assiette de bouchons parsemés de persil" loading="lazy" width="825" height="1100"><figcaption>Bouchons</figcaption></figure>
+      <figure class="rev"><img src="img/carry.jpg" alt="Plat mijoté en sauce, oignons verts, en barquette" loading="lazy" width="825" height="1100"><figcaption>Plat mijoté</figcaption></figure>
+      <figure class="rev"><img src="img/poulet-saute-poivron.jpg" alt="Poulet sauté aux poivrons rouges et jaunes" loading="lazy" width="720" height="998"><figcaption>Poulet sauté poivron</figcaption></figure>
+      <figure class="large rev"><img src="img/riz-cantonais.jpg" alt="Riz sauté aux oignons verts, en plat inox" loading="lazy" width="1200" height="1600" style="object-position:50% 50%"><figcaption>Riz sauté</figcaption></figure>
+      <figure class="large rev"><img src="img/beignets.jpg" alt="Bol de beignets dorés" loading="lazy" width="1100" height="859"><figcaption>Beignets</figcaption></figure>
+      <figure class="rev"><img src="img/carry-pommes-de-terre.jpg" alt="Carry aux pommes de terre en plat inox" loading="lazy" width="825" height="1100"><figcaption>Plat du jour</figcaption></figure>
+      <figure class="rev"><img src="img/riz-frit.jpg" alt="Riz sauté aux poivrons et crevettes, en barquette" loading="lazy" width="825" height="1100"><figcaption>À emporter</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cuisines" class="cuisines">
+  <div class="wrap">
+    <div class="titre-sec rev">
+      <span class="sur">Créole · Chinoise · Indienne</span>
+      <h2>Trois cuisines, une seule adresse</h2>
+      <p>Quelques plats cités par le Karaï de Fatima dans ses publications.</p>
+    </div>
+    <div class="cartes">
+      <article class="carte rev">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#C4D65E" stroke-width="2.2" stroke-linecap="round"><path d="M5 15h22a11 11 0 0 1-22 0z"/><path d="M3 15h26M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/></svg></div>
+        <h3>Créole</h3>
+        <ul><li>Carry poulet frais</li><li>Carry pintade</li><li>Carry canard</li><li>Rougail saucisse</li><li>Rougail boucané</li><li>Saucisse bringelle</li><li>Daube poulet</li></ul>
+      </article>
+      <article class="carte rev">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#C4D65E" stroke-width="2.2" stroke-linecap="round"><path d="M4 16h24l-3 9H7z"/><path d="M28 16l2-2M10 16c1-3 3-5 6-5s5 2 6 5"/><path d="M21 4l-7 10M25 5l-8 10"/></svg></div>
+        <h3>Chinoise</h3>
+        <ul><li>Chop suey poulet</li><li>Poulet impérial</li><li>Sauté mines</li><li>Nems poulet</li><li>Bouchons</li><li>Poulet trois merveilles</li><li>Poisson impérial</li></ul>
+      </article>
+      <article class="carte rev">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#C4D65E" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="17" r="10"/><circle cx="16" cy="17" r="4"/><path d="M16 3v4M9 5l2 3M23 5l-2 3"/></svg></div>
+        <h3>Indienne</h3>
+        <ul><li>Cabri massalé</li><li>Carry agneau</li><li>Beignets chou-fleur</li></ul>
+      </article>
+    </div>
+    <p class="mention rev">Établissement certifié halal, référencé sur halal-reunion.com.</p>
+  </div>
+</section>
+
+<section class="avis" aria-label="Avis">
+  <div class="wrap rev">
+    <blockquote>Un grand choix et un goût extra ! Surtout un service irréprochable, validé à 1000 %</blockquote>
+    <cite>Avis client publié sur la page Facebook du Karaï</cite>
+    <div class="chiffres">
+      <div><b>100 %</b><span>de recommandations</span></div>
+      <div><b>2,4 K</b><span>abonnés Facebook</span></div>
+      <div><b>3</b><span>cuisines à la carte</span></div>
+    </div>
+    <p class="avis2">« Menus variés et très bien servis, avec un accueil à vous faire revenir. »</p>
+  </div>
+</section>
+
+<section id="traiteur" class="traiteur">
+  <div class="wrap">
+    <div class="titre-sec rev">
+      <span class="sur">Réceptions & grandes tablées</span>
+      <h2>Les formules traiteur à emporter</h2>
+      <p>Pour une réception, une fête de famille ou un repas d'équipe, telles que publiées sur la page du Karaï (décembre 2024).</p>
+    </div>
+    <div class="formules">
+      <article class="formule rev">
+        <h3>Formule Malin</h3>
+        <div class="prix">15 € <small>par personne</small></div>
+        <h4>Entrées</h4><p>Salade fraîcheur ou salade chinoise à l'ananas</p>
+        <h4>Plats chauds</h4><p>Chop suey poulet ou poulet sauce grand-mère</p>
+        <h4>Inclus</h4><p>Riz, grains (lentilles), piment</p>
+      </article>
+      <article class="formule mise rev">
+        <h3>Formule Délices</h3>
+        <div class="prix">20 € <small>par personne</small></div>
+        <h4>Apéritifs</h4><p>Nems poulet, beignets chou-fleur</p>
+        <h4>Entrées froides</h4><p>Salade piémontaise, salade de pâtes safranées</p>
+        <h4>Plats chauds</h4><p>Poisson gingembre, carry poulet frais</p>
+      </article>
+      <article class="formule rev">
+        <h3>Formule Gourmande</h3>
+        <div class="prix">29,90 € <small>par personne</small></div>
+        <h4>Apéritifs</h4><p>Nems poulet, beignets crevette, bouchons</p>
+        <h4>Au choix</h4><p>3 entrées froides et 3 plats chauds parmi un large choix : cabri massalé, carry canard, rougail boucané, poulet impérial…</p>
+      </article>
+    </div>
+    <p class="cond rev">À partir de 20 personnes · commande une semaine à l'avance · acompte à la commande.</p>
+  </div>
+</section>
+
+<section id="fetes" class="noel">
+  <div class="guirlande" aria-hidden="true" id="guirlande"></div>
+  <div class="wrap grid">
+    <div class="rev">
+      <div class="titre-sec" style="margin-bottom:18px">
+        <span class="sur">Les fêtes de fin d'année</span>
+        <h2>Vos repas de fêtes, préparés par le Karaï</h2>
+        <p>Un repas de famille, un pot entre collègues, une grande tablée pour Noël : réservez vos plats à l'avance et profitez de vos invités.</p>
+      </div>
+      <ul>
+        <li>Formules traiteur à emporter, dès 20 personnes</li>
+        <li>Carrys, rougails, plats sautés et apéritifs à partager</li>
+        <li>Commande une semaine à l'avance, pour une table prête le jour J</li>
+      </ul>
+      <a class="btn btn-lime respire" href="https://wa.me/262692349909?text=Bonjour%2C%20je%20voudrais%20commander%20un%20repas%20pour%20les%20f%C3%AAtes%20au%20Kara%C3%AF%20de%20Fatima" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Réserver sur WhatsApp</a>
+    </div>
+    <div class="rev"><div class="cadre"><img src="img/carry-legumes.jpg" alt="Plat de carry aux légumes en plat inox, prêt pour une grande tablée" loading="lazy" width="825" height="1100"></div></div>
+  </div>
+</section>
+
+<section id="venir" class="venir">
+  <div class="wrap">
+    <div class="titre-sec rev">
+      <span class="sur">Au cœur de ville</span>
+      <h2>Venir au Karaï</h2>
+    </div>
+    <div class="grid">
+      <div class="bloc rev">
+        <h3>Le Karaï de Fatima</h3>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div>58 rue Suffren, 97460 Saint-Paul<br><a href="https://www.google.com/maps/search/?api=1&query=58+rue+Suffren+97460+Saint-Paul" target="_blank" rel="noopener">Ouvrir l'itinéraire</a></div></div>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><a href="tel:+262692349909">0692 34 99 09</a><br>Livraisons : <a href="tel:+262692581010">0692 58 10 10</a></div></div>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><a href="mailto:lekaraidefatima@gmail.com">lekaraidefatima@gmail.com</a></div></div>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div>Service du midi · menu du jour annoncé sur <a href="https://www.facebook.com/p/Le-karai-de-fatima-61561343380206/" target="_blank" rel="noopener">la page Facebook</a></div></div>
+        <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><div>Membre de l'Association des Commerçants Cœur de Ville de Saint-Paul</div></div>
+      </div>
+      <div class="carte-plan rev">
+        <iframe title="Plan : 58 rue Suffren, Saint-Paul" loading="lazy" src="https://www.google.com/maps?q=58+rue+Suffren+97460+Saint-Paul&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Le Karaï de Fatima</span>
+    <p>Cuisine traditionnelle créole, chinoise et indienne · Restaurant halal · Saint-Paul</p>
+    <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Le Karaï de Fatima.</p>
+    <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// apparitions
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>reduit?el.classList.add('vu'):io.observe(el));
+// onglet actif
+const liens=[...document.querySelectorAll('.onglets a')];
+const secs=liens.map(a=>document.querySelector(a.getAttribute('href')));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){liens.forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+e.target.id));const a=liens.find(l=>l.classList.contains('actif'));a&&a.scrollIntoView({block:'nearest',inline:'center',behavior:reduit?'auto':'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&so.observe(s));
+// guirlande
+const g=document.getElementById('guirlande');
+for(let i=0;i<22;i++){const b=document.createElement('i');b.style.left=(i*4.6+1)+'%';b.style.animationDelay=(i%5*.45)+'s';b.style.top=(8+Math.sin(i*.9)*6)+'px';g.appendChild(b)}
+// vapeur
+const c=document.getElementById('vapeur');if(!c||reduit)return;
+const x=c.getContext('2d');let W,H,P=[],run=true;
+function taille(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+taille();addEventListener('resize',taille);
+for(let i=0;i<28;i++)P.push(nv(true));
+function nv(init){return{x:W*(.45+Math.random()*.55),y:init?Math.random()*H:H+20,r:18+Math.random()*34,v:.25+Math.random()*.45,o:.04+Math.random()*.06,d:Math.random()*6}}
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)loop()});
+function loop(){if(!run)return;x.clearRect(0,0,W,H);
+for(const p of P){p.y-=p.v;p.d+=.01;const px=p.x+Math.sin(p.d)*14;
+const gr=x.createRadialGradient(px,p.y,0,px,p.y,p.r);gr.addColorStop(0,'rgba(240,245,225,'+p.o+')');gr.addColorStop(1,'rgba(240,245,225,0)');
+x.fillStyle=gr;x.beginPath();x.arc(px,p.y,p.r,0,7);x.fill();
+if(p.y<-p.r)Object.assign(p,nv(false))}
+requestAnimationFrame(loop)}
+loop();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Le Karaï de Fatima" defer></script>
+</body>
+</html>
