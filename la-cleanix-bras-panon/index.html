@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La Clean'ix · Clinique automobile, lavage et soudure à Bras-Panon</title>
+<meta name="description" content="La Clean'ix, la clinique automobile du Docteur Clean à Bras-Panon : lavage soigné, soudure inox et alu, échappement sur mesure. 3 chemin Martin de Lamothe.">
+<meta property="og:title" content="La Clean'ix · La clinique automobile du Docteur Clean">
+<meta property="og:description" content="Lavage, soudure et échappement sur mesure à Bras-Panon. Paiement CB en 3x et 4x disponible.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/la-cleanix-bras-panon/img/og-la-cleanix.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/la-cleanix-bras-panon/">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo-docteur-clean.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#061630; --marine:#0b2552; --bloc:#10306a; --cyan:#2cc4f0; --cyan-doux:#9fe3f7;
+  --blouse:#f5f8fc; --brosse:#ffc21a; --rose:#d9408f; --texte:#eaf1fb; --texte-doux:#b8c7de; --encre:#0c1c38;
+  --titre:'Bricolage Grotesque','Arial Black',system-ui,sans-serif; --corps:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--corps);background:var(--nuit);color:var(--texte);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brosse);outline-offset:3px}
+.conteneur{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titre);line-height:1.08;letter-spacing:-.01em}
+.surtitre{display:inline-block;font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-doux);margin-bottom:.8rem}
+
+/* ===== En-tête : logo seul (famille 3, barre basse de téléphone) ===== */
+.entete{position:absolute;inset:0 0 auto 0;z-index:20;padding:16px 0}
+.entete .conteneur{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 6px 18px rgba(0,0,0,.35)}
+.marque span{font-family:var(--titre);font-weight:800;font-size:1.35rem;color:#fff;background:rgba(6,22,48,.86);padding:4px 14px;border-radius:999px}
+.liens-bureau{display:flex;gap:6px;list-style:none;background:rgba(6,22,48,.82);backdrop-filter:blur(8px);padding:6px;border-radius:999px;border:1px solid rgba(159,227,247,.25)}
+.liens-bureau a{display:block;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:#fff}
+.liens-bureau a:hover{background:rgba(44,196,240,.2)}
+.liens-bureau a.wa{background:var(--brosse);color:var(--encre)}
+
+/* ===== Héros : photo + panneau ===== */
+.heros{display:grid;grid-template-columns:1.05fr .95fr;min-height:min(100svh,920px);background:var(--marine)}
+.heros-texte{display:flex;flex-direction:column;justify-content:center;padding:130px 6vw 70px;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 0% 100%,#143c80 0%,var(--marine) 55%,var(--nuit) 100%)}
+.heros-texte>*{position:relative;z-index:2}
+#mousse{position:absolute;inset:0;z-index:1;pointer-events:none}
+.heros h1{font-size:clamp(1.95rem,5.2vw,4.4rem);overflow-wrap:break-word;font-weight:800;color:#fff;margin-bottom:1.1rem}
+.heros h1 em{font-style:normal;color:var(--cyan)}
+.heros p.chapo{font-size:1.15rem;color:var(--texte);max-width:34ch;margin-bottom:1.8rem}
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.bouton{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .2s}
+.bouton:hover{transform:translateY(-2px)}
+.bouton.jaune{background:var(--brosse);color:var(--encre)}
+.bouton.clair{background:var(--blouse);color:var(--encre)}
+.bouton.contour{border:2px solid var(--cyan-doux);color:#fff}
+.bouton svg{width:20px;height:20px;flex:none}
+.badge-3x{margin-top:1.6rem;display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--texte);font-size:.95rem}
+.badge-3x b{background:var(--blouse);color:var(--encre);border-radius:8px;padding:3px 9px;font-family:var(--titre)}
+.heros-photo{position:relative;overflow:hidden;background:var(--nuit)}
+.heros-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;animation:zoom 22s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.07)}}
+.heros-photo figcaption{position:absolute;left:18px;bottom:18px;background:rgba(6,22,48,.86);color:#fff;font-size:.88rem;padding:8px 14px;border-radius:10px}
+
+/* ===== Mots géants qui s'allument (option B) ===== */
+.mots{padding:70px 0 60px;text-align:center;background:var(--nuit)}
+.mots p{font-family:var(--titre);font-weight:800;font-size:clamp(2.1rem,7vw,5.6rem);line-height:1.05;display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .45em}
+.mots span{color:#7f97bd;transition:color .5s,text-shadow .5s}
+.mots span.allume{color:#fff;text-shadow:0 0 24px rgba(44,196,240,.65)}
+.mots small{display:block;margin-top:1rem;color:var(--texte-doux);font-size:1rem}
+
+/* ===== Consultations ===== */
+.section{padding:90px 0}
+.section h2{font-size:clamp(2rem,4.2vw,3.2rem);color:#fff;margin-bottom:1rem}
+.intro{max-width:62ch;color:var(--texte-doux);font-size:1.08rem;margin-bottom:2.6rem}
+.soins{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.soin{background:var(--blouse);color:var(--encre);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.soin .cadre{aspect-ratio:4/3;overflow:hidden}
+.soin .cadre img{width:100%;height:100%;object-fit:cover}
+.soin .corps{padding:26px 26px 30px}
+.soin h3{font-size:1.65rem;margin-bottom:.4rem}
+.soin .service{font-weight:700;color:#1767b8;margin-bottom:1rem}
+.soin ul{list-style:none;display:grid;gap:8px}
+.soin li{display:flex;gap:10px;align-items:flex-start}
+.soin li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:5px;background:var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 3h4v5h5v4h-5v5H8v-5H3V8h5z' fill='%23fff'/%3E%3C/svg%3E") center/12px no-repeat}
+.note-contact{margin-top:2rem;background:var(--bloc);border-left:5px solid var(--brosse);padding:18px 22px;border-radius:12px;max-width:760px}
+
+/* ===== Dossiers patients ===== */
+.dossiers{background:linear-gradient(180deg,var(--nuit),#0a2149)}
+.fiches{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fiche{background:#fff;color:var(--encre);border-radius:20px;overflow:hidden;position:relative;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.fiche .cadre{aspect-ratio:3/4;overflow:hidden;position:relative}
+.fiche .cadre img{width:100%;height:100%;object-fit:cover}
+.fiche .date{position:absolute;top:14px;left:14px;background:var(--brosse);color:var(--encre);font-weight:700;font-size:.85rem;padding:5px 11px;border-radius:999px}
+.fiche .ordo{padding:20px 22px 24px;background:repeating-linear-gradient(#fff 0 29px,#e3ecf7 29px 30px)}
+.fiche .patient{font-family:'Caveat',cursive;font-size:1.7rem;color:#1767b8;line-height:1.1}
+.fiche .motif{font-weight:700;margin:.3rem 0 .5rem}
+.fiche .ordo p{font-size:.98rem}
+.fiche .rx{font-family:var(--titre);font-weight:800;color:#a3215f;margin-right:4px}
+
+/* ===== Avis (signature) ===== */
+.avis{padding:80px 0;text-align:center;background:var(--marine)}
+.avis blockquote{font-family:var(--titre);font-weight:600;font-size:clamp(1.5rem,3.4vw,2.5rem);color:#fff;max-width:28ch;margin:0 auto;line-height:1.2}
+.avis cite{display:block;margin-top:1.2rem;font-style:normal;color:var(--cyan-doux);font-weight:600}
+.etoiles{color:var(--brosse);font-size:1.4rem;letter-spacing:4px;margin-bottom:1rem}
+
+/* ===== Galerie ===== */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.galerie figure{border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--bloc)}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.galerie figure:hover img{transform:scale(1.05)}
+
+/* ===== Confiance ===== */
+.confiance{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.carte{background:var(--bloc);border-radius:20px;padding:28px;border:1px solid rgba(159,227,247,.18)}
+.carte h3{font-size:1.4rem;color:#fff;margin-bottom:.6rem}
+.carte p{color:var(--texte)}
+
+/* ===== Noël ===== */
+.noel{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d3f86,#0b2552 60%,#5a1747);border-radius:28px;padding:56px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.noel h2{color:#fff}
+.noel p{color:var(--texte);font-size:1.08rem;margin-bottom:1.4rem;max-width:52ch}
+.bon{background:var(--blouse);color:var(--encre);border-radius:18px;padding:24px;transform:rotate(-2.5deg);box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px dashed #1767b8}
+.bon p{color:var(--encre)}
+.bon .t{font-family:var(--titre);font-weight:800;font-size:1.5rem;color:var(--encre)}
+.bon .s{font-family:'Caveat',cursive;font-size:1.6rem;color:#1767b8}
+.bon img{width:64px;height:64px;border-radius:50%;float:right;margin-left:10px}
+
+/* ===== Venir ===== */
+.venir{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.horaires{list-style:none;display:grid;gap:6px;margin:1rem 0 1.4rem}
+.horaires li{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(159,227,247,.25);padding:6px 0}
+.carte-plan{border-radius:20px;overflow:hidden;min-height:320px;background:var(--bloc)}
+.carte-plan iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.petit{font-size:.88rem;color:var(--texte-doux)}
+
+footer{padding:50px 0 120px;text-align:center;color:var(--texte-doux);font-size:.95rem;background:#040e20}
+footer .slogan{font-family:var(--titre);font-weight:800;color:#fff;font-size:1.4rem;margin-bottom:.6rem}
+footer p{margin:.3rem 0}
+
+/* ===== Barre basse téléphone ===== */
+.barre-basse{display:none}
+
+@media (max-width:900px){
+  .liens-bureau{display:none}
+  .heros{grid-template-columns:1fr;min-height:auto}
+  .heros-photo{order:-1;aspect-ratio:4/5;max-height:72svh}
+  .heros-photo img{height:100%}
+  .heros-texte{padding:44px 22px 54px}
+  .entete{padding:12px 0}
+  .soins,.confiance,.venir,.noel{grid-template-columns:1fr}
+  .fiches{grid-template-columns:1fr}
+  .galerie{grid-template-columns:repeat(2,1fr)}
+  .noel{padding:40px 24px}
+  .section{padding:66px 0}
+  .barre-basse{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,22,48,.97);border-top:1px solid rgba(159,227,247,.25);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .barre-basse a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;text-decoration:none;font-size:.78rem;font-weight:600;color:#fff;border-radius:12px}
+  .barre-basse a.wa{background:var(--brosse);color:var(--encre)}
+  .barre-basse svg{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="#haut" aria-label="La Clean'ix, retour en haut"><img src="img/logo-docteur-clean.png" alt="Logo du Docteur Clean" width="58" height="58"><span>La Clean'ix</span></a>
+    <nav aria-label="Menu principal">
+      <ul class="liens-bureau">
+        <li><a href="#soins">Les soins</a></li>
+        <li><a href="#dossiers">Dossiers patients</a></li>
+        <li><a href="#venir">Venir</a></li>
+        <li><a class="wa" href="https://wa.me/262692722101?text=Bonjour%20Docteur%20Clean%2C%20j%27ai%20un%20projet%20pour%20ma%20voiture%20%3A%20">WhatsApp</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+<section class="heros">
+  <div class="heros-texte">
+    <canvas id="mousse" aria-hidden="true"></canvas>
+    <span class="surtitre">Soudure &amp; car wash · Bras-Panon</span>
+    <h1>La clinique automobile du <em>Docteur Clean</em></h1>
+    <p class="chapo">Lavage soigné, soudure inox et alu, échappement sur mesure : chaque voiture repart d'ici en pleine forme, avec le cœur léger.</p>
+    <div class="boutons">
+      <a class="bouton jaune" href="https://wa.me/262692722101?text=Bonjour%20Docteur%20Clean%2C%20j%27ai%20un%20projet%20pour%20ma%20voiture%20%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Décrire mon projet</a>
+      <a class="bouton contour" href="tel:+262692722101">Appeler le 0692 72 21 01</a>
+    </div>
+    <p class="badge-3x"><b>3x · 4x</b> Paiement CB en plusieurs fois pour vos projets</p>
+  </div>
+  <figure class="heros-photo">
+    <img src="img/hero-bmw-violette.jpg" alt="BMW violette fraîchement lavée devant l'atelier de La Clean'ix" width="1200" height="1600">
+    <figcaption>M. 120i, premier lavage à peine sorti du bateau</figcaption>
+  </figure>
+</section>
+
+<section class="mots" aria-label="Le métier de La Clean'ix en quelques mots">
+  <div class="conteneur">
+    <p><span>Lavage</span><span>Soudure</span><span>Inox</span><span>Alu</span><span>Sur&nbsp;mesure</span></p>
+    <small>Les AAAAAHHHH deviennent des ahhh : c'est la promesse du Docteur Clean.</small>
+  </div>
+</section>
+
+<section class="section" id="soins">
+  <div class="conteneur">
+    <span class="surtitre">Les consultations</span>
+    <h2>Deux services, un seul docteur</h2>
+    <p class="intro">Une simple visite de santé pour la carrosserie, ou une opération plus poussée sous le capot : vous décrivez votre projet, le Docteur Clean vous prépare le bon traitement.</p>
+    <div class="soins">
+      <article class="soin">
+        <div class="cadre"><img src="img/cayenne-blanc.jpg" alt="Porsche Cayenne blanc après son lavage" loading="lazy" width="1200" height="1600" style="object-position:50% 60%"></div>
+        <div class="corps">
+          <h3>Le car wash</h3>
+          <p class="service">Visite de santé, dedans comme dehors</p>
+          <ul>
+            <li>Lavage extérieur au shampooing hydrophobe</li>
+            <li>Dépoussiérage de l'intérieur</li>
+            <li>Nettoyage de l'ensemble des vitres</li>
+            <li>Nettoyage des seuils de portes</li>
+            <li>Dressing des pneus pour la touche finale</li>
+          </ul>
+        </div>
+      </article>
+      <article class="soin">
+        <div class="cadre"><img src="img/soudure-inox.jpg" alt="Soudure inox sur une ligne d'échappement" loading="lazy" width="1200" height="1600"></div>
+        <div class="corps">
+          <h3>La soudure</h3>
+          <p class="service">Opérations sur mesure, inox et aluminium</p>
+          <ul>
+            <li>Lignes d'échappement inox sur mesure, downpipe, décata</li>
+            <li>Suppression intermédiaire et colliers à détache rapide (V-band)</li>
+            <li>Réparation de radiateur, tests de pression et d'étanchéité</li>
+            <li>Pièces en aluminium fabriquées sur place</li>
+            <li>Adaptation d'échangeurs, admissions inox, inertage des soudures</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <p class="note-contact">Quel que soit votre projet, envoyez un message sur Facebook ou Instagram, ou au <a href="tel:+262692722101"><b>06 92 722 101</b></a>. Le paiement CB en 3x et 4x est disponible.</p>
+  </div>
+</section>
+
+<section class="section dossiers" id="dossiers">
+  <div class="conteneur">
+    <span class="surtitre">Dossiers patients</span>
+    <h2>Les derniers passages à la clinique</h2>
+    <p class="intro">Chaque semaine, le Docteur Clean raconte ses patients du jour. Quelques ordonnances récentes, tirées de sa page.</p>
+    <div class="fiches">
+      <article class="fiche">
+        <div class="cadre"><img src="img/cayenne-blanc-800.jpg" alt="Porsche Cayenne blanc lavé" loading="lazy" width="600" height="800" style="object-position:50% 62%"><span class="date">1er octobre 2026</span></div>
+        <div class="ordo">
+          <p class="patient">M. Cayenne</p>
+          <p class="motif">Motif : une visite médicale toute simple</p>
+          <p><span class="rx">Rx</span>Shampooing hydrophobe, intérieur dépoussiéré, toutes les vitres. Il repart le cœur léger.</p>
+        </div>
+      </article>
+      <article class="fiche">
+        <div class="cadre"><img src="img/radiateur-alu-porsche-800.jpg" alt="Radiateur aluminium réparé pour une Porsche" loading="lazy" width="600" height="800"><span class="date">6 octobre 2026</span></div>
+        <div class="ordo">
+          <p class="patient">Patient Porsche</p>
+          <p class="motif">Motif : une pièce de radiateur introuvable</p>
+          <p><span class="rx">Rx</span>Partie endommagée refaite à la main, tests de pression et d'étanchéité avant livraison.</p>
+        </div>
+      </article>
+      <article class="fiche">
+        <div class="cadre"><img src="img/cupra-leon-logo-800.jpg" alt="Seat Leon Cupra avec le logo du Docteur Clean" loading="lazy" width="600" height="800"><span class="date">14 octobre 2026</span></div>
+        <div class="ordo">
+          <p class="patient">M. Cupra</p>
+          <p class="motif">Motif : chanter comme les coqs de La Réunion le matin</p>
+          <p><span class="rx">Rx</span>Suppression intermédiaire : une voix imposante, juste ce qu'il faut.</p>
+        </div>
+      </article>
+      <article class="fiche">
+        <div class="cadre"><img src="img/repartiteur-alu-800.jpg" alt="Répartiteur de liquide de refroidissement en aluminium" loading="lazy" width="600" height="800"><span class="date">8 octobre 2026</span></div>
+        <div class="ordo">
+          <p class="patient">La minute R&amp;D</p>
+          <p class="motif">Chez Shiftech Réunion</p>
+          <p><span class="rx">Rx</span>Un répartiteur de refroidissement en aluminium, créé sur mesure pour bien refroidir le cœur du patient.</p>
+        </div>
+      </article>
+      <article class="fiche">
+        <div class="cadre"><img src="img/downpipe-sur-mesure-800.jpg" alt="Downpipe sur mesure en cours de fabrication" loading="lazy" width="600" height="800"><span class="date">22 septembre 2026</span></div>
+        <div class="ordo">
+          <p class="patient">M. FF</p>
+          <p class="motif">Motif : une voix belle, vibrante et grave</p>
+          <p><span class="rx">Rx</span>Une downpipe sur mesure, en complément de sa demi-ligne Cobra.</p>
+        </div>
+      </article>
+      <article class="fiche">
+        <div class="cadre"><img src="img/jante-bmw-violette-800.jpg" alt="Jante et étrier rouge de la BMW violette après lavage" loading="lazy" width="600" height="800"><span class="date">17 septembre 2026</span></div>
+        <div class="ordo">
+          <p class="patient">M. 120i</p>
+          <p class="motif">Ses premiers mots : « emmenez-moi chez Tonton Clean »</p>
+          <p><span class="rx">Rx</span>Premier lavage au shampooing hydrophobe, seuils de portes, dressing des pneus.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="avis" aria-label="Avis client">
+  <div class="conteneur">
+    <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+    <blockquote>« Super prestataire, j'ai fait plusieurs lavages avec lui et je recommande les yeux fermés ! »</blockquote>
+    <cite>Laetitia, avis Google</cite>
+  </div>
+</section>
+
+<section class="section" aria-label="Galerie">
+  <div class="conteneur">
+    <span class="surtitre">En images</span>
+    <h2>La salle d'opération</h2>
+    <p class="intro">Intérieurs dépoussiérés, jantes qui brillent, soudures propres : un aperçu des soins de La Clean'ix.</p>
+    <div class="galerie">
+      <figure><img src="img/interieur-cayenne-800.jpg" alt="Intérieur de Porsche Cayenne dépoussiéré" loading="lazy" width="600" height="800"></figure>
+      <figure><img src="img/jante-etrier-rouge-800.jpg" alt="Jante et étrier rouge après lavage" loading="lazy" width="600" height="800"></figure>
+      <figure><img src="img/cupra-formentor-logo-800.jpg" alt="Cupra devant l'atelier, logo du Docteur Clean" loading="lazy" width="600" height="800"></figure>
+      <figure><img src="img/sieges-cuir-800.jpg" alt="Sièges en cuir nettoyés" loading="lazy" width="600" height="800"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="Ils font confiance au Docteur Clean" style="padding-top:20px">
+  <div class="conteneur">
+    <div class="confiance">
+      <div class="carte">
+        <h3>Avec Shiftech Réunion</h3>
+        <p>Les échangeurs RS3 sont disponibles au garage Shiftech à Bras-Panon, et pour la pose, le Docteur Clean se fait un plaisir de s'occuper de votre véhicule.</p>
+      </div>
+      <div class="carte">
+        <h3>Sponsor de la Team JB Sport</h3>
+        <p>La Clean'ix accompagne un équipage de rallye pour tous ses travaux de soudure. Pour le Tour auto 2026 : une admission en inox, au rendu nettement plus claquant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="noel" style="padding-top:20px">
+  <div class="conteneur">
+    <div class="noel">
+      <div>
+        <span class="surtitre">Pour les fêtes</span>
+        <h2>Offrez une visite chez le Docteur Clean</h2>
+        <p>Un lavage, un intérieur tout propre, des pneus qui brillent : un cadeau qui fait plaisir à la voiture et à son conducteur. Écrivez au Docteur, il compose le bon avec vous.</p>
+        <a class="bouton jaune" href="https://wa.me/262692722101?text=Bonjour%20Docteur%20Clean%2C%20je%20souhaite%20offrir%20un%20bon%20cadeau%20lavage%20pour%20les%20f%C3%AAtes.">Demander un bon cadeau</a>
+      </div>
+      <div class="bon" aria-hidden="true">
+        <img src="img/logo-docteur-clean.png" alt="" width="64" height="64">
+        <p class="t">Bon pour un soin</p>
+        <p class="s">à la clinique La Clean'ix</p>
+        <p class="petit" style="color:#3b4f6e;margin-top:10px">Lavage · Intérieur · Vitres · Pneus</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="venir" style="padding-top:20px">
+  <div class="conteneur venir">
+    <div>
+      <span class="surtitre">Venir à la clinique</span>
+      <h2>3 chemin Martin de Lamothe, Bras-Panon</h2>
+      <ul class="horaires">
+        <li><span>Du lundi au samedi</span><b>9 h – 17 h</b></li>
+        <li><span>Dimanche</span><b>Sur message</b></li>
+      </ul>
+      <div class="boutons">
+        <a class="bouton clair" href="https://www.google.com/maps/dir/?api=1&amp;destination=3+chemin+Martin+de+Lamothe+97412+Bras-Panon">Itinéraire</a>
+        <a class="bouton contour" href="tel:+262692722101">0692 72 21 01</a>
+      </div>
+      <p class="petit" style="margin-top:1rem">Horaires indiqués sur la fiche Google, à confirmer par message avant de passer.</p>
+    </div>
+    <div class="carte-plan">
+      <iframe title="Plan d'accès à La Clean'ix, Bras-Panon" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=La+Clean%27ix+3+chemin+Martin+de+Lamothe+97412+Bras-Panon&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="slogan">La Clean'ix transforme les AAAAAHHHH en ahhh.</p>
+  <p>La Clean'ix · 3 chemin Martin de Lamothe, 97412 Bras-Panon · <a href="tel:+262692722101">0692 72 21 01</a> · <a href="https://www.facebook.com/people/La-Cleanix-Car-wash/100091696023520/">Facebook</a></p>
+  <p>Maquette privée imaginée par Aurélie et Jonathan, ATMA Digital, à partir des publications de La Clean'ix.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<nav class="barre-basse" aria-label="Actions rapides">
+  <a href="tel:+262692722101"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>Appeler</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=3+chemin+Martin+de+Lamothe+97412+Bras-Panon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>Itinéraire</a>
+  <a href="#soins"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Les soins</a>
+  <a class="wa" href="https://wa.me/262692722101?text=Bonjour%20Docteur%20Clean%2C%20j%27ai%20un%20projet%20pour%20ma%20voiture%20%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>WhatsApp</a>
+</nav>
+
+<script>
+// Mots qui s'allument un par un
+(function(){
+  var m=[].slice.call(document.querySelectorAll('.mots span')),i=0;
+  if(!m.length||matchMedia('(prefers-reduced-motion: reduce)').matches){m.forEach(function(s){s.classList.add('allume')});return}
+  setInterval(function(){m.forEach(function(s){s.classList.remove('allume')});m[i%m.length].classList.add('allume');i++},1300);
+})();
+// Bulles de mousse (shampooing) dans le héros
+(function(){
+  var c=document.getElementById('mousse');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var x=c.getContext('2d'),b=[],w,h,on=true;
+  function taille(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight}
+  taille();addEventListener('resize',taille);
+  for(var k=0;k<26;k++)b.push({x:Math.random(),y:Math.random(),r:4+Math.random()*16,v:.0006+Math.random()*.0012,o:Math.random()*6});
+  document.addEventListener('visibilitychange',function(){on=!document.hidden;if(on)requestAnimationFrame(f)});
+  function f(t){if(!on)return;x.clearRect(0,0,w,h);
+    b.forEach(function(p){p.y-=p.v;if(p.y<-.05){p.y=1.05;p.x=Math.random()}
+      var px=p.x*w+Math.sin(t/1400+p.o)*12,py=p.y*h;
+      x.beginPath();x.arc(px,py,p.r,0,7);x.strokeStyle='rgba(159,227,247,.22)';x.lineWidth=1.2;x.stroke();
+      x.beginPath();x.arc(px-p.r*.35,py-p.r*.35,p.r*.22,0,7);x.fillStyle='rgba(255,255,255,.25)';x.fill();});
+    requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="La Clean&#x27;ix" defer></script>
+</body>
+</html>

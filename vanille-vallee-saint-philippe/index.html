@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vanille Vallée · Vanille de La Réunion à Basse-Vallée, Saint-Philippe</title>
+<meta name="description" content="Vanille Vallée, épicerie fine de la vanille au 43 RN2 à Basse-Vallée, Saint-Philippe : vanille de La Réunion vendue par une famille de producteurs. Ouvert du lundi au samedi.">
+<meta property="og:title" content="Vanille Vallée · De la passion du producteur au consommateur">
+<meta property="og:description" content="La vanille de La Réunion, préparée et vendue par une famille de producteurs à Basse-Vallée, Saint-Philippe.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/vanille-vallee-saint-philippe/img/og-vanille-vallee.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/vanille-vallee-saint-philippe/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Karla:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gousse:#24160d; --cacao:#3a2416; --brun:#5a3a22; --osier:#c9a877; --osier-clair:#e6d3ad;
+  --creme:#f8f1e3; --papier:#fffaf0; --fleur:#eee6b4; --liane:#3f6a36; --liane-fonce:#2c4d26;
+  --encre:#2a1a10; --encre-douce:#5b4535;
+  --titre:'Cormorant Garamond',Georgia,serif; --corps:'Karla',system-ui,sans-serif; --main:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--corps);background:var(--creme);color:var(--encre);font-size:17px;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.ruban{background:var(--gousse);color:#f3e7cf;text-align:center;font-size:13px;padding:8px 14px;line-height:1.4}
+.ruban b{color:#fff}
+
+/* En-tête */
+.entete{background:var(--cacao);color:#fbf3e2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(18px,5vw,56px)}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marque svg{width:34px;height:34px;flex:0 0 auto}
+.marque strong{font-family:var(--titre);font-style:italic;font-weight:600;font-size:26px;letter-spacing:.3px;line-height:1}
+.marque small{display:block;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#e9d9b8;margin-top:3px;font-style:normal;font-family:var(--corps)}
+.entete .tel{font-weight:700;font-size:15px;text-decoration:none;border:1px solid rgba(255,240,210,.5);padding:9px 14px;border-radius:999px;white-space:nowrap;color:#fff6e4}
+
+/* Héros */
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 10%,#4d3020 0%,var(--cacao) 45%,var(--gousse) 100%);color:#fbf3e2;overflow:hidden;padding:clamp(34px,6vw,80px) clamp(18px,5vw,56px) clamp(48px,7vw,96px)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grille{position:relative;display:grid;grid-template-columns:1fr;gap:30px;max-width:1180px;margin:0 auto;align-items:center}
+.surtitre{font-size:13px;letter-spacing:2.4px;text-transform:uppercase;color:#ecd9b2;font-weight:700}
+.hero h1{font-family:var(--titre);font-weight:600;font-size:clamp(48px,11vw,96px);line-height:.95;margin:12px 0 6px;letter-spacing:-.5px;color:#fffaf0}
+.hero h1 em{font-style:italic;color:var(--fleur)}
+.hero .signe{font-family:var(--main);font-size:clamp(26px,5vw,34px);color:#f2e3bd;line-height:1.1}
+.hero p.chapo{max-width:34em;margin-top:16px;color:#f4e8d0;font-size:18px}
+.note{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:rgba(255,248,232,.1);border:1px solid rgba(255,240,210,.28);padding:8px 14px;border-radius:999px;font-size:15px;color:#fff6e4}
+.note b{font-size:18px}
+.etoiles{color:#f1cf74;letter-spacing:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.bt:hover{transform:translateY(-2px)}
+.bt-clair{background:var(--fleur);color:var(--gousse);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.bt-ligne{border:1.5px solid rgba(255,244,220,.65);color:#fff8ea}
+.bt-vert{background:var(--liane);color:#fff}
+.respire{animation:respire 3.2s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 0 0 8px rgba(238,230,180,.12),0 8px 24px rgba(0,0,0,.25)}}
+.cadre{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,240,210,.2)}
+.cadre img{width:100%;height:100%;object-fit:cover;object-position:64% 50%;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-2%,-1%)}}
+.cadre figcaption{position:absolute;left:12px;bottom:12px;background:rgba(36,22,13,.82);color:#fbf1de;font-size:13px;padding:6px 12px;border-radius:999px}
+@media(min-width:900px){.hero-grille{grid-template-columns:1.05fr 1fr;gap:56px}.cadre{aspect-ratio:940/560}}
+
+/* Onglets-sommaire collants */
+.onglets{position:sticky;top:0;z-index:50;background:rgba(248,241,227,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #e4d4b4}
+.onglets ul{list-style:none;display:flex;gap:8px;overflow-x:auto;padding:10px clamp(14px,5vw,56px);scrollbar-width:none;max-width:1180px;margin:0 auto}
+.onglets ul::-webkit-scrollbar{display:none}
+.onglets a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--encre-douce);white-space:nowrap;border:1px solid transparent;transition:background .25s,color .25s}
+.onglets a.actif{background:var(--cacao);color:#fff6e4}
+.onglets a:focus-visible,.bt:focus-visible{outline:3px solid var(--liane);outline-offset:3px}
+
+/* Sections */
+section{padding:clamp(56px,8vw,104px) clamp(18px,5vw,56px);scroll-margin-top:64px}
+.int{max-width:1180px;margin:0 auto}
+.etiquette{font-size:13px;letter-spacing:2.2px;text-transform:uppercase;color:var(--liane-fonce);font-weight:700}
+h2{font-family:var(--titre);font-weight:600;font-size:clamp(36px,6vw,58px);line-height:1.02;margin:10px 0 18px;color:var(--gousse)}
+h2 em{font-style:italic;color:var(--brun)}
+.lead{font-size:19px;color:var(--encre-douce);max-width:38em}
+
+/* Phrase qui se révèle */
+.revele{font-family:var(--titre);font-size:clamp(30px,5.4vw,54px);line-height:1.15;color:var(--gousse);font-weight:500;max-width:18em}
+.revele span{color:#7a5a3e;transition:color .6s ease}
+.revele span.vu{color:var(--gousse)}
+.revele-source{margin-top:14px;font-size:15px;color:var(--encre-douce)}
+.duo{display:grid;gap:28px;margin-top:48px;align-items:start}
+@media(min-width:860px){.duo{grid-template-columns:1fr 1fr;gap:48px}}
+.photo{margin:0;border-radius:18px;overflow:hidden;background:var(--osier-clair);box-shadow:0 18px 40px rgba(58,36,22,.18)}
+.photo img{width:100%;height:auto}
+.photo.tube{max-width:378px;justify-self:center;width:100%}
+.photo figcaption{padding:12px 16px;font-size:15px;color:var(--encre-douce);background:var(--papier)}
+.citation-proprio{background:var(--papier);border-left:4px solid var(--osier);padding:22px 24px;border-radius:0 16px 16px 0;margin-top:22px}
+.citation-proprio p{font-family:var(--titre);font-style:italic;font-size:24px;line-height:1.3;color:var(--gousse)}
+.citation-proprio cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--encre-douce)}
+
+/* Ce que l'on vient chercher */
+.boutique{background:var(--papier);position:relative}
+.boutique::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:radial-gradient(circle at 10px -2px,var(--creme) 12px,transparent 13px) 0 0/20px 18px repeat-x}
+.cartes{display:grid;gap:18px;margin-top:34px}
+@media(min-width:760px){.cartes{grid-template-columns:repeat(3,1fr)}}
+.carte{background:var(--creme);border:1px solid #e6d6b6;border-radius:18px;padding:26px 24px;transition:transform .3s,box-shadow .3s}
+.carte:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(58,36,22,.14)}
+.carte svg{width:46px;height:46px;margin-bottom:12px}
+.carte h3{font-family:var(--titre);font-size:28px;font-weight:600;color:var(--gousse);line-height:1.1;margin-bottom:10px}
+.carte blockquote{font-size:16px;color:var(--encre-douce)}
+.carte cite{display:block;margin-top:10px;font-size:13px;font-style:normal;color:#6f5847}
+.panier{display:grid;gap:26px;margin-top:52px;align-items:center}
+@media(min-width:860px){.panier{grid-template-columns:.9fr 1.1fr;gap:48px}}
+.produits{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.produits li{font-family:var(--main);font-size:26px;line-height:1;padding:10px 16px 8px;border-radius:12px;background:var(--osier-clair);color:var(--gousse);transform:rotate(-1.5deg)}
+.produits li:nth-child(even){transform:rotate(1.8deg);background:var(--fleur)}
+.petit{font-size:14px;color:#6f5847;margin-top:12px}
+
+/* Avis */
+.avis{background:var(--gousse);color:#fbf1de;text-align:center}
+.avis .etiquette{color:#e9d3a3}
+.grand-avis{font-family:var(--titre);font-style:italic;font-size:clamp(30px,5vw,50px);line-height:1.2;max-width:22em;margin:16px auto 0;color:#fff7e6}
+.grand-avis-src{margin-top:16px;color:#e8d8b8;font-size:15px}
+.filet{width:120px;height:20px;margin:34px auto}
+.liste-avis{display:grid;gap:16px;margin-top:10px;text-align:left}
+@media(min-width:760px){.liste-avis{grid-template-columns:repeat(3,1fr)}}
+.liste-avis figure{background:rgba(255,246,228,.07);border:1px solid rgba(255,240,210,.18);border-radius:16px;padding:22px}
+.liste-avis blockquote{font-size:16px;color:#f8ecd4}
+.liste-avis figcaption{margin-top:10px;font-size:13px;color:#e3cfa9}
+.score{display:inline-flex;align-items:baseline;gap:10px;margin-top:34px;font-size:16px;color:#f3e4c6}
+.score b{font-family:var(--titre);font-size:54px;color:#fff6e2;line-height:1}
+
+/* Noël */
+.noel{background:linear-gradient(160deg,#2c4d26 0%,#22391d 100%);color:#f6efd9;position:relative;overflow:hidden}
+.noel .etiquette{color:#e8dfa6}
+.noel h2{color:#fffbea}
+.noel h2 em{color:var(--fleur)}
+.noel .lead{color:#efe6cb}
+.noel-grille{display:grid;gap:30px;align-items:center}
+@media(min-width:860px){.noel-grille{grid-template-columns:1.1fr .9fr;gap:52px}}
+.noel .photo{box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.noel .photo img{aspect-ratio:4/3;object-fit:cover;object-position:57% 48%}
+.noel .photo figcaption{background:#1d3018;color:#e8e1c4}
+.ruban-noel{position:absolute;right:-60px;top:28px;transform:rotate(35deg);background:#9b2f2a;color:#fff3e3;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 70px}
+
+/* Venir */
+.venir-grille{display:grid;gap:22px;margin-top:30px}
+@media(min-width:860px){.venir-grille{grid-template-columns:1fr 1fr 1fr}}
+.info{background:var(--papier);border:1px solid #e6d6b6;border-radius:18px;padding:24px}
+.info h3{font-family:var(--titre);font-size:26px;color:var(--gousse);margin-bottom:8px;font-weight:600}
+.info p,.info li{font-size:16px;color:var(--encre-douce)}
+.info ul{list-style:none}
+.info li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #e0cfab;padding:6px 0}
+.info a.bt{margin-top:14px}
+.panneau{margin-top:34px;display:grid;gap:22px;align-items:center}
+@media(min-width:860px){.panneau{grid-template-columns:.7fr 1.3fr;gap:44px}}
+.panneau .photo img{aspect-ratio:800/687;object-fit:cover}
+
+footer{background:var(--gousse);color:#e9dbc0;text-align:center;padding:44px 20px 30px;font-size:15px}
+footer .marque{justify-content:center;color:#fbf1de;margin-bottom:14px}
+footer p{max-width:40em;margin:0 auto 10px}
+
+.apparait{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.apparait.vu{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.apparait{opacity:1;transform:none}.revele span{color:var(--gousse)}}
+</style>
+</head>
+<body>
+
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Vanille Vallée</div>
+
+<header class="entete">
+  <a class="marque" href="#haut" aria-label="Vanille Vallée, retour en haut">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#eee6b4" stroke-width="1.6" stroke-linecap="round"><path d="M20 21c-5-1-9-5-10-11 6 0 9 4 10 11zM20 21c5-1 9-5 10-11-6 0-9 4-10 11zM20 21c-2-5-1-11 0-15 1 4 2 10 0 15z"/><path d="M20 22c-1 6 1 11 6 15" stroke="#c9a877"/></g><circle cx="20" cy="21" r="2.2" fill="#f1cf74"/></svg>
+    <span><strong>Vanille Vallée</strong><small>Basse-Vallée · Saint-Philippe</small></span>
+  </a>
+  <a class="tel" href="tel:+262692138811">0692 13 88 11</a>
+</header>
+
+<div class="hero" id="haut">
+  <canvas id="grains" aria-hidden="true"></canvas>
+  <div class="hero-grille">
+    <div class="apparait">
+      <p class="surtitre">Épicerie fine de la vanille · Sud sauvage</p>
+      <h1>Vanille <em>Vallée</em></h1>
+      <p class="signe">Vanille de La Réunion</p>
+      <p class="chapo">Au bord de la RN2, à Basse-Vallée, une famille de producteurs vend sa propre vanille et prend le temps de tout raconter : la préparation des gousses, leur conservation, les idées de recettes.</p>
+      <span class="note"><span class="etoiles" aria-hidden="true">★★★★★</span><b>4,8</b> sur 68 avis Google</span>
+      <div class="actions">
+        <a class="bt bt-clair respire" href="https://www.google.com/maps/search/?api=1&amp;query=Vanille%20Vall%C3%A9e%2043%20RN2%20Basse%20Vall%C3%A9e%20Saint-Philippe&amp;query_place_id=ChIJ3XhSDHgTeCER2QtIcGLlYSw" target="_blank" rel="noopener">Venir à la boutique</a>
+        <a class="bt bt-ligne" href="tel:+262692138811">Appeler Vanille Vallée</a>
+      </div>
+    </div>
+    <figure class="cadre apparait">
+      <img src="img/gousses-paniers-osier.jpg" width="940" height="430" alt="Gousses de vanille noires et brillantes dans des paniers en osier tressé">
+      <figcaption>Gousses de vanille en paniers tressés · photo Vanille Vallée</figcaption>
+    </figure>
+  </div>
+</div>
+
+<nav class="onglets" aria-label="Sommaire">
+  <ul>
+    <li><a href="#vanille">La vanille</a></li>
+    <li><a href="#boutique">La boutique</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#offrir">Offrir</a></li>
+    <li><a href="#venir">Venir</a></li>
+  </ul>
+</nav>
+
+<section id="vanille">
+  <div class="int">
+    <p class="etiquette apparait">Leur devise</p>
+    <p class="revele" id="devise">«&nbsp;De la passion du producteur au consommateur, sans intermédiaire.&nbsp;»</p>
+    <p class="revele-source">Les mots de Vanille Vallée, sur leur photo de gousses publiée sur la fiche Google.</p>
+
+    <div class="duo">
+      <div class="apparait">
+        <h2>Une vanille <em>travaillée avec passion</em></h2>
+        <p class="lead">Chez Vanille Vallée, la vanille passe directement des mains de la famille qui la produit à celles de ses visiteurs. On y vient pour choisir ses gousses, et on repart avec l'histoire de la vanille du Sud sauvage en prime.</p>
+        <blockquote class="citation-proprio">
+          <p>Travailler sa vanille pour offrir la meilleure possible&nbsp;: chez Vanille Vallée, c'est une passion.</p>
+          <cite>D'après la réponse de Vanille Vallée à un avis Google</cite>
+        </blockquote>
+      </div>
+      <figure class="photo tube apparait">
+        <img src="img/tube-gousses-vanille.jpg" width="756" height="567" alt="Tube transparent rempli de gousses de vanille, posé sur un tissu fleuri" loading="lazy">
+        <figcaption>Des gousses de vanille en tube · photo Vanille Vallée</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="boutique" id="boutique">
+  <div class="int">
+    <p class="etiquette apparait">La boutique</p>
+    <h2 class="apparait">Ce que l'on vient <em>chercher ici</em></h2>
+    <p class="lead apparait">Une petite épicerie fine où l'on achète sa vanille… et où l'on apprend. Ce que les visiteurs en retiennent, avec leurs propres mots :</p>
+    <div class="cartes">
+      <article class="carte apparait">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#5a3a22" stroke-width="2" stroke-linecap="round"><path d="M10 38c8-4 18-16 26-30"/><path d="M14 40c8-4 18-16 26-30"/></g><circle cx="38" cy="8" r="3" fill="#c9a877"/></svg>
+        <h3>L'histoire de la vanille</h3>
+        <blockquote>«&nbsp;super endroit pour découvrir l'histoire de la vanille […] et vend sa propre vanille.&nbsp;»</blockquote>
+        <cite>Avis Google, octobre 2026</cite>
+      </article>
+      <article class="carte apparait">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="8" width="20" height="34" rx="6" fill="none" stroke="#5a3a22" stroke-width="2"/><path d="M14 16h20" stroke="#c9a877" stroke-width="3"/><path d="M20 22v14M24 22v14M28 22v14" stroke="#3f6a36" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>L'art de bien la conserver</h3>
+        <blockquote>«&nbsp;Elle donne des conseils de conservation que personne ne m'avait donné et m'a expliqué un tas de choses.&nbsp;»</blockquote>
+        <cite>Avis Google, 2025</cite>
+      </article>
+      <article class="carte apparait">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26h32a16 14 0 0 1-32 0z" fill="none" stroke="#5a3a22" stroke-width="2"/><path d="M18 18c0-4 4-4 4-8M26 18c0-4 4-4 4-8" fill="none" stroke="#c9a877" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>Des idées de recettes</h3>
+        <blockquote>«&nbsp;Meilleur endroit pour acheter de la vanille avec explications et conseils recette&nbsp;!&nbsp;»</blockquote>
+        <cite>Avis Google, novembre 2026</cite>
+      </article>
+    </div>
+
+    <div class="panier">
+      <figure class="photo apparait">
+        <img src="img/gousses-paniers-osier.jpg" width="940" height="430" alt="Paniers d'osier remplis de gousses de vanille" loading="lazy">
+        <figcaption>La vanille de Vanille Vallée · photo du commerce</figcaption>
+      </figure>
+      <div class="apparait">
+        <h3 style="font-family:var(--titre);font-size:34px;color:var(--gousse);line-height:1.1;font-weight:600">Dans les paniers des visiteurs</h3>
+        <ul class="produits">
+          <li>gousses de vanille</li>
+          <li>sirop de vanille</li>
+          <li>sel à la vanille</li>
+          <li>confitures</li>
+        </ul>
+        <p class="petit">D'après les avis Google laissés par les visiteurs («&nbsp;le sel, les gousses de vanille, le sirop, tout est excellent&nbsp;!&nbsp;», février 2026&nbsp;; confitures citées dans plusieurs avis). Le choix du moment se découvre sur place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="int">
+    <p class="etiquette apparait">Ils en parlent</p>
+    <p class="grand-avis apparait">«&nbsp;Petite boutique juste parfaite superbe accueil de la part de la famille de producteur.&nbsp;»</p>
+    <p class="grand-avis-src">Avis Google, 2025</p>
+    <svg class="filet" viewBox="0 0 120 20" aria-hidden="true"><path d="M2 10c20-8 36 8 58 0s38 8 58 0" fill="none" stroke="#c9a877" stroke-width="1.5"/><circle cx="60" cy="10" r="3" fill="#eee6b4"/></svg>
+    <div class="liste-avis">
+      <figure class="apparait"><blockquote>«&nbsp;Reçu avec beaucoup d attention et de gentillesse. Une vraie bonne adresse&nbsp;»</blockquote><figcaption>Avis Google, août 2026</figcaption></figure>
+      <figure class="apparait"><blockquote>«&nbsp;le sirop de vanille de 125 grs est une Tuerie c 'est le Top du Top&nbsp;»</blockquote><figcaption>Avis Google, décembre 2026</figcaption></figure>
+      <figure class="apparait"><blockquote>«&nbsp;Dame passionnée accueillante et très agréable beau choix d épicerie fine sur la vanille&nbsp;»</blockquote><figcaption>Avis Google, août 2026</figcaption></figure>
+    </div>
+    <p class="score"><b>4,8</b> sur 5 · 68 avis sur la fiche Google</p>
+  </div>
+</section>
+
+<section class="noel" id="offrir">
+  <div class="ruban-noel" aria-hidden="true">Fêtes</div>
+  <div class="int noel-grille">
+    <div class="apparait">
+      <p class="etiquette">Offrir pour Noël</p>
+      <h2>Un parfum de <em>Saint-Philippe</em> sous le sapin</h2>
+      <p class="lead">Pour les fêtes, offrez la vanille de Vanille Vallée : quelques gousses, un sirop, une confiture… La famille vous aide à composer un présent qui fera voyager toute la table.</p>
+      <div class="actions">
+        <a class="bt bt-clair" href="https://wa.me/262692138811?text=Bonjour%20Vanille%20Vall%C3%A9e%2C%20je%20voudrais%20pr%C3%A9parer%20de%20la%20vanille%20%C3%A0%20offrir%20pour%20No%C3%ABl.%20Que%20me%20conseillez-vous%20%3F" target="_blank" rel="noopener">Préparer mon cadeau sur WhatsApp</a>
+        <a class="bt bt-ligne" href="tel:+262692138811">0692 13 88 11</a>
+      </div>
+    </div>
+    <figure class="photo tube apparait">
+      <img src="img/tube-gousses-vanille.jpg" width="756" height="567" alt="Gousses de vanille en tube, idée de cadeau gourmand" loading="lazy">
+      <figcaption>La vanille, un cadeau qui se garde longtemps</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="venir">
+  <div class="int">
+    <p class="etiquette apparait">Venir</p>
+    <h2 class="apparait">Rendez-vous à <em>Basse-Vallée</em></h2>
+    <div class="venir-grille">
+      <div class="info apparait">
+        <h3>Adresse</h3>
+        <p>43 Route Nationale 2<br>Basse-Vallée<br>97442 Saint-Philippe, La Réunion</p>
+        <a class="bt bt-vert" href="https://www.google.com/maps/search/?api=1&amp;query=Vanille%20Vall%C3%A9e%2043%20RN2%20Basse%20Vall%C3%A9e%20Saint-Philippe&amp;query_place_id=ChIJ3XhSDHgTeCER2QtIcGLlYSw" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+      <div class="info apparait">
+        <h3>Horaires</h3>
+        <ul>
+          <li><span>Lundi → samedi</span><span>10h – 12h · 14h – 18h</span></li>
+          <li><span>Dimanche</span><span>fermé</span></li>
+        </ul>
+        <p class="petit">Horaires de la fiche Google de la boutique.</p>
+      </div>
+      <div class="info apparait">
+        <h3>Téléphone</h3>
+        <p>Un conseil, une question avant de passer, une idée de cadeau : un coup de fil suffit.</p>
+        <a class="bt bt-vert" href="tel:+262692138811">0692 13 88 11</a>
+      </div>
+    </div>
+    <div class="panneau">
+      <figure class="photo apparait">
+        <img src="img/panneau-producteur-vente-vanille.jpg" width="800" height="687" alt="Panneau « Producteur &amp; vente de vanille » au bord de la route, végétation tropicale" loading="lazy">
+        <figcaption>Le panneau « Producteur &amp; vente de vanille » · photo Vanille Vallée</figcaption>
+      </figure>
+      <div class="apparait">
+        <h3 style="font-family:var(--titre);font-size:34px;color:var(--gousse);line-height:1.1;font-weight:600">Repérez le panneau</h3>
+        <p class="lead">Sur la route du Sud sauvage, entre volcan et océan, le panneau «&nbsp;Producteur &amp; vente de vanille&nbsp;» vous indique la halte. Entrée et parking accessibles en fauteuil roulant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="marque" href="#haut" aria-label="Vanille Vallée">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#eee6b4" stroke-width="1.6" stroke-linecap="round"><path d="M20 21c-5-1-9-5-10-11 6 0 9 4 10 11zM20 21c5-1 9-5 10-11-6 0-9 4-10 11zM20 21c-2-5-1-11 0-15 1 4 2 10 0 15z"/><path d="M20 22c-1 6 1 11 6 15" stroke="#c9a877"/></g><circle cx="20" cy="21" r="2.2" fill="#f1cf74"/></svg>
+    <span><strong>Vanille Vallée</strong></span>
+  </a>
+  <p>43 RN2, Basse-Vallée, 97442 Saint-Philippe · <a href="tel:+262692138811">0692 13 88 11</a></p>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Vanille Vallée.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(function(){
+  var calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // apparitions au défilement
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.14});
+  document.querySelectorAll('.apparait').forEach(function(el){io.observe(el)});
+  // devise qui se révèle mot à mot
+  var d=document.getElementById('devise');
+  if(d){var mots=d.textContent.split(' ');d.innerHTML=mots.map(function(m){return '<span>'+m+'</span>'}).join(' ');
+    var sp=[].slice.call(d.querySelectorAll('span'));
+    function rev(){var r=d.getBoundingClientRect(),h=innerHeight,p=Math.min(1,Math.max(0,(h*.9-r.top)/(h*.55)));
+      sp.forEach(function(s,i){s.classList.toggle('vu',calme||i<Math.ceil(p*sp.length))})}
+    addEventListener('scroll',rev,{passive:true});rev()}
+  // onglet actif
+  var liens=[].slice.call(document.querySelectorAll('.onglets a'));
+  var io2=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){liens.forEach(function(l){var a=l.getAttribute('href')==='#'+x.target.id;l.classList.toggle('actif',a);if(a&&l.scrollIntoView&&!calme){l.parentNode.parentNode.scrollTo({left:l.offsetLeft-20,behavior:'smooth'})}})}})},{rootMargin:'-45% 0px -50% 0px'});
+  liens.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io2.observe(s)});
+  // grains de vanille et pétales d'orchidée dans le héros
+  var c=document.getElementById('grains');if(!c||calme)return;
+  var x=c.getContext('2d'),P=[],w,h,on=true;
+  function t(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight}t();addEventListener('resize',t);
+  for(var k=0;k<30;k++){var petale=k%5===0;P.push({x:Math.random(),y:Math.random(),r:petale?5+Math.random()*4:1+Math.random()*1.8,v:.00025+Math.random()*.0006,o:Math.random()*6,p:petale,a:Math.random()*6})}
+  document.addEventListener('visibilitychange',function(){on=!document.hidden;if(on)requestAnimationFrame(f)});
+  function f(tm){if(!on)return;x.clearRect(0,0,w,h);
+    P.forEach(function(q){q.y+=q.v;q.a+=.004;if(q.y>1.04){q.y=-.04;q.x=Math.random()}
+      var px=q.x*w+Math.sin(tm/2200+q.o)*16,py=q.y*h;
+      if(q.p){x.save();x.translate(px,py);x.rotate(q.a);x.beginPath();x.ellipse(0,0,q.r,q.r*.45,0,0,7);x.fillStyle='rgba(238,230,180,.22)';x.fill();x.restore()}
+      else{x.beginPath();x.arc(px,py,q.r,0,7);x.fillStyle='rgba(230,205,150,.35)';x.fill()}});
+    requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Vanille Vallée" defer></script>
+</body>
+</html>
