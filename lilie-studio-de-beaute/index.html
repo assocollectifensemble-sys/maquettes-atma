@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>document.documentElement.classList.add('js')</script>
+<title>Lilie Studio de Beauté · Onglerie d'art, soins visage & regard à Saint-Joseph</title>
+<meta name="description" content="Lilie Studio de Beauté, rue Marcel Pagnol, Saint-Joseph : onglerie d'art, soins visage experts, beauté du regard, thermolyse. Réservation sur Fresha.">
+<meta property="og:title" content="Lilie Studio de Beauté · Saint-Joseph">
+<meta property="og:description" content="Onglerie d'art, soins visage experts, cils et sourcils, thermolyse : votre beauté, un art de précision.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/lilie-studio-de-beaute/img/studio-lumiere.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/lilie-studio-de-beaute/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#C2185B;      /* rose Lilie (logo) */
+  --rose-vif:#E0418A;
+  --blush:#F9E3EC;
+  --creme:#FFF8F5;
+  --prune:#3A1630;
+  --or:#B8893E;
+  --texte:#3A2A33;
+  --doux:#6E5763;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.15;color:var(--prune)}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Ruban */
+.ribbon{background:var(--prune);color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+.ribbon b{color:#FFD3E5}
+
+/* En-tête : logo seul + réserver */
+.top{position:absolute;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.brand span{font-family:'Great Vibes',cursive;font-size:34px;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.6);background:rgba(58,22,48,.55);padding:2px 12px 4px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-rose{background:var(--rose);color:#fff;box-shadow:0 8px 22px rgba(194,24,91,.35)}
+.btn-blanc{background:#fff;color:var(--prune)}
+.btn-ligne{border:2px solid var(--rose);color:var(--rose);background:#fff}
+.btn-wa{background:#1B7F4B;color:#fff}
+.breath{animation:breath 3.2s ease-in-out infinite}
+@keyframes breath{50%{box-shadow:0 8px 34px rgba(194,24,91,.55)}}
+
+/* Hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-2%,-1%)}}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,10,30,.62) 0%,rgba(40,10,30,.5) 28%,rgba(40,10,30,.75) 55%,rgba(40,10,30,.9) 100%)}
+#paillettes{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-txt{position:relative;z-index:2;padding:120px 20px 56px;max-width:1120px;margin:0 auto;width:100%}
+.hero-txt .sur{display:inline-block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;background:rgba(194,24,91,.92);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{color:#fff;font-size:clamp(40px,9vw,84px);text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.hero h1 .script{display:block;font-size:1.25em;color:#FFD3E5;line-height:.9;margin-bottom:4px}
+.hero p.lead{font-size:clamp(17px,2.4vw,21px);max-width:620px;margin:18px 0 26px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fade{opacity:0;transform:translateY(22px);animation:in 1.1s .2s ease forwards}
+.fade.d2{animation-delay:.5s}.fade.d3{animation-delay:.8s}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* Onglets-sommaire collants */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,248,245,.94);backdrop-filter:blur(10px);border-bottom:1px solid #F0D3DF}
+.tabs ul{list-style:none;display:flex;gap:8px;overflow-x:auto;padding:10px 20px;max-width:1120px;margin:0 auto;scrollbar-width:none}
+.tabs ul::-webkit-scrollbar{display:none}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;white-space:nowrap;text-decoration:none;font-weight:500;font-size:15px;color:var(--prune);border:1px solid #EBC6D6;background:#fff;transition:background .25s,color .25s}
+.tabs a.on,.tabs a:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.tabs a:focus-visible,.btn:focus-visible,.cat-btn:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+
+section{padding:78px 0}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:10px}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:18px}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.js .reveal.vu{opacity:1;transform:none}
+
+/* Chiffres */
+.chiffres{background:var(--prune);color:#fff;padding:34px 0}
+.chiffres .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+.chiffres strong{display:block;font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,40px);color:#FFD3E5}
+.chiffres span{font-size:14px;opacity:.95}
+
+/* Studio */
+.studio .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.cadre{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;box-shadow:0 24px 60px rgba(58,22,48,.18)}
+.cadre img{width:100%;height:100%;object-fit:cover}
+.cadre::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.7);border-radius:16px;pointer-events:none}
+.studio p{margin-bottom:14px;color:var(--doux);font-size:17px}
+.studio blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--rose);border-left:3px solid var(--rose);padding-left:16px;margin:22px 0}
+.puces{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.puces li{background:var(--blush);color:var(--prune);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500}
+
+/* Prestations */
+.presta{background:#fff}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 28px}
+.cat-btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #EBC6D6;background:var(--creme);color:var(--prune);cursor:pointer;font-weight:500}
+.cat-btn[aria-selected="true"]{background:var(--prune);color:#fff;border-color:var(--prune)}
+.panneau{display:none;grid-template-columns:1fr 1fr;gap:0 40px}
+.panneau.on{display:grid;animation:in .6s ease forwards}
+.ligne{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px dashed #E7C9D6}
+.ligne b{font-weight:500;color:var(--prune)}
+.ligne small{display:block;color:var(--doux);font-size:13px}
+.ligne .prix{font-family:'Playfair Display',serif;font-size:19px;color:var(--rose);white-space:nowrap}
+.note{font-size:14px;color:var(--doux);margin-top:22px}
+.alma{margin-top:34px;background:var(--blush);border-radius:var(--r);padding:24px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.alma strong{font-family:'Playfair Display',serif;font-size:22px;color:var(--prune)}
+.alma p{flex:1 1 320px;color:var(--texte)}
+.alma small{display:block;font-size:12.5px;color:var(--doux);margin-top:6px}
+
+/* Galerie */
+.galerie{background:linear-gradient(180deg,var(--creme),var(--blush))}
+.defile{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 22px;max-width:1160px;margin:0 auto;scrollbar-width:thin}
+.defile figure{flex:0 0 min(78vw,360px);scroll-snap-align:center;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 14px 34px rgba(58,22,48,.12);transition:transform .35s}
+.defile figure:hover{transform:translateY(-6px) rotate(-.6deg)}
+.defile .ph{aspect-ratio:4/5;overflow:hidden}
+.defile .ph img{width:100%;height:100%;object-fit:cover}
+.defile figcaption{padding:14px 16px 16px;font-size:15px;color:var(--prune)}
+.defile figcaption em{display:block;font-size:13px;color:var(--doux);font-style:normal}
+.mots-eux{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,3vw,26px);color:var(--prune);max-width:760px;margin:0 auto;text-align:center;padding:10px 20px 0}
+
+/* Avis */
+.avis{background:var(--prune);color:#fff;text-align:center;padding:70px 0}
+.avis .etoiles{color:#FFC7DD;letter-spacing:4px;font-size:20px}
+.avis q{display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(24px,4vw,38px);margin:14px auto 10px;max-width:820px;color:#fff}
+.avis p{color:#F6DCE7;font-size:15px}
+.avis .petits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;text-align:left}
+.avis .petits div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px;font-size:15px;color:#FFF3F8}
+
+/* Noël */
+.noel{position:relative;background:#fff;overflow:hidden}
+.noel .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;align-items:center}
+.noel .cadre{aspect-ratio:3/4}
+.noel .cadre img{object-position:50% 40%}
+.noel ul{list-style:none;margin:16px 0 24px}
+.noel li{padding:8px 0 8px 32px;position:relative;font-size:17px}
+.noel li::before{content:"✦";position:absolute;left:4px;top:7px;color:var(--rose)}
+.noel .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.noel .deco{position:absolute;right:-40px;top:-40px;width:220px;opacity:.5;pointer-events:none}
+.avent{margin-top:22px;font-size:15px;color:var(--doux);background:var(--creme);border-radius:14px;padding:14px 16px}
+
+/* Venir */
+.venir .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.carte{background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 12px 30px rgba(58,22,48,.08)}
+.carte h3{font-size:24px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:8px 0;border-bottom:1px solid #F2DCE6}
+td:last-child{text-align:right;font-weight:500;color:var(--prune)}
+tr.ferme td:last-child{color:var(--doux);font-weight:400}
+.infos{list-style:none;margin:14px 0 20px}
+.infos li{padding:6px 0;font-size:16px}
+.infos a{color:var(--rose);font-weight:700;text-decoration:none}
+.atouts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.atouts span{font-size:13.5px;background:var(--blush);color:var(--prune);padding:6px 12px;border-radius:999px}
+.boutons{display:flex;flex-wrap:wrap;gap:10px}
+
+footer{background:var(--prune);color:#F6DCE7;text-align:center;padding:40px 20px 26px;font-size:14px}
+footer .script{font-size:42px;color:#FFD3E5;display:block;line-height:1}
+footer a{color:#fff}
+footer .reseaux{margin:12px 0 16px;display:flex;justify-content:center;gap:18px}
+.atma-credit{margin-top:16px}
+
+@media (max-width:860px){
+  .studio .grid,.noel .grid,.venir .grid{grid-template-columns:1fr;gap:30px}
+  .panneau{grid-template-columns:1fr}
+  .chiffres .wrap{grid-template-columns:repeat(2,1fr)}
+  .avis .petits{grid-template-columns:1fr}
+  .noel .cadre{aspect-ratio:4/5;max-width:440px}
+  section{padding:60px 0}
+}
+@media (max-width:420px){
+  .brand span{font-size:28px}
+  .top .btn{padding:10px 16px;font-size:14px}
+  .hero{min-height:88vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.fade{opacity:1;transform:none}
+  #paillettes{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Lilie Studio de Beauté</div>
+
+<header class="hero" id="haut">
+  <div class="bg"><img src="img/studio-lumiere.jpg" srcset="img/studio-lumiere-800.jpg 800w, img/studio-lumiere.jpg 1920w" sizes="100vw" alt="Cabine de soins lumineuse d'un studio Lilie"></div>
+  <canvas id="paillettes" aria-hidden="true"></canvas>
+  <div class="top">
+    <a class="brand" href="#haut"><img src="img/logo.jpg" alt="Logo Lilie"><span>Lilie</span></a>
+    <a class="btn btn-blanc" href="https://www.fresha.com/fr/a/lilie-studio-de-beaute-saint-joseph-rue-marcel-pagnol-jmaeo9k3" target="_blank" rel="noopener">Réserver</a>
+  </div>
+  <div class="hero-txt">
+    <span class="sur fade">Studio de beauté · Saint-Joseph</span>
+    <h1 class="fade d2"><span class="script">Lilie</span>Studio de Beauté</h1>
+    <p class="lead fade d3">De l'onglerie d'art ultra-précise aux soins visage experts et à la thermolyse : votre beauté, un art de précision.</p>
+    <div class="ctas fade d3">
+      <a class="btn btn-rose breath" href="https://www.fresha.com/fr/a/lilie-studio-de-beaute-saint-joseph-rue-marcel-pagnol-jmaeo9k3" target="_blank" rel="noopener">Réserver mon moment</a>
+      <a class="btn btn-blanc" href="tel:+262692221206">Appeler le 0692 22 12 06</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sommaire">
+  <ul>
+    <li><a href="#studio">Le studio</a></li>
+    <li><a href="#prestations">Prestations</a></li>
+    <li><a href="#galerie">Créations</a></li>
+    <li><a href="#offrir">Offrir</a></li>
+    <li><a href="#venir">Horaires &amp; accès</a></li>
+  </ul>
+</nav>
+
+<div class="chiffres">
+  <div class="wrap">
+    <div><strong>4,9/5</strong><span>363 avis sur Fresha</span></div>
+    <div><strong>+10 ans</strong><span>d'expérience en esthétique</span></div>
+    <div><strong>12×</strong><span>paiement possible avec Alma</span></div>
+    <div><strong>2 studios</strong><span>Saint-Joseph &amp; Saint-Pierre</span></div>
+  </div>
+</div>
+
+<section class="studio" id="studio">
+  <div class="wrap grid">
+    <div class="cadre reveal"><img src="img/cabine-soins-studio.jpg" srcset="img/cabine-soins-studio-800.jpg 800w, img/cabine-soins-studio-1200.jpg 1200w, img/cabine-soins-studio.jpg 1600w" sizes="(max-width:860px) 100vw, 1100px" alt="Cabine de soins du studio, étagère en bois clair et appareils esthétiques" loading="lazy"></div>
+    <div class="reveal">
+      <p class="kicker">Le studio</p>
+      <h2>Un studio lumineux, une main experte</h2>
+      <p>Esthéticienne passionnée depuis plus de dix ans, prothésiste ongulaire et technicienne de cils, Lilie a créé un studio de beauté &amp; formation où chaque rendez-vous devient une vraie parenthèse.</p>
+      <blockquote>« Plus lumineux, plus rose, plus nous. Le même accueil, les mêmes soins, la même exigence. »</blockquote>
+      <p>Rue Marcel Pagnol à Saint-Joseph, le studio vous reçoit dans une ambiance chaleureuse et professionnelle : on s'y détend dès l'arrivée et on repart avec un vrai sentiment de bien-être et de confiance.</p>
+      <ul class="puces">
+        <li>Onglerie d'art</li><li>Soins visage experts</li><li>Beauté du regard</li><li>Thermolyse</li><li>Maquillage permanent</li><li>Formations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="presta" id="prestations">
+  <div class="wrap">
+    <p class="kicker">La carte</p>
+    <h2>Prestations &amp; tarifs</h2>
+    <div class="cats" role="tablist" aria-label="Catégories de prestations">
+      <button class="cat-btn" role="tab" aria-selected="true" data-p="p-ongles">Onglerie</button>
+      <button class="cat-btn" role="tab" aria-selected="false" data-p="p-regard">Beauté du regard</button>
+      <button class="cat-btn" role="tab" aria-selected="false" data-p="p-visage">Soins visage</button>
+      <button class="cat-btn" role="tab" aria-selected="false" data-p="p-epil">Épilations</button>
+      <button class="cat-btn" role="tab" aria-selected="false" data-p="p-thermo">Thermolyse</button>
+      <button class="cat-btn" role="tab" aria-selected="false" data-p="p-perm">Maquillage</button>
+    </div>
+
+    <div class="panneau on" id="p-ongles" role="tabpanel">
+      <div class="ligne"><b>Beauté des mains<small>1 h</small></b><span class="prix">35 €</span></div>
+      <div class="ligne"><b>Manucure russe<small>1 h 30</small></b><span class="prix">55 €</span></div>
+      <div class="ligne"><b>VSP mains<small>1 h</small></b><span class="prix">33 €</span></div>
+      <div class="ligne"><b>VSP pieds<small>45 min</small></b><span class="prix">28 €</span></div>
+      <div class="ligne"><b>Forfait VSP mains / pieds<small>1 h 45</small></b><span class="prix">55 €</span></div>
+      <div class="ligne"><b>Gel ongle naturel<small>1 h 30</small></b><span class="prix">48 €</span></div>
+      <div class="ligne"><b>Capsule américaine<small>1 h 45</small></b><span class="prix">48 €</span></div>
+      <div class="ligne"><b>Forfait manucure russe &amp; VSP pieds<small>2 h 15</small></b><span class="prix">80 €</span></div>
+      <div class="ligne"><b>Beauté des pieds classique<small>1 h</small></b><span class="prix">49 €</span></div>
+      <div class="ligne"><b>Beauté des pieds, semi pieds<small>1 h 45</small></b><span class="prix">69 €</span></div>
+    </div>
+
+    <div class="panneau" id="p-regard" role="tabpanel">
+      <div class="ligne"><b>Extension demi-cils<small>1 h 30 · nouveauté</small></b><span class="prix">59 €</span></div>
+      <div class="ligne"><b>Extension cils volume léger, pose complète<small>2 h</small></b><span class="prix">85 €</span></div>
+      <div class="ligne"><b>Extension cils volume russe, pose complète<small>2 h</small></b><span class="prix">100 €</span></div>
+      <div class="ligne"><b>Extension cils volume intense, pose complète<small>2 h 30</small></b><span class="prix">120 €</span></div>
+      <div class="ligne"><b>Remplissage cils 3 semaines<small>1 h</small></b><span class="prix">60 €</span></div>
+      <div class="ligne"><b>Lash lift + teinture<small>1 h 10</small></b><span class="prix">60 €</span></div>
+      <div class="ligne"><b>Browlift russe<small>1 h</small></b><span class="prix">69 €</span></div>
+      <div class="ligne"><b>Teinture hybride<small>30 min</small></b><span class="prix">29 €</span></div>
+    </div>
+
+    <div class="panneau" id="p-visage" role="tabpanel">
+      <div class="ligne"><b>Consultation &amp; diagnostic de peau<small>30 min</small></b><span class="prix">29 €</span></div>
+      <div class="ligne"><b>Soin visage essentiel<small>1 h</small></b><span class="prix">69 €</span></div>
+      <div class="ligne"><b>Soin visage essentiel ado (− 18 ans)<small>1 h</small></b><span class="prix">45 €</span></div>
+      <div class="ligne"><b>Soin HydraSkin, coup d'éclat, acné ou liftant<small>1 h 15</small></b><span class="prix">99 €</span></div>
+      <div class="ligne"><b>Soin Âge Element (Mesoestetic)<small>1 h 30</small></b><span class="prix">135 €</span></div>
+      <div class="ligne"><b>HydraSkin + NanoNeedling · Skinneedle<small>1 h 30</small></b><span class="prix">145 €</span></div>
+      <div class="ligne"><b>Soin Signature · éclat de jouvence<small>3 soins</small></b><span class="prix">189 €</span></div>
+      <div class="ligne"><b>Luminothérapie<small>15 min</small></b><span class="prix">25 €</span></div>
+    </div>
+
+    <div class="panneau" id="p-epil" role="tabpanel">
+      <div class="ligne"><b>Sourcils à la cire ou au fil<small>15 min</small></b><span class="prix">10 €</span></div>
+      <div class="ligne"><b>Lèvre + sourcils, cire ou fil<small>25 min</small></b><span class="prix">17 €</span></div>
+      <div class="ligne"><b>Sourcils + lèvre + teinture<small>35 min</small></b><span class="prix">30 €</span></div>
+      <div class="ligne"><b>Sourcils, lèvre, menton<small>30 min</small></b><span class="prix">25 €</span></div>
+      <div class="ligne"><b>Visage complet femme<small>30 min</small></b><span class="prix">33 €</span></div>
+      <div class="ligne"><b>Teinture sourcils<small>10 min</small></b><span class="prix">15 €</span></div>
+      <div class="ligne"><b>Forfait essentiel<small>3 prestations</small></b><span class="prix">53 €</span></div>
+      <div class="ligne"><b>Forfait intégral<small>3 prestations</small></b><span class="prix">72 €</span></div>
+    </div>
+
+    <div class="panneau" id="p-thermo" role="tabpanel">
+      <div class="ligne"><b>Consultation 1<sup>er</sup> rendez-vous<small>15 min · indispensable avant la première séance</small></b><span class="prix">Offerte</span></div>
+      <div class="ligne"><b>Épilation définitive à la thermolyse<small>de 5 min à 1 h 35</small></b><span class="prix">dès 4 €</span></div>
+      <div class="ligne"><b>Forfait Essentiel · 150 min<small>10 % offerts</small></b><span class="prix">441 €</span></div>
+      <div class="ligne"><b>Forfait Confort · 300 min<small>10 % offerts</small></b><span class="prix">801 €</span></div>
+      <div class="ligne"><b>Forfait Premium · 450 min<small>10 % offerts</small></b><span class="prix">981 €</span></div>
+      <div class="ligne"><b>Forfait Prestige · 600 min<small>10 % offerts</small></b><span class="prix">1 341 €</span></div>
+    </div>
+
+    <div class="panneau" id="p-perm" role="tabpanel">
+      <div class="ligne"><b>Création microblading<small>1 h 15</small></b><span class="prix">170 €</span></div>
+      <div class="ligne"><b>Powderbrows<small>30 min à 2 h</small></b><span class="prix">dès 50 €</span></div>
+      <div class="ligne"><b>Création eye-liner<small>2 h</small></b><span class="prix">200 €</span></div>
+      <div class="ligne"><b>Candy lips<small>3 h 30</small></b><span class="prix">300 €</span></div>
+      <div class="ligne"><b>Maquillage flash<small>20 min</small></b><span class="prix">29 €</span></div>
+      <div class="ligne"><b>Maquillage jour / soir<small>1 h</small></b><span class="prix">39 € / 49 €</span></div>
+      <div class="ligne"><b>Maquillage sophistiqué<small>1 h</small></b><span class="prix">59 €</span></div>
+      <div class="ligne"><b>Maquillage mariée + essai<small>1 h 30</small></b><span class="prix">129 €</span></div>
+    </div>
+
+    <p class="note">Une sélection parmi les nombreuses prestations du studio, tarifs relevés sur la page Fresha de Lilie Studio de Beauté. Réservation en ligne avec confirmation immédiate.</p>
+
+    <div class="alma reveal">
+      <strong>Payez en 3, 4, 6, 10 ou 12 fois</strong>
+      <p>Forfait thermolyse, cure soin visage ou formation : réglez vos prestations à votre rythme avec Alma, simplement depuis votre téléphone, avec une réponse immédiate.
+      <small>Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Sous réserve d'acceptation par Alma.</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" id="galerie">
+  <div class="wrap">
+    <p class="kicker">Créations du studio</p>
+    <h2>Chaque ongle est une création unique</h2>
+  </div>
+  <div class="defile" tabindex="0" aria-label="Galerie de créations, faites défiler">
+    <figure><div class="ph"><img src="img/nail-art-tropical-800.jpg" alt="Nail art tropical fait main : fleurs, french kiwi et touches dorées sur base rose nude" loading="lazy"></div><figcaption>Papaye, fleurs &amp; soleil<em>Nail art tropical 100 % fait main</em></figcaption></figure>
+    <figure><div class="ph"><img src="img/nail-art-leopard-noeuds-800.jpg" alt="Ongles longs léopard et rose, nœuds et strass en 3D" loading="lazy"></div><figcaption>Léopard, nœuds &amp; strass<em>Onglerie d'art en relief</em></figcaption></figure>
+    <figure><div class="ph"><img src="img/onglerie-poste-800.jpg" alt="Gros plan sur une manucure colorée rose et bleu ciel" loading="lazy"></div><figcaption>Couleurs vitaminées<em>Gel et décor sur-mesure</em></figcaption></figure>
+    <figure><div class="ph"><img src="img/manucure-en-cours-800.jpg" alt="Manucure en cours, mains de la cliente et de l'esthéticienne gantée" loading="lazy"></div><figcaption>Le geste précis<em>Manucure au studio</em></figcaption></figure>
+    <figure><div class="ph"><img src="img/studio-lumiere-800.jpg" alt="Table de soin dans une pièce lumineuse aux murs vert doux" loading="lazy"></div><figcaption>La cabine<em>Plus lumineux, plus rose, plus nous</em></figcaption></figure>
+  </div>
+  <p class="mots-eux reveal">« Du sur-mesure, du vrai, du beau. »</p>
+</section>
+
+<section class="avis" aria-label="Avis clientes">
+  <div class="wrap">
+    <div class="etoiles" aria-hidden="true">★★★★★</div>
+    <q>Accueil chaleureux, disponibilité, créativité !</q>
+    <p>Avis vérifié sur Fresha · note moyenne 4,9/5 sur 363 avis</p>
+    <div class="petits">
+      <div>« Disponibilité lors de la demande de RDV, prise en charge immédiate… trop contente pour la prestation »</div>
+      <div>« C'est toujours un plaisir de venir faire mes cils, merci pour l'accueil »</div>
+      <div>« Très accueillante et gentille »</div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="offrir">
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#E0418A" stroke-width="2"><circle cx="100" cy="100" r="60" stroke-dasharray="3 8"/><path d="M100 20v40M100 140v40M20 100h40M140 100h40M45 45l25 25M130 130l25 25M155 45l-25 25M70 130l-25 25"/></g></svg>
+  <div class="wrap grid">
+    <div class="cadre reveal"><img src="img/cartes-cadeaux-lilie-800.jpg" alt="Cartes cadeaux Lilie Studio de Beauté nouées d'un ruban de velours rouge" loading="lazy"></div>
+    <div class="reveal">
+      <p class="kicker">Offrir pour Noël</p>
+      <h2>La carte cadeau qui fait plaisir à coup sûr</h2>
+      <p>Offrez un vrai moment de beauté et de détente chez Lilie Studio de Beauté.</p>
+      <ul>
+        <li>Montant au choix ou soin de votre choix</li>
+        <li>Joliment présentée, prête à offrir</li>
+        <li>Parfaite pour Noël, un anniversaire ou pour dire « tu le mérites »</li>
+        <li>Disponible au studio de Saint-Joseph et de Saint-Pierre</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/262692221206?text=Bonjour%20Lilie%2C%20je%20voudrais%20offrir%20une%20carte%20cadeau%20pour%20No%C3%ABl%20%F0%9F%8E%81" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+        <a class="btn btn-ligne" href="https://www.fresha.com/fr/a/lilie-studio-de-beaute-saint-joseph-rue-marcel-pagnol-jmaeo9k3" target="_blank" rel="noopener">Offrir en ligne</a>
+      </div>
+      <p class="avent">✨ Du 1er au 24 décembre, le calendrier de l'Avent de Lilie ouvre une case chaque jour en story Instagram : offres beauté du jour, conseils de pro et jeux concours, avec le coffret de Noël Lilie à gagner le 24.</p>
+    </div>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="wrap">
+    <p class="kicker">Nous trouver</p>
+    <h2>Horaires &amp; accès</h2>
+    <div class="grid">
+      <div class="carte reveal">
+        <h3>Studio de Saint-Joseph</h3>
+        <table>
+          <tr><td>Lundi</td><td>9 h – 17 h 30</td></tr>
+          <tr><td>Mardi</td><td>8 h 30 – 17 h 30</td></tr>
+          <tr class="ferme"><td>Mercredi</td><td>Jour de repos</td></tr>
+          <tr><td>Jeudi</td><td>8 h 30 – 17 h 30</td></tr>
+          <tr><td>Vendredi</td><td>8 h 30 – 17 h 30</td></tr>
+          <tr><td>Samedi</td><td>8 h 30 – 16 h</td></tr>
+          <tr class="ferme"><td>Dimanche</td><td>Jour de repos</td></tr>
+        </table>
+        <div class="atouts"><span>Accessible en fauteuil roulant</span><span>Stationnement disponible</span><span>Réservé aux adultes</span></div>
+      </div>
+      <div class="carte reveal">
+        <h3>Venir &amp; réserver</h3>
+        <ul class="infos">
+          <li>📍 91A rue Marcel Pagnol, 97480 Saint-Joseph</li>
+          <li>📞 Saint-Joseph : <a href="tel:+262692221206">0692 22 12 06</a></li>
+          <li>📞 Saint-Pierre : <a href="tel:+262693998221">0693 99 82 21</a></li>
+          <li>✉️ <a href="mailto:liliesdbeaute@gmail.com">liliesdbeaute@gmail.com</a></li>
+        </ul>
+        <div class="boutons">
+          <a class="btn btn-rose" href="https://www.fresha.com/fr/a/lilie-studio-de-beaute-saint-joseph-rue-marcel-pagnol-jmaeo9k3" target="_blank" rel="noopener">Réserver sur Fresha</a>
+          <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&query=91A%20rue%20Marcel%20Pagnol%2C%2097480%20Saint-Joseph" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn btn-wa" href="https://wa.me/262692221206?text=Bonjour%20Lilie%2C%20je%20voudrais%20un%20rendez-vous" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="script">Lilie</span>
+  <p>Studio de beauté &amp; formation · Saint-Joseph &amp; Saint-Pierre</p>
+  <div class="reseaux">
+    <a href="https://www.instagram.com/lilie_sdbeaute/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/liliesdbeaute" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.fresha.com/fr/a/lilie-studio-de-beaute-saint-joseph-rue-marcel-pagnol-jmaeo9k3" target="_blank" rel="noopener">Fresha</a>
+  </div>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Lilie Studio de Beauté.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(()=>{
+  const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // apparitions au scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>calme?el.classList.add('vu'):io.observe(el));
+  setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('vu')),2500);
+  // onglets de prestations
+  const btns=[...document.querySelectorAll('.cat-btn')];
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.setAttribute('aria-selected',x===b));
+    document.querySelectorAll('.panneau').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  }));
+  // sommaire actif
+  const liens=[...document.querySelectorAll('.tabs a')];
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){liens.forEach(l=>{const on=l.getAttribute('href')==='#'+e.target.id;l.classList.toggle('on',on);if(on){const u=l.closest('ul');u.scrollTo({left:l.offsetLeft-(u.clientWidth-l.offsetWidth)/2,behavior:calme?'auto':'smooth'})}})}}),{rootMargin:'-45% 0px -50% 0px'});
+  liens.forEach(l=>{const s=document.querySelector(l.getAttribute('href'));if(s)so.observe(s)});
+  // paillettes roses et dorées
+  const c=document.getElementById('paillettes');if(calme||!c)return;
+  const x=c.getContext('2d');let W,H,run=true;const P=[];
+  const size=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};size();addEventListener('resize',size);
+  const cols=['255,211,229','255,255,255','232,190,120'];
+  for(let i=0;i<30;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.6,v:Math.random()*.25+.08,t:Math.random()*6,c:cols[i%3]});
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(f)});
+  function f(){if(!run)return;x.clearRect(0,0,W,H);
+    for(const p of P){p.y-=p.v/H*1.6;p.t+=.03;if(p.y<0){p.y=1;p.x=Math.random()}
+      const a=.35+.45*Math.abs(Math.sin(p.t));const px=p.x*W+Math.sin(p.t)*6,py=p.y*H;
+      x.fillStyle=`rgba(${p.c},${a})`;x.beginPath();x.moveTo(px,py-p.r*2.4);x.lineTo(px+p.r*.7,py);x.lineTo(px,py+p.r*2.4);x.lineTo(px-p.r*.7,py);x.closePath();x.fill();}
+    requestAnimationFrame(f)}
+  f();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Lilie Studio de Beauté" defer></script>
+</body>
+</html>
