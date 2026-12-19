@@ -28,7 +28,7 @@
     pays: "La Réunion", drapeau: "🇷🇪", couleur: BLEU, emoji: "🌀",
     age: "5-8 ans", dureeJeu: "30-45 min", dureePrep: "10 min", joueurs: "1 à 4 enfants",
     niveau: 1, gratuit: true,
-    resume: "À La Réunion, l’été, il arrive qu’un cyclone passe : un tourbillon de vent et de nuages grand comme l’île entière ! Pépin te montre un tourbillon dans une bouteille d’eau. Tu devines pourquoi il se forme, puis tu construis une petite case qui tient bon sous le vent du sèche-cheveux. À la fin : ton diplôme de petit scientifique.",
+    resume: "À La Réunion, l’été, il arrive qu’un cyclone passe : un tourbillon de vent et de nuages bien plus grand que l’île entière ! Pépin te montre un tourbillon dans une bouteille d’eau. Tu devines pourquoi il se forme, puis tu construis une petite case qui tient bon sous le vent du sèche-cheveux. À la fin : ton diplôme de petit scientifique.",
     apprentissages: [
       "Observer un tourbillon et comprendre que ce qui tourne part vers les bords",
       "Savoir qu’un cyclone est un énorme tourbillon, avec un œil calme au milieu",
@@ -54,7 +54,7 @@
     preparation: [
       { id: "p1", titre: "Prépare la bouteille-tourbillon (4 min)", texte: "Remplis la bouteille d’eau aux trois quarts. Ajoute 1 goutte de liquide vaisselle, des paillettes ou une pincée de poivre, et du colorant si tu en as. Visse le bouchon bien serré. Essaie une fois : fais tourner la bouteille en rond pendant 5 secondes, arrête-toi, et regarde le tourbillon apparaître.", materiel: ["bouteille", "eau", "vaisselle", "paillettes", "colorant"] },
       { id: "p2", titre: "Prépare l’atelier de construction (3 min)", texte: "Sur la table, pose le papier, le carton, le scotch, les pailles et la pâte à modeler. Découpe à l’avance quelques bandes de carton, de la largeur de deux doigts.", materiel: ["papier", "scotch", "pailles", "pate", "ciseaux"], imprimable: "carnet" },
-      { id: "p3", titre: "Prépare la soufflerie (2 min)", texte: "Branche le sèche-cheveux sur une prise loin de l’eau et règle-le sur l’air froid. Fais un essai à 50 centimètres de la table.", materiel: ["sechecheveux"] },
+      { id: "p3", titre: "Prépare la soufflerie (2 min)", texte: "Branche le sèche-cheveux sur une prise loin de l’eau et règle-le sur l’air froid. Pose la bouteille-tourbillon dans une autre pièce ou sur l’évier, loin de la soufflerie. Fais un essai à 50 centimètres de la table.", materiel: ["sechecheveux"] },
       { id: "p4", titre: "Prêts pour l’expérience !", texte: "Pose le téléphone ou la tablette près de la table, monte le son, appelle les petits scientifiques et appuie sur « On joue ! »." }
     ],
     imprimables: [
@@ -76,10 +76,10 @@
           "Tiens la bouteille droite, bouchon en haut, à deux mains.",
           "Fais-la tourner en petits cercles rapides pendant 5 à 10 secondes, comme pour mélanger.",
           "Arrête-toi d’un coup et pose la bouteille : le tourbillon apparaît !",
-          "Laisse l’enfant essayer à son tour, assis, la bouteille posée sur ses genoux."
+          "Laisse l’enfant essayer à son tour, assis à table, la bouteille tenue à deux mains."
         ],
         bouton: "🤩 Waouh ! On a vu le tourbillon !",
-        indices: ["Si le tourbillon est petit, fais tourner la bouteille un peu plus longtemps et un peu plus vite."],
+        indices: ["Si le tourbillon est petit, fais tourner la bouteille un peu plus longtemps et un peu plus vite.", "Astuce : retourne la bouteille, bouchon en bas, et fais-la tourner de la même façon : le tourbillon devient plus grand."],
         bravo: "Quel tourbillon !",
         savais: "Le savais-tu ? Un vrai cyclone est un tourbillon si grand qu’il peut couvrir La Réunion entière, et bien plus encore : de 500 à 1 000 kilomètres de large !" },
       { id: "e2", type: "pourquoi", titre: "Pourquoi un trou au milieu ?", visuel: "🤔",
@@ -93,10 +93,10 @@
         ],
         reponse: "bords",
         encouragement: "Bonne idée ! Pense au manège qui tourne vite : tu te sens tiré vers où ? Essaie une autre image !",
-        indices: ["Sur un manège, tu tiens bien la barre pour rester assis.", "Si tu lâchais la barre, tu glisserais vers l’extérieur du manège.", "C’est l’image du manège : vers le bord !"],
+        indices: ["Sur un manège, tu tiens bien la barre pour rester assis.", "Quand le manège tourne vite, ton corps est tiré vers l’extérieur.", "C’est l’image du manège : vers le bord !"],
         bravo: "Oui, vers le bord !",
         explication: "Quand l’eau tourne, elle est poussée vers les bords de la bouteille, comme toi sur le manège. Il reste alors un trou au milieu : c’est le tourbillon. Un cyclone, c’est pareil, en géant : le vent et les nuages tournent très fort, et au milieu il y a un rond tout calme. On l’appelle l’œil du cyclone.",
-        savais: "Le savais-tu ? Dans l’œil du cyclone, le vent est faible et il pleut presque plus. Tout autour, le vent souffle très fort !" },
+        savais: "Le savais-tu ? Dans l’œil du cyclone, le vent est faible et il pleut très peu. Tout autour, le vent souffle très fort !" },
       { id: "e3", type: "defi", titre: "La case qui tient bon", visuel: "🏠", animation: "case",
         recit: "Maintenant, à toi d’être ingénieur ! Construis une petite case en papier, en carton et en pailles. Puis le grand fait souffler le vent du sèche-cheveux en air froid. Ta case va-t-elle rester debout, avec son toit ?",
         consigne: "Construis ta case, puis on la teste au vent pendant 10 secondes.",
@@ -114,11 +114,11 @@
         consigne: "Écoute l’histoire, puis appuie sur le gros bouton.",
         bouton: "🌴 Je m’en souviendrai !",
         bravo: "Tu connais les cyclones !",
-        savais: "Le savais-tu ? En 1966, pendant le cyclone Denise, il est tombé à La Réunion 1 825 millimètres de pluie en un seul jour. C’est le record du monde ! Si on empilait toute cette pluie, elle serait aussi haute qu’un grand adulte !" }
+        savais: "Le savais-tu ? En 1966, pendant le cyclone Denise, il est tombé à La Réunion 1 825 millimètres de pluie en un seul jour. C’est le record du monde ! Si toute cette pluie restait au sol, l’eau monterait aussi haut qu’un grand adulte !" }
     ],
     fin: {
       titre: "Bravo, petit météorologue !",
-      texte: "Tu as fait un tourbillon, compris l’œil du cyclone et construit une case qui tient bon dans le vent. Tu mérites ton diplôme de petit scientifique ! Pendant un cyclone, on reste bien au chaud à la maison, et on écoute les conseils de Météo-France. Moi, je remonte sur mon vélo… À très vite pour une nouvelle expérience !",
+      texte: "Tu as fait un tourbillon, compris l’œil du cyclone et construit une case qui tient bon dans le vent. Tu mérites ton diplôme de petit scientifique ! Pendant un cyclone, on reste bien à l’abri à la maison, et on écoute les conseils de Météo-France. Moi, je remonte sur mon vélo… À très vite pour une nouvelle expérience !",
       tampon: { texte: "CYCLONE", couleur: BLEU, emoji: "🌀" }
     }
   });
