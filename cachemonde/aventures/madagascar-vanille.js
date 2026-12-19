@@ -194,14 +194,14 @@
       ] }
     ],
     preparation: [
-      { id: "p1", titre: "Règle le cadenas sur 4-7-6", texte: "Suis la notice du cadenas pour changer son code et choisis 4-7-6. Teste-le deux fois : ouvert, fermé, ouvert. Brouille ensuite les molettes.", materiel: ["cadenas"] },
-      { id: "p2", titre: "Prépare le coffre", texte: "Glisse dans la trousse le trésor et la carte n°5. Ferme la fermeture éclair et passe l’anse du cadenas dans les deux tirettes. Scotche l’étiquette dessus, puis cache le coffre.", materiel: ["coffre", "tresor", "cadenas", "scotch"], cachette: "c5", imprimable: "etiquette" },
-      { id: "p3", titre: "Écris le message secret de la carte n°5", texte: "Avec la pointe invisible du stylo, dessine dans le grand rond un gros cœur, puis écris MISAOTRA dessous. Appuie bien et repasse deux fois. Vérifie avec la lampe du capuchon : ça brille !", materiel: ["stylo", "feuilles"], imprimable: "carte5" },
-      { id: "p4", titre: "Écris le chiffre secret du caméléon", texte: "Sur la carte n°3, écris à l’encre invisible un grand 7 dans le rond, et dessine 7 petits points autour. Vérifie à la lampe, puis cache la carte.", materiel: ["stylo", "feuilles"], cachette: "c3", imprimable: "carte3" },
+      { id: "p1", titre: "Règle le cadenas sur 4-7-6", texte: "Suis la notice du cadenas pour changer son code et choisis 4-7-6. Teste-le deux fois : ouvert, fermé, ouvert. Laisse-le ouvert pour l’étape du coffre.", materiel: ["cadenas"] },
+      { id: "p3", titre: "Écris le message secret de la carte n°5", texte: "Avec la pointe invisible du stylo, dessine dans le grand rond un gros cœur, puis écris MISAOTRA dessous. Appuie bien et repasse deux fois. Vérifie avec la lampe du capuchon, dans un coin sombre : ça brille ! Si toute la feuille brille autant que l’encre, écris sur un papier plus terne (papier recyclé, enveloppe kraft) et colle-le dans le rond. Laisse sécher une minute avant de la ranger dans le coffre.", materiel: ["stylo", "feuilles"], imprimable: "carte5" },
+      { id: "p2", titre: "Prépare le coffre (après le message secret)", texte: "Glisse dans la trousse le trésor et la carte n°5. Ferme la fermeture éclair, passe l’anse du cadenas dans les deux tirettes, ferme le cadenas d’un clic, puis brouille les molettes. Scotche l’étiquette dessus et cache le coffre.", materiel: ["coffre", "tresor", "cadenas", "scotch"], cachette: "c5", imprimable: "etiquette" },
+      { id: "p4", titre: "Écris le chiffre secret du caméléon", texte: "Sur la carte n°3, écris à l’encre invisible un grand 7 dans le rond, et dessine 7 petits points autour. Vérifie à la lampe dans un coin sombre, puis cache la carte. Garde le stylo pour l’étape suivante.", materiel: ["stylo", "feuilles"], cachette: "c3", imprimable: "carte3" },
       { id: "p5", titre: "Prépare la carte n°1", texte: "Imprime-la ou recopie-la, puis cache-la avec le stylo magique : les enfants en auront besoin plus tard.", materiel: ["feuilles", "crayons", "stylo"], cachette: "c1", imprimable: "carte1" },
       { id: "p6", titre: "Prépare la forêt des makis (carte n°2)", texte: "Imprime-la ou dessine 4 makis, 3 grenouilles et 2 papillons. Puis cache-la.", materiel: ["feuilles", "crayons"], cachette: "c2", imprimable: "carte2" },
-      { id: "p7", titre: "Prépare le puzzle des baobabs (carte n°4)", texte: "Découpe la carte le long des 3 pointillés : tu obtiens 4 morceaux. Glisse-les dans une feuille pliée en deux, puis cache le tout.", materiel: ["feuilles", "ciseaux"], cachette: "c4", imprimable: "carte4" },
-      { id: "p8", titre: "Prêts à partir !", texte: "Pose le téléphone ou la tablette dans la pièce de départ, monte le son, garde le scotch à portée de main, appelle les voyageurs et appuie sur « On joue ! »." }
+      { id: "p7", titre: "Prépare le puzzle des baobabs (carte n°4)", texte: "Découpe la carte de haut en bas, le long des 3 pointillés (prolonge-les sur toute la hauteur de la carte) : tu obtiens 4 morceaux, avec 2, 1, 2 et 1 baobabs. Glisse-les dans une feuille pliée en deux, puis cache le tout.", materiel: ["feuilles", "ciseaux"], cachette: "c4", imprimable: "carte4" },
+      { id: "p8", titre: "Prêts à partir !", texte: "Pose le téléphone ou la tablette dans la pièce de départ, monte le son, garde le scotch et un crayon à portée de main (pour le puzzle et le carnet du code), appelle les voyageurs et appuie sur « On joue ! »." }
     ],
     imprimables: [
       { id: "carte1", titre: "Carte postale n°1 : Salama ! (et le carnet du code)", html: carte1, aLaMain: "Sur une feuille, écris un grand 1. Dessine 3 cases avec, dans l’ordre : un maki (un petit singe gris à la queue rayée noir et blanc), un caméléon vert, un baobab (un gros tronc en forme de bouteille avec un petit chapeau de feuilles). Numérote-les 1, 2, 3. En bas, dessine 3 grandes cases vides avec un petit maki, un petit caméléon et un petit baobab dans le coin : c’est le carnet du code." },
@@ -265,11 +265,11 @@
         type: "choix", options: ["⭐", "❤️", "🌙", "🌸"], reponse: "❤️",
         indices: ["Va dans un coin un peu sombre et éclaire le rond tout près, avec la lampe du capuchon.", "Le dessin qui brille, on le fait avec ses deux mains quand on aime très fort.", "C’est un cœur : choisis le cœur."],
         bravo: "Un cœur ! Et dessous, c’est écrit MISAOTRA !",
-        savais: "Le savais-tu ? Madagascar produit plus de vanille que tous les autres pays du monde. Et c’est à La Réunion, en 1841, qu’un garçon de 12 ans, Edmond Albius, a trouvé comment aider la fleur de vanille à donner ses gousses, avec un petit bâton !" }
+        savais: "Le savais-tu ? Madagascar est le pays qui produit le plus de vanille au monde. Et c’est à La Réunion, en 1841, qu’un garçon de 12 ans, Edmond Albius, a trouvé comment aider la fleur de vanille à donner ses gousses, avec un petit bâton !" }
     ],
     fin: {
       titre: "Misaotra, voyageur !",
-      texte: "« Misaotra », ça veut dire « merci » en malgache ! Merci pour ce beau voyage. Le trésor du coffre est pour toi. Et voici le tampon de Madagascar pour ton passeport ! Sens bien la vanille : elle a voyagé de Madagascar et de La Réunion jusqu’aux gâteaux du monde entier. Moi, je remonte sur mon vélo… À très vite pour un nouveau voyage !",
+      texte: "« Misaotra », ça veut dire « merci » en malgache ! Merci pour ce beau voyage. Le trésor du coffre est pour toi. Et voici le tampon de Madagascar pour ton passeport ! La vanille, elle, a voyagé de Madagascar et de La Réunion jusqu’aux gâteaux du monde entier. Moi, je remonte sur mon vélo… À très vite pour un nouveau voyage !",
       tampon: { texte: "MADAGASCAR", couleur: ORANGE, emoji: "🦎" }
     }
   });
