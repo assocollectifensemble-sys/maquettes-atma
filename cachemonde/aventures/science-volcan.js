@@ -40,14 +40,16 @@
       { id: "plat", nom: "Un grand plat à four ou une bassine (pour garder la mousse dedans)", aAcheter: false },
       { id: "pot", nom: "Un petit verre ou un pot de yaourt vide (le cratère)", aAcheter: false },
       { id: "montagne", nom: "Du papier aluminium ou du papier journal froissé (la montagne autour du pot)", aAcheter: false },
-      { id: "bicarbonate", nom: "Du bicarbonate de soude : 6 cuillères à soupe pour deux éruptions", aAcheter: false },
-      { id: "vinaigre", nom: "Du vinaigre blanc de cuisine (vinaigre d’alcool) : environ 2 verres", aAcheter: false },
+      { id: "bicarbonate", nom: "Du bicarbonate de soude : environ 8 cuillères à soupe (3 par éruption, plus une réserve pour relancer la mousse)", aAcheter: false },
+      { id: "vinaigre", nom: "Du vinaigre blanc de cuisine (vinaigre d’alcool) : environ un demi-litre (un verre par éruption, plus une réserve pour les essais de digue en plus)", aAcheter: false },
       { id: "vaisselle", nom: "Du liquide vaisselle : quelques gouttes", aAcheter: false },
       { id: "colorant", nom: "Du colorant alimentaire rouge ou orange (ou un peu de jus de betterave)", aAcheter: false },
       { id: "cuillere", nom: "Une cuillère à soupe et un verre doseur", aAcheter: false },
       { id: "digue", nom: "Pour la digue : pâte à modeler, papier aluminium, briques de construction ou petits cailloux", aAcheter: false },
-      { id: "maisons", nom: "3 petites « maisons » : briques de construction, bouchons ou petites figurines", aAcheter: false },
-      { id: "torchon", nom: "Un torchon ou de l’essuie-tout pour nettoyer", aAcheter: false },
+      { id: "maisons", nom: "3 petites « maisons » (5 pour la version plus dure) : briques de construction, bouchons ou petites figurines", aAcheter: false },
+      { id: "torchon", nom: "Un torchon ou de l’essuie-tout pour nettoyer, et un peu d’eau pour rincer le pot entre les deux éruptions", aAcheter: false },
+      { id: "bol", nom: "Un petit bol (la mer, pour la version plus dure du défi), en option", aAcheter: false, facultatif: true },
+      { id: "feutre", nom: "Une feuille et un feutre pour le plan du village, en option", aAcheter: false, facultatif: true },
       { id: "lunettes", nom: "Des lunettes (de soleil ou de piscine) pour l’enfant, en option", aAcheter: false, facultatif: true }
     ],
     securite: "On fait les éruptions dans le plat, sur une table protégée. Le parent verse le vinaigre ; l’enfant regarde à un bras de distance, avec des lunettes s’il en a. Le vinaigre reste loin des yeux et de la bouche : une goutte dans l’œil, on rince tout de suite à l’eau claire pendant quelques minutes. Après l’expérience, tout le monde se lave les mains.",
@@ -56,7 +58,7 @@
     preparation: [
       { id: "p1", titre: "Monte le volcan (5 min)", texte: "Pose le pot au milieu du plat. Autour, froisse du papier aluminium ou du journal pour faire une montagne : le haut du pot reste ouvert, c’est le cratère.", materiel: ["plat", "pot", "montagne"] },
       { id: "p2", titre: "Prépare le mélange magique (2 min)", texte: "Dans le pot, mets 3 cuillères à soupe de bicarbonate, 5 gouttes de liquide vaisselle et quelques gouttes de colorant. Remplis un verre de vinaigre et garde-le à côté de toi.", materiel: ["bicarbonate", "vaisselle", "colorant", "cuillere", "vinaigre"] },
-      { id: "p3", titre: "Rassemble le matériel du défi (3 min)", texte: "Pose à côté du plat la pâte à modeler (ou l’aluminium, les briques, les cailloux) et 3 petites maisons. Garde le reste du bicarbonate et du vinaigre pour la deuxième éruption.", materiel: ["digue", "maisons", "torchon"], imprimable: "plan" },
+      { id: "p3", titre: "Rassemble le matériel du défi (3 min)", texte: "Pose à côté du plat la pâte à modeler (ou l’aluminium, les briques, les cailloux) et 3 petites maisons. Garde le reste du bicarbonate et du vinaigre pour la deuxième éruption.", materiel: ["digue", "maisons", "torchon", "bol", "feutre"], imprimable: "plan" },
       { id: "p4", titre: "Prêts pour l’expérience !", texte: "Pose le téléphone ou la tablette près du plat, monte le son, appelle les petits scientifiques et appuie sur « On joue ! »." }
     ],
     imprimables: [

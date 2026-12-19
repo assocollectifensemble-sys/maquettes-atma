@@ -41,12 +41,13 @@
       { id: "vaisselle", nom: "Du liquide vaisselle : 1 goutte", aAcheter: false },
       { id: "paillettes", nom: "Des paillettes, des confettis ou une pincée de poivre (pour bien voir l’eau tourner)", aAcheter: false },
       { id: "colorant", nom: "Du colorant alimentaire bleu, en option", aAcheter: false, facultatif: true },
-      { id: "papier", nom: "Des feuilles de papier et un morceau de carton (une boîte de céréales)", aAcheter: false },
+      { id: "papier", nom: "Des feuilles de papier, un crayon et un morceau de carton (une boîte de céréales)", aAcheter: false },
       { id: "scotch", nom: "Du scotch", aAcheter: false },
       { id: "pailles", nom: "Des pailles, des cure-dents ou des bâtonnets de glace", aAcheter: false },
       { id: "pate", nom: "Un peu de pâte à modeler ou quelques pièces de monnaie (pour lester la case)", aAcheter: false },
       { id: "ciseaux", nom: "Des ciseaux (pour le parent)", aAcheter: false },
-      { id: "sechecheveux", nom: "Un sèche-cheveux réglé sur l’air froid (ou un éventail, ou ton souffle)", aAcheter: false }
+      { id: "sechecheveux", nom: "Un sèche-cheveux réglé sur l’air froid (ou un éventail, ou ton souffle)", aAcheter: false },
+      { id: "metre", nom: "Un mètre ou une règle pour placer le sèche-cheveux à 50 centimètres, en option", aAcheter: false, facultatif: true }
     ],
     securite: "Le sèche-cheveux reste dans les mains du parent, réglé sur l’air froid, loin de l’eau et de l’évier. Le bouchon de la bouteille est bien vissé avant de la faire tourner. Les ciseaux restent dans les mains du parent.",
     tresors: [],
@@ -54,7 +55,7 @@
     preparation: [
       { id: "p1", titre: "Prépare la bouteille-tourbillon (4 min)", texte: "Remplis la bouteille d’eau aux trois quarts. Ajoute 1 goutte de liquide vaisselle, des paillettes ou une pincée de poivre, et du colorant si tu en as. Visse le bouchon bien serré. Essaie une fois : fais tourner la bouteille en rond pendant 5 secondes, arrête-toi, et regarde le tourbillon apparaître.", materiel: ["bouteille", "eau", "vaisselle", "paillettes", "colorant"] },
       { id: "p2", titre: "Prépare l’atelier de construction (3 min)", texte: "Sur la table, pose le papier, le carton, le scotch, les pailles et la pâte à modeler. Découpe à l’avance quelques bandes de carton, de la largeur de deux doigts.", materiel: ["papier", "scotch", "pailles", "pate", "ciseaux"], imprimable: "carnet" },
-      { id: "p3", titre: "Prépare la soufflerie (2 min)", texte: "Branche le sèche-cheveux sur une prise loin de l’eau et règle-le sur l’air froid. Pose la bouteille-tourbillon dans une autre pièce ou sur l’évier, loin de la soufflerie. Fais un essai à 50 centimètres de la table.", materiel: ["sechecheveux"] },
+      { id: "p3", titre: "Prépare la soufflerie (2 min)", texte: "Branche le sèche-cheveux sur une prise loin de l’eau et règle-le sur l’air froid. Pose la bouteille-tourbillon dans une autre pièce ou sur l’évier, loin de la soufflerie. Fais un essai à 50 centimètres de la table.", materiel: ["sechecheveux", "metre"] },
       { id: "p4", titre: "Prêts pour l’expérience !", texte: "Pose le téléphone ou la tablette près de la table, monte le son, appelle les petits scientifiques et appuie sur « On joue ! »." }
     ],
     imprimables: [

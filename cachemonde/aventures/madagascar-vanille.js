@@ -140,13 +140,14 @@
     materiel: [
       { id: "cadenas", nom: "Un cadenas à code à 3 chiffres (petit modèle, 20 mm)", aAcheter: true, prix: "5,99 €", ou: "Bureau Vallée La Réunion (Saint-Denis, Saint-Paul, Saint-Pierre…), rayon bagagerie des hypermarchés, ou Amazon" },
       { id: "stylo", nom: "Un stylo à encre invisible avec lampe UV (la « lampe magique »)", aAcheter: true, prix: "3,99 €", ou: "Bureau Vallée La Réunion (stylo Legami « Magic Pen »), papeteries, Cultura, ou Amazon" },
-      { id: "coffre", nom: "Un « coffre » qui se ferme au cadenas : une trousse ou un petit sac à fermeture éclair", aAcheter: false },
-      { id: "feuilles", nom: "6 feuilles blanches (papier d’imprimante ou de dessin)", aAcheter: false },
-      { id: "crayons", nom: "Crayons de couleur ou feutres : vert, gris, marron, orange, noir", aAcheter: false },
+      { id: "coffre", nom: "Un « coffre » qui se ferme au cadenas : une trousse ou un petit sac à fermeture éclair à deux curseurs (les deux tirettes se rejoignent : l’anse du cadenas passe dans les deux)", aAcheter: false },
+      { id: "feuilles", nom: "8 feuilles blanches (papier d’imprimante ou de dessin) : 5 cartes, l’étiquette, une feuille pliée pour ranger le puzzle et une de réserve", aAcheter: false },
+      { id: "crayons", nom: "Crayons de couleur ou feutres : vert, gris, marron, orange, noir, bleu, plus un crayon à papier pour le carnet du code", aAcheter: false },
       { id: "scotch", nom: "Du scotch", aAcheter: false },
       { id: "ciseaux", nom: "Une paire de ciseaux (pour le maître du jeu)", aAcheter: false },
       { id: "tresor", nom: "Un petit trésor de la maison, au choix (idées ci-dessous)", aAcheter: false },
-      { id: "imprimante", nom: "Une imprimante, en option : chaque fiche se recopie aussi à la main", aAcheter: false, facultatif: true }
+      { id: "papierterne", nom: "Un morceau de papier recyclé, de kraft ou une enveloppe brune, avec un bâton de colle : la solution de secours si votre papier blanc brille sous la lampe UV (testez la veille)", aAcheter: false, facultatif: true },
+    { id: "imprimante", nom: "Une imprimante, en option : chaque fiche se recopie aussi à la main", aAcheter: false, facultatif: true }
     ],
     tresors: [
       "Un goûter à la vanille : un yaourt ou une crème vanille, des crêpes, un riz au lait",
@@ -195,7 +196,7 @@
     ],
     preparation: [
       { id: "p1", titre: "Règle le cadenas sur 4-7-6", texte: "Suis la notice du cadenas pour changer son code et choisis 4-7-6. Teste-le deux fois : ouvert, fermé, ouvert. Laisse-le ouvert pour l’étape du coffre.", materiel: ["cadenas"] },
-      { id: "p3", titre: "Écris le message secret de la carte n°5", texte: "Avec la pointe invisible du stylo, dessine dans le grand rond un gros cœur, puis écris MISAOTRA dessous. Appuie bien et repasse deux fois. Vérifie avec la lampe du capuchon, dans un coin sombre : ça brille ! Si toute la feuille brille autant que l’encre, écris sur un papier plus terne (papier recyclé, enveloppe kraft) et colle-le dans le rond. Laisse sécher une minute avant de la ranger dans le coffre.", materiel: ["stylo", "feuilles"], imprimable: "carte5" },
+      { id: "p3", titre: "Écris le message secret de la carte n°5", texte: "Avec la pointe invisible du stylo, dessine dans le grand rond un gros cœur, puis écris MISAOTRA dessous. Appuie bien et repasse deux fois. Vérifie avec la lampe du capuchon, dans un coin sombre : ça brille ! Si toute la feuille brille autant que l’encre, écris sur un papier plus terne (papier recyclé, enveloppe kraft) et colle-le dans le rond. Laisse sécher une minute avant de la ranger dans le coffre.", materiel: ["stylo", "feuilles", "papierterne"], imprimable: "carte5" },
       { id: "p2", titre: "Prépare le coffre (après le message secret)", texte: "Glisse dans la trousse le trésor et la carte n°5. Ferme la fermeture éclair, passe l’anse du cadenas dans les deux tirettes, ferme le cadenas d’un clic, puis brouille les molettes. Scotche l’étiquette dessus et cache le coffre.", materiel: ["coffre", "tresor", "cadenas", "scotch"], cachette: "c5", imprimable: "etiquette" },
       { id: "p4", titre: "Écris le chiffre secret du caméléon", texte: "Sur la carte n°3, écris à l’encre invisible un grand 7 dans le rond, et dessine 7 petits points autour. Vérifie à la lampe dans un coin sombre, puis cache la carte. Garde le stylo pour l’étape suivante.", materiel: ["stylo", "feuilles"], cachette: "c3", imprimable: "carte3" },
       { id: "p5", titre: "Prépare la carte n°1", texte: "Imprime-la ou recopie-la, puis cache-la avec le stylo magique : les enfants en auront besoin plus tard.", materiel: ["feuilles", "crayons", "stylo"], cachette: "c1", imprimable: "carte1" },

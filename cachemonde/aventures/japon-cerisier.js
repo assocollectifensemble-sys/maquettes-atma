@@ -114,13 +114,14 @@
       "Observer, chercher et suivre une consigne"
     ],
     materiel: [
-      { id: "feuilles", nom: "6 feuilles blanches (papier d’imprimante ou de dessin)", aAcheter: false },
-      { id: "crayons", nom: "Crayons de couleur ou feutres : bleu, rouge, jaune, rose, noir", aAcheter: false },
+      { id: "feuilles", nom: "8 feuilles blanches (papier d’imprimante ou de dessin) : 5 cartes, l’étiquette, une feuille pliée pour ranger le puzzle et une de réserve", aAcheter: false },
+      { id: "crayons", nom: "Crayons de couleur ou feutres : bleu, rouge, jaune, rose, noir, gris, plus un crayon à papier", aAcheter: false },
       { id: "boite", nom: "Une petite boîte (à chaussures, à biscuits…)", aAcheter: false },
       { id: "scotch", nom: "Du scotch", aAcheter: false },
       { id: "ciseaux", nom: "Une paire de ciseaux (pour le maître du jeu)", aAcheter: false },
       { id: "tresor", nom: "Un petit trésor de la maison, au choix (idées ci-dessous)", aAcheter: false },
-      { id: "imprimante", nom: "Une imprimante, en option : chaque fiche se recopie aussi à la main", aAcheter: false, facultatif: true }
+      { id: "tissu", nom: "Un joli tissu ou un foulard pour emballer le trésor façon furoshiki, en option", aAcheter: false, facultatif: true },
+    { id: "imprimante", nom: "Une imprimante, en option : chaque fiche se recopie aussi à la main", aAcheter: false, facultatif: true }
     ],
     tresors: [
       "Un goûter japonais maison : une boulette de riz, ou des fruits coupés en forme de fleurs",
