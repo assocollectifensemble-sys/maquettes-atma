@@ -1,11 +1,12 @@
 /* Service worker : l'appli fonctionne hors ligne après la première visite. */
-var CACHE = "escapehome-v1";
+var CACHE = "escapehome-v2";
 var FICHIERS = [
   "./", "index.html", "print.html", "style.css", "print.css", "config.js", "manifest.webmanifest",
-  "js/app.js", "js/pepin.js", "js/voix.js", "js/charge.js", "js/print.js",
+  "js/app.js", "js/pepin.js", "js/voix.js", "js/charge.js", "js/print.js", "js/science.js",
   "fonts/fredoka.woff2", "fonts/nunito.woff2",
   "icons/icone.svg", "icons/icone-192.png", "icons/icone-512.png",
-  "aventures/japon-cerisier.js", "aventures/madagascar-vanille.js"
+  "aventures/japon-cerisier.js", "aventures/madagascar-vanille.js",
+  "aventures/science-volcan.js", "aventures/science-cyclone.js"
 ];
 
 self.addEventListener("install", function (e) {

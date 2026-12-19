@@ -57,3 +57,27 @@ window.AVENTURES.push({
 ## Écriture
 - Formulation positive partout (« Presque ! Essaie encore »), phrases courtes, un fait « Le savais-tu ? » vrai et vérifiable.
 - Vérifier : `python3 /opt/data/skills/productivity/formulation-positive/scripts/check_positif.py <texte.txt>` et `node tests/test.js` (contrôle de cohérence de toutes les aventures).
+
+
+## Champs optionnels ajoutés (v0.2)
+- `collection` : `"voyage"` (par défaut si absent) ou `"science"`. Sert aux filtres de l'accueil, au libellé des cartes et au passeport (les aventures `science` donnent un **diplôme de petit scientifique**, dans une grille à part).
+- `securite` (aventure) : une phrase de sécurité, formulée en positif, affichée dans la page MJ.
+- `cachettes: []` et `tresors: []` sont permis : la page MJ masque alors les rubriques correspondantes.
+- `encouragement` (étape) : message affiché après une mauvaise réponse, à la place du message tiré au hasard.
+- `explication` (étape) : texte « Voilà pourquoi » montré sur l'écran bravo, avec son bouton 🔊.
+- Teasers (`config.js`) : `collection`, `niveau`, `dureeJeu` facultatifs, utilisés par les filtres.
+
+## Collection « Petit scientifique » : 4 types d'étape
+Ordre obligatoire pour une aventure `collection: "science"` : `waouh` → `pourquoi` → `defi` → `vraievie` (vérifié par `tests/test.js`).
+
+| type | ce qui se passe | champs propres |
+|---|---|---|
+| `waouh` | le parent réalise une démonstration spectaculaire, guidée pas à pas ; l'enfant observe ; gros bouton « 🤩 Waouh ! » pour continuer | `animation` (obligatoire), `materiel` (ids du matériel), `securite`, `gestes` (≥ 3 étapes à cocher), `bouton` (texte), `indices` (0 à 3) |
+| `pourquoi` | question à l'enfant, réponse en images ; mauvaise réponse → `encouragement` ; puis `explication` lue à voix haute | `options` `{valeur, visuel, label}` (le visuel est obligatoire), `reponse`, `encouragement`, `explication`, 3 `indices` |
+| `defi` | défi manuel avec des objets de la maison ; critère clair ; le parent valide par un appui long ; résultat noté (record gardé) | `critere`, `plusFacile`, `plusDur`, `mesure` : `{type: "compteur" \| "chrono", label, unite, max}`, `animation`, `materiel`, 3 `indices` |
+| `vraievie` | lien avec La Réunion : un fait vrai, sourcé dans `aventures/SOURCES-SCIENCE.md` | `animation`, `bouton`, `savais` |
+
+- `animation` : nom d'un dessin SVG/CSS original de `js/science.js` (`volcan`, `digue`, `tourbillon`, `cyclone`, `case`). Pour en ajouter un, écrire une fonction dans l'objet `A` de `js/science.js` (viewBox 320×200, aplats, encre `#2f3e5c`), puis relancer les tests.
+- Mesure `compteur` : boutons − / + (ex. « maisons protégées »). Mesure `chrono` : le parent lance puis arrête le chrono (en secondes). La valeur est rappelée sur l'écran bravo ; le meilleur score est gardé dans `etat.av[id].resultats[etape].record`.
+- Fin : `fin.tampon` devient le diplôme affiché dans la grille « 🔬 Diplômes de petit scientifique » du passeport.
+- Les faits « Le savais-tu ? » d'une aventure science doivent être listés avec leur source dans `aventures/SOURCES-SCIENCE.md`.

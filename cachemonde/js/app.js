@@ -21,6 +21,13 @@
   function niveauTxt(n) { return n === 1 ? "🟢 Tout est à la maison" : n === 2 ? "🟡 Petits achats" : "🔴 Bricolage"; }
   function niveauCourt(n) { return n === 1 ? "🟢" : n === 2 ? "🟡" : "🔴"; }
   function aleatoire(liste) { return liste[Math.floor(Math.random() * liste.length)]; }
+  function collection(av) { return av && av.collection === "science" ? "science" : "voyage"; }
+  function estScience(av) { return collection(av) === "science"; }
+  /* Durée : « courte » si la durée maximale annoncée tient en 40 min. */
+  function dureeMax(t) { var n = String(t || "").match(/\d+/g); return n ? +n[n.length - 1] : 0; }
+  function dureeCat(t) { return dureeMax(t) <= 40 ? "courte" : "longue"; }
+  var SCIENCE_TYPES = { waouh: "🤩 Waouh !", pourquoi: "🤔 Pourquoi ?", defi: "🛠️ Défi !", vraievie: "🌴 Dans la vraie vie" };
+  var filtres = { collection: "tout", niveau: "tout", duree: "tout" };
 
   /* ---------- Sauvegarde ---------- */
   function charger() {
@@ -48,7 +55,7 @@
   function attendu(et) {
     var r = et.reponse;
     if (et.type === "chiffres") return [String(Array.isArray(r) ? r.join("") : r).replace(/\D/g, "")];
-    if (et.type === "choix") {
+    if (et.type === "choix" || et.type === "pourquoi") {
       if (Array.isArray(r)) r = r[0];
       if (typeof r === "number" && et.options && et.options.map(optVal).indexOf(String(r)) < 0) r = optVal(et.options[r]);
       return [String(r)];
@@ -69,11 +76,13 @@
       if (et.options && Array.isArray(et.reponse)) return et.saisie || "symboles";
       return "chiffres";
     }
+    if (et.type === "pourquoi") return "choix";
+    if (SCIENCE_TYPES[et.type]) return null;
     return et.type;
   }
   function longueur(et) {
     var a = attendu(et) || [];
-    return modeSaisie(et) === "chiffres" ? a[0].length : a.length;
+    return modeSaisie(et) === "chiffres" ? a[0].length : modeSaisie(et) === "choix" ? 1 : a.length;
   }
 
   /* ---------- Cachettes ---------- */
@@ -100,17 +109,18 @@
   /* ---------- Partie ---------- */
   function partie(av) {
     var e = eav(av.id);
-    if (!e.partie) e.partie = { i: -1, phase: "intro", indices: {}, essais: {}, trouve: {}, saisie: [] };
+    if (!e.partie) e.partie = { i: -1, phase: "intro", indices: {}, essais: {}, trouve: {}, saisie: [], mesures: {} };
+    e.partie.mesures = e.partie.mesures || {};
     return e.partie;
   }
   function nouvellePartie(av) {
-    eav(av.id).partie = { i: -1, phase: "intro", indices: {}, essais: {}, trouve: {}, saisie: [] };
+    eav(av.id).partie = { i: -1, phase: "intro", indices: {}, essais: {}, trouve: {}, saisie: [], mesures: {} };
     sauver();
   }
 
   /* ---------- Navigation ---------- */
   function aller(h) { if (location.hash === h) rendre(); else location.hash = h; }
-  window.addEventListener("hashchange", function () { VOIX.stop(); rendre(); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", function () { VOIX.stop(); if (typeof arreterChrono === "function") arreterChrono(); rendre(); window.scrollTo(0, 0); });
 
   function barre(titre, retour, extra) {
     return '<header class="barre">' +
@@ -129,19 +139,20 @@
     var fini = !!etat.tampons[av.id];
     var e = eav(av.id);
     var enCours = e.partie && e.partie.phase !== "intro" && e.partie.phase !== "fin";
-    return '<a class="carte-av" href="#/aventure/' + esc(av.id) + '" style="--c:' + esc(av.couleur || "#e07a5f") + '">' +
+    return '<a class="carte-av' + (estScience(av) ? " carte-science" : "") + '" href="#/aventure/' + esc(av.id) + '" data-collection="' + collection(av) + '" style="--c:' + esc(av.couleur || "#e07a5f") + '">' +
       '<div class="carte-av-image"><span class="carte-av-drapeau">' + esc(av.drapeau || "🌍") + '</span><span class="carte-av-emoji">' + esc(av.emoji || (av.fin && av.fin.tampon && av.fin.tampon.emoji) || "✉️") + '</span>' +
       '<span class="timbre-mini">' + niveauCourt(av.niveau) + '</span></div>' +
-      '<div class="carte-av-corps"><div class="carte-av-pays">' + esc(av.pays) + '</div>' +
+      '<div class="carte-av-corps"><div class="carte-av-pays">' + (estScience(av) ? "🔬 Petit scientifique · " : "✈️ Voyage · ") + esc(av.pays) + '</div>' +
       '<h3>' + esc(av.titre) + '</h3>' +
       '<div class="puces"><span class="puce">👧 ' + esc(av.age) + '</span><span class="puce">⏱️ ' + esc(av.dureeJeu) + '</span><span class="puce">' + niveauTxt(av.niveau) + '</span></div>' +
       '<div class="carte-av-bas">' + (av.gratuit ? '<span class="badge badge-gratuit">Gratuite</span>' : '<span class="badge badge-abo">Avec l’abonnement</span>') +
       (fini ? '<span class="badge badge-fini">✔ Tampon gagné</span>' : '') + (enCours ? '<span class="badge badge-cours">▶ En cours</span>' : '') + '</div></div></a>';
   }
   function carteTeaser(t) {
-    return '<div class="carte-av teaser" style="--c:' + esc(t.couleur) + '" aria-label="Bientôt : ' + esc(t.titre) + '">' +
+    return '<div class="carte-av teaser' + (estScience(t) ? " carte-science" : "") + '" data-collection="' + collection(t) + '" style="--c:' + esc(t.couleur) + '" aria-label="Bientôt : ' + esc(t.titre) + '">' +
       '<div class="carte-av-image"><span class="carte-av-drapeau">' + esc(t.drapeau) + '</span><span class="carte-av-emoji">' + esc(t.emoji) + '</span></div>' +
-      '<div class="carte-av-corps"><div class="carte-av-pays">' + esc(t.pays) + '</div><h3>' + esc(t.titre) + '</h3>' +
+      '<div class="carte-av-corps"><div class="carte-av-pays">' + (estScience(t) ? "🔬 Petit scientifique · " : "✈️ Voyage · ") + esc(t.pays) + '</div><h3>' + esc(t.titre) + '</h3>' +
+      (t.niveau || t.dureeJeu ? '<div class="puces">' + (t.dureeJeu ? '<span class="puce">⏱️ ' + esc(t.dureeJeu) + '</span>' : "") + (t.niveau ? '<span class="puce">' + niveauTxt(t.niveau) + '</span>' : "") + '</div>' : "") +
       '<div class="carte-av-bas"><span class="badge badge-abo">Avec l’abonnement</span></div></div><span class="tampon-bientot">Bientôt</span></div>';
   }
   function tamponHTML(t, rot, petit) {
@@ -149,19 +160,46 @@
       '<span class="tampon-emoji">' + esc(t.emoji || "⭐") + '</span><span class="tampon-texte">' + esc(t.texte || "") + '</span></div>';
   }
   function passeportHTML() {
-    var cases = AV.map(function (av, i) {
+    var cases = AV.filter(function (av) { return !estScience(av); }).map(function (av, i) {
       var t = av.fin && av.fin.tampon;
       if (etat.tampons[av.id] && t) return '<div class="case-tampon pleine">' + tamponHTML(t, (i % 2 ? 8 : -10), true) + '<span class="case-legende">' + esc(av.pays) + '</span></div>';
       return '<div class="case-tampon"><span class="case-vide">' + esc(av.drapeau || "?") + '</span><span class="case-legende">' + esc(av.pays) + '</span></div>';
-    }).join("") + (window.TEASERS || []).map(function (t) {
+    }).join("") + (window.TEASERS || []).filter(function (t) { return !estScience(t); }).map(function (t) {
       return '<div class="case-tampon"><span class="case-vide">✨</span><span class="case-legende">' + esc(t.pays) + '</span></div>';
+    }).join("");
+    var diplomes = AV.filter(estScience).map(function (av, i) {
+      var t = av.fin && av.fin.tampon;
+      var leg = esc((t && t.texte) || av.titre);
+      if (etat.tampons[av.id] && t) return '<div class="case-tampon pleine">' + tamponHTML(t, (i % 2 ? 8 : -10), true) + '<span class="case-legende">' + leg + '</span></div>';
+      return '<div class="case-tampon"><span class="case-vide">' + esc(av.emoji || "🔬") + '</span><span class="case-legende">' + leg + '</span></div>';
     }).join("");
     var nb = Object.keys(etat.tampons).length;
     return '<section class="passeport" id="passeport"><div class="passeport-entete"><span class="passeport-logo">🌍</span><div>' +
       '<div class="passeport-mot">Passeport de voyage</div>' +
       '<label class="passeport-nom">Voyageur : <input id="prenom" data-action="prenom" maxlength="20" placeholder="ton prénom" value="' + esc(etat.prenom) + '" autocomplete="off"></label></div></div>' +
       '<div class="passeport-compte">' + (nb ? nb + (nb > 1 ? " tampons gagnés" : " tampon gagné") + " ✨" : "Ton premier tampon t’attend au bout de l’aventure !") + '</div>' +
-      '<div class="grille-tampons">' + cases + '</div></section>';
+      '<div class="grille-tampons">' + cases + '</div>' +
+      (diplomes ? '<div class="passeport-mot diplome-titre">🔬 Diplômes de petit scientifique</div><div class="grille-tampons grille-diplomes">' + diplomes + '</div>' : "") + '</section>';
+  }
+  function barreFiltres() {
+    function puce(f, v, txt) {
+      return '<button class="filtre' + (filtres[f] === v ? " actif" : "") + '" data-action="filtre" data-f="' + f + '" data-v="' + v + '" aria-pressed="' + (filtres[f] === v) + '">' + txt + '</button>';
+    }
+    return '<div class="filtres" id="filtres">' +
+      '<div class="filtre-ligne"><span class="filtre-nom">Envie</span>' + puce("collection", "tout", "Toutes") + puce("collection", "voyage", "✈️ Voyages") + puce("collection", "science", "🔬 Petit scientifique") + '</div>' +
+      '<div class="filtre-ligne"><span class="filtre-nom">Matériel</span>' + puce("niveau", "tout", "Tout") + puce("niveau", "1", "🟢 Déjà à la maison") + puce("niveau", "2", "🟡 Petits achats") + '</div>' +
+      '<div class="filtre-ligne"><span class="filtre-nom">Durée</span>' + puce("duree", "tout", "Toutes") + puce("duree", "courte", "⏱️ 40 min ou moins") + puce("duree", "longue", "⏱️ Une grande soirée") + '</div></div>';
+  }
+  function garde(x) {
+    return (filtres.collection === "tout" || collection(x) === filtres.collection) &&
+      (filtres.niveau === "tout" || String(x.niveau || 1) === filtres.niveau) &&
+      (filtres.duree === "tout" || dureeCat(x.dureeJeu) === filtres.duree);
+  }
+  function catalogueHTML() {
+    var avs = AV.filter(garde), ts = (window.TEASERS || []).filter(garde);
+    var nb = avs.length;
+    return '<p class="compte-idees" id="compte-idees">' + (nb ? nb + (nb > 1 ? " aventures prêtes à jouer" : " aventure prête à jouer") + (ts.length ? " · " + ts.length + " bientôt" : "") : "Ce mélange arrive bientôt : essaie un autre filtre, d’autres idées t’attendent !") + '</p>' +
+      '<div class="catalogue" id="catalogue">' + avs.map(carteAventure).join("") + ts.map(carteTeaser).join("") + '</div>';
   }
   function ecranAccueil() {
     var nom = window.APP_NOM || "Escape Home";
@@ -169,10 +207,11 @@
       '<div class="soleil"></div><div class="nuage n1"></div><div class="nuage n2"></div>' +
       '<div class="titre-app"><h1>' + esc(nom) + '</h1><p>' + esc(window.APP_SOUS_TITRE || "") + '</p></div>' +
       '<div class="pepin-route">' + PEPIN.velo({ classe: "pepin-velo" }) + '</div>' + paysage() + '</section>' +
-      '<section class="bulle-pepin"><div class="bulle"><p>Coucou, moi c’est <b>Pépin</b> ! Je fais le tour du monde à vélo et je t’envoie des défis de chaque pays. On part ensemble ?</p>' +
-      son("Coucou, moi c'est Pépin ! Je fais le tour du monde à vélo et je t'envoie des défis de chaque pays. On part ensemble ?") + '</div></section>' +
-      '<section class="section"><h2 class="titre-section">🗺️ Les aventures</h2><div class="catalogue">' +
-      AV.map(carteAventure).join("") + (window.TEASERS || []).map(carteTeaser).join("") + '</div></section>' +
+      '<section class="bulle-pepin"><div class="bulle"><p>Coucou, moi c’est <b>Pépin</b> ! Je fais le tour du monde à vélo. Je t’envoie des défis de chaque pays, et à La Réunion, des expériences de scientifique. On part ensemble ?</p>' +
+      son("Coucou, moi c'est Pépin ! Je fais le tour du monde à vélo. Je t'envoie des défis de chaque pays, et à La Réunion, des expériences de scientifique. On part ensemble ?") + '</div></section>' +
+      '<section class="section catalogue-idees"><h2 class="accroche">Une aventure ce soir, avec ce que tu as sous la main ✨</h2>' +
+      '<p class="accroche-sous">Pour les parents : choisis une idée selon l’envie, le matériel et le temps de ce soir.</p>' +
+      barreFiltres() + catalogueHTML() + '</section>' +
       '<section class="section">' + passeportHTML() + '</section>' +
       '<section class="section"><a class="carte-abo" href="#/abonnement"><span class="carte-abo-emoji">🎒</span><span><b>Le grand voyage de Pépin</b><br>Un nouveau pays chaque mois, pour toute la famille.</span><span class="fleche">➜</span></a></section>' +
       '<footer class="pied">' + esc(nom) + ' · version ' + esc(window.APP_VERSION || "") + ' · fait avec amour pour les familles voyageuses</footer></div>';
@@ -202,11 +241,12 @@
     var enCours = p && p.phase !== "intro" && p.phase !== "fin";
     app.innerHTML = barre(esc(av.pays) + " " + esc(av.drapeau || ""), "#/") + '<main class="page fiche" style="--c:' + esc(av.couleur || "#e07a5f") + '">' +
       '<div class="fiche-hero"><div class="fiche-emoji">' + esc(av.emoji || av.drapeau || "✉️") + '</div><h2>' + esc(av.titre) + '</h2>' +
-      '<div class="puces"><span class="puce">👧 ' + esc(av.age) + '</span><span class="puce">⏱️ Jeu ' + esc(av.dureeJeu) + '</span><span class="puce">🧰 Préparation ' + esc(av.dureePrep) + '</span><span class="puce">👨‍👩‍👧 ' + esc(av.joueurs) + '</span><span class="puce">' + niveauTxt(av.niveau) + '</span></div></div>' +
+      '<div class="puces"><span class="puce">' + (estScience(av) ? "🔬 Petit scientifique" : "✈️ Voyage") + '</span><span class="puce">👧 ' + esc(av.age) + '</span><span class="puce">⏱️ Jeu ' + esc(av.dureeJeu) + '</span><span class="puce">🧰 Préparation ' + esc(av.dureePrep) + '</span><span class="puce">👨‍👩‍👧 ' + esc(av.joueurs) + '</span><span class="puce">' + niveauTxt(av.niveau) + '</span></div></div>' +
       '<div class="boite-texte"><p>' + esc(av.resume) + '</p>' + son(av.resume) + '</div>' +
       '<h3 class="titre-section">🎒 Ce qu’on découvre</h3><ul class="liste-check">' + (av.apprentissages || []).map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + '</ul>' +
       '<h3 class="titre-section">🧺 Le matériel</h3><ul class="liste-materiel">' + mat + '</ul>' +
       '<div class="actions">' +
+      (estScience(av) ? '<p class="conseil">🧪 Le parent fait la démonstration et garde les gestes délicats ; l’enfant observe, devine et construit.</p>' : "") +
       '<a class="btn btn-mj" href="#/mj/' + esc(av.id) + '">🧭 Préparer l’aventure<small>espace du maître du jeu · ' + prepFaites + '/' + (av.preparation || []).length + ' étapes prêtes</small></a>' +
       '<a class="btn btn-principal" href="#/jeu/' + esc(av.id) + '" data-action="jouer">' + (enCours ? "▶ On reprend le voyage !" : "▶ On joue !") + '</a>' +
       '</div></main>';
@@ -266,17 +306,19 @@
     }).join("");
     var faites = (av.preparation || []).filter(function (p) { return e.prep[p.id]; }).length;
     var total = (av.preparation || []).length || 1;
+    var num = 0;
     app.innerHTML = barre("Maître du jeu", "#/aventure/" + esc(av.id), '<a class="btn-rond" href="#/mj/' + esc(av.id) + '/partie" aria-label="Tableau de bord">📋</a>') +
       '<main class="page mj" style="--c:' + esc(av.couleur || "#e07a5f") + '">' +
       '<div class="mj-intro">' + PEPIN.tete({ classe: "mj-tete" }) + '<p>Bienvenue, maître du jeu ! Prépare l’aventure pendant que les voyageurs jouent dans une autre pièce. Durée : <b>' + esc(av.dureePrep) + '</b>.</p></div>' +
       '<div class="progression"><div class="progression-barre" style="width:' + Math.round(100 * faites / total) + '%"></div><span>' + faites + ' / ' + total + ' étapes prêtes</span></div>' +
-      (tresors ? '<h3 class="titre-section">🎁 1. Le trésor du colis</h3><div class="boite-texte colonne">' + tresors + '</div>' : "") +
-      '<h3 class="titre-section">📍 2. Les cachettes</h3><p class="conseil">💡 ' + esc(av.conseilCachettes || "Choisis des cachettes à hauteur d’enfant, dans les pièces de vie.") + '</p>' +
-      (doublon ? '<p class="conseil">✨ Deux objets partagent une même cachette : c’est possible, ils seront trouvés ensemble.</p>' : "") + cach +
-      '<h3 class="titre-section">📄 3. Les fiches</h3><div class="actions">' +
+      (tresors ? '<h3 class="titre-section">🎁 ' + (++num) + '. Le trésor du colis</h3><div class="boite-texte colonne">' + tresors + '</div>' : "") +
+      (cach ? '<h3 class="titre-section">📍 ' + (++num) + '. Les cachettes</h3><p class="conseil">💡 ' + esc(av.conseilCachettes || "Choisis des cachettes à hauteur d’enfant, dans les pièces de vie.") + '</p>' +
+      (doublon ? '<p class="conseil">✨ Deux objets partagent une même cachette : c’est possible, ils seront trouvés ensemble.</p>' : "") + cach : "") +
+      (av.securite ? '<h3 class="titre-section">🥽 ' + (++num) + '. En toute sécurité</h3><div class="boite-texte securite"><p>' + esc(av.securite) + '</p></div>' : "") +
+      '<h3 class="titre-section">📄 ' + (++num) + '. Les fiches</h3><div class="actions">' +
       '<a class="btn btn-sec" href="print.html?id=' + encodeURIComponent(av.id) + '" target="_blank" rel="noopener">🖨️ Imprimer les fiches</a>' +
       '<a class="btn btn-sec" href="print.html?id=' + encodeURIComponent(av.id) + '&mode=main" target="_blank" rel="noopener">✏️ Version à recopier à la main</a></div>' +
-      '<h3 class="titre-section">✅ 4. La préparation, étape par étape</h3><ol class="liste-prep">' + prep + '</ol>' +
+      '<h3 class="titre-section">✅ ' + (++num) + '. La préparation, étape par étape</h3><ol class="liste-prep">' + prep + '</ol>' +
       '<div class="actions"><a class="btn btn-principal" href="#/jeu/' + esc(av.id) + '">▶ Lancer la partie</a>' +
       '<a class="btn btn-sec" href="#/mj/' + esc(av.id) + '/partie">📋 Tableau de bord de la partie</a></div></main>';
   }
@@ -290,7 +332,7 @@
     var rep = "";
     if (et) {
       var a = attendu(et);
-      rep = et.type === "mj" ? "validation par toi (appui long sur le bouton vert)" : a ? esc(a.join(" ")) : "« J’ai trouvé ! »";
+      rep = et.type === "mj" || et.type === "defi" ? "validation par toi (appui long sur le bouton vert)" : et.type === "waouh" || et.type === "vraievie" ? "un appui sur le gros bouton" : a ? esc(a.join(" ")) : "« J’ai trouvé ! »";
     }
     var c = et && et.cachette ? cachetteChoisie(av, et.cachette) : null;
     var nbInd = et ? (p.indices[et.id] || 0) : 0;
@@ -322,7 +364,49 @@
     return '<header class="barre barre-jeu"><a class="btn-rond" href="#/aventure/' + esc(av.id) + '" aria-label="Retour à la fiche">◀</a>' + points(av, p) +
       '<a class="btn-rond" href="#/mj/' + esc(av.id) + '/partie" aria-label="Maître du jeu">🔒</a></header>';
   }
+  /* ---------- Étapes de la collection science ---------- */
+  function matos(av, ids) {
+    return (ids || []).map(function (mid) {
+      var m = (av.materiel || []).filter(function (x) { return x.id === mid; })[0];
+      return m ? '<li>' + esc(m.nom) + '</li>' : "";
+    }).join("");
+  }
+  function texteMesure(m, v) {
+    if (v == null) return "";
+    return v + " " + (m.unite || "");
+  }
+  function sciencePlus(av, et, p) {
+    var h = et.animation && window.SCIENCE ? '<div class="anim-cadre">' + SCIENCE.anim(et.animation) + '</div>' : "";
+    if (et.type === "waouh") {
+      h += (et.materiel ? '<details class="parent-boite" open><summary>🧺 Le matériel de la démonstration</summary><ul class="liste-mat">' + matos(av, et.materiel) + '</ul></details>' : "") +
+        (et.securite ? '<div class="securite"><span>🥽</span><p>' + esc(et.securite) + '</p></div>' : "") +
+        (et.gestes ? '<div class="parent-boite"><div class="parent-titre">👩 Pour le parent, étape par étape</div><ol class="gestes">' + et.gestes.map(function (g, i) {
+          return '<li><label class="coche"><input type="checkbox" data-action="geste" data-i="' + i + '"><span class="coche-boite"></span><span class="coche-texte">' + esc(g) + '</span></label></li>';
+        }).join("") + '</ol></div>' : "");
+    }
+    if (et.type === "defi") {
+      var m = et.mesure;
+      h += (et.materiel ? '<details class="parent-boite" open><summary>🧺 Le matériel du défi</summary><ul class="liste-mat">' + matos(av, et.materiel) + '</ul></details>' : "") +
+        '<div class="critere"><div class="critere-titre">🏅 C’est réussi quand…</div><p>' + esc(et.critere) + '</p>' + son(et.critere) + '</div>' +
+        (et.plusFacile || et.plusDur ? '<div class="variantes">' +
+          (et.plusFacile ? '<div class="variante"><b>🐣 Plus facile</b><p>' + esc(et.plusFacile) + '</p></div>' : "") +
+          (et.plusDur ? '<div class="variante"><b>🦸 Plus dur</b><p>' + esc(et.plusDur) + '</p></div>' : "") + '</div>' : "");
+      if (m) {
+        var v = p.mesures[et.id];
+        var e = eav(av.id), rec = e.resultats && e.resultats[et.id] ? e.resultats[et.id].record : null;
+        h += '<div class="mesure" id="mesure"><div class="mesure-titre">📏 ' + esc(m.label) + '</div>' +
+          (m.type === "chrono"
+            ? '<div class="mesure-valeur" id="mesure-valeur">' + (v || 0) + ' <small>' + esc(m.unite || "s") + '</small></div><button class="btn btn-sec btn-chrono" data-action="chrono">⏱️ Lancer le chrono</button>'
+            : '<div class="compteur"><button class="btn-rond btn-compte" data-action="mesure-moins" aria-label="Un de moins">−</button><div class="mesure-valeur" id="mesure-valeur">' + (v || 0) + ' <small>' + esc(m.unite || "") + '</small></div><button class="btn-rond btn-compte" data-action="mesure-plus" aria-label="Un de plus">+</button></div>') +
+          (rec != null ? '<div class="mesure-record">🏆 Record de la famille : ' + esc(texteMesure(m, rec)) + '</div>' : "") + '</div>';
+      }
+    }
+    return h;
+  }
   function widget(av, et, p) {
+    if (et.type === "waouh") return '<button class="btn btn-waouh" data-action="science-ok">' + esc(et.bouton || "🤩 Waouh ! On l’a vu !") + '</button>';
+    if (et.type === "vraievie") return '<button class="btn btn-waouh" data-action="science-ok">' + esc(et.bouton || "🌴 Je m’en souviendrai !") + '</button>';
+    if (et.type === "defi") return '<button class="btn btn-appui" data-action="appui-mj"><span class="appui-remplissage"></span><span class="appui-texte">✋ Parent : défi réussi ? Appuie longtemps ici</span></button>';
     var mode = modeSaisie(et);
     if (et.type === "trouve" && !p.trouve[et.id]) {
       return '<button class="btn btn-trouve" data-action="trouve">🙌 J’ai trouvé ' + esc(et.objet || "") + ' !</button>';
@@ -376,9 +460,10 @@
     }
     var total = (et.indices || []).length;
     app.innerHTML = barreJeu(av, p) + '<main class="page jeu" style="--c:' + esc(av.couleur || "#e07a5f") + '">' +
-      '<div class="carte-postale"><div class="cp-tete"><span class="cp-visuel">' + esc(et.visuel || "✉️") + '</span><div><div class="cp-num">Carte ' + (p.i + 1) + ' / ' + n + '</div><h2>' + esc(et.titre) + '</h2></div></div>' +
+      '<div class="carte-postale' + (SCIENCE_TYPES[et.type] ? " carte-" + et.type : "") + '"><div class="cp-tete"><span class="cp-visuel">' + esc(et.visuel || "✉️") + '</span><div><div class="cp-num">' + (estScience(av) ? "Étape " : "Carte ") + (p.i + 1) + ' / ' + n + (SCIENCE_TYPES[et.type] ? ' · ' + SCIENCE_TYPES[et.type] : "") + '</div><h2>' + esc(et.titre) + '</h2></div></div>' +
       '<div class="recit"><p>' + esc(et.recit) + '</p>' + son(et.recit, et.audio) + '</div></div>' +
-      '<div class="consigne"><p>' + esc(et.consigne) + '</p>' + son(et.consigne) + '</div>' +
+      (SCIENCE_TYPES[et.type] ? sciencePlus(av, et, p) : "") +
+      (et.consigne ? '<div class="consigne"><p>' + esc(et.consigne) + '</p>' + son(et.consigne) + '</div>' : "") +
       '<div class="zone-saisie" id="zone">' + widget(av, et, p) + '</div>' +
       '<p class="message" id="msg" aria-live="polite"></p>' +
       '<div class="indices" id="indices">' + ind + '</div>' +
@@ -396,27 +481,36 @@
   }
   function ecranBravo(av, et, p) {
     var dernier = p.i >= av.etapes.length - 1;
-    var texte = (et.bravo || "Bravo !") + " " + (et.savais || "");
+    var texte = (et.bravo || "Bravo !") + " " + (et.explication || "") + " " + (et.savais || "");
+    var res = "";
+    if (et.type === "defi" && et.mesure && p.mesures[et.id] != null) {
+      var rr = (eav(av.id).resultats || {})[et.id];
+      res = '<div class="resultat">🏅 Résultat noté : <b>' + esc(texteMesure(et.mesure, p.mesures[et.id])) + '</b>' + (rr && rr.record != null ? '<br>🏆 Record de la famille : <b>' + esc(texteMesure(et.mesure, rr.record)) + '</b>' : "") + '</div>';
+    }
     app.innerHTML = barreJeu(av, p) + '<main class="page jeu bravo" style="--c:' + esc(av.couleur || "#e07a5f") + '">' + confettis() +
       '<div class="bravo-pepin">' + PEPIN.coucou({ classe: "pepin-coucou" }) + '</div>' +
       '<h2 class="bravo-titre">' + esc(et.bravo || "Bravo !") + '</h2>' +
-      (et.savais ? '<div class="savais"><div class="savais-titre">🌏 ' + esc(av.pays) + '</div><p>' + esc(et.savais) + '</p>' + son(et.savais) + '</div>' : "") +
-      '<button class="btn btn-principal" data-action="suivant">' + (dernier ? "🎉 Voir la surprise" : "✉️ Carte suivante") + '</button></main>';
+      (et.explication ? '<div class="explication"><div class="savais-titre">💡 Voilà pourquoi</div><p>' + esc(et.explication) + '</p>' + son(et.explication) + '</div>' : "") + res +
+      (et.savais ? '<div class="savais"><div class="savais-titre">' + (estScience(av) ? "🔬 Le savais-tu ?" : "🌏 " + esc(av.pays)) + '</div><p>' + esc(et.savais) + '</p>' + son(et.savais) + '</div>' : "") +
+      '<button class="btn btn-principal" data-action="suivant">' + (dernier ? (estScience(av) ? "🎓 Voir mon diplôme" : "🎉 Voir la surprise") : estScience(av) ? "➜ Étape suivante" : "✉️ Carte suivante") + '</button></main>';
     VOIX.auto(texte);
   }
   function ecranFin(av) {
     var f = av.fin || {};
     var t = f.tampon || { texte: av.pays, couleur: av.couleur, emoji: "⭐" };
+    var memeCol = function (x) { return collection(x) === collection(av); };
     var autres = AV.filter(function (x) { return x.id !== av.id && !etat.tampons[x.id]; });
-    var suite = autres[0] ? { titre: autres[0].titre, pays: autres[0].pays, drapeau: autres[0].drapeau, lien: "#/aventure/" + autres[0].id }
-      : (window.TEASERS || [])[0] ? { titre: window.TEASERS[0].titre, pays: window.TEASERS[0].pays, drapeau: window.TEASERS[0].drapeau, lien: "#/abonnement" } : null;
+    autres.sort(function (x, y) { return (memeCol(y) ? 1 : 0) - (memeCol(x) ? 1 : 0); });
+    var ts = (window.TEASERS || []).filter(memeCol).concat((window.TEASERS || []).filter(function (x) { return !memeCol(x); }));
+    var suite = autres[0] ? { titre: autres[0].titre, pays: autres[0].pays, drapeau: estScience(autres[0]) ? autres[0].emoji || autres[0].drapeau : autres[0].drapeau, lien: "#/aventure/" + autres[0].id }
+      : ts[0] ? { titre: ts[0].titre, pays: ts[0].pays, drapeau: estScience(ts[0]) ? ts[0].emoji || ts[0].drapeau : ts[0].drapeau, lien: "#/abonnement" } : null;
     app.innerHTML = '<header class="barre"><a class="btn-rond" href="#/" aria-label="Accueil">🏠</a><h1 class="barre-titre">' + esc(av.pays) + ' ' + esc(av.drapeau || "") + '</h1><span class="barre-vide"></span></header>' +
       '<main class="page jeu fin" style="--c:' + esc(av.couleur || "#e07a5f") + '">' + confettis() +
-      '<div class="passeport-page"><div class="passeport-page-titre">Passeport de ' + esc(etat.prenom || "voyage") + '</div>' +
+      '<div class="passeport-page' + (estScience(av) ? " diplome" : "") + '"><div class="passeport-page-titre">' + (estScience(av) ? "🎓 Diplôme de petit scientifique" + (etat.prenom ? " · " + esc(etat.prenom) : "") : "Passeport de " + esc(etat.prenom || "voyage")) + '</div>' +
       '<div class="tampon-anim">' + tamponHTML(t, -12) + '</div></div>' +
       '<h2 class="bravo-titre">' + esc(f.titre || "Bravo !") + '</h2>' +
       '<div class="recit fin-recit"><div class="fin-pepin">' + PEPIN.coucou({ classe: "pepin-coucou" }) + '</div><p>' + esc(f.texte) + '</p>' + son(f.texte, f.audio) + '</div>' +
-      (suite ? '<a class="teaser-suite" href="' + suite.lien + '"><span class="teaser-drapeau">' + esc(suite.drapeau) + '</span><span><small>Prochain voyage</small><br><b>' + esc(suite.titre) + '</b></span><span class="fleche">➜</span></a>' : "") +
+      (suite ? '<a class="teaser-suite" href="' + suite.lien + '"><span class="teaser-drapeau">' + esc(suite.drapeau) + '</span><span><small>' + (estScience(av) ? "Prochaine idée" : "Prochain voyage") + '</small><br><b>' + esc(suite.titre) + '</b></span><span class="fleche">➜</span></a>' : "") +
       '<div class="actions"><a class="btn btn-principal" href="#/" data-action="voir-passeport">🌍 Voir mon passeport</a>' +
       '<button class="btn btn-sec" data-action="rejouer">🔁 Rejouer cette aventure</button></div></main>';
     VOIX.auto(f.texte, f.audio);
@@ -431,7 +525,7 @@
     p.essais[et.id] = (p.essais[et.id] || 0) + 1;
     p.saisie = [];
     sauver();
-    var m = aleatoire(ENCOURAGEMENTS);
+    var m = et.encouragement || aleatoire(ENCOURAGEMENTS);
     var zone = document.getElementById("zone");
     var msg = document.getElementById("msg");
     if (msg) { msg.textContent = m; msg.className = "message encourage"; }
@@ -444,9 +538,22 @@
     }, 700);
   }
   function reussir(av, et, p) {
+    arreterChrono();
+    if (et.type === "defi" && et.mesure && p.mesures[et.id] != null) {
+      var e = eav(av.id), v = +p.mesures[et.id];
+      e.resultats = e.resultats || {};
+      var r = e.resultats[et.id] || {};
+      e.resultats[et.id] = { derniere: v, record: r.record == null ? v : Math.max(r.record, v) };
+    }
     p.phase = "bravo"; p.saisie = [];
     sauver();
     rendre();
+  }
+  var chrono = null;
+  function arreterChrono() { if (chrono) { clearInterval(chrono.id); chrono = null; } }
+  function majMesure(et, p) {
+    var el = document.getElementById("mesure-valeur");
+    if (el) el.innerHTML = esc(p.mesures[et.id] || 0) + ' <small>' + esc(et.mesure.unite || "") + '</small>';
   }
   function suivant(av) {
     var p = partie(av);
@@ -491,6 +598,32 @@
         VOIX.dire(texteIndice(av, et, p.indices[et.id] - 1));
         break;
       case "suivant": suivant(av); break;
+      case "science-ok": p = partie(av); et = av.etapes[p.i]; reussir(av, et, p); break;
+      case "geste": break;
+      case "mesure-plus": case "mesure-moins":
+        p = partie(av); et = av.etapes[p.i];
+        var mx = et.mesure.max || 99, cur = +(p.mesures[et.id] || 0);
+        p.mesures[et.id] = Math.max(0, Math.min(mx, cur + (act === "mesure-plus" ? 1 : -1)));
+        sauver(); majMesure(et, p); break;
+      case "chrono":
+        p = partie(av); et = av.etapes[p.i];
+        if (chrono) { arreterChrono(); b.textContent = "⏱️ Relancer le chrono"; VOIX.dire(p.mesures[et.id] + " secondes !"); break; }
+        p.mesures[et.id] = 0; sauver(); majMesure(et, p);
+        var depart = Date.now();
+        chrono = { id: setInterval(function () {
+          var q = partie(av);
+          if (q.phase !== "jeu" || av.etapes[q.i] !== et) { arreterChrono(); return; }
+          q.mesures[et.id] = Math.min(et.mesure.max || 600, Math.floor((Date.now() - depart) / 1000)); sauver(); majMesure(et, q);
+        }, 250) };
+        b.textContent = "✋ Arrêter le chrono";
+        break;
+      case "filtre":
+        filtres[b.dataset.f] = b.dataset.v;
+        document.getElementById("filtres").outerHTML = barreFiltres();
+        var cat = document.getElementById("catalogue"), cpt = document.getElementById("compte-idees");
+        var tmp = document.createElement("div"); tmp.innerHTML = catalogueHTML();
+        cpt.replaceWith(tmp.firstChild); cat.replaceWith(tmp.lastChild);
+        break;
       case "rejouer": nouvellePartie(av); aller("#/jeu/" + av.id); break;
       case "tb-indice":
         p = partie(av); et = av.etapes[p.i];
@@ -526,6 +659,7 @@
         var c = e.cachettes[b.dataset.id] || { type: "perso" };
         c[b.dataset.action === "lieu-perso" ? "lieu" : "indice"] = b.value.trim(); e.cachettes[b.dataset.id] = c; sauver(); rendre(); break;
       case "prenom": etat.prenom = b.value.trim(); sauver(); break;
+      case "geste": b.closest("li").classList.toggle("faite", b.checked); break;
     }
   });
   app.addEventListener("input", function (ev) {
