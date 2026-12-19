@@ -26,6 +26,7 @@
   window.AVENTURES.push({
     id: "science-volcan", version: 1, collection: "science",
     titre: "Pépin et le volcan qui fait des bulles",
+    surnom: "le volcan qui fait des bulles",            // nom court dit par Pépin sur le chemin (« Finissons d’abord … »)
     pays: "La Réunion", drapeau: "🇷🇪", couleur: ROUGE, emoji: "🌋",
     age: "5-8 ans", dureeJeu: "30-45 min", dureePrep: "10 min", joueurs: "1 à 4 enfants",
     niveau: 1, gratuit: true,
@@ -66,7 +67,7 @@
     ],
     intro: {
       titre: "Bonjour de La Réunion !",
-      texte: "Coucou, c’est Pépin ! J’ai posé mon vélo à La Réunion, au pied d’un vrai volcan : le Piton de la Fournaise ! Aujourd’hui, tu deviens un petit scientifique. On va faire une éruption dans la cuisine, chercher pourquoi ça marche, et construire une digue pour protéger un village. Prêt ?",
+      texte: "Coucou, c’est Pépin ! Après les grands vents, j’ai pédalé jusqu’au pied d’un vrai volcan : le Piton de la Fournaise ! Aujourd’hui, tu deviens un petit scientifique. On va faire une éruption dans la cuisine, chercher pourquoi ça marche, et construire une digue pour protéger un village. Prêt ?",
       audio: null
     },
     etapes: [
@@ -122,7 +123,7 @@
     ],
     fin: {
       titre: "Bravo, petit volcanologue !",
-      texte: "Tu as fait jaillir une éruption, trouvé le secret des bulles et protégé le village avec ta digue. Tu mérites ton diplôme de petit scientifique ! Le volcan, on l’admire de loin, avec les gardiens qui le surveillent. Moi, je remonte sur mon vélo… La prochaine fois, on parlera du vent !",
+      texte: "Tu as fait jaillir une éruption, trouvé le secret des bulles et protégé le village avec ta digue. Tu mérites ton diplôme de petit scientifique, et voici ton tampon du volcan ! Le volcan, on l’admire de loin, avec les gardiens qui le surveillent. Et maintenant, je t’emmène de l’autre côté de la Terre : au Japon, le pays des cerisiers en fleurs ! Papa préparera le voyage. À très vite !",
       tampon: { texte: "VOLCAN", couleur: ROUGE, emoji: "🌋" }
     }
   });

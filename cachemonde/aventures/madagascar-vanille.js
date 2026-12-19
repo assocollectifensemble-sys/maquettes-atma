@@ -126,6 +126,7 @@
   window.AVENTURES.push({
     id: "madagascar-vanille", version: 1,
     titre: "Pépin à Madagascar : le secret de la vanille",
+    surnom: "le voyage à Madagascar",            // nom court dit par Pépin sur le chemin (« Finissons d’abord … »)
     pays: "Madagascar", drapeau: "🇲🇬", couleur: ORANGE, emoji: "🦎",
     age: "5-8 ans", dureeJeu: "30-40 min", dureePrep: "15-20 min", joueurs: "1 à 4 enfants",
     niveau: 2, gratuit: true,
@@ -214,7 +215,7 @@
     ],
     intro: {
       titre: "Salama !",
-      texte: "Salama ! Ça veut dire « bonjour » à Madagascar. C’est moi, Pépin le hérisson ! J’ai traversé la mer avec mon vélo jusqu’à Madagascar, la grande île toute proche de La Réunion. Ici vivent des lémuriens, des caméléons et des arbres géants. Je t’ai caché un coffre fermé par un cadenas. Pour l’ouvrir, il te faut 3 chiffres secrets : mes amis vont te les donner. En route !",
+      texte: "Salama ! Ça veut dire « bonjour » à Madagascar. C’est moi, Pépin le hérisson ! Après le Japon, j’ai traversé la mer avec mon vélo jusqu’à Madagascar, la grande île toute proche de La Réunion. Ici vivent des lémuriens, des caméléons et des arbres géants. Je t’ai caché un coffre fermé par un cadenas. Pour l’ouvrir, il te faut 3 chiffres secrets : mes amis vont te les donner. En route !",
       audio: null
     },
     etapes: [
@@ -270,7 +271,7 @@
     ],
     fin: {
       titre: "Misaotra, voyageur !",
-      texte: "« Misaotra », ça veut dire « merci » en malgache ! Merci pour ce beau voyage. Le trésor du coffre est pour toi. Et voici le tampon de Madagascar pour ton passeport ! La vanille, elle, a voyagé de Madagascar et de La Réunion jusqu’aux gâteaux du monde entier. Moi, je remonte sur mon vélo… À très vite pour un nouveau voyage !",
+      texte: "« Misaotra », ça veut dire « merci » en malgache ! Merci pour ce beau voyage. Le trésor du coffre est pour toi. Et voici le tampon de Madagascar pour ton passeport ! La vanille, elle, a voyagé de Madagascar et de La Réunion jusqu’aux gâteaux du monde entier. Et mon voyage continue : de nouvelles aventures arrivent bientôt. Papa te dira quand elles sont prêtes. À très vite, grand voyageur !",
       tampon: { texte: "MADAGASCAR", couleur: ORANGE, emoji: "🦎" }
     }
   });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#2f5d6e">
-  <title>Joyeux Noël Éloha ! Une lettre de Pépin</title>
+  <title>Kazaventure · Joyeux Noël Éloha ! Une lettre de Pépin</title>
   <link rel="icon" href="../icons/icone.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -136,36 +136,46 @@
 
     <div class="bulles" aria-hidden="true">
       <div class="bulle" id="papa">👨<small>🗝️</small></div>
-      <div class="bulle" id="choix">🗺️<small>👆</small></div>
+      <div class="bulle" id="choix">🗺️<small>➜</small></div>
       <div class="bulle tampon" id="tampon">🦔<small>⭐</small></div>
     </div>
 
     <div class="actions">
       <button class="rejouer" id="rejouer" aria-label="Réécouter la lettre">🔁</button>
-      <a class="partir" id="partir" href="../" aria-label="C'est parti : ouvrir les aventures de Pépin"><span class="velo">🚲</span> C'est parti&nbsp;!</a>
+      <a class="partir" id="partir" href="../" aria-label="C'est parti : ouvrir Kazaventure, les aventures de Pépin"><span class="velo">🚲</span> C'est parti&nbsp;!</a>
     </div>
 
-    <p class="parents">Pour les parents : appuyez sur le gros bouton, montez le son, et laissez Pépin raconter. Joyeux Noël 🎄</p>
+    <p class="parents">Pour les parents : appuyez sur le gros bouton, montez le son, et laissez Pépin raconter. Ensuite, « C’est parti ! » ouvre Kazaventure, les aventures de Pépin, une après l’autre. Joyeux Noël 🎄</p>
     <audio id="audio" src="lettre-pepin.mp3" preload="auto"></audio>
   </main>
 
+  <script>window.AUDIO_DOSSIER = "../audio/";</script>
   <script src="../js/pepin.js"></script>
+  <script src="../js/voix.js"></script>
+  <script src="../js/lettre.js"></script>
   <script>
   (function () {
-    /* Étapes du voyage : x, y en % de la carte ; t = moment (s) où Pépin en parle dans lettre-pepin.mp3 */
+    /* Étapes du voyage, dans l'ordre du parcours : x, y en % de la carte.
+       Le moment où chaque étape s'allume vient de js/lettre.js (part du texte lue), calé sur la durée de l'enregistrement. */
     var ETAPES = [
-      { emo: "🌸", drap: "🇯🇵", c: "#e8738a", x: 17, y: 12, t: 13.8, r: "-6deg" },
-      { emo: "🦎", drap: "🇲🇬", c: "#e07a3f", x: 50, y: 10, t: 19.2, r: "5deg" },
-      { emo: "🌋", drap: "🇷🇪", c: "#d9534f", x: 83, y: 14, t: 25.6, r: "-4deg" },
-      { emo: "🌀", drap: "🇷🇪", c: "#3d7fd9", x: 82, y: 38, t: 31.5, r: "6deg" },
-      { emo: "🦜", drap: "🇧🇷", c: "#5e927a", x: 50, y: 40, t: 36.9, r: "-5deg", b: 1 },
-      { emo: "🌌", drap: "🇫🇮", c: "#6a8fc7", x: 18, y: 37, t: 42.0, r: "4deg", b: 1 },
-      { emo: "🦒", drap: "🇰🇪", c: "#d49a2c", x: 18, y: 63, t: 45.8, r: "-6deg", b: 1 },
-      { emo: "🐠", drap: "🇷🇪", c: "#2bb3b1", x: 50, y: 66, t: 50.0, r: "5deg", b: 1 },
-      { emo: "💧", drap: "🇷🇪", c: "#3d7fd9", x: 82, y: 62, t: 53.9, r: "-4deg", b: 1 },
-      { emo: "🐢", drap: "🇷🇪", c: "#81b29a", x: 62, y: 87, t: 57.3, r: "6deg", b: 1 }
+      { emo: "🌀", drap: "🇷🇪", c: "#3d7fd9", x: 20, y: 86, r: "-6deg" },
+      { emo: "🌋", drap: "🇷🇪", c: "#d9534f", x: 50, y: 83, r: "5deg" },
+      { emo: "🌸", drap: "🇯🇵", c: "#e8738a", x: 80, y: 86, r: "-4deg" },
+      { emo: "🦎", drap: "🇲🇬", c: "#e07a3f", x: 82, y: 62, r: "6deg" },
+      { emo: "🦜", drap: "🇧🇷", c: "#5e927a", x: 50, y: 64, r: "-5deg", b: 1 },
+      { emo: "🌌", drap: "🇫🇮", c: "#6a8fc7", x: 18, y: 62, r: "4deg", b: 1 },
+      { emo: "🦒", drap: "🇰🇪", c: "#d49a2c", x: 18, y: 38, r: "-6deg", b: 1 },
+      { emo: "🐠", drap: "🇷🇪", c: "#2bb3b1", x: 50, y: 40, r: "5deg", b: 1 },
+      { emo: "💧", drap: "🇷🇪", c: "#3d7fd9", x: 82, y: 38, r: "-4deg", b: 1 },
+      { emo: "🐢", drap: "🇷🇪", c: "#81b29a", x: 50, y: 14, r: "6deg", b: 1 }
     ];
-    var MOMENTS = { papa: 61.8, choix: 67.6, tampon: 72.4, partir: 76.6 };
+    var PARTS = {}, MOMENTS_PART = {};
+    window.LETTRE.segments.forEach(function (s) {
+      if (s.etape != null) PARTS[s.etape] = s.part;
+      if (s.moment) MOMENTS_PART[s.moment] = s.part;
+    });
+    /* Ancien enregistrement (lettre-pepin.mp3) en attendant le nouveau : remplacé dès que la clé de la lettre figure dans ../audio/manifest.json. */
+    var CLE_LETTRE = window.VOIX.cle(window.LETTRE.texte);
 
     var page = document.getElementById("page"), carte = document.getElementById("carte"), audio = document.getElementById("audio");
     var tete = document.getElementById("tete"), partir = document.getElementById("partir");
@@ -199,15 +209,19 @@
     }
     function montre(id, oui) { document.getElementById(id).classList.toggle("vue", oui); }
     function maj() {
-      var t = audio.currentTime, i = -1;
-      ETAPES.forEach(function (e, k) { if (t >= e.t) i = k; });
+      var d = audio.duration, f = d > 0 && isFinite(d) ? audio.currentTime / d : 0, i = -1;
+      ETAPES.forEach(function (e, k) { if (PARTS[k] != null && f >= PARTS[k]) i = k; });
       va(i);
-      if (t >= MOMENTS.papa) els.forEach(function (el) { el.classList.remove("ici"); });
-      montre("papa", t >= MOMENTS.papa); montre("choix", t >= MOMENTS.choix); montre("tampon", t >= MOMENTS.tampon);
-      if (t >= MOMENTS.partir) partir.classList.add("pret");
+      function passe(m) { return MOMENTS_PART[m] != null && f >= MOMENTS_PART[m]; }
+      if (passe("papa")) els.forEach(function (el) { el.classList.remove("ici"); });
+      montre("papa", passe("papa")); montre("choix", passe("choix")); montre("tampon", passe("tampon"));
+      if (passe("partir")) partir.classList.add("pret");
     }
     audio.addEventListener("timeupdate", maj);
     audio.addEventListener("ended", function () { page.classList.remove("joue"); partir.classList.add("pret"); els.forEach(function (el) { el.classList.add("allume"); el.classList.remove("ici"); }); });
+    window.VOIX.pret.then(function (m) {
+      if (m[CLE_LETTRE] && !audio.dataset.cle) { audio.dataset.cle = CLE_LETTRE; audio.src = "../audio/" + CLE_LETTRE + ".mp3"; }
+    });
     function jouer() {
       page.classList.add("joue");
       var p = audio.play();

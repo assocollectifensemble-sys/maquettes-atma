@@ -25,6 +25,7 @@
   window.AVENTURES.push({
     id: "science-cyclone", version: 1, collection: "science",
     titre: "Pépin et le grand tourbillon",
+    surnom: "le grand tourbillon",            // nom court dit par Pépin sur le chemin (« Finissons d’abord … »)
     pays: "La Réunion", drapeau: "🇷🇪", couleur: BLEU, emoji: "🌀",
     age: "5-8 ans", dureeJeu: "30-45 min", dureePrep: "10 min", joueurs: "1 à 4 enfants",
     niveau: 1, gratuit: true,
@@ -62,8 +63,8 @@
       { id: "carnet", titre: "Mon carnet d’ingénieur (facultatif)", html: carnet, aLaMain: "Sur une feuille, dessine un grand cadre « Ma case » à gauche. À droite, dessine 3 cases « Essai 1, Essai 2, Essai 3 » pour noter les secondes." }
     ],
     intro: {
-      titre: "Ça souffle à La Réunion !",
-      texte: "Coucou, c’est Pépin ! À La Réunion, l’été, il y a parfois un cyclone : un tourbillon géant de vent et de nuages. Alors tout le monde reste bien à l’abri dans sa maison. Aujourd’hui, tu deviens un petit scientifique ! On va fabriquer un tourbillon dans une bouteille, comprendre comment il marche, et construire une case qui tient bon dans le vent. Prêt ?",
+      titre: "Le voyage commence !",
+      texte: "Coucou, c’est moi, Pépin, le petit hérisson voyageur ! Les grands vents de l’océan m’ont porté jusqu’à La Réunion, chez toi. Ils tournaient comme une immense toupie de nuages : un cyclone ! Pendant un cyclone, tout le monde reste bien à l’abri dans sa maison. Aujourd’hui, tu deviens un petit scientifique ! On va fabriquer un tourbillon dans une bouteille, comprendre comment il marche, et construire une case qui tient bon dans le vent. Prêt ?",
       audio: null
     },
     etapes: [
@@ -119,7 +120,7 @@
     ],
     fin: {
       titre: "Bravo, petit météorologue !",
-      texte: "Tu as fait un tourbillon, compris l’œil du cyclone et construit une case qui tient bon dans le vent. Tu mérites ton diplôme de petit scientifique ! Pendant un cyclone, on reste bien à l’abri à la maison, et on écoute les conseils de Météo-France. Moi, je remonte sur mon vélo… À très vite pour une nouvelle expérience !",
+      texte: "Tu as fait un tourbillon, compris l’œil du cyclone et construit une case qui tient bon dans le vent. Tu mérites ton diplôme de petit scientifique, et voici ton premier tampon ! Pendant un cyclone, on reste bien à l’abri à la maison, et on écoute les conseils de Météo-France. Maintenant que le vent est calme, je vais voir le grand volcan de La Réunion. Papa te dira quand on repart : à très vite !",
       tampon: { texte: "CYCLONE", couleur: BLEU, emoji: "🌀" }
     }
   });

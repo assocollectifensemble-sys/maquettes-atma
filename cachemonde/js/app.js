@@ -1,4 +1,4 @@
-/* Moteur Escape Home — piloté entièrement par les fichiers d'aventure (tout le texte d'aventure vient d'eux). */
+/* Moteur Kazaventure (ex-Escape Home) — piloté entièrement par les fichiers d'aventure (tout le texte d'aventure vient d'eux). */
 (function () {
   "use strict";
   var CLE = "escapehome.v1";
@@ -26,6 +26,17 @@
   /* Durée : « courte » si la durée maximale annoncée tient en 40 min. */
   function dureeMax(t) { var n = String(t || "").match(/\d+/g); return n ? +n[n.length - 1] : 0; }
   function dureeCat(t) { return dureeMax(t) <= 40 ? "courte" : "longue"; }
+  /* ---------- Mode famille : le chemin de Pépin ---------- */
+  var VENTE = !!window.MODE_VENTE;   /* false : chemin dans l'ordre, sans catalogue ni abonnement */
+  function rangParcours(id) { var i = (window.PARCOURS || []).indexOf(id); return i < 0 ? 999 : i; }
+  /* Une étape du chemin s'ouvre quand la précédente a son tampon (ou quand le parent a tout débloqué). */
+  function debloquee(av) {
+    if (VENTE || etat.toutDebloque || etat.tampons[av.id]) return true;
+    var i = AV.indexOf(av);
+    return i <= 0 || !!etat.tampons[AV[i - 1].id];
+  }
+  function prochaine() { return AV.filter(function (a) { return !etat.tampons[a.id]; })[0] || null; }
+  function P() { return window.PHRASES; }
   var SCIENCE_TYPES = { waouh: "🤩 Waouh !", pourquoi: "🤔 Pourquoi ?", defi: "🛠️ Défi !", vraievie: "🌴 Dans la vraie vie" };
   var filtres = { collection: "tout", niveau: "tout", duree: "tout" };
 
@@ -201,7 +212,108 @@
     return '<p class="compte-idees" id="compte-idees">' + (nb ? nb + (nb > 1 ? " aventures prêtes à jouer" : " aventure prête à jouer") + (ts.length ? " · " + ts.length + " bientôt" : "") : "Ce mélange arrive bientôt : essaie un autre filtre, d’autres idées t’attendent !") + '</p>' +
       '<div class="catalogue" id="catalogue">' + avs.map(carteAventure).join("") + ts.map(carteTeaser).join("") + '</div>';
   }
+  function cheminHTML() {
+    var suiv = prochaine(), html = "", cote = 0;
+    AV.forEach(function (av) {
+      var fini = !!etat.tampons[av.id], c = esc(av.couleur || "#e07a5f");
+      var lieu = '<span class="etape-lieu">' + esc(av.drapeau || "") + " " + esc(av.pays) + '</span>';
+      if (av === suiv) {
+        html += '<a class="etape-chemin actuelle" href="#/aventure/' + esc(av.id) + '" data-id="' + esc(av.id) + '" style="--c:' + c + '">' +
+          '<span class="pepin-ici">' + PEPIN.velo({ classe: "pepin-velo" }) + '</span>' +
+          '<span class="etape-grande"><span class="etape-emoji">' + esc(av.emoji || "✉️") + '</span>' + lieu +
+          '<span class="etape-titre">' + esc(av.titre) + '</span><span class="btn btn-principal etape-go">▶ On y va !</span></span></a>';
+        return;
+      }
+      cote++;
+      var classe = "etape-chemin " + (cote % 2 ? "cote-g" : "cote-d");
+      if (fini) {
+        var t = (av.fin && av.fin.tampon) || { texte: av.pays, couleur: av.couleur, emoji: "⭐" };
+        html += '<a class="' + classe + ' faite" href="#/aventure/' + esc(av.id) + '" data-id="' + esc(av.id) + '" style="--c:' + c + '" aria-label="Rejouer : ' + esc(av.titre) + '">' +
+          '<span class="etape-rond">' + tamponHTML(t, cote % 2 ? -10 : 8, true) + '</span>' + lieu + '<span class="etape-rejouer">🔁</span></a>';
+      } else if (debloquee(av)) {
+        html += '<a class="' + classe + ' ouverte" href="#/aventure/' + esc(av.id) + '" data-id="' + esc(av.id) + '" style="--c:' + c + '">' +
+          '<span class="etape-rond"><span class="etape-emoji">' + esc(av.emoji || "✉️") + '</span></span>' + lieu + '</a>';
+      } else {
+        html += '<button class="' + classe + ' verrou" data-action="verrou" data-id="' + esc(av.id) + '" style="--c:' + c + '" aria-label="Plus tard : ' + esc(av.titre) + '">' +
+          '<span class="etape-rond"><span class="etape-emoji">' + esc(av.emoji || "✉️") + '</span><span class="cadenas">🔒</span></span>' + lieu + '</button>';
+      }
+    });
+    (window.TEASERS || []).forEach(function (t) {
+      cote++;
+      html += '<button class="etape-chemin ' + (cote % 2 ? "cote-g" : "cote-d") + ' verrou bientot" data-action="bientot" style="--c:' + esc(t.couleur) + '" aria-label="Bientôt : ' + esc(t.titre) + '">' +
+        '<span class="etape-rond"><span class="etape-emoji">' + esc(t.emoji) + '</span><span class="cadenas">🔒</span></span>' +
+        '<span class="etape-lieu">' + esc(t.drapeau) + " " + esc(t.pays) + '</span><span class="tampon-bientot">Bientôt</span></button>';
+    });
+    return '<section class="chemin" id="chemin"><svg class="chemin-trace" aria-hidden="true"><path id="chemin-route" d=""/></svg>' +
+      '<div class="chemin-depart">🎄 Départ</div>' + html + '<div class="chemin-arrivee">🌍</div></section>';
+  }
+  /* Route en pointillés qui relie les étapes du chemin (tracée après l'affichage, selon leur place réelle). */
+  function tracerChemin() {
+    var ch = document.getElementById("chemin"), route = document.getElementById("chemin-route");
+    if (!ch || !route) return;
+    var b = ch.getBoundingClientRect();
+    var pts = [].map.call(ch.querySelectorAll(".chemin-depart, .etape-chemin, .chemin-arrivee"), function (el) {
+      var r = (el.querySelector(".etape-rond, .etape-grande") || el).getBoundingClientRect();
+      return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top];
+    });
+    var svg = route.parentNode;
+    svg.setAttribute("viewBox", "0 0 " + Math.round(b.width) + " " + Math.round(b.height));
+    svg.setAttribute("width", Math.round(b.width)); svg.setAttribute("height", Math.round(b.height));
+    var d = pts.length ? "M " + pts[0].join(" ") : "";
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], z = pts[i], my = (a[1] + z[1]) / 2;
+      d += " C " + a[0] + " " + my + " " + z[0] + " " + my + " " + z[0] + " " + z[1];
+    }
+    route.setAttribute("d", d);
+  }
+  window.addEventListener("resize", tracerChemin);
+  function messageAccueil() {
+    var suiv = prochaine();
+    if (!suiv) return P().accueilTout;
+    return Object.keys(etat.tampons).some(function (id) { return !!trouver(id); }) ? P().accueilSuite(suiv) : P().accueilDebut(suiv);
+  }
+  function ecranChemin() {
+    var nom = window.APP_NOM || "Kazaventure";
+    var msg = messageAccueil();
+    app.innerHTML = '<div class="accueil accueil-chemin"><section class="ciel ciel-court">' +
+      '<div class="soleil"></div><div class="nuage n1"></div><div class="nuage n2"></div>' +
+      '<div class="titre-app"><h1>' + esc(nom) + '</h1><p>' + esc(window.APP_SOUS_TITRE || "") + '</p></div>' + paysage() + '</section>' +
+      '<section class="bulle-pepin"><div class="bulle"><p id="bulle-texte">' + esc(msg) + '</p>' + son(msg) + '</div></section>' +
+      cheminHTML() +
+      '<section class="section">' + passeportHTML() + '</section>' +
+      '<section class="section"><a class="lien-parents" href="#/parents">🔐 Espace des grands</a></section>' +
+      '<footer class="pied">' + esc(nom) + ' · version ' + esc(window.APP_VERSION || "") + '</footer></div>';
+    tracerChemin();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(tracerChemin);
+    setTimeout(tracerChemin, 300);
+    VOIX.auto(msg);
+  }
+  function direPepin(texte) {
+    var bulle = document.getElementById("bulle-texte");
+    if (bulle) bulle.textContent = texte;
+    VOIX.dire(texte);
+  }
+
+  /* ---------- Écran : espace des grands (parent) ---------- */
+  function ecranParents() {
+    var suiv = prochaine();
+    var liste = AV.map(function (av, i) {
+      var etatTxt = etat.tampons[av.id] ? "✔ tampon gagné" : av === suiv ? "▶ prochaine aventure" : debloquee(av) ? "🔓 ouverte" : "🔒 après l’étape " + i;
+      return '<li><b>' + (i + 1) + '. ' + esc(av.titre) + '</b><br><small>' + etatTxt + ' · <a href="#/mj/' + esc(av.id) + '">🧭 préparer</a></small></li>';
+    }).join("");
+    app.innerHTML = barre("Espace des grands", "#/") + '<main class="page parents">' +
+      '<div class="mj-intro">' + PEPIN.tete({ classe: "mj-tete" }) + '<p>Ici, le maître du jeu règle le chemin de Pépin. Les aventures s’ouvrent une par une : chaque tampon ouvre la suivante.</p></div>' +
+      '<h3 class="titre-section">🗺️ Le chemin</h3><ol class="liste-parcours">' + liste + '</ol>' +
+      '<div class="actions">' +
+      (etat.toutDebloque
+        ? '<button class="btn btn-sec" data-action="reverrouiller">🔒 Revenir au chemin pas à pas</button>'
+        : '<button class="btn btn-sec" data-action="tout-debloquer">🔓 Débloquer tout le chemin</button>') +
+      '<button class="btn btn-sec" data-action="parcours-zero">🔁 Remettre le parcours à zéro</button>' +
+      '<p class="message" id="parents-msg" aria-live="polite"></p></div></main>';
+  }
+
   function ecranAccueil() {
+    if (!VENTE) return ecranChemin();
     var nom = window.APP_NOM || "Escape Home";
     var html = '<div class="accueil"><section class="ciel">' +
       '<div class="soleil"></div><div class="nuage n1"></div><div class="nuage n2"></div>' +
@@ -211,7 +323,7 @@
       son("Coucou, moi c'est Pépin ! Je fais le tour du monde à vélo. Je t'envoie des défis de chaque pays, et à La Réunion, des expériences de scientifique. On part ensemble ?") + '</div></section>' +
       '<section class="section catalogue-idees"><h2 class="accroche">Une aventure ce soir, avec ce que tu as sous la main ✨</h2>' +
       '<p class="accroche-sous">Pour les parents : choisis une idée selon l’envie, le matériel et le temps de ce soir.</p>' +
-      barreFiltres() + catalogueHTML() + '</section>' +
+      (window.FILTRES_CATALOGUE !== false ? barreFiltres() : "") + catalogueHTML() + '</section>' +
       '<section class="section">' + passeportHTML() + '</section>' +
       '<section class="section"><a class="carte-abo" href="#/abonnement"><span class="carte-abo-emoji">🎒</span><span><b>Le grand voyage de Pépin</b><br>Un nouveau pays chaque mois, pour toute la famille.</span><span class="fleche">➜</span></a></section>' +
       '<footer class="pied">' + esc(nom) + ' · version ' + esc(window.APP_VERSION || "") + ' · fait avec amour pour les familles voyageuses</footer></div>';
@@ -481,7 +593,6 @@
   }
   function ecranBravo(av, et, p) {
     var dernier = p.i >= av.etapes.length - 1;
-    var texte = (et.bravo || "Bravo !") + " " + (et.explication || "") + " " + (et.savais || "");
     var res = "";
     if (et.type === "defi" && et.mesure && p.mesures[et.id] != null) {
       var rr = (eav(av.id).resultats || {})[et.id];
@@ -493,7 +604,12 @@
       (et.explication ? '<div class="explication"><div class="savais-titre">💡 Voilà pourquoi</div><p>' + esc(et.explication) + '</p>' + son(et.explication) + '</div>' : "") + res +
       (et.savais ? '<div class="savais"><div class="savais-titre">' + (estScience(av) ? "🔬 Le savais-tu ?" : "🌏 " + esc(av.pays)) + '</div><p>' + esc(et.savais) + '</p>' + son(et.savais) + '</div>' : "") +
       '<button class="btn btn-principal" data-action="suivant">' + (dernier ? (estScience(av) ? "🎓 Voir mon diplôme" : "🎉 Voir la surprise") : estScience(av) ? "➜ Étape suivante" : "✉️ Carte suivante") + '</button></main>';
-    VOIX.auto(texte);
+    VOIX.auto([et.bravo || P().bravoDefaut, et.explication, et.savais]);
+  }
+  function suiteChemin(av) {
+    var n = AV[AV.indexOf(av) + 1], t = (window.TEASERS || [])[0];
+    if (n) return { titre: n.titre, pays: n.pays, drapeau: n.emoji || n.drapeau, lien: "#/aventure/" + n.id };
+    return t ? { titre: t.titre + " · bientôt", pays: t.pays, drapeau: t.emoji || t.drapeau, lien: "#/" } : null;
   }
   function ecranFin(av) {
     var f = av.fin || {};
@@ -502,7 +618,7 @@
     var autres = AV.filter(function (x) { return x.id !== av.id && !etat.tampons[x.id]; });
     autres.sort(function (x, y) { return (memeCol(y) ? 1 : 0) - (memeCol(x) ? 1 : 0); });
     var ts = (window.TEASERS || []).filter(memeCol).concat((window.TEASERS || []).filter(function (x) { return !memeCol(x); }));
-    var suite = autres[0] ? { titre: autres[0].titre, pays: autres[0].pays, drapeau: estScience(autres[0]) ? autres[0].emoji || autres[0].drapeau : autres[0].drapeau, lien: "#/aventure/" + autres[0].id }
+    var suite = !VENTE ? suiteChemin(av) : autres[0] ? { titre: autres[0].titre, pays: autres[0].pays, drapeau: estScience(autres[0]) ? autres[0].emoji || autres[0].drapeau : autres[0].drapeau, lien: "#/aventure/" + autres[0].id }
       : ts[0] ? { titre: ts[0].titre, pays: ts[0].pays, drapeau: estScience(ts[0]) ? ts[0].emoji || ts[0].drapeau : ts[0].drapeau, lien: "#/abonnement" } : null;
     app.innerHTML = '<header class="barre"><a class="btn-rond" href="#/" aria-label="Accueil">🏠</a><h1 class="barre-titre">' + esc(av.pays) + ' ' + esc(av.drapeau || "") + '</h1><span class="barre-vide"></span></header>' +
       '<main class="page jeu fin" style="--c:' + esc(av.couleur || "#e07a5f") + '">' + confettis() +
@@ -510,14 +626,14 @@
       '<div class="tampon-anim">' + tamponHTML(t, -12) + '</div></div>' +
       '<h2 class="bravo-titre">' + esc(f.titre || "Bravo !") + '</h2>' +
       '<div class="recit fin-recit"><div class="fin-pepin">' + PEPIN.coucou({ classe: "pepin-coucou" }) + '</div><p>' + esc(f.texte) + '</p>' + son(f.texte, f.audio) + '</div>' +
-      (suite ? '<a class="teaser-suite" href="' + suite.lien + '"><span class="teaser-drapeau">' + esc(suite.drapeau) + '</span><span><small>' + (estScience(av) ? "Prochaine idée" : "Prochain voyage") + '</small><br><b>' + esc(suite.titre) + '</b></span><span class="fleche">➜</span></a>' : "") +
+      (suite ? '<a class="teaser-suite" href="' + suite.lien + '"><span class="teaser-drapeau">' + esc(suite.drapeau) + '</span><span><small>' + (!VENTE ? "Prochaine étape du chemin" : estScience(av) ? "Prochaine idée" : "Prochain voyage") + '</small><br><b>' + esc(suite.titre) + '</b></span><span class="fleche">➜</span></a>' : "") +
       '<div class="actions"><a class="btn btn-principal" href="#/" data-action="voir-passeport">🌍 Voir mon passeport</a>' +
       '<button class="btn btn-sec" data-action="rejouer">🔁 Rejouer cette aventure</button></div></main>';
     VOIX.auto(f.texte, f.audio);
   }
 
   /* ---------- Logique de jeu ---------- */
-  var ENCOURAGEMENTS = ["Presque ! Essaie encore 💪", "Tu y es presque ! Regarde bien et réessaie.", "Bien essayé ! Encore une fois ?", "Ça chauffe ! Essaie encore 🔥"];
+  var ENCOURAGEMENTS = window.PHRASES.encouragements;
   function verifier(av, et, p, valeur) {
     var a = attendu(et);
     var ok = valeur.join("") === a.join("") && (valeur.length === a.length || modeSaisie(et) === "chiffres");
@@ -530,7 +646,7 @@
     var msg = document.getElementById("msg");
     if (msg) { msg.textContent = m; msg.className = "message encourage"; }
     if (zone) { zone.classList.remove("secoue"); void zone.offsetWidth; zone.classList.add("secoue"); }
-    VOIX.dire(m.replace(/[^\p{L}\p{N}\s!?',.]/gu, ""));
+    VOIX.dire(P().sansEmoji(m));
     setTimeout(function () {
       if (location.hash.indexOf("#/jeu/" + av.id) === 0 && partie(av).phase === "jeu" && partie(av).i === p.i) {
         majCases(et, partie(av));
@@ -589,7 +705,7 @@
         verifier(av, et, p, [b.dataset.v]); break;
       case "trouve":
         p = partie(av); et = av.etapes[p.i]; p.trouve[et.id] = true; sauver();
-        if (!modeSaisie(et)) reussir(av, et, p); else { rendre(); VOIX.dire("Super ! Maintenant, tape le code."); }
+        if (!modeSaisie(et)) reussir(av, et, p); else { rendre(); VOIX.dire(P().trouveCode); }
         break;
       case "indice":
         p = partie(av); et = av.etapes[p.i];
@@ -625,6 +741,24 @@
         cpt.replaceWith(tmp.firstChild); cat.replaceWith(tmp.lastChild);
         break;
       case "rejouer": nouvellePartie(av); aller("#/jeu/" + av.id); break;
+      case "verrou": {
+        var cible = trouver(b.dataset.id), suiv = prochaine();
+        b.classList.remove("secoue"); void b.offsetWidth; b.classList.add("secoue");
+        if (suiv) direPepin(AV.indexOf(cible) === AV.indexOf(suiv) + 1 ? P().verrouJusteApres(suiv) : P().verrouPlusTard(suiv));
+        break;
+      }
+      case "bientot":
+        b.classList.remove("secoue"); void b.offsetWidth; b.classList.add("secoue");
+        direPepin(P().bientot(prochaine())); break;
+      case "tout-debloquer": etat.toutDebloque = true; sauver(); rendre(); document.getElementById("parents-msg").textContent = "Tout le chemin est ouvert ✔"; break;
+      case "reverrouiller": etat.toutDebloque = false; sauver(); rendre(); document.getElementById("parents-msg").textContent = "Le chemin s’ouvre à nouveau pas à pas ✔"; break;
+      case "parcours-zero":
+        if (b.dataset.sur === "1") {
+          etat.tampons = {}; etat.toutDebloque = false;
+          AV.forEach(function (x) { eav(x.id).partie = null; });
+          sauver(); rendre(); document.getElementById("parents-msg").textContent = "Parcours remis à zéro : Pépin repart du début ✔";
+        } else { b.dataset.sur = "1"; b.textContent = "🔁 Appuie encore pour confirmer"; }
+        break;
       case "tb-indice":
         p = partie(av); et = av.etapes[p.i];
         p.indices[et.id] = Math.min((p.indices[et.id] || 0) + 1, (et.indices || []).length); sauver(); rendre();
@@ -726,15 +860,16 @@
     var h = location.hash || "#/";
     var m;
     document.body.className = "";
-    if ((m = h.match(/^#\/aventure\/([^/]+)/))) { var a = trouver(decodeURIComponent(m[1])); return a ? ecranFiche(a) : aller("#/"); }
+    if ((m = h.match(/^#\/aventure\/([^/]+)/))) { var a = trouver(decodeURIComponent(m[1])); return a && debloquee(a) ? ecranFiche(a) : aller("#/"); }
+    if (h === "#/parents") return mjOuvert() ? ecranParents() : ecranPorte(h);
     if ((m = h.match(/^#\/mj\/([^/]+)(\/partie)?/))) {
       var b = trouver(decodeURIComponent(m[1]));
       if (!b) return aller("#/");
       if (!mjOuvert()) return ecranPorte(h);
       return m[2] ? ecranTableau(b) : ecranMJ(b);
     }
-    if ((m = h.match(/^#\/jeu\/([^/]+)/))) { var c = trouver(decodeURIComponent(m[1])); if (!c) return aller("#/"); document.body.className = "en-jeu"; return ecranJeu(c); }
-    if (h === "#/abonnement") return ecranAbonnement();
+    if ((m = h.match(/^#\/jeu\/([^/]+)/))) { var c = trouver(decodeURIComponent(m[1])); if (!c || !debloquee(c)) return aller("#/"); document.body.className = "en-jeu"; return ecranJeu(c); }
+    if (h === "#/abonnement") return VENTE ? ecranAbonnement() : aller("#/");
     return ecranAccueil();
   }
 
@@ -743,11 +878,12 @@
   window.chargerAventures().then(function (liste) {
     var vus = {};
     AV = liste.filter(function (a) { if (!a || !a.id || vus[a.id] || !Array.isArray(a.etapes)) return false; vus[a.id] = 1; return true; });
-    AV.sort(function (x, y) { return (y.gratuit ? 1 : 0) - (x.gratuit ? 1 : 0) || (x.niveau || 1) - (y.niveau || 1) || (x.ordre || 99) - (y.ordre || 99); });
+    if (VENTE) AV.sort(function (x, y) { return (y.gratuit ? 1 : 0) - (x.gratuit ? 1 : 0) || (x.niveau || 1) - (y.niveau || 1) || (x.ordre || 99) - (y.ordre || 99); });
+    else AV.sort(function (x, y) { return rangParcours(x.id) - rangParcours(y.id); });
     rendre();
   });
   if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () { /* hors-ligne indisponible ici */ }); });
   }
-  window.EH = { etat: function () { return etat; }, aventures: function () { return AV; } };
+  window.EH = { etat: function () { return etat; }, aventures: function () { return AV; }, debloquee: function (id) { var a = trouver(id); return !!a && debloquee(a); }, prochaine: function () { var a = prochaine(); return a ? a.id : null; } };
 })();

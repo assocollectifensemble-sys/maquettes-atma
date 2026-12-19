@@ -102,6 +102,7 @@
   window.AVENTURES.push({
     id: "japon-cerisier", version: 1,
     titre: "Pépin au Japon : le colis du cerisier",
+    surnom: "le voyage au Japon",            // nom court dit par Pépin sur le chemin (« Finissons d’abord … »)
     pays: "Japon", drapeau: "🇯🇵", couleur: ROSE, emoji: "🌸",
     age: "5-8 ans", dureeJeu: "30-40 min", dureePrep: "15 min", joueurs: "1 à 4 enfants",
     niveau: 1, gratuit: true,
@@ -195,7 +196,7 @@
     ],
     intro: {
       titre: "Konnichiwa !",
-      texte: "Coucou, c’est moi, Pépin le hérisson ! Je pédale au Japon, le pays des cerisiers en fleurs. Je t’ai envoyé cinq cartes postales et un colis secret, tous cachés dans ta maison. Chaque carte a un petit défi. Trouve-les une par une : à la fin, le colis sera pour toi ! En route !",
+      texte: "Coucou, c’est moi, Pépin le hérisson ! Après le volcan, nous voilà au Japon, le pays des cerisiers en fleurs. Je t’ai envoyé cinq cartes postales et un colis secret, tous cachés dans ta maison. Chaque carte a un petit défi. Trouve-les une par une : à la fin, le colis sera pour toi ! En route !",
       audio: null
     },
     etapes: [
@@ -244,7 +245,7 @@
     ],
     fin: {
       titre: "Arigatō, voyageur !",
-      texte: "« Arigatō », ça veut dire « merci » en japonais ! Merci pour ce beau voyage. Ouvre vite le colis : une surprise t’attend. Et voici le tampon du Japon pour ton passeport ! Au printemps, les familles japonaises pique-niquent sous les cerisiers en fleurs : c’est le hanami. Moi, je remonte sur mon vélo… À très vite pour un nouveau voyage !",
+      texte: "« Arigatō », ça veut dire « merci » en japonais ! Merci pour ce beau voyage. Ouvre vite le colis : une surprise t’attend. Et voici le tampon du Japon pour ton passeport ! Au printemps, les familles japonaises pique-niquent sous les cerisiers en fleurs : c’est le hanami. Prochain voyage : Madagascar, la grande île voisine de La Réunion, au doux parfum de vanille. Je remonte sur mon vélo… À très vite !",
       tampon: { texte: "JAPON", couleur: ROSE, emoji: "🗻" }
     }
   });
