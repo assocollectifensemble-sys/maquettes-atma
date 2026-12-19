@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12806f">
+<title>L'alphabet magique de Croki · Croc Parc</title>
+<style>
+
+@font-face{font-family:"Fredoka";src:url(assets/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(assets/fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--vert:#12806f;--vert2:#2c8a4f;--jaune:#ffd23f;--orange:#ff8a1f;--creme:#fff8e6;--encre:#1d2b36;
+--titre:"Fredoka",system-ui,Arial,Helvetica;--texte:"Nunito",system-ui,Arial,Helvetica}
+*{box-sizing:border-box}
+
+html,body{margin:0;min-height:100%;background:linear-gradient(170deg,#fff3c4 0%,#fff8e6 40%,#e6f6ee 100%);font-family:var(--texte);color:var(--encre)}
+body{display:flex;justify-content:center}
+main{width:100%;max-width:560px;min-height:100dvh;padding:16px 16px 96px;position:relative}
+h1,h2{font-family:var(--titre);line-height:1.1;margin:.2em 0}
+h1{font-size:2rem;color:var(--vert);text-align:center}
+h1 small{display:block;font-size:1rem;color:var(--orange)}
+h2{font-size:1.45rem;color:var(--vert)}
+.ecran{display:none;flex-direction:column;gap:14px;animation:entre .35s ease}
+.ecran.actif{display:flex}
+@keyframes entre{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.croki{width:min(52vw,220px);align-self:center;filter:drop-shadow(0 6px 8px #0002)}
+.croki.petit{width:min(32vw,130px)}
+.bulle-dial{background:#fff;border:3px solid var(--jaune);border-radius:20px;padding:12px 14px;font-size:1.05rem;line-height:1.45;margin:0}
+.btn{font-family:var(--titre);font-size:1.2rem;border:0;border-radius:999px;padding:14px 22px;background:var(--orange);color:#fff;box-shadow:0 4px 0 #c45f00;cursor:pointer;min-height:52px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c45f00}
+.btn.vert{background:var(--vert);box-shadow:0 4px 0 #0a5a4e}
+.btn.clair{background:#fff;color:var(--vert);box-shadow:0 3px 0 #b9d8cc;border:2px solid var(--vert)}
+.rangee{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+input[type=text]{font:inherit;font-size:1.1rem;padding:12px 14px;border:3px solid var(--vert);border-radius:14px;width:100%}
+.carte-q{background:#fff;border:3px solid var(--c);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.carte-q header{display:flex;align-items:center;gap:10px;font-family:var(--titre);color:var(--c);font-size:1.15rem}
+.qq{font-weight:800;font-size:1.15rem;margin:0}
+.reps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rep{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:1.05rem;background:#fffbea;border:3px solid #e8dcae;border-radius:18px;padding:10px 12px;cursor:pointer;min-height:56px;color:var(--encre)}
+.rep.choisi{border-color:var(--c);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.num{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--jaune);border:2.5px solid var(--encre);display:grid;place-items:center;font-family:var(--titre);font-weight:700;font-size:1.3rem}
+.savais{background:#e6f6ee;border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;margin:0;font-size:.98rem}
+.savais b{font-family:var(--titre);color:var(--c)}
+.astuce{font-size:.92rem;color:#3d4d48;margin:0}
+.progression{display:flex;gap:6px;justify-content:center}
+.progression span{width:28px;height:8px;border-radius:4px;background:#d6e5de}
+.progression span.fait{background:var(--vert)}
+.progression span.ici{background:var(--orange)}
+.carnet{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.carnet label{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border-radius:16px;padding:8px 4px;border:2px solid #d6e5de;font-size:.8rem}
+.carnet input{width:100%;max-width:70px;text-align:center;font-family:var(--titre);font-size:1.6rem;border:3px solid var(--encre);border-radius:12px;padding:6px 0}
+.carnet label.bravo input{border-color:var(--vert);background:#e6f6ee}
+.carnet label.relis input{border-color:var(--orange);background:#fff3c4}
+.message{min-height:1.5em;font-weight:800;text-align:center;margin:0;font-size:1.05rem;color:var(--vert)}
+.grille{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cel{background:#fff;border:2px solid var(--vert);border-radius:10px;display:flex;flex-direction:column;align-items:center;padding:4px 0;transition:transform .3s,background .3s}
+.cel .n{font-family:var(--titre);font-weight:700;background:var(--jaune);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;border:1.5px solid var(--encre)}
+.cel .l{font-family:var(--titre);font-weight:700;font-size:1.15rem;color:var(--vert)}
+.cel.brille{background:var(--jaune);transform:scale(1.18)}
+.mot{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.mot .t{width:40px;height:52px;border-radius:10px;border:3px solid var(--orange);background:#fffbea;display:grid;place-items:center;font-family:var(--titre);font-size:1.9rem;font-weight:700;color:var(--vert)}
+.mot .t.pose{animation:pop .45s ease}
+.mot .esp{width:14px}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.diplome{background:#fff;border:6px double var(--vert);border-radius:20px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.diplome .grand{font-family:var(--titre);font-size:2.2rem;color:var(--orange);margin:0}
+.diplome .prenom{font-family:var(--titre);font-size:1.7rem;color:var(--vert);margin:0}
+#confettis{position:fixed;inset:0;pointer-events:none;z-index:9}
+.pied{font-size:.78rem;color:#5b6b66;text-align:center}
+.cache{display:none}
+@media (min-width:700px){main{padding-top:32px}}
+@media print{.btn,.rangee,.pied,#confettis{display:none}.ecran{display:none}#e-diplome{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="confettis"></canvas>
+<main>
+
+<section class="ecran actif" id="e-accueil">
+  <h1>L'alphabet magique<small>la chasse aux affiches de Croki</small></h1>
+  <img class="croki" src="assets/img/croki-accueil-salut.webp" alt="Croki le crocodile te salue">
+  <p class="bulle-dial">Coucou ! Je voulais souhaiter la bonne année à tous mes amis du parc, <b>en créole</b>… Un coup de vent a fait voler mes lettres, et chaque animal en a attrapé une ! Réponds à une question par affiche : chaque bonne réponse te donne un <b>numéro</b>. À la fin, l'<b>alphabet magique</b> transforme tes numéros en lettres !</p>
+  <label for="prenom"><b>Ton prénom (pour ton diplôme) :</b></label>
+  <input type="text" id="prenom" autocomplete="off" placeholder="Ex. : Léa">
+  <div class="rangee"><button class="btn" id="go">C'est parti !</button></div>
+  <p class="pied">Dès 6-7 ans avec les parents. Pour les plus petits, un parent lit la question à voix haute.</p>
+</section>
+
+<section class="ecran" id="e-question">
+  <div class="progression" id="prog"></div>
+  <div class="carte-q" id="carteQ"></div>
+  <div class="rangee">
+    <button class="btn clair" id="prec">◀ Affiche d'avant</button>
+    <button class="btn vert" id="suiv">Affiche suivante ▶</button>
+  </div>
+</section>
+
+<section class="ecran" id="e-carnet">
+  <h2>Mon carnet de numéros</h2>
+  <p class="bulle-dial">Voici tes {N} numéros, dans l'ordre des affiches. Tu peux encore les modifier. Prêt ? Appuie sur « Vérifier » !</p>
+  <div class="carnet" id="carnet"></div>
+  <p class="message" id="msg" aria-live="polite"></p>
+  <div class="rangee">
+    <button class="btn clair" id="retour">◀ Revoir les affiches</button>
+    <button class="btn vert" id="verifier">Vérifier</button>
+  </div>
+</section>
+
+<section class="ecran" id="e-decode">
+  <h2>L'alphabet magique s'allume…</h2>
+  <div class="mot" id="mot"></div>
+  <div class="grille" id="grille"></div>
+  <p class="bulle-dial cache" id="finDecode"></p>
+  <div class="rangee cache" id="versFete"><button class="btn" id="fete">Je crie le mot magique !</button></div>
+</section>
+
+<section class="ecran" id="e-fete">
+  <img class="croki" src="assets/img/croki-victoire-medaille.webp" alt="Croki tout content avec sa médaille">
+  <div class="diplome" id="e-diplome">
+    <p>Diplôme de</p>
+    <p class="grand">Super Marmaille</p>
+    <p>remis à</p>
+    <p class="prenom" id="dipPrenom">Super détective</p>
+    <p>qui a retrouvé le mot magique de Croki :<br><b style="font-family:var(--titre);font-size:1.6rem;color:var(--vert)" id="dipMot"></b></p>
+    <p id="dipTrad"></p>
+    <p class="pied" id="dipDate"></p>
+  </div>
+  <p class="bulle-dial">Cours à l'accueil du parc et crie <b id="criMot"></b> bien fort : une surprise t'attend !</p>
+  <div class="rangee"><button class="btn clair" id="rejouer">Rejouer</button><button class="btn vert" onclick="window.print()">Imprimer le diplôme</button></div>
+</section>
+
+</main>
+<script>
+const JEU = {"mot": "BONE ANÉ", "motAffiche": "Bone ané !", "traduction": "Bonne année !", "prononciation": "bonn-a-né", "table": {"1": "D", "2": "Z", "3": "K", "4": "R", "5": "W", "6": "E", "7": "M", "8": "G", "9": "U/V", "10": "Y", "11": "B", "12": "L", "13": "S", "14": "N", "15": "X", "16": "F", "17": "O", "18": "I/J", "19": "P", "20": "Q", "21": "H", "22": "T", "23": "C", "24": "A"}, "code": [11, 17, 14, 6, 24, 14, 6], "questions": [{"balise": 1, "animal": "Crocodiles du Nil", "court": "Croco", "couleur": "#12806f", "question": "Combien de temps le crocodile du Nil reste-t-il sous l'eau en retenant son souffle ?", "fait": "Le crocodile du Nil peut rester près d'une heure sous l'eau en retenant son souffle.", "source": "Appli Croki v28 (validée par le parc)", "lettre": "B", "reponses": [{"t": "Près d'une heure", "n": 11}, {"t": "Une semaine entière", "n": 14}, {"t": "Le temps d'un éternuement", "n": 13}], "svg": "<svg class=\"pastille\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#12806f\"/><path d=\"M6 30c6-8 18-10 30-8 6 1 10-2 16-2 3 0 5 2 5 4 0 3-3 4-7 4H40c-8 0-16 4-26 4-4 0-8-1-8-2z\" fill=\"#fff\"/><circle cx=\"46\" cy=\"22\" r=\"2.4\" fill=\"#123\"/></svg>"}, {"balise": 2, "animal": "Paons", "court": "Paon", "couleur": "#5b3fa0", "question": "Jusqu'à quelle hauteur le paon saute-t-il d'un seul bond ?", "fait": "Malgré sa grande traîne, le paon saute à plus de 1,70 m d'un seul bond.", "source": "Appli Croki v28 (validée par le parc)", "lettre": "O", "reponses": [{"t": "La hauteur d'une petite fourmi", "n": 18}, {"t": "Jusqu'à la Lune", "n": 16}, {"t": "Plus haut que papa : plus de 1,70 m", "n": 17}], "svg": "<svg class=\"pastille\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#5b3fa0\"/><circle cx=\"32\" cy=\"28\" r=\"18\" fill=\"#fff\" opacity=\".35\"/><circle cx=\"32\" cy=\"34\" r=\"6\" fill=\"#fff\"/><circle cx=\"32\" cy=\"24\" r=\"3\" fill=\"#fff\"/></svg>"}, {"balise": 3, "animal": "Makis catta", "court": "Maki", "couleur": "#b7791f", "question": "Qui dirige la troupe des makis catta ?", "fait": "Chez les makis catta, la troupe est dirigée par une femelle.", "source": "Wikipédia, « Maki catta »", "lettre": "N", "reponses": [{"t": "Une femelle : la cheffe", "n": 14}, {"t": "Un perroquet voisin", "n": 5}, {"t": "Le plus petit bébé", "n": 7}], "svg": "<svg class=\"pastille\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#b7791f\"/><circle cx=\"32\" cy=\"26\" r=\"11\" fill=\"#fff\"/><circle cx=\"28\" cy=\"25\" r=\"2.2\" fill=\"#123\"/><circle cx=\"36\" cy=\"25\" r=\"2.2\" fill=\"#123\"/><path d=\"M44 36c8 4 10 12 4 16\" stroke=\"#fff\" stroke-width=\"4\" fill=\"none\" stroke-dasharray=\"4 3\"/></svg>"}, {"balise": 4, "animal": "Grande volière (inséparables)", "court": "Inséparables", "couleur": "#d1456b", "question": "Comment vivent les inséparables ?", "fait": "Les inséparables forment des couples pour la vie et restent collés l'un à l'autre.", "source": "Appli Croki v28 (validée par le parc)", "lettre": "E", "reponses": [{"t": "Dans l'eau, comme des poissons", "n": 16}, {"t": "En couple, pour la vie", "n": 6}, {"t": "Chacun dans son coin, en solitaire", "n": 8}], "svg": "<svg class=\"pastille\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#d1456b\"/><ellipse cx=\"25\" cy=\"32\" rx=\"10\" ry=\"12\" fill=\"#fff\"/><ellipse cx=\"40\" cy=\"32\" rx=\"10\" ry=\"12\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"24\" cy=\"27\" r=\"2\" fill=\"#123\"/><circle cx=\"41\" cy=\"27\" r=\"2\" fill=\"#123\"/></svg>"}, {"balise": 5, "animal": "Oies", "court": "Oie", "couleur": "#1f7fb0", "question": "Comment s'appelle le cri de l'oie ?", "fait": "Le cri de l'oie s'appelle le cacardement : l'oie cacarde.", "source": "Wiktionnaire, « cacardement »", "lettre": "A", "reponses": [{"t": "Le miaulement", "n": 17}, {"t": "Le cacardement", "n": 24}, {"t": "Le rugissement", "n": 14}], "svg": "<svg class=\"pastille\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#1f7fb0\"/><ellipse cx=\"30\" cy=\"38\" rx=\"16\" ry=\"9\" fill=\"#fff\"/><path d=\"M40 34c2-10 0-18 6-20 4-1 6 2 4 4\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M50 16l6 2-6 2z\" fill=\"#ffb020\"/></svg>"}, {"balise": 6, "animal": "Chèvres naines & mini-ferme", "court": "Chèvre", "couleur": "#9a6a2f", "question": "Combien d'estomacs a la chèvre ?", "fait": "La chèvre est un ruminant : elle a 4 estomacs pour bien digérer l'herbe.", "source": "Appli Croki v28 (validée par le parc)", "lettre": "N", "reponses": [{"t": "1 estomac", "n": 22}, {"t": "10 estomacs", "n": 11}, {"t": "4 estomacs", "n": 14}], "svg": "<svg class=\"pastille\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#9a6a2f\"/><ellipse cx=\"32\" cy=\"34\" rx=\"14\" ry=\"11\" fill=\"#fff\"/><path d=\"M22 24l-6-8M42 24l6-8\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"32\" r=\"2\" fill=\"#123\"/><circle cx=\"37\" cy=\"32\" r=\"2\" fill=\"#123\"/></svg>"}, {"balise": 7, "animal": "Iguane vert", "court": "Iguane", "couleur": "#2c8a4f", "question": "Combien d'œufs l'iguane verte pond-elle d'un coup, au maximum ?", "fait": "L'iguane verte pond jusqu'à 60 œufs d'un coup.", "source": "Appli Croki v28 (validée par le parc)", "lettre": "É", "reponses": [{"t": "1 000 œufs", "n": 13}, {"t": "Jusqu'à 60 œufs", "n": 6}, {"t": "2 œufs", "n": 18}], "svg": "<svg class=\"pastille\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#2c8a4f\"/><path d=\"M8 36c10-10 26-12 40-6 4 2 8 2 10 0\" stroke=\"#fff\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"28\" r=\"2.2\" fill=\"#123\"/><path d=\"M20 30l3-6 3 6 3-6 3 6\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/></svg>"}]};
+(function(){
+  const Q = JEU.questions, N = Q.length, $ = s => document.querySelector(s);
+  const etat = { i: 0, choix: Array(N).fill(""), prenom: "" };
+  document.querySelectorAll('.bulle-dial').forEach(b => b.innerHTML = b.innerHTML.replace('{N}', N));
+
+  function montre(id){ document.querySelectorAll('.ecran').forEach(e => e.classList.toggle('actif', e.id === id)); window.scrollTo(0,0); }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function afficheQuestion(){
+    const q = Q[etat.i];
+    $('#prog').innerHTML = Q.map((_, k) => `<span class="${k === etat.i ? 'ici' : (etat.choix[k] ? 'fait' : '')}"></span>`).join('');
+    const c = $('#carteQ'); c.style.setProperty('--c', q.couleur);
+    c.innerHTML = `<header>${q.svg}<span>Affiche n°${q.balise} · ${esc(q.animal)}</span></header>
+      <p class="qq">${esc(q.question)}</p>
+      <ul class="reps">${q.reponses.map(r => `<li><button class="rep ${String(r.n) === etat.choix[etat.i] ? 'choisi' : ''}" data-n="${r.n}"><span class="num">${r.n}</span><span>${esc(r.t)}</span></button></li>`).join('')}</ul>
+      <p class="astuce">Indice : sur l'affiche, lis le cadre <b>« Le savais-tu ? »</b>. Touche la bonne réponse : son numéro file dans ton carnet.</p>
+      <p class="savais cache" id="note"></p>`;
+    c.querySelectorAll('.rep').forEach(b => b.onclick = () => {
+      etat.choix[etat.i] = b.dataset.n;
+      c.querySelectorAll('.rep').forEach(x => x.classList.toggle('choisi', x === b));
+      const note = $('#note'); note.classList.remove('cache');
+      note.innerHTML = `<b>Numéro ${b.dataset.n} noté !</b> Il est rangé dans la case n°${etat.i + 1} de ton carnet.`;
+      $('#prog').children[etat.i].className = 'ici';
+    });
+    $('#prec').style.visibility = etat.i ? 'visible' : 'hidden';
+    $('#suiv').textContent = etat.i === N - 1 ? 'Mon carnet ▶' : 'Affiche suivante ▶';
+  }
+
+  function afficheCarnet(){
+    $('#carnet').innerHTML = Q.map((q, k) => `<label style="--c:${q.couleur}" id="case${k}">${q.svg.replace(/width="44" height="44"/, 'width="30" height="30"')}<span>${k + 1}. ${esc(q.court)}</span><input inputmode="numeric" pattern="[0-9]*" maxlength="2" value="${etat.choix[k]}" data-k="${k}" aria-label="Numéro de l'affiche ${q.balise}"></label>`).join('');
+    $('#carnet').querySelectorAll('input').forEach(inp => inp.oninput = () => { inp.value = inp.value.replace(/\D/g, ''); etat.choix[+inp.dataset.k] = inp.value; inp.parentNode.className = ''; });
+    $('#msg').textContent = '';
+  }
+
+  function verifier(){
+    const bons = Q.map((q, k) => String(JEU.code[k]) === String(etat.choix[k]).trim());
+    const nb = bons.filter(Boolean).length;
+    Q.forEach((q, k) => { $('#case' + k).className = etat.choix[k] === '' ? '' : (bons[k] ? 'bravo' : 'relis'); });
+    if (nb === N) { $('#msg').textContent = 'Bravo, tes ' + N + ' numéros sont parfaits ! L\'alphabet magique se réveille…'; setTimeout(decoder, 900); return; }
+    const aRelire = Q.filter((q, k) => !bons[k]).map(q => 'n°' + q.balise);
+    $('#msg').innerHTML = `Super, déjà ${nb} numéro${nb > 1 ? 's' : ''} sur ${N} ! Il te reste à retrouver : affiche ${aRelire.join(', ')}. Relis son « Le savais-tu ? », tu y es presque !`;
+  }
+
+  function decoder(){
+    montre('e-decode');
+    const lettres = [...JEU.mot];
+    $('#mot').innerHTML = lettres.map(l => l === ' ' ? '<span class="esp"></span>' : '<span class="t"></span>').join('');
+    $('#grille').innerHTML = Object.keys(JEU.table).map(n => `<div class="cel" data-n="${n}"><span class="n">${n}</span><span class="l">${esc(JEU.table[n])}</span></div>`).join('');
+    const cases = [...document.querySelectorAll('#mot .t')];
+    let k = 0;
+    const pas_ = () => {
+      document.querySelectorAll('.cel.brille').forEach(c => c.classList.remove('brille'));
+      if (k >= N) { finDecode(); return; }
+      const cel = document.querySelector(`.cel[data-n="${JEU.code[k]}"]`); cel.classList.add('brille');
+      cases[k].textContent = Q[k].lettre; cases[k].classList.add('pose');
+      k++; setTimeout(pas_, 850);
+    };
+    setTimeout(pas_, 500);
+  }
+
+  function finDecode(){
+    const f = $('#finDecode'); f.classList.remove('cache');
+    f.innerHTML = `<b>${esc(JEU.motAffiche)}</b> C'est « ${esc(JEU.traduction)} » en créole réunionnais ! On dit <b>${esc(JEU.prononciation)}</b>. Tu as vu ? Le N et le E sont venus deux fois : même lettre, même numéro !`;
+    $('#versFete').classList.remove('cache');
+  }
+
+  function fete(){
+    montre('e-fete');
+    $('#dipPrenom').textContent = etat.prenom || 'Super détective';
+    $('#dipMot').textContent = JEU.motAffiche; $('#criMot').textContent = '« ' + JEU.motAffiche + ' »';
+    $('#dipTrad').textContent = '« ' + JEU.traduction + ' » en créole réunionnais';
+    $('#dipDate').textContent = 'Croc Parc · ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    confettis();
+  }
+
+  function confettis(){
+    const cv = $('#confettis'), cx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cols = ['#ffd23f', '#ff8a1f', '#12806f', '#2c8a4f', '#d1456b', '#1f7fb0'];
+    const p = Array.from({ length: 140 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height, v: 2 + Math.random() * 3, r: 4 + Math.random() * 5, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6 }));
+    let t = 0;
+    (function boucle(){
+      cx.clearRect(0, 0, cv.width, cv.height);
+      p.forEach(o => { o.y += o.v; o.a += .1; cx.fillStyle = o.c; cx.fillRect(o.x + Math.sin(o.a) * 8, o.y, o.r, o.r * 1.6); });
+      if (++t < 260) requestAnimationFrame(boucle); else cx.clearRect(0, 0, cv.width, cv.height);
+    })();
+  }
+
+  $('#go').onclick = () => { etat.prenom = $('#prenom').value.trim(); etat.i = 0; montre('e-question'); afficheQuestion(); };
+  $('#prec').onclick = () => { if (etat.i > 0) { etat.i--; afficheQuestion(); window.scrollTo(0,0); } };
+  $('#suiv').onclick = () => { if (etat.i < N - 1) { etat.i++; afficheQuestion(); window.scrollTo(0,0); } else { afficheCarnet(); montre('e-carnet'); } };
+  $('#retour').onclick = () => { etat.i = 0; montre('e-question'); afficheQuestion(); };
+  $('#verifier').onclick = verifier;
+  $('#fete').onclick = fete;
+  $('#rejouer').onclick = () => { etat.choix = Array(N).fill(''); montre('e-accueil'); };
+  window.__JEU__ = { etat, verifier, decoder };
+})();
+</script>
+</body>
+</html>

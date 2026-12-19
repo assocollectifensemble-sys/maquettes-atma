@@ -1,0 +1,123 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Carnet · L'alphabet magique de Croki</title><style>
+@font-face{font-family:"Fredoka";src:url(assets/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(assets/fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--vert:#12806f;--vert2:#2c8a4f;--jaune:#ffd23f;--orange:#ff8a1f;--creme:#fff8e6;--encre:#1d2b36;
+--titre:"Fredoka",system-ui,Arial,Helvetica;--texte:"Nunito",system-ui,Arial,Helvetica}
+*{box-sizing:border-box}
+
+@page{size:A4 landscape;margin:0}
+html,body{margin:0;background:#e9efe9;font-family:var(--texte);color:var(--encre)}
+.feuille{width:297mm;height:210mm;margin:8mm auto;display:grid;grid-template-columns:1fr 1fr;background:#fff;box-shadow:0 2px 12px #0002;page-break-after:always;break-after:page;overflow:hidden}
+.feuille:last-child{page-break-after:auto;break-after:auto}
+.page{position:relative;height:210mm;padding:7mm 9mm;border-right:1px dashed #c9d6cf;display:flex;flex-direction:column;gap:2.2mm;overflow:hidden}
+.page:last-child{border-right:0}
+.etiquette{position:absolute;bottom:3mm;right:8mm;font-size:8pt;color:#7a8a86}
+h1,h2,h3{font-family:var(--titre);margin:0;line-height:1.1}
+.couv{background:linear-gradient(170deg,#fff3c4 0%,#fff 45%,#e6f6ee 100%)}
+.couv h1{font-size:27pt;color:var(--vert)}
+.couv h1 span{display:block;font-size:15pt;color:var(--orange)}
+.couv .croki{width:46mm;align-self:center}
+.histoire{font-size:11.5pt;line-height:1.4;background:#fff;border:3px solid var(--jaune);border-radius:5mm;padding:3mm 4mm;margin:0}
+.etapes{margin:0;padding-left:6mm;font-size:10.5pt;line-height:1.45}
+.etapes b{color:var(--vert)}
+.nom{font-family:var(--titre);font-size:12pt;border-bottom:2px dotted var(--vert);padding-bottom:2mm}
+.feuilles{width:30mm;align-self:center}
+.q{border:2.5px solid var(--c);border-radius:4mm;padding:1.2mm 3mm;background:#fff}
+.q header{display:flex;align-items:center;gap:2mm;font-size:10pt}
+.q header b{font-family:var(--titre);color:var(--c);font-size:11.5pt}
+.q header>div:nth-child(2){flex:1}
+.case-num{display:flex;flex-direction:column;align-items:center;font-size:7.5pt;color:#555}
+.case{display:inline-block;width:12mm;height:9mm;border:2.5px solid var(--encre);border-radius:2.5mm;background:#fff}
+.qq{font-weight:800;font-size:10.5pt;margin:.8mm 0}
+.reps{list-style:none;margin:0;padding:0;display:grid;gap:.8mm}
+.rep{display:flex;align-items:center;gap:2.5mm;font-size:10pt}
+.bulle{flex:0 0 auto;width:7.5mm;height:7.5mm;border-radius:50%;background:var(--jaune);border:2px solid var(--encre);display:grid;place-items:center;font-family:var(--titre);font-weight:700;font-size:11pt}
+.src{font-size:7pt;color:#6b7a76;margin:1mm 0 0}
+.psst{background:#fff3c4;border-radius:4mm;padding:2.5mm 3.5mm;font-size:10pt;margin:0;border:2px dashed var(--orange)}
+.bande{display:flex;justify-content:center;gap:1.6mm;align-items:flex-start}
+.bande .col{display:flex;flex-direction:column;align-items:center;gap:1mm}
+.bande .col small{font-size:7pt;color:#666}
+.bande .case.num{width:13mm;height:12mm}
+.bande .case.lettre{width:13mm;height:15mm;border-color:var(--orange);border-width:3px;background:#fffbea}
+.espace{width:5mm}
+h2{color:var(--vert);font-size:17pt}
+.decode{background:linear-gradient(170deg,#e6f6ee,#fff 60%)}
+.mode{font-size:10.5pt;line-height:1.45;margin:0}
+.cri{font-family:var(--titre);font-size:14pt;text-align:center;background:var(--vert);color:#fff;border-radius:5mm;padding:3mm}
+.sources{font-size:7.5pt;color:#556;margin:0;padding-left:4mm;line-height:1.35}
+.croki-mini{width:26mm;position:absolute;right:8mm;top:8mm}
+@media print{html,body{background:#fff}.feuille{margin:0;box-shadow:none}.aide-impr{display:none}}
+.aide-impr{max-width:297mm;margin:6mm auto 0;font-size:11pt;background:#fff;border-radius:3mm;padding:3mm 5mm}
+</style></head><body>
+<p class="aide-impr"><b>Impression :</b> A4 paysage, recto-verso (retournement bord court), puis plier en deux : on obtient un carnet A5 de 4 pages.</p>
+<div class="feuille">
+<div class="page decode">
+  <img class="croki-mini" src="assets/img/croki-a-toi-de-jouer.webp" alt="">
+  <h2>Décode ici !</h2>
+  <p class="mode">1. Recopie tes 7 numéros dans l'ordre des affiches (1, 2, 3…).<br>2. Avec l'<b>alphabet magique</b>, trouve la lettre de chaque numéro et écris-la dans la case orange.</p>
+  <div class="bande"><div class="col"><svg class="pastille" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#12806f"/><path d="M6 30c6-8 18-10 30-8 6 1 10-2 16-2 3 0 5 2 5 4 0 3-3 4-7 4H40c-8 0-16 4-26 4-4 0-8-1-8-2z" fill="#fff"/><circle cx="46" cy="22" r="2.4" fill="#123"/></svg><span class="case num"></span><span class="case lettre"></span><small>1</small></div><div class="col"><svg class="pastille" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#5b3fa0"/><circle cx="32" cy="28" r="18" fill="#fff" opacity=".35"/><circle cx="32" cy="34" r="6" fill="#fff"/><circle cx="32" cy="24" r="3" fill="#fff"/></svg><span class="case num"></span><span class="case lettre"></span><small>2</small></div><div class="col"><svg class="pastille" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#b7791f"/><circle cx="32" cy="26" r="11" fill="#fff"/><circle cx="28" cy="25" r="2.2" fill="#123"/><circle cx="36" cy="25" r="2.2" fill="#123"/><path d="M44 36c8 4 10 12 4 16" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="4 3"/></svg><span class="case num"></span><span class="case lettre"></span><small>3</small></div><div class="col"><svg class="pastille" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#d1456b"/><ellipse cx="25" cy="32" rx="10" ry="12" fill="#fff"/><ellipse cx="40" cy="32" rx="10" ry="12" fill="#fff" opacity=".8"/><circle cx="24" cy="27" r="2" fill="#123"/><circle cx="41" cy="27" r="2" fill="#123"/></svg><span class="case num"></span><span class="case lettre"></span><small>4</small></div><div class="espace" aria-hidden="true"></div><div class="col"><svg class="pastille" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#1f7fb0"/><ellipse cx="30" cy="38" rx="16" ry="9" fill="#fff"/><path d="M40 34c2-10 0-18 6-20 4-1 6 2 4 4" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 16l6 2-6 2z" fill="#ffb020"/></svg><span class="case num"></span><span class="case lettre"></span><small>5</small></div><div class="col"><svg class="pastille" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#9a6a2f"/><ellipse cx="32" cy="34" rx="14" ry="11" fill="#fff"/><path d="M22 24l-6-8M42 24l6-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="32" r="2" fill="#123"/><circle cx="37" cy="32" r="2" fill="#123"/></svg><span class="case num"></span><span class="case lettre"></span><small>6</small></div><div class="col"><svg class="pastille" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#2c8a4f"/><path d="M8 36c10-10 26-12 40-6 4 2 8 2 10 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="50" cy="28" r="2.2" fill="#123"/><path d="M20 30l3-6 3 6 3-6 3 6" stroke="#fff" stroke-width="2" fill="none"/></svg><span class="case num"></span><span class="case lettre"></span><small>7</small></div></div>
+  <p class="mode" style="text-align:center">Le mot magique a <b>7 lettres</b> : 4 lettres, un petit espace, puis 3 lettres.</p>
+  <p class="cri">Tu as trouvé ? Cours à l'accueil et crie le mot magique bien fort : une surprise t'attend !</p>
+  <p class="mode"><b>Pour les parents :</b> à partir de 6-7 ans, l'enfant lit avec vous ; pour les 3-5 ans, lisez la question à voix haute et laissez-le choisir la bonne bulle.</p>
+  <p class="mode" style="font-size:8pt"><b>Sources des faits :</b></p>
+  <ul class="sources"><li>Appli Croki v28 (validée par le parc)</li><li>Wikipédia, « Maki catta »</li><li>Wiktionnaire, « cacardement »</li></ul>
+  <span class="etiquette">page 4</span>
+</div>
+<div class="page couv">
+  <h1>L'alphabet magique<span>la chasse aux affiches de Croki · niveau 1</span></h1>
+  <img class="croki" src="assets/img/croki-accueil-salut.webp" alt="Croki le crocodile te salue">
+  <p class="histoire">Croki veut souhaiter la bonne année à tous ses amis du parc, en créole ! Il avait préparé un joli mot… et un coup de vent a fait voler ses lettres. Chaque animal en a attrapé une. Aide Croki à retrouver son mot magique !</p>
+  <ol class="etapes">
+    <li>Va voir les <b>affiches n°1 à n°7</b>, dans l'ordre que tu préfères.</li>
+    <li>Lis le cadre <b>« Le savais-tu ? »</b> de l'affiche : la réponse s'y trouve.</li>
+    <li>Entoure la bonne réponse et écris son <b>numéro</b> dans la case de l'animal.</li>
+    <li>À la fin, prends l'<b>alphabet magique</b> à l'accueil et décode le mot !</li>
+  </ol>
+  <p class="nom">Mon prénom : </p>
+  <span class="etiquette">Croc Parc · page 1</span>
+</div></div>
+<div class="feuille"><div class="page">
+<section class="q" style="--c:#12806f">
+  <header><svg class="pastille" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#12806f"/><path d="M6 30c6-8 18-10 30-8 6 1 10-2 16-2 3 0 5 2 5 4 0 3-3 4-7 4H40c-8 0-16 4-26 4-4 0-8-1-8-2z" fill="#fff"/><circle cx="46" cy="22" r="2.4" fill="#123"/></svg><div><b>Affiche n°1</b> · Crocodiles du Nil</div>
+  <div class="case-num"><small>Mon numéro</small><span class="case"></span></div></header>
+  <p class="qq">Combien de temps le crocodile du Nil reste-t-il sous l&#x27;eau en retenant son souffle ?</p>
+  <ul class="reps"><li class="rep"><span class="bulle">11</span><span class="txt">Près d&#x27;une heure</span></li><li class="rep"><span class="bulle">14</span><span class="txt">Une semaine entière</span></li><li class="rep"><span class="bulle">13</span><span class="txt">Le temps d&#x27;un éternuement</span></li></ul>
+</section>
+<section class="q" style="--c:#5b3fa0">
+  <header><svg class="pastille" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#5b3fa0"/><circle cx="32" cy="28" r="18" fill="#fff" opacity=".35"/><circle cx="32" cy="34" r="6" fill="#fff"/><circle cx="32" cy="24" r="3" fill="#fff"/></svg><div><b>Affiche n°2</b> · Paons</div>
+  <div class="case-num"><small>Mon numéro</small><span class="case"></span></div></header>
+  <p class="qq">Jusqu&#x27;à quelle hauteur le paon saute-t-il d&#x27;un seul bond ?</p>
+  <ul class="reps"><li class="rep"><span class="bulle">18</span><span class="txt">La hauteur d&#x27;une petite fourmi</span></li><li class="rep"><span class="bulle">16</span><span class="txt">Jusqu&#x27;à la Lune</span></li><li class="rep"><span class="bulle">17</span><span class="txt">Plus haut que papa : plus de 1,70 m</span></li></ul>
+</section>
+<section class="q" style="--c:#b7791f">
+  <header><svg class="pastille" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#b7791f"/><circle cx="32" cy="26" r="11" fill="#fff"/><circle cx="28" cy="25" r="2.2" fill="#123"/><circle cx="36" cy="25" r="2.2" fill="#123"/><path d="M44 36c8 4 10 12 4 16" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="4 3"/></svg><div><b>Affiche n°3</b> · Makis catta</div>
+  <div class="case-num"><small>Mon numéro</small><span class="case"></span></div></header>
+  <p class="qq">Qui dirige la troupe des makis catta ?</p>
+  <ul class="reps"><li class="rep"><span class="bulle">14</span><span class="txt">Une femelle : la cheffe</span></li><li class="rep"><span class="bulle">5</span><span class="txt">Un perroquet voisin</span></li><li class="rep"><span class="bulle">7</span><span class="txt">Le plus petit bébé</span></li></ul>
+</section>
+<section class="q" style="--c:#d1456b">
+  <header><svg class="pastille" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#d1456b"/><ellipse cx="25" cy="32" rx="10" ry="12" fill="#fff"/><ellipse cx="40" cy="32" rx="10" ry="12" fill="#fff" opacity=".8"/><circle cx="24" cy="27" r="2" fill="#123"/><circle cx="41" cy="27" r="2" fill="#123"/></svg><div><b>Affiche n°4</b> · Grande volière (inséparables)</div>
+  <div class="case-num"><small>Mon numéro</small><span class="case"></span></div></header>
+  <p class="qq">Comment vivent les inséparables ?</p>
+  <ul class="reps"><li class="rep"><span class="bulle">16</span><span class="txt">Dans l&#x27;eau, comme des poissons</span></li><li class="rep"><span class="bulle">6</span><span class="txt">En couple, pour la vie</span></li><li class="rep"><span class="bulle">8</span><span class="txt">Chacun dans son coin, en solitaire</span></li></ul>
+</section><span class="etiquette">page 2</span></div><div class="page">
+<section class="q" style="--c:#1f7fb0">
+  <header><svg class="pastille" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#1f7fb0"/><ellipse cx="30" cy="38" rx="16" ry="9" fill="#fff"/><path d="M40 34c2-10 0-18 6-20 4-1 6 2 4 4" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 16l6 2-6 2z" fill="#ffb020"/></svg><div><b>Affiche n°5</b> · Oies</div>
+  <div class="case-num"><small>Mon numéro</small><span class="case"></span></div></header>
+  <p class="qq">Comment s&#x27;appelle le cri de l&#x27;oie ?</p>
+  <ul class="reps"><li class="rep"><span class="bulle">17</span><span class="txt">Le miaulement</span></li><li class="rep"><span class="bulle">24</span><span class="txt">Le cacardement</span></li><li class="rep"><span class="bulle">14</span><span class="txt">Le rugissement</span></li></ul>
+</section>
+<section class="q" style="--c:#9a6a2f">
+  <header><svg class="pastille" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#9a6a2f"/><ellipse cx="32" cy="34" rx="14" ry="11" fill="#fff"/><path d="M22 24l-6-8M42 24l6-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="32" r="2" fill="#123"/><circle cx="37" cy="32" r="2" fill="#123"/></svg><div><b>Affiche n°6</b> · Chèvres naines &amp; mini-ferme</div>
+  <div class="case-num"><small>Mon numéro</small><span class="case"></span></div></header>
+  <p class="qq">Combien d&#x27;estomacs a la chèvre ?</p>
+  <ul class="reps"><li class="rep"><span class="bulle">22</span><span class="txt">1 estomac</span></li><li class="rep"><span class="bulle">11</span><span class="txt">10 estomacs</span></li><li class="rep"><span class="bulle">14</span><span class="txt">4 estomacs</span></li></ul>
+</section>
+<section class="q" style="--c:#2c8a4f">
+  <header><svg class="pastille" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#2c8a4f"/><path d="M8 36c10-10 26-12 40-6 4 2 8 2 10 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="50" cy="28" r="2.2" fill="#123"/><path d="M20 30l3-6 3 6 3-6 3 6" stroke="#fff" stroke-width="2" fill="none"/></svg><div><b>Affiche n°7</b> · Iguane vert</div>
+  <div class="case-num"><small>Mon numéro</small><span class="case"></span></div></header>
+  <p class="qq">Combien d&#x27;œufs l&#x27;iguane verte pond-elle d&#x27;un coup, au maximum ?</p>
+  <ul class="reps"><li class="rep"><span class="bulle">13</span><span class="txt">1 000 œufs</span></li><li class="rep"><span class="bulle">6</span><span class="txt">Jusqu&#x27;à 60 œufs</span></li><li class="rep"><span class="bulle">18</span><span class="txt">2 œufs</span></li></ul>
+</section><p class="psst"><b>Psst, détective !</b> Tu as trouvé deux fois le même numéro ? Bravo, c'est normal : certaines lettres reviennent deux fois dans le mot magique. C'est même un indice que tu es sur la bonne piste !</p><span class="etiquette">page 3</span></div></div>
+</body></html>
