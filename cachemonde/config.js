@@ -1,7 +1,7 @@
 /* Réglages généraux — une seule variable à changer pour renommer l'appli. */
 window.APP_NOM = "Kazaventure";
 window.APP_SOUS_TITRE = "Les aventures de Pépin";
-window.APP_VERSION = "0.4.0";
+window.APP_VERSION = "0.5.0";
 
 /* Mode de l'appli.
    MODE_VENTE : false = mode famille (chemin d'aventures dans l'ordre, interface 100 % enfant).

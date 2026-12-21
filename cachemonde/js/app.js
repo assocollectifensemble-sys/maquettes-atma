@@ -44,9 +44,27 @@
   function charger() {
     try { return JSON.parse(localStorage.getItem(CLE)) || null; } catch (e) { return null; }
   }
-  var etat = charger() || { prenom: "", tampons: {}, av: {}, son: true };
-  etat.av = etat.av || {}; etat.tampons = etat.tampons || {};
-  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* stockage plein : la partie continue en mémoire */ } }
+  function normaliser(x) { x = x || { prenom: "", tampons: {}, av: {}, son: true }; x.av = x.av || {}; x.tampons = x.tampons || {}; return x; }
+  /* Mode essai : le parent joue dans une copie de l'état (gardée dans sessionStorage), l'état de l'enfant reste intact. */
+  var CLE_ESSAI = "kazaventure.essai";
+  function lireEssai() { try { var x = JSON.parse(sessionStorage.getItem(CLE_ESSAI)); return x && x.id && x.etat ? x : null; } catch (e) { return null; } }
+  var essai = lireEssai();
+  var etat = normaliser(essai ? essai.etat : charger());
+  function sauver() {
+    if (essai) { essai.etat = etat; try { sessionStorage.setItem(CLE_ESSAI, JSON.stringify(essai)); } catch (e) { /* la partie d'essai continue en mémoire */ } return; }
+    try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* stockage plein : la partie continue en mémoire */ }
+  }
+  function demarrerEssai(av) {
+    var copie = normaliser(JSON.parse(JSON.stringify(essai ? normaliser(charger()) : etat)));
+    copie.toutDebloque = true;
+    if (copie.av[av.id]) copie.av[av.id].partie = null;
+    essai = { id: av.id, etat: copie, debut: Date.now() };
+    etat = copie; sauver();
+  }
+  function quitterEssai() {
+    try { sessionStorage.removeItem(CLE_ESSAI); } catch (e) { /* session privée */ }
+    essai = null; etat = normaliser(charger());
+  }
   function eav(id) {
     if (!etat.av[id]) etat.av[id] = { cachettes: {}, prep: {}, materiel: {}, tresor: null, partie: null };
     return etat.av[id];
@@ -295,21 +313,90 @@
   }
 
   /* ---------- Écran : espace des grands (parent) ---------- */
+  function PA() { return window.PARENTS; }
+  function prenomEnfant() { return etat.prenom || window.PRENOM_ENFANT || "Éloha"; }
   function ecranParents() {
-    var suiv = prochaine();
+    var suiv = prochaine(), d = PA().lire();
     var liste = AV.map(function (av, i) {
-      var etatTxt = etat.tampons[av.id] ? "✔ tampon gagné" : av === suiv ? "▶ prochaine aventure" : debloquee(av) ? "🔓 ouverte" : "🔒 après l’étape " + i;
-      return '<li><b>' + (i + 1) + '. ' + esc(av.titre) + '</b><br><small>' + etatTxt + ' · <a href="#/mj/' + esc(av.id) + '">🧭 préparer</a></small></li>';
+      var etatTxt = etat.tampons[av.id] ? "✔ tampon gagné" : av === suiv ? "▶ prochaine aventure" : debloquee(av) ? "🔓 ouverte" : "🔒 s’ouvre après l’étape " + i;
+      var a = PA().avancement(av, eav(av.id), d);
+      var items = a.items.map(function (x) {
+        return '<li><label class="coche coche-petite"><input type="checkbox" data-pa="coche" data-av="' + esc(av.id) + '" data-cle="' + esc(x.cle) + '"' + (x.fait ? " checked" : "") + '>' +
+          '<span class="coche-boite"></span><span class="coche-texte">' + esc(x.label) + '</span></label>' +
+          '<a class="pa-lien" href="' + esc(x.lien) + '"' + (/^print/.test(x.lien) ? ' target="_blank" rel="noopener"' : "") + ' aria-label="Ouvrir">›</a></li>';
+      }).join("");
+      var soucis = (d.soucis || []).filter(function (s) { return s.av === av.id; }).length;
+      return '<li class="pa-av" data-id="' + esc(av.id) + '" style="--c:' + esc(av.couleur || "#e07a5f") + '">' +
+        '<div class="pa-tete"><span class="pa-emoji">' + esc(av.emoji || av.drapeau || "✉️") + '</span><div><b>' + (i + 1) + '. ' + esc(av.titre) + '</b><br><small>' + etatTxt + '</small></div></div>' +
+        '<div class="progression pa-prog"><div class="progression-barre" style="width:' + a.pct + '%"></div><span>Préparation : ' + a.faits + ' / ' + a.total + (a.complet ? " · ✅ tout est prêt" : "") + '</span></div>' +
+        '<details class="pa-check"' + (a.complet ? "" : " open") + '><summary>📋 Check-list d’avant la partie</summary><ul class="pa-items">' + items + '</ul>' +
+        '<label class="coche pa-pret"><input type="checkbox" data-pa="pret" data-av="' + esc(av.id) + '"' + (a.pret ? " checked" : "") + '><span class="coche-boite"></span><span class="coche-texte"><b>🚀 Prêt : je peux donner l’appli à ' + esc(prenomEnfant()) + '</b></span></label></details>' +
+        (soucis ? '<p class="pa-souci-note">🐛 ' + soucis + ' souci' + (soucis > 1 ? "s" : "") + ' noté' + (soucis > 1 ? "s" : "") + ' : voir plus bas</p>' : "") +
+        '<div class="pa-boutons">' +
+        '<a class="btn btn-sec" href="#/mj/' + esc(av.id) + '" data-pa-lien="preparer">🛠️ Préparer</a>' +
+        '<a class="btn btn-principal" href="#/essai/' + esc(av.id) + '" data-pa-lien="tester">🧪 Tester l’aventure</a>' +
+        '<a class="btn btn-sec" href="print.html?id=' + encodeURIComponent(av.id) + '" target="_blank" rel="noopener">🖨️ Imprimer les fiches</a>' +
+        '<a class="btn btn-sec" href="#/parents/courses/' + esc(av.id) + '">🛒 Courses</a></div></li>';
     }).join("");
+    var soucisHTML = (d.soucis || []).map(function (s, i) {
+      var av = trouver(s.av);
+      return '<li><b>' + esc(av ? (av.emoji || "") + " " + av.titre : s.av) + '</b> · ' + esc(s.etape) + '<br>' + esc(s.texte) +
+        '<button class="btn-lien" data-pa="souci-effacer" data-i="' + i + '">✔ Réglé, je l’enlève</button></li>';
+    }).join("");
+    var lc = PA().courses(AV, d.deja), r = PA().reste(lc);
+    var fl = flash; flash = "";
     app.innerHTML = barre("Espace des grands", "#/") + '<main class="page parents">' +
-      '<div class="mj-intro">' + PEPIN.tete({ classe: "mj-tete" }) + '<p>Ici, le maître du jeu règle le chemin de Pépin. Les aventures s’ouvrent une par une : chaque tampon ouvre la suivante.</p></div>' +
-      '<h3 class="titre-section">🗺️ Le chemin</h3><ol class="liste-parcours">' + liste + '</ol>' +
-      '<div class="actions">' +
+      (fl ? '<p class="pa-flash" id="pa-flash" role="status">' + esc(fl) + '</p>' : "") +
+      '<div class="mj-intro">' + PEPIN.tete({ classe: "mj-tete" }) + '<p>Bienvenue, maître du jeu ! Pour chaque aventure : prépare, teste une fois en mode essai, puis lance la partie avec ' + esc(prenomEnfant()) + '.</p></div>' +
+      '<a class="btn btn-sec pa-courses" href="#/parents/courses">🛒 La liste de courses de tout le voyage<small>' + (r.nb ? r.nb + " objet" + (r.nb > 1 ? "s" : "") + " à acheter · " + prixTxt(r) : "tout est réuni ✔") + ' · ♻️ objets réutilisés d’une aventure à l’autre</small></a>' +
+      '<h3 class="titre-section">🗺️ Les aventures</h3><ol class="liste-parcours pa-liste">' + liste + '</ol>' +
+      (soucisHTML ? '<h3 class="titre-section">🐛 Les soucis notés pendant les essais</h3><ul class="pa-soucis" id="pa-soucis">' + soucisHTML + '</ul>' +
+        '<div class="actions"><button class="btn btn-sec" data-pa="soucis-copier">📋 Copier les soucis pour les envoyer</button>' +
+        '<textarea class="champ pa-soucis-texte" id="pa-soucis-texte" readonly rows="4">' + esc(textesSoucis(d)) + '</textarea></div>' : "") +
+      '<h3 class="titre-section">⚙️ Le chemin</h3><div class="actions">' +
       (etat.toutDebloque
-        ? '<button class="btn btn-sec" data-action="reverrouiller">🔒 Revenir au chemin pas à pas</button>'
+        ? '<button class="btn btn-sec" data-action="reverrouiller">🔒 Revenir au chemin étape par étape</button>'
         : '<button class="btn btn-sec" data-action="tout-debloquer">🔓 Débloquer tout le chemin</button>') +
       '<button class="btn btn-sec" data-action="parcours-zero">🔁 Remettre le parcours à zéro</button>' +
       '<p class="message" id="parents-msg" aria-live="polite"></p></div></main>';
+  }
+  function prixTxt(r) { return r.min === r.max ? "environ " + PA().euros(r.min) : "environ " + PA().euros(r.min) + " à " + PA().euros(r.max); }
+  function textesSoucis(d) {
+    return (d.soucis || []).map(function (s) { var av = trouver(s.av); return "• " + (av ? av.titre : s.av) + " — " + s.etape + " : " + s.texte; }).join("\n");
+  }
+  /* Liste de courses unifiée (tout le voyage, ou une seule aventure) */
+  function ecranCourses(seule) {
+    var d = PA().lire();
+    var lc = PA().courses(AV, d.deja);
+    if (seule) lc = lc.filter(function (g) { return g.entrees.some(function (x) { return x.av === seule; }); });
+    var r = PA().reste(lc);
+    var nbReu = lc.filter(function (g) { return g.reutilisable && g.aventures.length > 1; }).length;
+    function ligne(g) {
+      var ent = seule ? g.entrees.filter(function (x) { return x.av === seule; })[0] : null;
+      var avant = seule && ent ? PA().dejaAchete(AV, seule, ent.m) : null;
+      var nom = seule && ent ? ent.m.nom : g.nom;
+      return '<li class="pa-objet' + (g.deja ? " deja" : "") + '" data-cle="' + esc(g.cle) + '"><label class="coche"><input type="checkbox" data-pa="deja" data-cle="' + esc(g.cle) + '"' + (g.deja ? " checked" : "") + '>' +
+        '<span class="coche-boite"></span><span class="coche-texte"><b>' + esc(nom) + '</b>' +
+        (g.prixTexte ? ' <span class="prix">' + esc(g.prixTexte) + '</span>' : "") + (g.ou ? '<br><small class="pa-ou">🏪 ' + esc(g.ou) + '</small>' : "") +
+        '<br><span class="pa-tags"><span class="puce petite ' + (g.reutilisable ? "reu" : "conso") + '">' + (g.reutilisable ? "♻️ réutilisable" : "🍋 consommable") + '</span>' +
+        '<span class="pa-utile">utile dans : ' + g.aventures.map(function (a) { return '<span title="' + esc(a.titre) + '">' + esc(a.emoji || a.drapeau || "✉️") + '</span>'; }).join(" ") + '</span></span>' +
+        (avant ? '<br><span class="pa-avant">✔ Déjà acheté pour une aventure précédente : ' + esc(avant.emoji || "") + " " + esc(avant.titre) + '</span>' : "") +
+        (g.recup ? '<br><span class="pa-recup">💡 Récup : ' + esc(g.recup) + '</span>' : "") +
+        '<br><small class="pa-deja-txt">' + (g.deja ? "✔ Je l’ai déjà" : "Je l’ai déjà ? coche la case") + '</small></span></label></li>';
+    }
+    function bloc(titre, f) { var l = lc.filter(f); return l.length ? '<h3 class="titre-section">' + titre + '</h3><ul class="liste-materiel pa-objets">' + l.map(ligne).join("") + '</ul>' : ""; }
+    var filtres = '<div class="pa-filtres"><a class="puce' + (seule ? "" : " active") + '" href="#/parents/courses">Tout le voyage</a>' +
+      AV.map(function (a) { return '<a class="puce' + (seule === a ? " active" : "") + '" href="#/parents/courses/' + esc(a.id) + '" title="' + esc(a.titre) + '" aria-label="' + esc(a.titre) + '">' + esc(a.emoji || a.drapeau || "✉️") + '</a>'; }).join("") + '</div>';
+    app.innerHTML = barre("🛒 Les courses", "#/parents") + '<main class="page parents courses">' +
+      '<div class="boite-texte colonne pa-resume" id="pa-resume"><div><b>Reste à acheter : ' + (r.nb ? r.nb + " objet" + (r.nb > 1 ? "s" : "") + " · " + prixTxt(r) : "tout est réuni ✔") + '</b></div>' +
+      (r.options ? '<div>✨ En option : ' + r.options + ' idée' + (r.options > 1 ? "s" : "") + ' en plus</div>' : "") +
+      '<div>♻️ ' + nbReu + ' objet' + (nbReu > 1 ? "s" : "") + ' resservent d’une aventure à l’autre : achetés une fois, gardés pour la suite.</div></div>' +
+      filtres +
+      (seule ? '<p class="conseil">' + esc(seule.emoji || "") + ' ' + esc(seule.titre) + ' : coche ce que tu as déjà, la liste se met à jour.</p>' : '<p class="conseil">💚 Coche ce que tu as déjà : la liste se met à jour. Les objets réutilisables servent à plusieurs aventures, garde-les dans une boîte « Kazaventure ».</p>') +
+      bloc("🛒 À acheter", function (g) { return g.aAcheter && !g.facultatif; }) +
+      bloc("🏠 À trouver à la maison", function (g) { return !g.aAcheter && !g.facultatif; }) +
+      bloc("✨ En option", function (g) { return g.facultatif; }) +
+      '<div class="actions"><a class="btn btn-principal" href="#/parents">◀ Retour à l’espace des grands</a></div></main>';
   }
 
   function ecranAccueil() {
@@ -351,6 +438,7 @@
     var prepFaites = (av.preparation || []).filter(function (p) { return e.prep[p.id]; }).length;
     var p = e.partie;
     var enCours = p && p.phase !== "intro" && p.phase !== "fin";
+    var avc = PA().avancement(av, e, PA().lire());
     app.innerHTML = barre(esc(av.pays) + " " + esc(av.drapeau || ""), "#/") + '<main class="page fiche" style="--c:' + esc(av.couleur || "#e07a5f") + '">' +
       '<div class="fiche-hero"><div class="fiche-emoji">' + esc(av.emoji || av.drapeau || "✉️") + '</div><h2>' + esc(av.titre) + '</h2>' +
       '<div class="puces"><span class="puce">' + (estScience(av) ? "🔬 Petit scientifique" : "✈️ Voyage") + '</span><span class="puce">👧 ' + esc(av.age) + '</span><span class="puce">⏱️ Jeu ' + esc(av.dureeJeu) + '</span><span class="puce">🧰 Préparation ' + esc(av.dureePrep) + '</span><span class="puce">👨‍👩‍👧 ' + esc(av.joueurs) + '</span><span class="puce">' + niveauTxt(av.niveau) + '</span></div></div>' +
@@ -360,6 +448,7 @@
       '<div class="actions">' +
       (estScience(av) ? '<p class="conseil">🧪 Le parent fait la démonstration et garde les gestes délicats ; l’enfant observe, devine et construit.</p>' : "") +
       '<a class="btn btn-mj" href="#/mj/' + esc(av.id) + '">🧭 Préparer l’aventure<small>espace du maître du jeu · ' + prepFaites + '/' + (av.preparation || []).length + ' étapes prêtes</small></a>' +
+      (avc.complet ? "" : '<a class="prep-alerte" href="#/parents" data-prep-alerte="1">⚠️ Pour les grands : préparation en cours (' + avc.faits + ' / ' + avc.total + ')</a>') +
       '<a class="btn btn-principal" href="#/jeu/' + esc(av.id) + '" data-action="jouer">' + (enCours ? "▶ On reprend le voyage !" : "▶ On joue !") + '</a>' +
       '</div></main>';
   }
@@ -436,16 +525,23 @@
   }
 
   /* ---------- Écran : tableau de bord MJ ---------- */
+  function solution(et) {
+    var a = attendu(et);
+    if (et.type === "mj" || et.type === "defi") return "validation par toi (appui long sur le bouton vert)";
+    if (et.type === "waouh" || et.type === "vraievie") return "un appui sur le gros bouton";
+    if (et.type === "trouve") return "« J’ai trouvé ! »" + (a ? " puis le code " + a.join(" ") : "");
+    if (et.type === "choix" || et.type === "pourquoi") {
+      var o = (et.options || []).filter(function (x) { return optVal(x) === a[0]; })[0];
+      return a[0] + (o && optLabel(o) ? " (" + optLabel(o) + ")" : "");
+    }
+    return a ? a.join(" ") : "";
+  }
   function ecranTableau(av) {
     var p = partie(av);
     var n = av.etapes.length;
     var et = p.i >= 0 && p.i < n ? av.etapes[p.i] : null;
     var etat_txt = p.phase === "intro" ? "Introduction" : p.phase === "fin" ? "Aventure terminée 🎉" : "Étape " + (p.i + 1) + " / " + n + " : " + esc(et.titre) + (p.phase === "bravo" ? " (réussie)" : "");
-    var rep = "";
-    if (et) {
-      var a = attendu(et);
-      rep = et.type === "mj" || et.type === "defi" ? "validation par toi (appui long sur le bouton vert)" : et.type === "waouh" || et.type === "vraievie" ? "un appui sur le gros bouton" : a ? esc(a.join(" ")) : "« J’ai trouvé ! »";
-    }
+    var rep = et ? esc(solution(et)) : "";
     var c = et && et.cachette ? cachetteChoisie(av, et.cachette) : null;
     var nbInd = et ? (p.indices[et.id] || 0) : 0;
     var liste = av.etapes.map(function (x, i) {
@@ -580,6 +676,7 @@
       '<p class="message" id="msg" aria-live="polite"></p>' +
       '<div class="indices" id="indices">' + ind + '</div>' +
       (nbInd < total ? '<button class="btn btn-indice" data-action="indice">💡 Coup de pouce <small>' + (nbInd + 1) + ' / ' + total + '</small></button>' : "") +
+      '<button class="btn-parent" data-action="appui-parent" aria-label="Parent : appui long pour valider l’étape"><span class="appui-remplissage"></span><span class="appui-texte">✋ Parent : appui long pour valider l’étape</span></button>' +
       '</main>';
     if (!app.dataset.lu || app.dataset.lu !== av.id + ":" + et.id) {
       app.dataset.lu = av.id + ":" + et.id;
@@ -641,6 +738,9 @@
     if (ok) { reussir(av, et, p); return; }
     p.essais[et.id] = (p.essais[et.id] || 0) + 1;
     p.saisie = [];
+    /* Au 3e essai, Pépin montre tous ses coups de pouce : le dernier donne la réponse. */
+    var aide = p.essais[et.id] >= 3 && (p.indices[et.id] || 0) < (et.indices || []).length;
+    if (aide) p.indices[et.id] = (et.indices || []).length;
     sauver();
     var m = et.encouragement || aleatoire(ENCOURAGEMENTS);
     var zone = document.getElementById("zone");
@@ -650,9 +750,10 @@
     VOIX.dire(P().sansEmoji(m));
     setTimeout(function () {
       if (location.hash.indexOf("#/jeu/" + av.id) === 0 && partie(av).phase === "jeu" && partie(av).i === p.i) {
+        if (aide) { rendre(); var dern = document.querySelector("#indices .indice:last-child"); if (dern && dern.scrollIntoView) dern.scrollIntoView({ block: "center" }); VOIX.dire(texteIndice(av, et, (et.indices || []).length - 1)); return; }
         majCases(et, partie(av));
       }
-    }, 700);
+    }, aide ? 1600 : 700);
   }
   function reussir(av, et, p) {
     arreterChrono();
@@ -752,7 +853,7 @@
         b.classList.remove("secoue"); void b.offsetWidth; b.classList.add("secoue");
         direPepin(P().bientot(prochaine())); break;
       case "tout-debloquer": etat.toutDebloque = true; sauver(); rendre(); document.getElementById("parents-msg").textContent = "Tout le chemin est ouvert ✔"; break;
-      case "reverrouiller": etat.toutDebloque = false; sauver(); rendre(); document.getElementById("parents-msg").textContent = "Le chemin s’ouvre à nouveau pas à pas ✔"; break;
+      case "reverrouiller": etat.toutDebloque = false; sauver(); rendre(); document.getElementById("parents-msg").textContent = "Le chemin s’ouvre à nouveau étape par étape ✔"; break;
       case "parcours-zero":
         if (b.dataset.sur === "1") {
           etat.tampons = {}; etat.toutDebloque = false;
@@ -803,18 +904,18 @@
 
   /* Appui long du maître du jeu */
   app.addEventListener("pointerdown", function (ev) {
-    var b = ev.target.closest('[data-action="appui-mj"]');
+    var b = ev.target.closest('[data-action="appui-mj"], [data-action="appui-parent"]');
     if (!b) return;
     b.classList.add("appui");
     clearTimeout(minuterieMJ);
     minuterieMJ = setTimeout(function () {
       var av = routeAv(), p = partie(av);
       if (p.phase === "jeu") reussir(av, av.etapes[p.i], p);
-    }, 1200);
+    }, b.dataset.action === "appui-parent" ? 1500 : 1200);
   });
   ["pointerup", "pointerleave", "pointercancel"].forEach(function (n) {
     app.addEventListener(n, function (ev) {
-      var b = ev.target.closest && ev.target.closest('[data-action="appui-mj"]');
+      var b = ev.target.closest && ev.target.closest('[data-action="appui-mj"], [data-action="appui-parent"]');
       if (!b) return;
       b.classList.remove("appui");
       clearTimeout(minuterieMJ);
@@ -855,14 +956,166 @@
     if (v !== "efface" && p.saisie.length === nb) setTimeout(function () { verifier(av, et, p, p.saisie.slice()); }, 250);
   }
 
+  /* ---------- Mode essai : bandeau et outils du parent ---------- */
+  var essaiOuvert = false, essaiSouci = false, flash = "";
+  function essaiEtape(av, p) { return p.phase === "jeu" || p.phase === "bravo" ? av.etapes[p.i] : null; }
+  function essaiTexteRecit(av, p) { var et = essaiEtape(av, p); return et ? et.recit : p.phase === "intro" ? (av.intro || {}).texte : ""; }
+  function essaiOutilsHTML(av) {
+    var p = partie(av), n = av.etapes.length, et = essaiEtape(av, p);
+    var ou = p.phase === "intro" ? "Introduction" : p.phase === "fin" ? "🎉 Fin de l’aventure" : "Étape " + (p.i + 1) + " / " + n + " : " + esc(et.titre) + (p.phase === "bravo" ? " ✔" : "");
+    var main = "";
+    if (et) {
+      var mats = (et.materiel || []).map(function (mid) { var m = (av.materiel || []).filter(function (x) { return x.id === mid; })[0]; return m ? "<li>🧺 " + esc(m.nom) + "</li>" : ""; }).join("");
+      if (et.cachette) {
+        var cd = cachetteDef(av, et.cachette), cc = cachetteChoisie(av, et.cachette);
+        main += "<li>📍 " + esc(cd ? cd.objet : "L’objet caché") + " : <b>" + esc(cc ? cc.lieu : "") + "</b></li>";
+        (av.preparation || []).forEach(function (pr) {
+          if (pr.cachette !== et.cachette || !pr.imprimable) return;
+          var imp = (av.imprimables || []).filter(function (x) { return x.id === pr.imprimable; })[0];
+          if (imp) main += "<li>📄 " + esc(imp.titre) + "</li>";
+        });
+      }
+      main += mats;
+      if (!main) main = "<li>✨ Juste l’appli et ton enthousiasme</li>";
+    }
+    var tot = et ? (et.indices || []).length : 0;
+    var aller = '<option value="-1"' + (p.phase === "intro" ? " selected" : "") + '>0. Introduction</option>' + av.etapes.map(function (x, i) {
+      return '<option value="' + i + '"' + (et && i === p.i ? " selected" : "") + '>' + (i + 1) + ". " + esc(x.visuel || "") + " " + esc(x.titre) + '</option>';
+    }).join("") + '<option value="fin"' + (p.phase === "fin" ? " selected" : "") + '>🎉 La fin</option>';
+    var etapesSouci = '<option>Introduction</option>' + av.etapes.map(function (x, i) { return '<option' + (et && i === p.i ? " selected" : "") + '>Étape ' + (i + 1) + " : " + esc(x.titre) + '</option>'; }).join("") + '<option' + (p.phase === "fin" ? " selected" : "") + '>La fin</option>';
+    return '<div class="essai-ou" id="essai-ou"><b>' + esc(av.emoji || "") + " " + esc(av.titre) + '</b><br>' + ou + '</div>' +
+      (et ? '<div class="essai-bloc"><div>🔑 Solution : <b id="essai-solution">' + esc(solution(et)) + '</b></div>' +
+        (tot ? '<div class="essai-indice">💡 Dernier coup de pouce : « ' + esc(texteIndice(av, et, tot - 1)) + ' »</div>' : "") + '</div>' +
+        '<div class="essai-bloc"><div><b>Pour cette étape, à avoir en main :</b></div><ul class="essai-main" id="essai-main">' + main + '</ul></div>' : "") +
+      '<div class="essai-nav"><button class="btn btn-sec" data-essai="precedent">◀ Revenir</button><button class="btn btn-sec" data-essai="suivant">Passer ▶</button></div>' +
+      '<label class="essai-aller">🧭 Aller à l’étape : <select class="choix-lieu" id="essai-aller" data-essai-aller="1">' + aller + '</select></label>' +
+      '<div class="essai-nav"><button class="btn btn-sec" data-essai="recit">📖 Relire le récit</button><button class="btn btn-sec" data-essai="ecouter">🔊 Écouter Pépin</button></div>' +
+      '<div class="essai-fin"><button class="btn btn-principal" data-essai="ok">✅ J’ai testé, tout marche</button>' +
+      '<button class="btn btn-sec" data-essai="souci">🐛 Il y a un souci</button>' +
+      (essaiSouci ? '<div class="essai-souci"><label>Où ? <select class="choix-lieu" id="essai-souci-etape">' + etapesSouci + '</select></label>' +
+        '<textarea class="champ" id="essai-souci-texte" rows="3" placeholder="Un petit mot : ce qui s’est passé"></textarea>' +
+        '<button class="btn btn-principal" data-essai="souci-noter">📝 Noter le souci</button></div>' : "") +
+      '<p class="message" id="essai-msg" aria-live="polite"></p>' +
+      '<button class="btn btn-sec" data-essai="quitter">🚪 Quitter l’essai</button></div>';
+  }
+  function majBandeauEssai() {
+    var bd = document.getElementById("essai-bandeau");
+    var av = essai ? trouver(essai.id) : null;
+    if (!av) { if (bd) bd.remove(); document.body.classList.remove("essai-actif"); return; }
+    if (!bd) { bd = document.createElement("div"); bd.id = "essai-bandeau"; bd.className = "essai-bandeau"; document.body.appendChild(bd); }
+    document.body.classList.add("essai-actif");
+    var p = partie(av);
+    if (p.phase === "fin" && !essai.finVue) { essai.finVue = true; essaiOuvert = true; sauver(); }
+    bd.innerHTML = (essaiOuvert ? '<div class="essai-panneau" id="essai-panneau" role="dialog" aria-label="Outils de l’essai">' + essaiOutilsHTML(av) + '</div>' : "") +
+      '<div class="essai-barre"><span class="essai-titre">🧪 Mode essai · la partie de ' + esc(prenomEnfant()) + ' reste intacte</span>' +
+      '<button class="essai-outils-btn" data-essai="outils" aria-expanded="' + essaiOuvert + '">' + (essaiOuvert ? "✖ Fermer" : "🧰 Outils") + '</button></div>';
+  }
+  function essaiAllerA(av, i) {
+    var p = partie(av), n = av.etapes.length;
+    if (i === "fin") { p.i = n - 1; p.phase = "fin"; }
+    else if (i < 0) { p.i = -1; p.phase = "intro"; }
+    else { p.i = Math.min(i, n - 1); p.phase = "jeu"; }
+    p.saisie = []; essaiOuvert = false; essaiSouci = false; arreterChrono(); sauver();
+    if (location.hash === "#/jeu/" + av.id) { rendre(); window.scrollTo(0, 0); } else aller("#/jeu/" + av.id);
+  }
+  document.addEventListener("change", function (ev) {
+    if (!essai || !ev.target.dataset || !ev.target.dataset.essaiAller) return;
+    var v = ev.target.value;
+    essaiAllerA(trouver(essai.id), v === "fin" ? "fin" : +v);
+  });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-essai]");
+    if (!b || !essai) return;
+    var av = trouver(essai.id), p = partie(av), n = av.etapes.length, d;
+    switch (b.dataset.essai) {
+      case "outils": essaiOuvert = !essaiOuvert; essaiSouci = false; majBandeauEssai(); break;
+      case "precedent":
+        if (p.phase === "fin") essaiAllerA(av, n - 1);
+        else if (p.phase === "bravo") essaiAllerA(av, p.i);
+        else essaiAllerA(av, p.phase === "intro" ? -1 : p.i - 1);
+        break;
+      case "suivant": essaiAllerA(av, p.phase === "intro" ? 0 : p.i >= n - 1 ? "fin" : p.i + 1); break;
+      case "recit":
+        essaiOuvert = false; majBandeauEssai();
+        var r = document.querySelector(".recit"); if (r && r.scrollIntoView) r.scrollIntoView({ block: "center" });
+        break;
+      case "ecouter": VOIX.dire(essaiTexteRecit(av, p) || ""); break;
+      case "ok":
+        d = PA().lire(); d.teste[av.id] = new Date().toISOString(); PA().ecrire(d);
+        flash = "✅ " + av.titre + " : testée, tout marche !";
+        quitterEssai(); essaiOuvert = false; aller("#/parents"); break;
+      case "souci": essaiSouci = !essaiSouci; majBandeauEssai(); var t = document.getElementById("essai-souci-texte"); if (t) t.focus(); break;
+      case "souci-noter": {
+        var tx = document.getElementById("essai-souci-texte"), sel = document.getElementById("essai-souci-etape");
+        if (!tx || !tx.value.trim()) { document.getElementById("essai-msg").textContent = "✏️ Écris un petit mot pour t’en souvenir."; break; }
+        d = PA().lire(); d.soucis.push({ av: av.id, etape: sel ? sel.value : "", texte: tx.value.trim(), date: new Date().toISOString() }); PA().ecrire(d);
+        essaiSouci = false; majBandeauEssai();
+        document.getElementById("essai-msg").textContent = "📝 Souci noté ✔ Il t’attend dans l’espace des grands. Tu peux continuer l’essai.";
+        break;
+      }
+      case "quitter": quitterEssai(); essaiOuvert = false; flash = "🚪 Essai terminé : la partie de " + prenomEnfant() + " est intacte."; aller("#/parents"); break;
+    }
+  });
+  /* Cases de l'espace des grands (gardées à part, dans kazaventure.parents) */
+  app.addEventListener("change", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-pa]");
+    if (!b) return;
+    var d = PA().lire(), id = b.dataset.av;
+    switch (b.dataset.pa) {
+      case "deja": if (b.checked) d.deja[b.dataset.cle] = true; else delete d.deja[b.dataset.cle]; break;
+      case "pret": if (b.checked) d.pret[id] = true; else delete d.pret[id]; break;
+      case "coche": {
+        var av = trouver(id), cle = b.dataset.cle;
+        if (cle === "fiches") { if (b.checked) d.fiches[id] = true; else delete d.fiches[id]; break; }
+        if (cle === "essai") { if (b.checked) d.teste[id] = d.teste[id] || new Date().toISOString(); else delete d.teste[id]; break; }
+        d.coche[id] = d.coche[id] || {};
+        delete d.coche[id][cle];
+        var auto = PA().avancement(av, eav(id), d).items.filter(function (x) { return x.cle === cle; })[0];
+        if (!auto || auto.fait !== b.checked) d.coche[id][cle] = b.checked;
+        break;
+      }
+      default: return;
+    }
+    PA().ecrire(d);
+    var y = window.scrollY; rendre(); window.scrollTo(0, y);
+  });
+  app.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-pa]");
+    if (!b || b.tagName === "INPUT") return;
+    var d = PA().lire();
+    if (b.dataset.pa === "souci-effacer") { d.soucis.splice(+b.dataset.i, 1); PA().ecrire(d); var y = window.scrollY; rendre(); window.scrollTo(0, y); }
+    if (b.dataset.pa === "soucis-copier") {
+      var t = document.getElementById("pa-soucis-texte"), msg = document.getElementById("parents-msg");
+      var fait = function () { b.textContent = "📋 Copié ✔ Tu peux le coller dans un message"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(fait, function () { t.select(); document.execCommand("copy"); fait(); });
+      else { t.select(); document.execCommand("copy"); fait(); }
+      if (msg) msg.textContent = "";
+    }
+  });
+
   /* ---------- Routeur ---------- */
   function rendre() {
+    var h = location.hash || "#/";
+    /* L'espace des grands et la préparation travaillent toujours sur la vraie partie : on sort de l'essai. */
+    if (essai && (/^#\/parents/.test(h) || /^#\/mj\/[^/]+\/?$/.test(h))) quitterEssai();
+    rendreEcran();
+    majBandeauEssai();
+  }
+  function rendreEcran() {
     sons = [];
     var h = location.hash || "#/";
     var m;
     document.body.className = "";
     if ((m = h.match(/^#\/aventure\/([^/]+)/))) { var a = trouver(decodeURIComponent(m[1])); return a && debloquee(a) ? ecranFiche(a) : aller("#/"); }
     if (h === "#/parents") return mjOuvert() ? ecranParents() : ecranPorte(h);
+    if ((m = h.match(/^#\/parents\/courses(?:\/([^/]+))?$/))) return mjOuvert() ? ecranCourses(m[1] ? trouver(decodeURIComponent(m[1])) : null) : ecranPorte(h);
+    if ((m = h.match(/^#\/essai\/([^/]+)/))) {
+      var x = trouver(decodeURIComponent(m[1]));
+      if (!x) return aller("#/parents");
+      if (!mjOuvert()) return ecranPorte(h);
+      demarrerEssai(x);
+      return aller("#/jeu/" + x.id);
+    }
     if ((m = h.match(/^#\/mj\/([^/]+)(\/partie)?/))) {
       var b = trouver(decodeURIComponent(m[1]));
       if (!b) return aller("#/");

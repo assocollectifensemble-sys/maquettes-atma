@@ -139,16 +139,16 @@
       "Assembler un puzzle en papier et ouvrir un vrai cadenas"
     ],
     materiel: [
-      { id: "cadenas", nom: "Un cadenas à code à 3 chiffres (petit modèle, 20 mm)", aAcheter: true, prix: "5,99 €", ou: "Bureau Vallée La Réunion (Saint-Denis, Saint-Paul, Saint-Pierre…), rayon bagagerie des hypermarchés, ou Amazon" },
-      { id: "stylo", nom: "Un stylo à encre invisible avec lampe UV (la « lampe magique »)", aAcheter: true, prix: "3,99 €", ou: "Bureau Vallée La Réunion (stylo Legami « Magic Pen »), papeteries, Cultura, ou Amazon" },
-      { id: "coffre", nom: "Un « coffre » qui se ferme au cadenas : une trousse ou un petit sac à fermeture éclair à deux curseurs (les deux tirettes se rejoignent : l’anse du cadenas passe dans les deux)", aAcheter: false },
-      { id: "feuilles", nom: "8 feuilles blanches (papier d’imprimante ou de dessin) : 5 cartes, l’étiquette, une feuille pliée pour ranger le puzzle et une de réserve", aAcheter: false },
-      { id: "crayons", nom: "Crayons de couleur ou feutres : vert, gris, marron, orange, noir, bleu, plus un crayon à papier pour le carnet du code", aAcheter: false },
-      { id: "scotch", nom: "Du scotch", aAcheter: false },
-      { id: "ciseaux", nom: "Une paire de ciseaux (pour le maître du jeu)", aAcheter: false },
-      { id: "tresor", nom: "Un petit trésor de la maison, au choix (idées ci-dessous)", aAcheter: false },
-      { id: "papierterne", nom: "Un morceau de papier recyclé, de kraft ou une enveloppe brune, avec un bâton de colle : la solution de secours si votre papier blanc brille sous la lampe UV (testez la veille)", aAcheter: false, facultatif: true },
-    { id: "imprimante", nom: "Une imprimante, en option : chaque fiche se recopie aussi à la main", aAcheter: false, facultatif: true }
+      { id: "cadenas", nom: "Un cadenas à code à 3 chiffres (petit modèle, 20 mm)", aAcheter: true, prix: "5,99 €", ou: "Bureau Vallée La Réunion (Saint-Denis, Saint-Paul, Saint-Pierre…), rayon bagagerie des hypermarchés, ou Amazon", reutilisable: true, reutiliseDans: ["ecole-magie"] },
+      { id: "stylo", nom: "Un stylo à encre invisible avec lampe UV (la « lampe magique »)", aAcheter: true, prix: "3,99 €", ou: "Bureau Vallée La Réunion (stylo Legami « Magic Pen »), papeteries, Cultura, ou Amazon", reutilisable: true, reutiliseDans: ["ecole-magie"] },
+      { id: "coffre", nom: "Un « coffre » qui se ferme au cadenas : une trousse ou un petit sac à fermeture éclair à deux curseurs (les deux tirettes se rejoignent : l’anse du cadenas passe dans les deux)", aAcheter: false, reutilisable: true, reutiliseDans: ["ecole-magie"] },
+      { id: "feuilles", nom: "8 feuilles blanches (papier d’imprimante ou de dessin) : 5 cartes, l’étiquette, une feuille pliée pour ranger le puzzle et une de réserve", aAcheter: false, reutilisable: false },
+      { id: "crayons", nom: "Crayons de couleur ou feutres : vert, gris, marron, orange, noir, bleu, plus un crayon à papier pour le carnet du code", aAcheter: false, reutilisable: true },
+      { id: "scotch", nom: "Du scotch", aAcheter: false, reutilisable: false },
+      { id: "ciseaux", nom: "Une paire de ciseaux (pour le maître du jeu)", aAcheter: false, reutilisable: true },
+      { id: "tresor", nom: "Un petit trésor de la maison, au choix (idées ci-dessous)", aAcheter: false, reutilisable: false },
+      { id: "papierterne", nom: "Un morceau de papier recyclé, de kraft ou une enveloppe brune, avec un bâton de colle : la solution de secours si votre papier blanc brille sous la lampe UV (testez la veille)", aAcheter: false, facultatif: true, reutilisable: false, reutiliseDans: ["ecole-magie"], recup: "Une enveloppe kraft reçue par la poste" },
+    { id: "imprimante", nom: "Une imprimante, en option : chaque fiche se recopie aussi à la main", aAcheter: false, facultatif: true, reutilisable: true }
     ],
     tresors: [
       "Un goûter à la vanille : un yaourt ou une crème vanille, des crêpes, un riz au lait",
