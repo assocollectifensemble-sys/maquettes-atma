@@ -608,6 +608,7 @@
   }
   function suiteChemin(av) {
     var n = AV[AV.indexOf(av) + 1], t = (window.TEASERS || [])[0];
+    if (av.derniere) return null;   /* dernière étape du récit : la fin se suffit à elle-même */
     if (n) return { titre: n.titre, pays: n.pays, drapeau: n.emoji || n.drapeau, lien: "#/aventure/" + n.id };
     return t ? { titre: t.titre + " · bientôt", pays: t.pays, drapeau: t.emoji || t.drapeau, lien: "#/" } : null;
   }

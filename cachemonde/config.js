@@ -1,7 +1,7 @@
 /* Réglages généraux — une seule variable à changer pour renommer l'appli. */
 window.APP_NOM = "Kazaventure";
 window.APP_SOUS_TITRE = "Les aventures de Pépin";
-window.APP_VERSION = "0.3.0";
+window.APP_VERSION = "0.4.0";
 
 /* Mode de l'appli.
    MODE_VENTE : false = mode famille (chemin d'aventures dans l'ordre, interface 100 % enfant).
@@ -16,7 +16,8 @@ window.PARCOURS = [
   "science-cyclone",
   "science-volcan",
   "japon-cerisier",
-  "madagascar-vanille"
+  "madagascar-vanille",
+  "ecole-magie"
 ];
 
 /* Fichiers d'aventure chargés par l'appli (dossier aventures/).
@@ -25,7 +26,8 @@ window.AVENTURES_FICHIERS = [
   "science-cyclone.js",
   "science-volcan.js",
   "japon-cerisier.js",
-  "madagascar-vanille.js"
+  "madagascar-vanille.js",
+  "ecole-magie.js"
 ];
 
 /* Aventures à venir, affichées « bientôt » au bout du chemin (teasers seulement), dans l'ordre de la lettre.

@@ -19,9 +19,10 @@
       return "Coucou, c’est Pépin ! Notre grand voyage commence ici, avec " + surnom(av) + ". Touche la grande carte, et en route !";
     },
     accueilSuite: function (av) {
+      if (av && av.derniere) return "Bravo, tu as un nouveau tampon ! Voici la toute dernière étape de mon voyage, la plus magique : " + surnom(av) + ". Invite tes amis, touche la grande carte, et en route !";
       return "Bravo, tu as un nouveau tampon ! Notre prochaine aventure : " + surnom(av) + ". Touche la grande carte, et en route !";
     },
-    accueilTout: "Bravo, grand voyageur ! Tu as tous les tampons de mon voyage. Les prochaines aventures arrivent bientôt : Papa te dira quand elles sont prêtes.",
+    accueilTout: "Bravo, grand voyageur et petit magicien ! Tu as tous les tampons de mon voyage, du cyclone jusqu’à l’école de magie. Merci d’avoir pédalé avec moi ! D’autres aventures se préparent : Papa te dira quand elles sont prêtes.",
 
     /* Toucher une étape grisée du chemin. */
     verrouJusteApres: function (prochaine) {

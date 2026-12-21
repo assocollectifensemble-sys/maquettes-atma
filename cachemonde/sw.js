@@ -1,12 +1,12 @@
 /* Service worker : l'appli fonctionne hors ligne après la première visite. */
-var CACHE = "kazaventure-v4";
+var CACHE = "kazaventure-v5";
 var FICHIERS = [
   "./", "index.html", "print.html", "style.css", "print.css", "config.js", "manifest.webmanifest",
   "js/app.js", "js/pepin.js", "js/voix.js", "js/phrases.js", "js/lettre.js", "js/charge.js", "js/print.js", "js/science.js",
   "fonts/fredoka.woff2", "fonts/nunito.woff2",
   "icons/icone.svg", "icons/icone-192.png", "icons/icone-512.png",
   "aventures/japon-cerisier.js", "aventures/madagascar-vanille.js",
-  "aventures/science-volcan.js", "aventures/science-cyclone.js"
+  "aventures/science-volcan.js", "aventures/science-cyclone.js", "aventures/ecole-magie.js"
 ];
 
 self.addEventListener("install", function (e) {
