@@ -51,7 +51,7 @@ export async function lancer(ctx) {
   ecouter.onclick = () => son.note(noteVersFreq(SERRURES[etape].midi), 1.2, "triangle", 0.3);
   const clavier = el("div", { style: { display: "flex", gap: "4px", justifyContent: "center", flexWrap: "wrap" } });
   for (const c of [0, 2, 4, 5, 7, 9, 11]) {
-    const b = el("button", { class: "btn verre petit", type: "button", style: { minWidth: "42px", padding: "8px 6px" } }, NOMS_NOTES[c]);
+    const b = el("button", { class: "btn verre petit", type: "button", style: { minWidth: "44px", padding: "8px 6px" } }, NOMS_NOTES[c]);
     b.onclick = () => { son.note(noteVersFreq(72 + c), 0.6); essai(c, 0.4); };
     clavier.append(b);
   }

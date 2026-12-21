@@ -24,8 +24,28 @@ export function basculerMuet() {
   return muet;
 }
 
+// Haptique : Vibration API (Android). Sur iPhone (API absente), petit « tic » via l'interrupteur HTML
+// <input type=checkbox switch> de Safari 18+, uniquement pendant un vrai toucher de l'utilisateur
+// (WebKit l'exige) et au plus une fois toutes les 120 ms. Ailleurs, la fonction reste neutre.
+let interrupteur = null, dernierTic = 0;
+function ticIPhone() {
+  const ua = navigator.userActivation;
+  if (!ua || !ua.isActive) return;
+  const t = performance.now(); if (t - dernierTic < 120) return; dernierTic = t;
+  if (!interrupteur) {
+    const lab = document.createElement("label");
+    lab.setAttribute("aria-hidden", "true");
+    lab.style.cssText = "position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none";
+    const inp = document.createElement("input"); inp.type = "checkbox"; inp.setAttribute("switch", ""); inp.tabIndex = -1;
+    lab.append(inp); document.body.append(lab); interrupteur = lab;
+  }
+  interrupteur.click();
+}
 export function vibrer(motif) {
-  try { if (navigator.vibrate) navigator.vibrate(motif); } catch (e) { /* facultatif */ }
+  try {
+    if (typeof navigator.vibrate === "function") navigator.vibrate(motif);
+    else ticIPhone();
+  } catch (e) { /* facultatif */ }
 }
 
 // ---------------------------------------------------------------- synthèse

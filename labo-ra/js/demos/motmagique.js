@@ -1,6 +1,7 @@
 // Démo 22 — Le mot magique : reconnaissance vocale (Web Speech) avec repli clavier
 import { canvasPlein, el, Etincelles } from "../core/ui.js";
 import { son, vibrer } from "../core/audio.js";
+import { estIOS } from "../core/capteurs.js";
 
 const MOT = "abracadabra";
 const normaliser = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
@@ -37,10 +38,21 @@ export async function lancer(ctx) {
       entendu = alts[0] || ""; ctx.etat(`J'entends : « ${entendu} »`);
       if (alts.some(proche)) { reco.abort(); reussite(); }
     };
-    reco.onstart = () => { ecoute = true; btnMic.textContent = "👂 J'écoute…"; };
-    reco.onend = () => { ecoute = false; btnMic.textContent = "🎙️ Parler"; };
-    reco.onerror = e => { ctx.etat(e.error === "not-allowed" ? "Micro refusé : écris la formule" : "Essaie encore, en articulant bien"); };
-    btnMic.onclick = () => { if (ecoute) { reco.stop(); return; } try { reco.start(); son.tic(1200); } catch (e) { /* déjà lancé */ } };
+    // iOS 27 : seule la 1re session de reconnaissance de l'onglet entend la voix (bug WebKit 326069).
+    // Sur iPhone : une seule écoute longue, puis le clavier prend le relais.
+    let sessions = 0;
+    const passerAuClavier = (msg) => { btnMic.remove(); ctx.etat(msg); champ.focus({ preventScroll: true }); };
+    reco.onstart = () => { ecoute = true; sessions++; btnMic.textContent = "👂 J'écoute…"; };
+    reco.onend = () => {
+      ecoute = false; btnMic.textContent = "🎙️ Parler";
+      if (!fini && estIOS && sessions >= 1) passerAuClavier("Sur iPhone, écris la formule dans le champ ✍️");
+    };
+    reco.onerror = e => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") passerAuClavier("Écris la formule dans le champ ✍️");
+      else ctx.etat("Essaie encore, en articulant bien");
+    };
+    if (estIOS) reco.continuous = true;
+    btnMic.onclick = () => { if (ecoute) { reco.stop(); return; } try { reco.start(); son.tic(1200); } catch (e) { passerAuClavier("Écris la formule dans le champ ✍️"); } };
     ctx.surNettoyage(() => { try { reco.abort(); } catch (e) { /* déjà arrêté */ } });
     ctx.repli(btnMic, champ, ok);
     ctx.consigne("Touche <b>Parler</b> puis dis « <b>Abracadabra</b> » 🗣️");

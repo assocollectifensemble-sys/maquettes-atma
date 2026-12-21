@@ -31,7 +31,7 @@ function vueAccueil() {
   v.innerHTML = `
     <header class="entete">${LOGO}
       <h1>Labo RA</h1>
-      <p class="sous">Le laboratoire des <b>interactions magiques</b> sur téléphone : souffle, mouvement, caméra, réalité augmentée. Tout fonctionne dans le navigateur, sans appli à installer.</p>
+      <p class="sous">Le laboratoire des <b>interactions magiques</b> sur téléphone : souffle, mouvement, caméra, réalité augmentée. Tout fonctionne directement dans le navigateur, d'un simple lien.</p>
       <div class="compteurs"><span>${DEMOS.length} expériences</span><span>${nbCat} familles</span><span>iPhone &amp; Android</span></div>
     </header>`;
   const av = parId("aventure");
@@ -101,8 +101,9 @@ function vueDemo(id, params) {
     etat: t => { etat.innerHTML = t; },
     jauge: v => { if (v === null) { jauge.classList.add("cache"); return; } jauge.classList.remove("cache"); jauge.firstChild.style.width = `${Math.round(Math.min(1, Math.max(0, v)) * 100)}%`; },
     repli: (...els) => { repli.replaceChildren(...els); },
-    surNettoyage: f => nettoyages.push(f),
-    ecouter: (cible, type, f, o) => { cible.addEventListener(type, f, o); nettoyages.push(() => cible.removeEventListener(type, f, o)); },
+    // une ressource obtenue après la sortie de la démo (permission ou chargement lent) est libérée aussitôt
+    surNettoyage: f => { if (actif) nettoyages.push(f); else { try { f(); } catch (e) { /* nettoyage tolérant */ } } },
+    ecouter: (cible, type, f, o) => { if (!actif) return; cible.addEventListener(type, f, o); nettoyages.push(() => cible.removeEventListener(type, f, o)); },
     minuterie: (f, ms) => { const t = setTimeout(() => actif && f(), ms); nettoyages.push(() => clearTimeout(t)); return t; },
     intervalle: (f, ms) => { const t = setInterval(() => actif && f(), ms); nettoyages.push(() => clearInterval(t)); return t; },
     boucle: f => {
@@ -110,7 +111,7 @@ function vueDemo(id, params) {
       const pas = t => { if (!actif) return; const dt = Math.min(0.05, (t - prec) / 1000); prec = t; try { f(dt, t); } catch (e) { console.warn(e); } id = requestAnimationFrame(pas); };
       id = requestAnimationFrame(pas); nettoyages.push(() => cancelAnimationFrame(id));
     },
-    toast: (t, ms = 2400) => { const x = el("div", { class: "toast" }, t); racine.append(x); setTimeout(() => x.remove(), ms); },
+    toast: (t, ms = 2400) => { racine.querySelectorAll(".toast").forEach(x => x.remove()); const x = el("div", { class: "toast", role: "status" }, t); racine.append(x); setTimeout(() => x.remove(), ms); },
     reussir: ({ titre = "Bravo !", texte = "", ico = "⭐", suite } = {}) => {
       son.reussite(); vibrer([60, 40, 120]);
       confettis(racine);
@@ -146,7 +147,9 @@ function vueDemo(id, params) {
     const acces = {};
     for (const [k, p] of Object.entries(demandes)) acces[k] = await p;
     ctx.acces = acces;
-    for (const k of ["micro", "camera"]) if (acces[k]) nettoyages.push(() => acces[k].getTracks().forEach(t => t.stop()));
+    // flux micro/caméra : arrêtés en quittant la démo, même si l'utilisateur est parti pendant la demande d'accès
+    for (const k of ["micro", "camera"]) if (acces[k]) ctx.surNettoyage(() => acces[k].getTracks().forEach(t => t.stop()));
+    if (!actif) return;
     intro.remove();
     try {
       const mod = await import(`./demos/${d.id}.js`);

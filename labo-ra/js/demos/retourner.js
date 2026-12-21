@@ -10,7 +10,16 @@ export async function lancer(ctx) {
   const bourdon = son.continu("sawtooth", 55, 300); ctx.surNettoyage(() => bourdon.arreter());
   const reel = ctx.acces.mouvement !== false && await mouvementVivant();
   if (reel) {
+    // indicateur principal : inclinaison beta (même convention sur iOS et Android), face cachée ≈ ±180°
+    let parBeta = false;
+    ctx.ecouter(window, "deviceorientation", e => {
+      if (e.beta === null || e.beta === undefined) return;
+      parBeta = true;
+      const b = Math.abs(e.beta);
+      if (b > 145 && Math.abs(e.gamma || 0) < 40) face = "bas"; else if (b < 110) face = "haut";
+    });
     ctx.ecouter(window, "devicemotion", e => {
+      if (parBeta) return;
       const gz = e.accelerationIncludingGravity && e.accelerationIncludingGravity.z;
       if (gz === null || gz === undefined) return;
       // iOS : écran vers le haut → z ≈ -9.8 ; Android : z ≈ +9.8

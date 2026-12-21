@@ -13,12 +13,20 @@ export function demanderAcces(besoins) {
     p.mouvement = Promise.all(reqs).then(r => r.every(x => x === "granted") && ("DeviceMotionEvent" in window || "DeviceOrientationEvent" in window));
   }
   const md = navigator.mediaDevices;
-  if (besoins.includes("micro")) {
-    p.micro = md && md.getUserMedia ? md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).catch(() => null) : Promise.resolve(null);
-  }
-  if (besoins.includes("camera") || besoins.includes("camera-avant")) {
-    const face = besoins.includes("camera-avant") ? "user" : "environment";
-    p.camera = md && md.getUserMedia ? md.getUserMedia({ video: { facingMode: { ideal: face }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).catch(() => null) : Promise.resolve(null);
+  const gum = md && md.getUserMedia ? c => md.getUserMedia(c) : () => Promise.reject(new Error("absent"));
+  const audio = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+  const veutMicro = besoins.includes("micro");
+  const veutCam = besoins.includes("camera") || besoins.includes("camera-avant");
+  const video = veutCam ? { facingMode: { ideal: besoins.includes("camera-avant") ? "user" : "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } } : false;
+  if (veutMicro && veutCam) {
+    // une seule demande (une seule fenêtre d'autorisation), puis repli piste par piste
+    const tout = gum({ audio, video }).catch(() => null);
+    const separe = (c) => tout.then(s => s || gum(c).catch(() => null));
+    p.micro = tout.then(s => s ? new MediaStream(s.getAudioTracks()) : separe({ audio }));
+    p.camera = tout.then(s => s ? new MediaStream(s.getVideoTracks()) : separe({ video, audio: false }));
+  } else {
+    if (veutMicro) p.micro = gum({ audio }).catch(() => null);
+    if (veutCam) p.camera = gum({ video, audio: false }).catch(() => null);
   }
   if (besoins.includes("geo")) {
     p.geo = new Promise(ok => {

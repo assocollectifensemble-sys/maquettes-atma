@@ -77,8 +77,12 @@ export async function lancer(ctx) {
     if (!deja) { deja = true; ctx.minuterie(() => ctx.toast("Le renard garde le trésor du Labo 🦊"), 1200); ctx.minuterie(() => ctx.reussir({ titre: "Carte reconnue !", ico: "🗺️", texte: "Le contenu 3D est ancré sur la feuille imprimée.<br>Fonctionne aussi sur une affiche, un menu, un set de table." }), 9000); }
   };
   ancre.onTargetLost = () => { vu = false; visee.style.opacity = "1"; ctx.consigne("Vise à nouveau la carte"); };
+  // nettoyage déclaré AVANT le démarrage : quitter pendant l'ouverture de la caméra l'éteint aussi
+  const arreter = () => { try { renderer.setAnimationLoop(null); mind.stop(); renderer.dispose(); } catch (e) { /* caméra pas encore ouverte */ } };
+  ctx.surNettoyage(arreter);
   try {
     await mind.start();
+    if (!ctx.actif) { arreter(); return; }
   } catch (e) {
     console.warn("mindar", e);
     voile.remove();
@@ -87,7 +91,6 @@ export async function lancer(ctx) {
     return;
   }
   voile.remove();
-  ctx.surNettoyage(() => { try { renderer.setAnimationLoop(null); mind.stop(); renderer.dispose(); } catch (e) { /* déjà arrêté */ } });
   const horloge = new THREE.Clock();
   renderer.setAnimationLoop(() => {
     const dt = Math.min(0.05, horloge.getDelta()), t = horloge.elapsedTime;

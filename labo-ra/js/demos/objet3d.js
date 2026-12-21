@@ -33,15 +33,21 @@ export async function lancer(ctx) {
   mv.addEventListener("load", () => {
     window.__laboModele = "renard-charge";
     son.carillon(784);
+    btnRA.textContent = mv.canActivateAR ? "📱 Voir dans ma pièce" : "📱 RA disponible sur téléphone";
     ctx.consigne(mv.canActivateAR ? "Touche <b>« Voir dans ma pièce »</b> et vise le sol 🏠" : "Fais tourner le renard du doigt. Sur téléphone, il se pose dans ta pièce.");
     ctx.etat("Allure : observe");
   });
   mv.addEventListener("error", e => { console.warn("model-viewer", e); ctx.consigne("Le modèle 3D se charge en mode simplifié."); });
+  let enRA = false, reussi = false;
+  const visite = () => { if (reussi) return; reussi = true; ctx.minuterie(() => ctx.reussir({ titre: "Visite réussie", ico: "🦊", texte: "Le renard s'est promené dans ta pièce, en taille réelle.<br>Directement depuis le navigateur." }), 600); };
+  // Android (WebXR / Scene Viewer) : statut de session
   mv.addEventListener("ar-status", e => {
     if (e.detail.status === "object-placed") { vibrer(30); son.carillon(1047); }
-    if (e.detail.status === "session-started") ctx.etat("Vise le sol puis touche pour poser");
-    if (e.detail.status === "not-presenting") ctx.minuterie(() => ctx.reussir({ titre: "Visite réussie", ico: "🦊", texte: "Le renard s'est promené dans ta pièce, en taille réelle.<br>Fonctionne sans appli à installer." }), 600);
+    if (e.detail.status === "session-started") { enRA = true; ctx.etat("Vise le sol puis touche pour poser"); }
+    if (e.detail.status === "not-presenting" && enRA) visite();
   });
-  // ombre au sol décorative quand la RA est absente
-  if (!mv.canActivateAR) btnRA.textContent = "📱 RA disponible sur téléphone";
+  // iPhone (Quick Look, USDZ généré à la volée) : la vue système s'ouvre par-dessus, on félicite au retour
+  mv.addEventListener("quick-look-button-tapped", () => { enRA = true; });
+  ctx.ecouter(document, "visibilitychange", () => { if (document.visibilityState === "visible" && enRA) visite(); });
+  ctx.ecouter(window, "focus", () => { if (enRA) visite(); });
 }

@@ -1,5 +1,5 @@
 // Labo RA — service worker : coquille en cache versionné, ressources lourdes mises en cache à la première utilisation
-const VERSION = "labo-ra-v2";
+const VERSION = "labo-ra-v3";
 const COQUILLE = [
   "./", "./index.html", "./manifest.webmanifest", "./css/labo.css",
   "./js/app.js", "./js/pages.js", "./js/catalogue.js",

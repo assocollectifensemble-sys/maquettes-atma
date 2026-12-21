@@ -9,6 +9,7 @@ export function pagePreparer(app) {
   p.innerHTML = `${RETOUR}
   <h1>🖨️ À préparer</h1>
   <p class="chapo">Quelques objets imprimés rendent la démonstration bien plus forte. Imprime en couleur, format A4, à 100 % (taille réelle).</p>
+  <div class="encadre"><b>Réglages d'impression</b> : couleur · A4 · échelle 100 %, taille réelle (décoche « Ajuster à la page ») · papier mat de préférence, pour une image nette et mate, idéale pour la caméra · encre bien noire et contrastée.</div>
 
   <div class="objet"><img src="img/cible-carte-du-labo.jpg" alt="Carte du Labo, image cible de réalité augmentée" loading="lazy">
     <div><h3>1. La Carte du Labo (cible RA)</h3><p>Pour « La carte qui prend vie ». Le renard 3D se pose dessus. Imprime en paysage sur papier mat : les détails nombreux et contrastés assurent une détection rapide.</p>
@@ -53,11 +54,11 @@ export function pageCoulisses(app) {
   <table class="tableau">
     <tr><th>Capteur</th><th>Technologie web</th><th>Démos</th></tr>
     <tr><td>Micro</td><td>Web Audio : volume, bande des basses, autocorrélation pour la note</td><td>Plumes, miroir, coffre, dragon</td></tr>
-    <tr><td>Mouvement</td><td>DeviceMotion / DeviceOrientation (autorisation au toucher sur iPhone)</td><td>Neige, labyrinthe, boussole, sort, longue-vue, portail</td></tr>
+    <tr><td>Mouvement</td><td>DeviceMotion / DeviceOrientation, avec autorisation demandée au toucher sur iPhone et sur Chrome Android 152+</td><td>Neige, labyrinthe, boussole, sort, longue-vue, portail</td></tr>
     <tr><td>Caméra</td><td>getUserMedia + WebGL pour les filtres en direct</td><td>Décodeur, lucioles, potion, QR</td></tr>
     <tr><td>Image imprimée</td><td>MindAR (suivi d'image) + three.js</td><td>La carte qui prend vie</td></tr>
     <tr><td>Visage et mains</td><td>MediaPipe Tasks Vision (modèles embarqués, calcul sur le téléphone)</td><td>Masque, mains du mage</td></tr>
-    <tr><td>RA au sol</td><td>&lt;model-viewer&gt; : WebXR / Scene Viewer sur Android, Quick Look sur iPhone</td><td>Le renard dans ta pièce</td></tr>
+    <tr><td>RA au sol</td><td>&lt;model-viewer&gt; : WebXR ou Scene Viewer sur Android, Quick Look sur iPhone (fichier USDZ généré à la volée)</td><td>Le renard dans ta pièce</td></tr>
     <tr><td>Voix, GPS, NFC</td><td>Web Speech, Geolocation, Web NFC</td><td>Mot magique, chaud-froid, talisman</td></tr>
   </table>
   <div class="encadre">Les images de la caméra et du micro restent sur le téléphone : tous les calculs sont faits sur place, tout reste privé.</div>
@@ -73,13 +74,21 @@ export function pageCoulisses(app) {
     <li>Un rendu 3D plus riche (ombres réalistes, éclairage estimé de la pièce) et un fonctionnement hors ligne garanti dès l'installation.</li>
   </ul>
 
+  <h2>L'état de l'art, fin 2026</h2>
+  <ul>
+    <li><b>WebXR (RA posée au sol dans le navigateur)</b> : disponible sur Chrome Android avec ARCore. Sur iPhone, Safari passe par Quick Look, la visionneuse RA d'Apple, qui s'ouvre en un toucher.</li>
+    <li><b>Nouveauté Safari 27</b> : la balise HTML <code>&lt;model&gt;</code> affiche un objet 3D interactif dans la page, aussi simplement qu'une image. Chrome garde &lt;model-viewer&gt;.</li>
+    <li><b>8th Wall</b> : la plateforme hébergée a fermé les nouvelles créations le 28/02/2026 (les projets publiés restent en ligne jusqu'au 28/02/2027). Son framework est devenu libre (MIT) en mars 2026 pour le visage, les images et le ciel ; le suivi au sol (SLAM) passe par un moteur sous licence séparée. Le Labo s'appuie sur MindAR, libre et éprouvé.</li>
+    <li><b>Lancement instantané d'une expérience</b> : sur Android, le web prend le relais de Google Play Instant, fermé en décembre 2025. Sur iPhone, les App Clips (lancés par un QR ou un tag) restent la passerelle vers le natif.</li>
+  </ul>
+
   <h2>Quand choisir le web</h2>
   <p>Pour un escape game, un parcours de parc, un menu animé ou une animation d'hôtel, le web suffit souvent largement : zéro installation, mise à jour instantanée, un QR sur la table et la magie démarre. L'appli native devient intéressante pour une expérience récurrente, très 3D, ou ancrée dans un lieu précis.</p>
 
   <h2>Compatibilité, en bref</h2>
   <ul>
-    <li><b>iPhone (Safari, iOS 16+)</b> : micro, mouvement (après autorisation), caméra, MindAR, MediaPipe, Quick Look, GPS. Web NFC est remplacé par la lecture native des tags qui ouvre un lien. La lampe torche reste réservée aux applis.</li>
-    <li><b>Android (Chrome)</b> : tout fonctionne, y compris Web NFC, la torche et WebXR.</li>
+    <li><b>iPhone (Safari, iOS 16+)</b> : micro, mouvement (après autorisation), caméra, MindAR, MediaPipe, Quick Look, GPS. Le lecteur QR utilise une bibliothèque intégrée (jsQR). Web NFC est remplacé par la lecture native des tags qui ouvre un lien. La lampe torche reste réservée aux applis. Reconnaissance vocale sur iOS 27 : une écoute par visite, le clavier prend ensuite le relais. Vibration : un léger « tic » au toucher remplace la vibration longue.</li>
+    <li><b>Android (Chrome)</b> : tout fonctionne, y compris Web NFC, la torche et WebXR. Depuis Chrome 152, les capteurs de mouvement se débloquent d'un toucher, comme sur iPhone.</li>
     <li><b>Ordinateur</b> : chaque démo propose un mode simulé (boutons, souris, clavier) pour présenter le principe.</li>
   </ul>
 
