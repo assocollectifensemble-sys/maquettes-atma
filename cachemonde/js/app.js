@@ -281,7 +281,7 @@
       '<section class="bulle-pepin"><div class="bulle"><p id="bulle-texte">' + esc(msg) + '</p>' + son(msg) + '</div></section>' +
       cheminHTML() +
       '<section class="section">' + passeportHTML() + '</section>' +
-      '<section class="section"><a class="lien-parents" href="#/parents">🔐 Espace des grands</a></section>' +
+      '<section class="section"><a class="lien-parents" href="noel/" id="revoir-lettre">📜 Revoir la lettre de Pépin</a> <a class="lien-parents" href="#/parents">🔐 Espace des grands</a></section>' +
       '<footer class="pied">' + esc(nom) + ' · version ' + esc(window.APP_VERSION || "") + '</footer></div>';
     tracerChemin();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(tracerChemin);

@@ -13,6 +13,13 @@
   <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>
+  /* À l'ouverture de l'appli, la lettre de Pépin raconte le voyage ; ensuite arrive le chemin des aventures. Une fois la lettre écoutée, elle ne revient qu'après 6 heures (ou via « Revoir la lettre »). */
+  (function () { try {
+    var vu = Number(localStorage.getItem("kazaventure.lettre") || 0);
+    if (!location.hash.replace("#", "") && Date.now() - vu > 6 * 3600 * 1000) location.replace("noel/");
+  } catch (e) {} })();
+  </script>
 </head>
 <body>
   <div id="app" class="app"><p class="chargement">🚲 Pépin arrive…</p></div>

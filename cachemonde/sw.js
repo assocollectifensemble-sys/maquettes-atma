@@ -1,5 +1,5 @@
 /* Service worker : l'appli fonctionne hors ligne après la première visite. */
-var CACHE = "kazaventure-v3";
+var CACHE = "kazaventure-v4";
 var FICHIERS = [
   "./", "index.html", "print.html", "style.css", "print.css", "config.js", "manifest.webmanifest",
   "js/app.js", "js/pepin.js", "js/voix.js", "js/phrases.js", "js/lettre.js", "js/charge.js", "js/print.js", "js/science.js",
