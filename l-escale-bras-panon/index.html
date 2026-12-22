@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>L'Escale · Chambre d'hôtes avec piscine à Bras-Panon, La Réunion</title>
+<meta name="description" content="Une chambre pour deux, sa terrasse et une piscine au cœur de l'Est de La Réunion. Petit-déjeuner compris, entrée indépendante, parking fermé.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="L'Escale, chambre d'hôtes à Bras-Panon">
+<meta property="og:description" content="Une halte douce au cœur de l'Est de La Réunion : une chambre pour deux, une terrasse, une piscine.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/l-escale-bras-panon/img/piscine-et-montagne.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/l-escale-bras-panon/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#eef1ea;--clair:#fafbf8;--sauge:#c9d3c1;--feuille:#43563f;--encre:#252b26;--doux:#4d584d;--plume:#96522c;--eau:#0f6675;--rail:88px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--fond);color:var(--encre);font:400 17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+h3{font-size:1.35rem}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--plume);outline-offset:3px;border-radius:4px}
+.w{width:min(1120px,100% - 44px);margin-inline:auto}
+.ruban{background:var(--encre);color:#f3f5f0;font-size:13.5px;line-height:1.45;text-align:center;padding:9px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:8px;font:600 16px/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--feuille);transition:background .25s,color .25s,transform .25s}
+.btn.p{background:var(--feuille);color:#fff}
+.btn.p:hover{background:#2f3f2c}
+.btn.s{background:transparent;color:var(--feuille)}
+.btn.s:hover{background:var(--sauge);color:var(--encre)}
+.btn:active{transform:translateY(1px)}
+
+/* rail lateral (bureau) */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--feuille);color:#fff;z-index:20;display:flex;flex-direction:column;align-items:center;padding:20px 0 24px}
+.rail .marque{display:grid;justify-items:center;gap:4px;text-decoration:none;font:400 15px/1.1 Marcellus,serif}
+.rail .marque svg{width:44px;height:28px;fill:#f0c9a8}
+.rail nav{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;position:relative;width:100%;margin-top:16px}
+.rail nav a{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-weight:500;font-size:15px;padding:12px 11px;border-radius:6px;transition:background .25s}
+.rail nav a:hover{background:rgba(255,255,255,.14)}
+.rail nav a.ici{background:#fff;color:var(--feuille)}
+.bas{display:none}
+main,footer,.ruban{margin-left:var(--rail)}
+
+/* accueil */
+.hero{position:relative;padding:clamp(40px,7vh,84px) 0 70px;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.lieu{color:var(--plume);font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(3.4rem,7.4vw,6.2rem);line-height:.98;margin-bottom:20px}
+.hero .txt>p:not(.lieu){font-size:1.14rem;color:var(--doux);max-width:33em}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cadre{position:relative}
+.cadre img{aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.cadre figcaption{font-size:14.5px;color:var(--doux);margin-top:12px}
+.vol{position:absolute;inset:0;pointer-events:none;z-index:2}
+.vol i{position:absolute;width:clamp(26px,4vw,52px);aspect-ratio:8/5;opacity:0;animation:envol 15s linear infinite}
+.vol svg{width:100%;height:100%;fill:var(--plume);animation:aile .62s ease-in-out infinite alternate;display:block}
+.vol i:nth-child(1){right:20%;top:32%}
+.vol i:nth-child(2){right:27%;top:38%;animation-delay:.9s;width:clamp(20px,3vw,38px)}
+.vol i:nth-child(3){right:13%;top:41%;animation-delay:1.7s;width:clamp(18px,2.6vw,32px)}
+.vol i:nth-child(4){right:24%;top:27%;animation-delay:8s;width:clamp(18px,2.6vw,32px)}
+@keyframes envol{0%{opacity:0;transform:translate(0,0)}5%{opacity:1}55%{opacity:1}68%,100%{opacity:0;transform:translate(-62vw,-46vh)}}
+@keyframes aile{from{transform:scaleY(1)}to{transform:scaleY(.42)}}
+
+/* trajet entre deux sections */
+.trajet{height:90px;overflow:hidden}
+.trajet svg{width:100%;height:100%;display:block}
+.trajet path.l{fill:none;stroke:var(--plume);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+.trajet path.o{fill:var(--plume)}
+
+.mots{background:var(--clair);padding:clamp(64px,10vw,120px) 0}
+.mots blockquote{font:400 clamp(1.75rem,4.2vw,3.3rem)/1.24 Marcellus,serif;max-width:21em}
+.mots span{color:#6b756a;transition:color .7s}
+.mots span.on{color:var(--feuille)}
+.mots p{margin-top:22px;color:var(--doux);font-size:15.5px}
+
+section.s{padding:clamp(56px,8vw,104px) 0}
+.tete{max-width:38em;margin-bottom:38px}
+.tete p{margin-top:14px;color:var(--doux);font-size:1.08rem}
+
+.chambre{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.chambre img{border-radius:10px;object-fit:cover}
+.chambre .a img{aspect-ratio:4/3}
+.chambre .b img{aspect-ratio:1/1}
+figcaption{font-size:14.5px;color:var(--doux);margin-top:10px}
+.faits{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;border-top:1.5px solid var(--feuille)}
+.faits div{padding:18px 18px 0 0}
+.faits b{display:block;font:400 1.7rem/1.2 Marcellus,serif;color:var(--feuille)}
+.faits span{color:var(--doux);font-size:15.5px}
+
+.matin{background:var(--sauge)}
+.matin .w{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,68px);align-items:center}
+.matin img{aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.matin figcaption{color:#38432f}
+.matin .intro{margin:14px 0 24px;color:#333e31}
+.choix{border:0;padding:0;display:grid;gap:12px}
+.choix label{display:grid;grid-template-columns:24px 1fr;gap:14px;background:var(--clair);border:2px solid transparent;border-radius:10px;padding:18px 20px;cursor:pointer;transition:border-color .25s}
+.choix label:has(input:checked){border-color:var(--feuille)}
+.choix input{width:22px;height:22px;margin-top:3px;accent-color:var(--feuille)}
+.choix span{color:var(--doux);display:block;font-size:16px}
+.note{margin-top:16px;font-size:15.5px;color:#333e31}
+
+.eau{position:relative}
+.eau .grande{position:relative;max-width:1000px}
+.eau .grande img{aspect-ratio:1000/640;object-fit:cover;border-radius:10px}
+.eau .carte{background:var(--eau);color:#fff;border-radius:10px;padding:30px 32px;width:min(430px,88%);margin:-84px 0 0 auto;position:relative}
+.eau .carte p{margin-top:12px;color:#eaf6f7}
+.jardin{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:18px;margin-top:44px;align-items:end}
+.jardin img{border-radius:10px;object-fit:cover}
+.jardin .v img{aspect-ratio:3/4}
+.jardin .h img{aspect-ratio:4/3}
+
+.sejour{background:var(--clair)}
+.sejour .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,80px)}
+.prix{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid #cdd5c8;padding:18px 0}
+.prix b{font:400 2.5rem/1 Marcellus,serif;color:var(--feuille);white-space:nowrap}
+.prix small{display:block;color:var(--doux);font-size:15px}
+.petit{font-size:15px;color:var(--doux);margin-top:16px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px}
+dt{font-weight:600}
+dd{color:var(--doux);margin:0}
+.sejour h3{margin-bottom:18px}
+
+.resa{background:var(--feuille);color:#fff}
+.resa .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,76px);align-items:start}
+.resa .intro{margin-top:16px;color:#e9efe5;font-size:1.08rem}
+.direct{margin-top:28px;display:grid;gap:4px}
+.direct a{display:inline-flex;align-items:center;min-height:46px;font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}
+form.f{background:var(--clair);color:var(--encre);border-radius:12px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f .l{grid-column:1/-1}
+.f label.c{font-weight:600;font-size:15.5px;display:grid;gap:7px;min-width:0}
+.f input:not([type=radio]),.f select{width:100%;min-width:0;min-height:50px;border:1.5px solid #7c897a;border-radius:8px;background:#fff;color:var(--encre);font:400 16px Figtree,sans-serif;padding:10px 12px}
+.f .btn{width:100%}
+#etat{min-height:1.6em;color:var(--feuille);font-weight:600;font-size:15.5px}
+
+.venir .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.venir address{font:400 1.6rem/1.4 Marcellus,serif;margin:18px 0 22px}
+.venir ol{padding:0;list-style:none;border-left:2px dotted var(--plume)}
+.venir li{padding:0 0 24px 26px;position:relative}
+.venir li:last-child{padding-bottom:0}
+.venir li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--plume)}
+.venir li span{display:block;color:var(--doux)}
+
+footer{background:var(--encre);color:#e4e9e0;padding:40px 0;text-align:center;font-size:15px}
+footer p+p{margin-top:10px}
+
+@media(max-width:860px){
+ :root{--rail:0px}
+ body{padding-bottom:68px;font-size:16.5px}
+ .rail{display:none}
+ .bas{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;background:var(--feuille);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+ .bas a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:64px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:600}
+ .bas a.ici{background:#fff;color:var(--feuille)}
+ .bas svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .hero{padding:22px 0 44px}
+ .hero .w,.matin .w,.sejour .w,.resa .w,.venir .w{grid-template-columns:minmax(0,1fr)}
+ .cadre{order:-1}
+ .vol i:nth-child(n){top:15%}
+ .vol i:nth-child(2){top:19%}.vol i:nth-child(3){top:21%}
+ @keyframes envol{0%{opacity:0;transform:translate(0,0)}5%{opacity:1}50%{opacity:1}64%,100%{opacity:0;transform:translate(-88vw,-120px)}}
+ .act .btn{flex:1 1 100%}
+ .chambre{grid-template-columns:minmax(0,1fr)}
+ .chambre .b img{aspect-ratio:4/3}
+ .faits{grid-template-columns:1fr 1fr}
+ .eau .carte{width:auto;margin:14px 0 0;padding:24px}
+ .jardin{grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:start}
+ .jardin .h{grid-column:1/-1;grid-row:1}
+ .trajet{height:64px}
+}
+@media(max-width:430px){form.f{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.vol{display:none}.mots span{color:var(--feuille)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="oiseau" viewBox="0 0 80 50"><path d="M2 12C16 8 28 14 36 26 40 12 52 3 74 2 62 10 54 20 48 32 54 34 62 34 70 30 62 40 50 44 40 40 32 37 27 30 22 24 16 18 10 14 2 12Z"/></symbol></svg>
+
+<header class="rail">
+  <a class="marque" href="#accueil"><svg aria-hidden="true"><use href="#oiseau"/></svg>L'Escale</a>
+  <nav aria-label="Menu principal">
+    <a href="#venir">Venir</a>
+    <a href="#sejour">Tarifs</a>
+    <a href="#piscine">Piscine et jardin</a>
+    <a href="#chambre">La chambre</a>
+    <a href="#reserver">Réserver</a>
+  </nav>
+</header>
+
+<p class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour L'Escale</p>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="w">
+    <div class="txt">
+      <p class="lieu">Chambre d'hôtes à Bras-Panon, La Réunion</p>
+      <h1>L'Escale</h1>
+      <p>Une halte douce au cœur de l'Est : une chambre pour deux, sa terrasse au milieu des plantes et une piscine face aux montagnes.</p>
+      <div class="act"><a class="btn p" href="#reserver">Demander mes dates</a><a class="btn s" href="#chambre">Voir la chambre</a></div>
+    </div>
+    <figure class="cadre">
+      <img src="img/chambre-fresque-oiseaux.jpg" width="1024" height="768" alt="La chambre de L'Escale, lit double et fresque murale de palmiers et d'oiseaux en vol" fetchpriority="high">
+      <figcaption>La chambre et sa fresque de palmiers, d'où s'envolent les oiseaux.</figcaption>
+    </figure>
+  </div>
+  <div class="vol" aria-hidden="true"><i><svg><use href="#oiseau"/></svg></i><i><svg><use href="#oiseau"/></svg></i><i><svg><use href="#oiseau"/></svg></i><i><svg><use href="#oiseau"/></svg></i></div>
+</section>
+
+<section class="mots">
+  <div class="w">
+    <blockquote id="phrase">Offrez-vous une parenthèse paisible et laissez le temps ralentir, le temps d'un séjour à L'Escale.</blockquote>
+    <p>Les mots de L'Escale, sur le site de l'Office de tourisme de l'Est</p>
+  </div>
+</section>
+
+<section class="s" id="chambre">
+  <div class="w">
+    <div class="tete"><h2>Votre chambre, avec son entrée à elle</h2><p>30 m² pour deux voyageurs, ou pour un séjour en solo. L'entrée est indépendante, la salle de bain est privative, et la baie s'ouvre sur votre terrasse.</p></div>
+    <div class="chambre">
+      <figure class="a"><img loading="lazy" src="img/chambre-ouverte-sur-terrasse.jpg" width="1024" height="768" alt="La chambre lumineuse, trois oiseaux au mur et la baie vitrée ouverte sur l'extérieur"><figcaption>Trois oiseaux au mur, la lumière du jardin en face.</figcaption></figure>
+      <figure class="b"><img loading="lazy" src="img/salle-de-bain-privative.jpg" width="1024" height="768" alt="La salle de bain privative, vasque blanche et carrelage noir et blanc"><figcaption>La salle de bain privative, serviettes fournies.</figcaption></figure>
+    </div>
+    <div class="faits">
+      <div><b>30 m²</b><span>pour deux personnes</span></div>
+      <div><b>Fraîcheur</b><span>climatisation et ventilateur</span></div>
+      <div><b>Wifi</b><span>accès internet compris</span></div>
+      <div><b>Parking</b><span>privé et fermé</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s matin" id="matin">
+  <div class="w">
+    <figure><img loading="lazy" src="img/terrasse-privee.jpg" width="1024" height="768" alt="La terrasse, table et deux chaises entourées de plantes tropicales"><figcaption>La terrasse, sa petite table et ses deux chaises.</figcaption></figure>
+    <div>
+      <h2>Où prendrez-vous le petit-déjeuner ?</h2>
+      <p class="intro">Il est compris dans la nuit, et c'est vous qui choisissez le décor.</p>
+      <fieldset class="choix" aria-label="Lieu du petit-déjeuner">
+        <label><input type="radio" name="matin" value="sur la terrasse" checked><div><h3>Sur votre terrasse</h3><span>En toute intimité, dans les premières lueurs du jour. Réfrigérateur et bouilloire sont à portée de main.</span></div></label>
+        <label><input type="radio" name="matin" value="à la table familiale"><div><h3>À la table familiale</h3><span>Un moment convivial, partagé avec votre hôte.</span></div></label>
+      </fieldset>
+      <p class="note">Votre choix se glisse tout seul dans votre demande de réservation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s eau" id="piscine">
+  <div class="w">
+    <div class="grande"><img loading="lazy" src="img/piscine-et-montagne.jpg" width="1000" height="640" alt="La piscine turquoise de L'Escale, deux chaises longues et les montagnes au loin"></div>
+    <div class="carte"><h2>Et la piscine, juste là</h2><p>Pendant la saison chaude, elle vous attend pour vous rafraîchir au retour de balade, les montagnes en toile de fond.</p></div>
+    <div class="jardin">
+      <figure class="v"><img loading="lazy" src="img/veranda-oiseaux-de-paradis.jpg" width="768" height="1024" alt="La véranda, une tête de Bouddha en pierre et des oiseaux de paradis orange"><figcaption>Oiseaux de paradis sous la véranda.</figcaption></figure>
+      <figure class="h"><img loading="lazy" src="img/allee-fleurie.jpg" width="1024" height="769" alt="L'allée carrelée bordée de plantes en pots et de feuillages rouges"><figcaption>L'allée, entre succulentes et feuillages rouges.</figcaption></figure>
+      <figure class="v"><img loading="lazy" src="img/jardin-et-jarres.jpg" width="768" height="1024" alt="Des jarres en terre cuite et un petit bassin de plantes aquatiques devant le jardin"><figcaption>Jarres et petit bassin, côté jardin.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="trajet" aria-hidden="true"><svg viewBox="0 0 1200 90" preserveAspectRatio="xMidYMid slice"><path class="l" d="M-10 70C200 10 330 88 560 50S900 8 1090 34"/><path class="o" transform="translate(1090 8) scale(.62)" d="M2 12C16 8 28 14 36 26 40 12 52 3 74 2 62 10 54 20 48 32 54 34 62 34 70 30 62 40 50 44 40 40 32 37 27 30 22 24 16 18 10 14 2 12Z"/></svg></div>
+
+<section class="s sejour" id="sejour">
+  <div class="w">
+    <div>
+      <h2>Tarifs</h2>
+      <div style="margin-top:18px">
+        <div class="prix"><div>La nuit pour deux<small>petit-déjeuner compris</small></div><b>80 €</b></div>
+        <div class="prix"><div>La semaine<small>pour prendre le temps de l'Est</small></div><b>470 €</b></div>
+      </div>
+      <p class="petit">Tarifs publiés pour la saison 2026. Votre hôte vous confirme celui de vos dates en 2027.</p>
+    </div>
+    <div>
+      <h3>Bon à savoir</h3>
+      <dl>
+        <dt>Arrivée</dt><dd>à partir de 15 h</dd>
+        <dt>Départ</dt><dd>avant 11 h</dd>
+        <dt>Inclus</dt><dd>linge de maison, serviettes, wifi, parking fermé</dd>
+        <dt>Dans la chambre</dt><dd>mini-bar, bouilloire, climatisation, ventilateur</dd>
+        <dt>Dehors</dt><dd>terrasse, salon de jardin, jardin, piscine</dd>
+        <dt>Règlement</dt><dd>espèces ou virement bancaire</dd>
+        <dt>Animaux</dt><dd>non admis</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="s resa" id="reserver">
+  <div class="w">
+    <div>
+      <h2>Posez vos valises à L'Escale</h2>
+      <p class="intro">Choisissez vos dates : votre message s'écrit tout seul, il vous reste à l'envoyer sur WhatsApp.</p>
+      <div class="direct"><a href="tel:+262692229207">Appeler le 0692 22 92 07</a><a href="mailto:jccdegrave@hotmail.fr">Écrire à jccdegrave@hotmail.fr</a></div>
+    </div>
+    <form class="f" id="f">
+      <label class="c">Arrivée<input type="date" id="d1" required></label>
+      <label class="c">Départ<input type="date" id="d2" required></label>
+      <label class="c">Voyageurs<select id="nb"><option value="2">2 personnes</option><option value="1">1 personne</option></select></label>
+      <label class="c">Petit-déjeuner<select id="pdj"><option>sur la terrasse</option><option>à la table familiale</option></select></label>
+      <label class="c l">Votre prénom<input type="text" id="nom" autocomplete="given-name" required></label>
+      <p class="l" id="etat" role="status">Une question ? Appelez, on vous répond de vive voix.</p>
+      <button class="btn p l" type="submit">Préparer mon message WhatsApp</button>
+      <noscript><p class="l"><a href="https://wa.me/262692229207">Écrire à L'Escale sur WhatsApp</a></p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="s venir" id="venir">
+  <div class="w">
+    <div>
+      <h2>Venir jusqu'à nous</h2>
+      <address>13 rue des Dattiers<br>97412 Bras-Panon</address>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&amp;query=13+rue+des+Dattiers+97412+Bras-Panon" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>
+    </div>
+    <ol>
+      <li><b>Depuis l'aéroport Roland-Garros</b><span>Prenez la voie rapide N2 vers Saint-Benoît.</span></li>
+      <li><b>Sortie 22, Bras-Panon</b><span>Vous entrez au cœur de l'Est.</span></li>
+      <li><b>Autour de L'Escale</b><span>Rivière, forêt, sentiers de randonnée, VTT et équitation. Boulangerie et commerces à proximité.</span></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de L'Escale.</p>
+  <p>Photos : L'Escale, publiées sur reunion.fr et reunionest.fr</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</div></footer>
+
+<nav class="bas" aria-label="Menu du téléphone">
+  <a href="#chambre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-2a4 4 0 0 0-4-4h-6v6M7 12.5h.01"/></svg>Chambre</a>
+  <a href="#piscine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c2 0 2-1.500 4.500-1.500S10 18 12 18s2-1.500 4.500-1.500S19 18 21 18M8 14V6a2 2 0 0 1 4 0M16 14V6a2 2 0 0 1 4 0M8 10h8"/></svg>Piscine</a>
+  <a href="#sejour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8zM8 8h.01"/></svg>Tarifs</a>
+  <a href="#reserver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Réserver</a>
+</nav>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+// phrase qui se colore a la lecture
+var ph=$('#phrase');ph.innerHTML=ph.textContent.split(' ').map(function(m){return '<span>'+m+'</span>'}).join(' ');
+var mots=$$('#phrase span'),liens=$$('.rail nav a,.bas a'),secs=$$('#chambre,#piscine,#sejour,#reserver,#venir'),att=false;
+function lire(){att=false;var h=innerHeight,r=ph.getBoundingClientRect(),k=(h*.88-r.top)/(h*.5+r.height*.4);
+ mots.forEach(function(s,i){s.classList.toggle('on',i/mots.length<k)});
+ var id='';secs.forEach(function(s){if(s.getBoundingClientRect().top<h*.45)id=s.id});
+ liens.forEach(function(a){var o=a.getAttribute('href')==='#'+id;a.classList.toggle('ici',o);o?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
+addEventListener('scroll',function(){if(!att){att=true;requestAnimationFrame(lire)}},{passive:true});addEventListener('resize',lire);lire();
+// petit-dejeuner : le choix suit dans la demande
+var pdj=$('#pdj'),rad=$$('input[name=matin]');
+rad.forEach(function(r){r.onchange=function(){pdj.value=r.value}});
+pdj.onchange=function(){rad.forEach(function(r){r.checked=r.value===pdj.value})};
+// dates
+var a=$('#d1'),b=$('#d2'),e=$('#etat');
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function jour(v,n){var p=v.split('-');return new Date(+p[0],p[1]-1,+p[2]+(n||0))}
+function fr(v){return jour(v).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function nuits(){return a.value&&b.value?Math.round((jour(b.value)-jour(a.value))/864e5):0}
+a.min=iso(new Date());b.min=iso(new Date(Date.now()+864e5));
+function maj(){if(a.value){b.min=iso(jour(a.value,1));if(b.value&&b.value<b.min)b.value=b.min}
+ var n=nuits();if(n>0)e.textContent=n+(n>1?' nuits':' nuit')+' à L\'Escale, arrivée dès 15 h.'}
+a.onchange=b.onchange=maj;
+$('#f').onsubmit=function(ev){ev.preventDefault();maj();var n=nuits(),p=$('#nb').value;if(n<1)return;
+ var t='Bonjour, je m\'appelle '+$('#nom').value.trim()+'. Je souhaite réserver la chambre de L\'Escale du '+fr(a.value)+' au '+fr(b.value)+' ('+n+(n>1?' nuits':' nuit')+'), pour '+p+(p>1?' personnes':' personne')+'. Petit-déjeuner '+pdj.value+'. La chambre est-elle libre à ces dates ?';
+ window.open('https://wa.me/262692229207?text='+encodeURIComponent(t),'_blank','noopener')};
+// repos quand l'onglet est cache
+document.addEventListener('visibilitychange',function(){$$('.vol i,.vol svg').forEach(function(x){x.style.animationPlayState=document.hidden?'paused':'running'})});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="L&#x27;Escale" defer></script>
+</body>
+</html>
