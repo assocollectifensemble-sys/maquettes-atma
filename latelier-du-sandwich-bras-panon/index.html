@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>L'Atelier du Sandwich · Tacos, paninis, gratinés et américains à Bras-Panon</title>
+<meta name="description" content="Tacos, paninis, gratinés, américains et Lord à emporter à Bras-Panon, de 19 h à 21 h. Composez votre commande et passez la chercher place Michel Debré.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="L'Atelier du Sandwich, Bras-Panon">
+<meta property="og:description" content="Tacos, paninis, gratinés, américains. Le soir de 19 h à 21 h, place Michel Debré.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/latelier-du-sandwich-bras-panon/img/accueil.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/latelier-du-sandwich-bras-panon/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#12130f;--noir2:#1e2019;--jaune:#ffb81c;--citron:#b8e600;--papier:#fbf8ee;--creme:#f1ecdc;--encre:#1b1c16;--doux:#55564a;--titre:"Barlow Condensed",Impact,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--papier);color:var(--encre);font:400 17px/1.6 Barlow,system-ui,sans-serif}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+h1,h2{font-family:var(--titre);font-style:italic;font-weight:800;text-transform:uppercase;line-height:.92;text-wrap:balance}
+h2{font-size:clamp(2.7rem,6vw,4.6rem)}
+h3{font:600 1.5rem/1.1 var(--titre)}
+:focus-visible{outline:3px solid #2b6cff;outline-offset:3px}
+.w{width:min(1140px,100% - 40px);margin-inline:auto}
+.ruban{background:var(--citron);color:var(--noir);font-size:13.5px;line-height:1.4;text-align:center;padding:9px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:6px;border:2px solid transparent;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:active{transform:translateY(2px)}
+.j{background:var(--jaune);color:var(--noir)}.j:hover{background:#ffca55}
+.v{border-color:currentColor;background:transparent}.v:hover{background:rgba(128,128,110,.2)}
+
+.hero{background:var(--noir);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(720px,86vh)}
+.hero .txt{padding:clamp(28px,5vw,64px) clamp(20px,4vw,56px) clamp(32px,5vw,64px) max(20px,calc((100vw - 1140px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.logo{width:112px;height:112px;border-radius:50%;object-fit:cover;background:#fff;margin-bottom:26px}
+h1{font-size:clamp(2rem,3.4vw,3rem)}
+h1 b{display:block;font-size:clamp(5rem,9.6vw,8.6rem);line-height:.82;color:var(--jaune);font-weight:800;margin-left:-.03em}
+.sorte{font:600 clamp(1.3rem,2vw,1.6rem)/1.25 var(--titre);color:var(--citron);margin:22px 0 10px}
+.hero p.i{color:#e7e6da;max-width:31em}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.etat{margin-top:22px;font-weight:600;display:flex;gap:10px;align-items:center}
+.etat::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--jaune)}
+.etat.o::before{background:var(--citron);animation:p 2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 7px rgba(184,230,0,.25)}}
+.vue{overflow:hidden;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
+.vue img{height:100%;object-fit:cover;object-position:50% 55%;animation:z 14s ease-out both}
+@keyframes z{from{transform:scale(1.09)}}
+
+.ong{position:sticky;top:0;z-index:20;background:var(--jaune);color:var(--noir)}
+.ong .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.ong a{flex:none;display:flex;align-items:center;min-height:56px;padding:0 18px;font:600 1.25rem/1 var(--titre);text-decoration:none;border-bottom:5px solid transparent}
+.ong a.ici{border-color:var(--noir)}
+.ong a:last-child{margin-left:auto}
+#nb:not(:empty){background:var(--noir);color:#fff;border-radius:20px;min-width:26px;padding:5px 8px;margin-left:8px;text-align:center;font-size:1rem}
+
+section{padding:clamp(56px,8vw,104px) 0}
+.intro{margin-top:14px;max-width:36em;color:var(--doux);font-size:1.08rem}
+.plan{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:clamp(28px,5vw,64px);margin-top:36px;align-items:start}
+.formats{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0}
+.formats label{position:relative;cursor:pointer}
+.formats input{position:absolute;opacity:0;inset:0}
+.formats span{display:flex;align-items:center;min-height:48px;padding:0 18px;border:2px solid var(--noir);border-radius:6px;font:600 1.3rem/1 var(--titre)}
+.formats input:checked+span{background:var(--noir);color:var(--jaune)}
+.formats input:focus-visible+span{outline:3px solid #2b6cff;outline-offset:2px}
+.liste{list-style:none;padding:0;margin-top:20px}
+.liste li{display:flex;align-items:center;gap:12px;border-bottom:1px solid #d8d2bd;min-height:60px}
+.liste .n{flex:1;min-width:0;font-weight:600;font-size:1.1rem;line-height:1.25;padding:9px 0}
+.liste small{display:block;font-weight:400;color:var(--doux);font-size:15px}
+.liste .p{font:600 1.45rem/1 var(--titre);white-space:nowrap}
+.plus{width:46px;height:46px;flex:none;border:0;border-radius:6px;background:var(--jaune);color:var(--noir);font:700 1.6rem/1 Barlow;cursor:pointer;transition:transform .15s,background .2s}
+.plus:hover{background:var(--citron)}.plus:active{transform:scale(.88)}
+.sous{margin-top:42px}
+.deux{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.ticket{position:sticky;top:80px;background:#fff;padding:26px 24px 38px;filter:drop-shadow(0 8px 18px rgba(40,36,15,.16));clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.colle{background:var(--creme);padding:0}
+.ticket h3{font-size:1.8rem}
+#lignes{list-style:none;padding:0;margin:12px 0}
+#lignes li{display:flex;align-items:center;gap:8px;border-bottom:1px dashed #b9b49f;padding:5px 0;line-height:1.3}
+#lignes li.vide{padding:14px 0;color:var(--doux)}
+#lignes span{flex:1;min-width:0}
+#lignes button{width:44px;height:44px;border:0;background:none;font-size:1.4rem;cursor:pointer}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font:600 1.9rem/1 var(--titre);margin:16px 0}
+.off{border:0;padding:0;margin:14px 0}
+.off legend{font-weight:600;padding:0}
+.off label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.off input{width:21px;height:21px;accent-color:#4d6100}
+.h{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:16px}
+.h select{min-height:48px;padding:0 12px;border:2px solid var(--noir);border-radius:6px;background:#fff}
+.ticket .btn{width:100%;margin-top:10px}
+.ticket .aide{font-size:15px;color:var(--doux);margin-top:12px}
+
+.box{background:var(--citron);color:var(--noir)}
+.box .w{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,6vw,84px);align-items:center}
+.box .prix{font:italic 800 clamp(8rem,21vw,17rem)/.74 var(--titre);letter-spacing:-.03em}
+.box p{margin:16px 0 24px;font-size:1.2rem;max-width:28em}
+.nr{background:var(--noir);color:#fff}.nr:hover{background:#33362a}
+
+.photos{background:var(--noir);color:#fff}
+.grille{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:38px}
+.grille img{height:100%;object-fit:cover}
+.grille figure{overflow:hidden;border-radius:6px}
+.grille figure:nth-child(1){grid-column:span 8;aspect-ratio:3/2}
+.grille figure:nth-child(2){grid-column:span 4}
+.grille figure:nth-child(3),.grille figure:nth-child(4){grid-column:span 3;aspect-ratio:3/4}
+.grille figure:nth-child(5){grid-column:span 6}
+.grille img{transition:transform .7s}.grille figure:hover img{transform:scale(1.04)}
+
+.venir .w{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,68px);align-items:center}
+.venir img{border-radius:6px;aspect-ratio:16/10;object-fit:cover}
+address{font-style:normal;font-size:1.2rem;margin:18px 0}
+.jours{list-style:none;padding:0;margin:0 0 24px;max-width:380px}
+.jours li{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #d8d2bd}
+.jours li.auj{background:var(--jaune);font-weight:700}
+footer{background:var(--noir);color:#d9d8cb;padding:44px 0 110px;text-align:center;font-size:15px}
+footer .t{font:italic 800 2.2rem/1 var(--titre);color:var(--jaune);text-transform:uppercase}
+footer p{margin-top:12px}
+@media(max-width:860px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+ .hero .txt{padding:26px 20px 30px}
+ .vue{order:-1;aspect-ratio:5/4;clip-path:polygon(0 0,100% 0,100% 90%,0 100%)}
+ .logo{width:92px;height:92px;margin:-74px 0 18px;position:relative;z-index:2;border:4px solid var(--noir)}
+ .act{width:100%}.act .btn{flex:1 1 150px}
+ .ong .w{width:100%;gap:0;justify-content:space-between}.ong a{padding:0 clamp(5px,2.2vw,14px);font-size:1.14rem}.ong a:last-child{margin-left:0}#nb:not(:empty){min-width:22px;padding:4px 6px;margin-left:5px}
+ .plan,.venir .w,.box .w{grid-template-columns:minmax(0,1fr)}
+ .ticket{position:static}.deux{grid-template-columns:minmax(0,1fr)}
+ .grille figure:nth-child(n){grid-column:span 6;aspect-ratio:4/5}
+ .grille figure:nth-child(1),.grille figure:nth-child(5){grid-column:span 12;aspect-ratio:4/3}
+}
+@media(max-width:380px){.ong a{font-size:1.02rem;padding:0 4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour L'Atelier du Sandwich</div>
+<header class="hero">
+  <div class="txt">
+    <img class="logo" src="img/logo.jpg" alt="Logo de L'Atelier du Sandwich" width="400" height="400">
+    <h1>L'Atelier du <b>Sandwich</b></h1>
+    <p class="sorte">Tacos, paninis, gratinés, américains</p>
+    <p class="i">Le soir à Bras-Panon, à emporter. Composez votre commande, on vous attend place Michel Debré, à côté du glacier.</p>
+    <div class="act"><a class="btn j" href="#carte">Composer ma commande</a><a class="btn v" href="tel:+262692509167">0692 50 91 67</a></div>
+    <p class="etat" id="etat">De 19 h à 21 h, repos le mercredi</p>
+  </div>
+  <div class="vue"><img src="img/accueil.jpg" srcset="img/accueil-800.jpg 800w,img/accueil.jpg 1600w" sizes="(max-width:860px) 100vw, 80vw" alt="Sandwich garni et gratiné au fromage de L'Atelier du Sandwich" fetchpriority="high"></div>
+</header>
+
+<nav class="ong" aria-label="Menu principal"><div class="w">
+  <a href="#carte">La carte</a><a href="#box">La Box</a><a href="#photos">En photos</a><a href="#venir">Venir</a><a href="#commande">Commande<span id="nb"></span></a>
+</div></nav>
+
+<main>
+<section id="carte"><div class="w">
+  <h2>À vous de composer</h2>
+  <p class="intro">Choisissez votre format, puis votre garniture. Votre commande se note toute seule sur le ticket.</p>
+  <div class="plan">
+    <div>
+      <fieldset class="formats" id="formats" aria-label="Format">
+        <label><input type="radio" name="f" value="Panini" checked><span>Panini</span></label>
+        <label><input type="radio" name="f" value="Gratiné"><span>Gratiné</span></label>
+        <label><input type="radio" name="f" value="Américain"><span>Américain</span></label>
+        <label><input type="radio" name="f" value="Lord"><span>Lord</span></label>
+        <label><input type="radio" name="f" value="Tacos"><span>Tacos</span></label>
+      </fieldset>
+      <ul class="liste" id="garnitures"></ul>
+      <h3 class="sous">Les spéciales et les à-côtés</h3>
+      <ul class="liste" id="extras"></ul>
+      <h3 class="sous">Pour les enfants</h3>
+      <ul class="liste" id="enfants"></ul>
+      <h3 class="sous">Les boissons</h3>
+      <ul class="liste deux" id="boissons"></ul>
+    </div>
+    <div class="ticket" id="commande">
+      <h3>Votre commande</h3>
+      <ul id="lignes" aria-live="polite"></ul>
+      <fieldset class="off"><legend>Offert avec votre sandwich</legend>
+        <label><input type="checkbox" value="oignons frits">Oignons frits</label>
+        <label><input type="checkbox" value="persillade">Persillade</label>
+        <label><input type="checkbox" value="herbes de Provence">Herbes de Provence</label>
+      </fieldset>
+      <label class="h">Je passe vers <select id="heure"></select></label>
+      <div class="tot"><span>Total</span><span id="total">0,00 €</span></div>
+      <a class="btn j" id="wa" href="https://wa.me/262692509167" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+      <a class="btn v" href="tel:+262692509167">Commander par téléphone</a>
+      <p class="aide">L'Atelier vous confirme votre commande et l'heure de retrait.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="box" id="box"><div class="w">
+  <div class="prix">10€</div>
+  <div><h2>La Box Gourmande</h2>
+  <p>Frites, 4 nuggets croustillants et bouchons frits réunis dans une seule box. L'Atelier vous donne la composition complète du soir.</p>
+  <button class="btn nr" id="ajbox" type="button">Ajouter la Box à ma commande</button></div>
+</div></section>
+
+<section class="photos" id="photos"><div class="w">
+  <h2>Ça sort de l'Atelier</h2>
+  <div class="grille">
+    <figure><img loading="lazy" src="img/frites-et-fromage-fondu.jpg" alt="Sandwich garni de frites et de fromage fondu"></figure>
+    <figure><img loading="lazy" src="img/gratine-dore.jpg" alt="Gratiné au fromage bien doré"></figure>
+    <figure><img loading="lazy" src="img/sandwich-sauce-verte.jpg" alt="Sandwich et sa sauce verte"></figure>
+    <figure><img loading="lazy" src="img/sandwich-vu-de-haut.jpg" alt="Sandwich aux frites vu de haut dans sa boîte"></figure>
+    <figure><img loading="lazy" src="img/sandwich-mais-fromage.jpg" alt="Sandwich ouvert au maïs et au fromage fondu"></figure>
+  </div>
+</div></section>
+
+<section class="venir" id="venir"><div class="w">
+  <div>
+    <h2>On vous attend</h2>
+    <address>Place Michel Debré, RN2<br>97412 Bras-Panon<br>À côté du glacier</address>
+    <ul class="jours" id="jours"><li><span>Lundi</span><span>19 h - 21 h</span></li><li><span>Mardi</span><span>19 h - 21 h</span></li><li><span>Mercredi</span><span>Repos</span></li><li><span>Jeudi</span><span>19 h - 21 h</span></li><li><span>Vendredi</span><span>19 h - 21 h</span></li><li><span>Samedi</span><span>19 h - 21 h</span></li><li><span>Dimanche</span><span>19 h - 21 h</span></li></ul>
+    <div class="act"><a class="btn j" href="https://www.google.com/maps/place/?q=place_id:ChIJpzF-bPRjeCERQqDSCXYKcPc" target="_blank" rel="noopener">Ouvrir l'itinéraire</a><a class="btn v" href="https://www.facebook.com/profile.php?id=61567705204153" target="_blank" rel="noopener">Suivre sur Facebook</a></div>
+  </div>
+  <img loading="lazy" src="img/devanture.jpg" alt="La devanture de L'Atelier du Sandwich à Bras-Panon">
+</div></section>
+</main>
+
+<footer><div class="w">
+  <p class="t">L'Atelier du Sandwich</p>
+  <p><a href="tel:+262692509167">0692 50 91 67</a> · <a href="mailto:latelierdusandwich974@gmail.com">latelierdusandwich974@gmail.com</a></p>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de L'Atelier du Sandwich.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var G=[['Frites',3.5],['3 fromages',4],['Bouchon',4.4,4.8,7],['Hot dog',4.4,4.8,7],['Jambon porc',4.4,4.8,7],['Surimi',4.4,4.8,7],['Poisson pané',4.4,5,7],['Cordon bleu',4.5,5,7],['Nuggets',4.5,5,7],['Poulet croustillant',4.8,5,7.5],['Sarcive',4.8,5,7.5],['Merguez',4.8,5,7.5],['Saumon',5,5.5,7.8]];
+var X=[['Américain XL',8,'2 viandes au choix et cheddar'],['Tacos XL',12,'2 viandes au choix'],['Supplément viande',2,''],['Portion de frites',2.5,''],['Bouchon à l\'unité',.5,'']];
+var col={'Panini':1,'Gratiné':1,'Américain':2,'Lord':3,'Tacos':3},cde={};
+function eu(n){return n.toFixed(2).replace('.',',')+' €'}
+function ligne(ul,nom,prix,det,cle){var li=document.createElement('li');li.innerHTML='<span class="n">'+nom+(det?'<small>'+det+'</small>':'')+'</span><span class="p">'+eu(prix)+'</span>';
+ var b=document.createElement('button');b.type='button';b.className='plus';b.textContent='+';b.setAttribute('aria-label','Ajouter '+cle);b.onclick=function(){aj(cle,prix)};li.appendChild(b);ul.appendChild(li)}
+function carte(){var f=$('#formats input:checked').value,ul=$('#garnitures');ul.innerHTML='';G.forEach(function(g){var p=g[col[f]];if(p)ligne(ul,g[0],p,'',f+' '+g[0].toLowerCase())})}
+var E=[['Frites et 4 nuggets',4.5],['Frites et 4 bouchons',4.5]],B=[['Caprisun',1],['Eau',1.2],['Grande eau',2],['Limonade',2],['Sambo',2],['Coca, Fanta ou Sprite',2.5],['Thé Pokka',2.5],['Monster',3.5]];
+X.forEach(function(x){ligne($('#extras'),x[0],x[1],x[2],x[0])});
+E.forEach(function(x){ligne($('#enfants'),x[0],x[1],'','Menu enfant '+x[0].toLowerCase())});
+B.forEach(function(x){ligne($('#boissons'),x[0],x[1],'',x[0])});
+$$('#formats input').forEach(function(i){i.onchange=carte});
+function aj(c,p){cde[c]=cde[c]||{q:0,p:p};cde[c].q++;maj()}
+function maj(){var ul=$('#lignes'),t=0,n=0,k=Object.keys(cde);ul.innerHTML='';
+ k.forEach(function(c){var o=cde[c];t+=o.q*o.p;n+=o.q;var li=document.createElement('li'),s=document.createElement('span'),e=document.createElement('b'),b=document.createElement('button');s.textContent=o.q+' × '+c;e.textContent=eu(o.q*o.p);b.type='button';b.textContent='−';b.setAttribute('aria-label','Retirer un '+c);b.onclick=function(){if(--o.q<1)delete cde[c];maj()};li.append(s,e,b);ul.appendChild(li)});
+ if(!n)ul.innerHTML='<li class="vide">Touchez + sur la carte pour remplir votre ticket.</li>';
+ $('#total').textContent=eu(t);$('#nb').textContent=n||'';
+ var off=$$('.off input:checked').map(function(i){return i.value}),m='Bonjour L\'Atelier du Sandwich !';
+ if(n){m+=' Je souhaite commander :\n'+k.filter(function(c){return cde[c]}).map(function(c){return '- '+cde[c].q+' x '+c}).join('\n')+(off.length?'\nAvec : '+off.join(', '):'')+'\nTotal carte : '+eu(t)+'\nJe passe vers '+$('#heure').value+'. Merci !'}
+ $('#wa').href='https://wa.me/262692509167?text='+encodeURIComponent(m)}
+for(var q=0;q<8;q++){var o=document.createElement('option');o.textContent=(19+Math.floor(q/4))+' h '+('0'+q%4*15).slice(-2);$('#heure').appendChild(o)}
+$('#heure').onchange=maj;$$('.off input').forEach(function(i){i.onchange=maj});
+$('#ajbox').onclick=function(){aj('Box Gourmande',10);var b=this;b.textContent='Ajoutée à votre ticket';setTimeout(function(){b.textContent='Ajouter la Box à ma commande'},1800)};
+carte();maj();
+// heure de La Reunion (UTC+4)
+var d=new Date(Date.now()+144e5),j=d.getUTCDay(),h=d.getUTCHours(),e=$('#etat');
+$('#jours').children[(j+6)%7].className='auj';
+if(j===3)e.textContent='Repos ce mercredi, à demain dès 19 h';
+else if(h<19)e.textContent='Ce soir de 19 h à 21 h';
+else if(h<21){e.textContent='Ouvert en ce moment, jusqu\'à 21 h';e.classList.add('o')}
+else e.textContent=j===2?'On vous retrouve jeudi dès 19 h':'On vous retrouve demain dès 19 h';
+// onglet actif
+var L=$$('.ong a'),att=0;
+function lire(){att=0;var id='';['carte','box','photos','venir'].forEach(function(i){if(document.getElementById(i).getBoundingClientRect().top<innerHeight*.4)id=i});L.forEach(function(a){a.classList.toggle('ici',a.getAttribute('href')==='#'+id)})}
+addEventListener('scroll',function(){if(!att)att=requestAnimationFrame(lire)},{passive:true});lire();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="L&#x27;Atelier du Sandwich" defer></script>
+</body>
+</html>
