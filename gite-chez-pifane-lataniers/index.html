@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chez Pifane, gîte et snack à l'îlet des Lataniers, Mafate</title>
+<meta name="description" content="Dortoir, chambres doubles, repas créole et snack au milieu de l'îlet des Lataniers, dans le cirque de Mafate.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chez Pifane, gîte et snack à l'îlet des Lataniers">
+<meta property="og:description" content="Un lit, un repas créole et un snack au milieu du village, à Mafate.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/gite-chez-pifane-lataniers/img/snack-et-piton.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/gite-chez-pifane-lataniers/">
+<meta name="theme-color" content="#a5d0fa">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
+<style>
+:root{--ciel:#a5d0fa;--clair:#eaf4fe;--anis:#dbe04a;--rouge:#7c1c1f;--nuit:#1c2118;--feuille:#40501b;--bois:#cfa87e;--b:'Bricolage Grotesque',system-ui,sans-serif;--m:'Covered By Your Grace',cursive;--g:clamp(20px,5vw,76px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 var(--b);color:var(--nuit);background:var(--clair);overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2{font-weight:800;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5.4vw,4.2rem)}
+p{max-width:58ch;text-wrap:pretty}
+section{scroll-margin-top:20px}
+:focus-visible{outline:3px solid var(--nuit);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.ruban{background:var(--nuit);color:#fff;text-align:center;font-size:.82rem;line-height:1.4;padding:9px 16px}.ruban p{max-width:none}
+.main{font:400 1.6rem/1.15 var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:6px;font:600 1.05rem/1.2 var(--b);text-decoration:none;border:2px solid var(--nuit);background:transparent;color:var(--nuit);cursor:pointer;transition:background .2s,color .2s}
+.btn.p{background:var(--nuit);color:#fff}
+.btn:hover{background:var(--anis);color:var(--nuit)}
+/* hero : le bleu de la page prolonge le ciel de la photo */
+.hero{position:relative;background:var(--ciel);display:grid;grid-template-columns:1fr}
+.haut{display:flex;justify-content:space-between;align-items:center;padding:14px var(--g)}
+.logo{font:400 1.9rem/1 var(--m);text-decoration:none;padding:8px 0}
+.ouvrir,.fermer{min-height:48px;min-width:84px;border:2px solid var(--nuit);border-radius:6px;background:var(--anis);color:var(--nuit);font:600 1rem var(--b);cursor:pointer}
+.txt{padding:20px var(--g) 34px}
+.hero h1{font-size:clamp(3.6rem,17vw,8.2rem);line-height:.86;margin-bottom:22px}
+.txt>p{font-size:1.18rem;max-width:34ch}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.vue{overflow:hidden;aspect-ratio:1}
+.vue img{height:100%;object-fit:cover;animation:zoom 22s ease-in-out infinite alternate;transform-origin:62% 30%}
+@keyframes zoom{to{transform:scale(1.07)}}
+/* menu plein ecran */
+.menu{position:fixed;inset:0;z-index:20;background:var(--rouge);color:#fff;padding:14px var(--g) 28px;display:flex;flex-direction:column;overflow:auto;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.menu.on{visibility:visible;clip-path:inset(0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
+.menu .fermer{align-self:flex-end}
+.menu ol{list-style:none;padding:0;margin:auto 0}
+.menu li a{display:flex;gap:18px;align-items:baseline;text-decoration:none;font-weight:800;font-size:clamp(2rem,7vw,4rem);line-height:1.1;padding:10px 0;letter-spacing:-.03em}
+.menu li span{font:400 1.5rem var(--m);color:var(--anis);letter-spacing:0;min-width:32px}
+.menu li a:hover{color:var(--anis)}
+.menu :focus-visible{outline-color:var(--anis);box-shadow:none}
+/* coeur */
+.coeur{background:var(--nuit);color:#fff;padding:clamp(64px,10vw,130px) var(--g);display:grid;gap:40px;align-items:center}
+.coeur svg{width:100%;max-width:540px;margin:auto;overflow:visible;display:block}
+.cap{transition:transform 1.5s cubic-bezier(.2,.8,.2,1) var(--d),opacity .8s var(--d);cursor:pointer}
+.epars .cap{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:.25}
+.v{color:#c5dca0}.c{color:#efe6c8}.r{color:#f0b9b4}.j{color:#efdf7c}
+.coeur blockquote{font-size:clamp(1.7rem,3.6vw,2.9rem);font-weight:600;line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
+.coeur .src{margin-top:16px;color:#cfd6c4;font-size:.95rem}
+.planche{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;margin-top:34px}
+.planche img{border-radius:4px}
+/* sections */
+.duo{display:grid;gap:34px;padding:clamp(64px,9vw,120px) var(--g)}
+.duo h2{margin-bottom:20px}
+.duo p+p{margin-top:14px}
+figure img{border-radius:4px}
+figcaption{font-size:.9rem;margin-top:8px;color:#3c4534}
+.lits{list-style:none;padding:0;margin:28px 0 0}
+.lits li{display:grid;grid-template-columns:3.2ch 1fr;gap:16px;align-items:center;padding:14px 0;border-top:2px solid var(--nuit)}
+.lits b{font-size:2.6rem;line-height:1;letter-spacing:-.04em}
+.table{background:var(--rouge);color:#fff;padding:clamp(64px,9vw,120px) var(--g);display:grid;gap:36px;align-items:center}
+.repas{list-style:none;padding:0;margin:28px 0}
+.repas li{padding:10px 0;font-size:1.14rem}
+.repas strong{display:block;font:400 1.9rem/1.1 var(--m);color:var(--anis)}
+.table .avis{font-weight:600;font-size:1.2rem}
+.snack{background:var(--anis);padding:clamp(64px,9vw,120px) var(--g)}
+.snack .t{display:grid;gap:18px;margin-bottom:34px}
+.ard{font:400 clamp(2.5rem,8.6vw,6.4rem)/.98 var(--m);max-width:none;text-wrap:balance}
+.trio{display:grid;gap:16px}
+.trio figcaption{color:var(--nuit)}
+.venir{padding:clamp(64px,9vw,120px) var(--g);display:grid;gap:36px}
+.ch{list-style:none;padding:0;margin-top:26px}
+.ch li{background:var(--bois);padding:18px 46px 18px 20px;margin-bottom:12px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%)}
+.ch strong{display:block;font-size:1.25rem;line-height:1.2}
+.ch span{font:400 1.7rem/1.1 var(--m)}
+.res{background:var(--ciel);padding:clamp(64px,9vw,120px) var(--g);display:grid;gap:38px}
+form{background:#fff;border-radius:8px;padding:24px;display:grid;gap:16px}
+label{font-weight:600;display:grid;gap:6px}
+input,select{width:100%;min-height:50px;border:2px solid #5a6350;border-radius:6px;padding:10px 12px;font:400 1rem var(--b);color:var(--nuit);background:#fff}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.co{margin-top:26px;display:grid;gap:4px}
+.co a{display:inline-flex;align-items:center;min-height:46px;font-weight:600;font-size:1.15rem;overflow-wrap:anywhere}
+footer{background:var(--nuit);color:#dfe5d5;padding:36px var(--g);font-size:.9rem;display:grid;gap:10px}footer p{max-width:80ch}footer .atma-credit{max-width:none}
+@media(max-width:380px){.deux{grid-template-columns:1fr}}
+@media(min-width:860px){
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,min(50vw,720px));min-height:min(720px,calc(100vh - 40px))}
+.haut{grid-column:1;grid-row:1;align-self:start}.txt{grid-column:1;grid-row:1;align-self:end;padding-top:100px;padding-bottom:56px}
+.vue{grid-column:2;grid-row:1;aspect-ratio:auto;min-height:100%;position:relative}.vue img{position:absolute;inset:0}
+.hero h1{font-size:clamp(5rem,9.4vw,8.6rem)}
+.coeur,.duo,.table,.venir,.res{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px)}
+.duo.inv>figure{order:2}
+.snack .t{grid-template-columns:2fr 1fr;align-items:end}
+.trio{grid-template-columns:repeat(3,1fr)}
+.menu li a{padding:6px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.epars .cap{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="ruban"><p>Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Chez Pifane</p></div>
+<header class="hero" id="haut">
+<div class="haut"><a class="logo" href="#haut">Chez Pifane</a><button class="ouvrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="txt"><h1>Chez Pifane</h1><p>Un lit, un repas créole et un snack au milieu de l'îlet des Lataniers, dans le cirque de Mafate.</p>
+<div class="act"><a class="btn p" href="#reserver">Demander une nuit</a><a class="btn" href="tel:+262692028514">0692 02 85 14</a></div></div>
+<div class="vue"><img src="img/snack-et-piton.jpg" srcset="img/snack-et-piton-640.jpg 640w, img/snack-et-piton.jpg 1000w" sizes="(max-width:859px) 100vw, 75vw" width="1000" height="1000" alt="Le snack Chez Pifane et sa toile vert anis, au pied d'un piton de Mafate" fetchpriority="high"></div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu principal"><button class="fermer" type="button">Fermer</button>
+<ol><li><a href="#dormir"><span>01</span>Dormir</a></li><li><a href="#table"><span>02</span>La table</a></li><li><a href="#snack"><span>03</span>Le snack</a></li><li><a href="#venir"><span>04</span>Venir à pied</a></li><li><a href="#reserver"><span>05</span>Réserver</a></li></ol></nav>
+<main>
+<section class="coeur" aria-label="Le mot d'un voyageur">
+<svg viewBox="0 0 520 500" role="img" aria-label="Un cœur formé de capsules de bouteille"><defs><g id="cap"><polygon points="23.0,0.0 19.8,3.0 22.0,6.8 18.0,8.7 19.0,13.0 14.7,13.6 14.3,18.0 10.0,17.3 8.4,21.4 4.5,19.5 1.7,22.9 -1.5,19.9 -5.1,22.4 -7.3,18.6 -11.5,19.9 -12.5,15.6 -16.9,15.6 -16.5,11.3 -20.7,10.0 -19.1,5.9 -22.7,3.4 -20.0,0.0 -22.7,-3.4 -19.1,-5.9 -20.7,-10.0 -16.5,-11.3 -16.9,-15.6 -12.5,-15.6 -11.5,-19.9 -7.3,-18.6 -5.1,-22.4 -1.5,-19.9 1.7,-22.9 4.5,-19.5 8.4,-21.4 10.0,-17.3 14.3,-18.0 14.7,-13.6 19.0,-13.0 18.0,-8.7 22.0,-6.8 19.8,-3.0" fill="#a9854a"/><circle r="17.5" fill="currentColor"/><circle r="12" fill="none" stroke="#1c2118" stroke-opacity=".28" stroke-width="1.5"/></g></defs><g transform="translate(260 167)"><g class="cap v" style="--x:88px;--y:1px;--r:67deg;--d:0ms"><use href="#cap"/></g></g><g transform="translate(277 123)"><g class="cap c" style="--x:177px;--y:-231px;--r:176deg;--d:35ms"><use href="#cap"/></g></g><g transform="translate(311 91)"><g class="cap v" style="--x:167px;--y:-5px;--r:-247deg;--d:70ms"><use href="#cap"/></g></g><g transform="translate(357 77)"><g class="cap r" style="--x:-150px;--y:-145px;--r:80deg;--d:105ms"><use href="#cap"/></g></g><g transform="translate(403 85)"><g class="cap v" style="--x:10px;--y:-8px;--r:89deg;--d:140ms"><use href="#cap"/></g></g><g transform="translate(441 112)"><g class="cap j" style="--x:48px;--y:-156px;--r:287deg;--d:175ms"><use href="#cap"/></g></g><g transform="translate(464 153)"><g class="cap c" style="--x:-103px;--y:-247px;--r:-79deg;--d:210ms"><use href="#cap"/></g></g><g transform="translate(466 200)"><g class="cap v" style="--x:-22px;--y:26px;--r:-114deg;--d:245ms"><use href="#cap"/></g></g><g transform="translate(448 244)"><g class="cap c" style="--x:214px;--y:138px;--r:-137deg;--d:280ms"><use href="#cap"/></g></g><g transform="translate(418 281)"><g class="cap v" style="--x:160px;--y:-187px;--r:-158deg;--d:315ms"><use href="#cap"/></g></g><g transform="translate(384 314)"><g class="cap r" style="--x:86px;--y:195px;--r:-171deg;--d:350ms"><use href="#cap"/></g></g><g transform="translate(348 345)"><g class="cap v" style="--x:-163px;--y:-259px;--r:-295deg;--d:385ms"><use href="#cap"/></g></g><g transform="translate(313 376)"><g class="cap j" style="--x:-123px;--y:-40px;--r:-131deg;--d:420ms"><use href="#cap"/></g></g><g transform="translate(281 411)"><g class="cap c" style="--x:216px;--y:-90px;--r:-4deg;--d:455ms"><use href="#cap"/></g></g><g transform="translate(260 453)"><g class="cap v" style="--x:-70px;--y:-57px;--r:252deg;--d:490ms"><use href="#cap"/></g></g><g transform="translate(239 411)"><g class="cap c" style="--x:218px;--y:-51px;--r:-114deg;--d:525ms"><use href="#cap"/></g></g><g transform="translate(207 375)"><g class="cap v" style="--x:123px;--y:-59px;--r:92deg;--d:560ms"><use href="#cap"/></g></g><g transform="translate(171 344)"><g class="cap r" style="--x:-78px;--y:-238px;--r:69deg;--d:595ms"><use href="#cap"/></g></g><g transform="translate(136 313)"><g class="cap v" style="--x:-18px;--y:-91px;--r:-151deg;--d:630ms"><use href="#cap"/></g></g><g transform="translate(101 280)"><g class="cap j" style="--x:-95px;--y:-194px;--r:39deg;--d:665ms"><use href="#cap"/></g></g><g transform="translate(72 243)"><g class="cap c" style="--x:-76px;--y:-257px;--r:46deg;--d:700ms"><use href="#cap"/></g></g><g transform="translate(54 199)"><g class="cap v" style="--x:-197px;--y:57px;--r:63deg;--d:735ms"><use href="#cap"/></g></g><g transform="translate(56 153)"><g class="cap c" style="--x:189px;--y:53px;--r:192deg;--d:770ms"><use href="#cap"/></g></g><g transform="translate(79 112)"><g class="cap v" style="--x:126px;--y:63px;--r:-111deg;--d:805ms"><use href="#cap"/></g></g><g transform="translate(118 85)"><g class="cap r" style="--x:16px;--y:223px;--r:-120deg;--d:840ms"><use href="#cap"/></g></g><g transform="translate(164 77)"><g class="cap v" style="--x:-201px;--y:2px;--r:-277deg;--d:875ms"><use href="#cap"/></g></g><g transform="translate(209 91)"><g class="cap j" style="--x:153px;--y:106px;--r:113deg;--d:910ms"><use href="#cap"/></g></g><g transform="translate(243 124)"><g class="cap c" style="--x:-221px;--y:168px;--r:74deg;--d:945ms"><use href="#cap"/></g></g></svg>
+<div><blockquote>« M. Pifane est une personne au cœur sur la main, d'une grande gentillesse et toujours aux petits soins. »</blockquote><p class="src">Avis de voyageur, septembre 2026, sur cirquedemafate.re</p>
+<div class="planche"><img src="img/planche-coeur-capsules.jpg" srcset="img/planche-coeur-capsules-640.jpg 640w, img/planche-coeur-capsules.jpg 1000w" sizes="(max-width:859px) 100vw, 75vw" width="1000" height="1000" alt="Planche de bois décorée d'un cœur en capsules" loading="lazy"><p>Un cœur en capsules sur une vieille planche : la photo vient de l'îlet, et elle a donné l'idée de cette page.</p></div></div>
+</section>
+<section class="duo" id="dormir">
+<div><h2>Poser le sac pour la nuit</h2><p>Le gîte est au milieu de l'îlet, vers le kiosque. Douze personnes peuvent y dormir, en dortoir ou en chambre.</p>
+<ul class="lits"><li><b>6</b><span>couchages dans le dortoir</span></li><li><b>3</b><span>chambres doubles</span></li><li><b>2</b><span>douches et 2 toilettes, à partager</span></li></ul>
+<p style="margin-top:22px">Les draps sont fournis. Glissez votre serviette de bain dans le sac. Arrivée à partir de 14h30.</p></div>
+<figure><img src="img/dortoir.jpg" srcset="img/dortoir-640.jpg 640w, img/dortoir.jpg 1000w" sizes="(max-width:859px) 100vw, 75vw" width="1000" height="1000" alt="Lits superposés du dortoir, matelas rouges et murs de bois" loading="lazy"><figcaption>Le dortoir</figcaption></figure>
+</section>
+<section class="table" id="table">
+<figure><img src="img/grande-table-rouge.jpg" srcset="img/grande-table-rouge-640.jpg 640w, img/grande-table-rouge.jpg 1000w" sizes="(max-width:859px) 100vw, 75vw" width="1000" height="1000" alt="Longue table à nappe rouge fleurie dans la salle à manger" loading="lazy"></figure>
+<div><h2>Le soir, tout le monde à la grande table</h2>
+<ul class="repas"><li><strong>Punch</strong>pour l'apéritif</li><li><strong>Gratin, salade ou beignets</strong>selon l'inspiration</li><li><strong>Cari ou rougail</strong>avec riz, grains et piment</li><li><strong>Une note sucrée</strong>pour finir</li></ul>
+<p>Dîner vers 19h, à réserver au moins 48 h à l'avance. Le matin, vers 7h ou 7h30 : boisson chaude, pain ou biscottes, beurre, miel ou confitures maison selon la saison.</p>
+<p class="avis" style="margin-top:20px">« Les repas sont très bons et bien copieux ! »</p><p>Avis de voyageur, novembre 2026, sur cirquedemafate.re</p></div>
+</section>
+<section class="snack" id="snack">
+<div class="t"><p class="ard">Sandwichs, boissons, samoussas, bouchons, frites</p><div><h2 style="font-size:1.7rem;margin-bottom:8px">Le snack-bar</h2><p>C'est peint à la main, juste sous le panneau de l'îlet : le snack est au milieu du village. Une pause bienvenue, même quand on dort ailleurs.</p></div></div>
+<div class="trio"><figure><img src="img/panneau-snack-lataniers.jpg" srcset="img/panneau-snack-lataniers-640.jpg 640w, img/panneau-snack-lataniers.jpg 1000w" sizes="(max-width:859px) 100vw, 75vw" width="1000" height="1000" alt="Panneau peint à la main du snack-bar Chez Pifane, sous le panneau de l'îlet des Lataniers" loading="lazy"><figcaption>Le panneau sur le sentier</figcaption></figure><figure><img src="img/terrasse-sous-les-arbres.jpg" srcset="img/terrasse-sous-les-arbres-640.jpg 640w, img/terrasse-sous-les-arbres.jpg 1000w" sizes="(max-width:859px) 100vw, 75vw" width="1000" height="1000" alt="Tables nappées sous les arbres et la toile vert anis" loading="lazy"><figcaption>Les tables sous les arbres</figcaption></figure><figure><img src="img/comptoir-du-snack.jpg" srcset="img/comptoir-du-snack-640.jpg 640w, img/comptoir-du-snack.jpg 1000w" sizes="(max-width:859px) 100vw, 75vw" width="1000" height="1000" alt="Étagères garnies du snack, murs de tôle" loading="lazy"><figcaption>Le comptoir</figcaption></figure></div>
+</section>
+<section class="venir" id="venir">
+<div><h2>On arrive à pied, et ça se mérite</h2><p style="margin-top:18px">Trois chemins mènent à l'îlet. Les durées sont indicatives.</p>
+<ul class="ch"><li><strong>Depuis Deux Bras</strong><span>3h30, 6,3 km</span><br>Rivière des Galets, 4x4 jusqu'à Deux Bras, selon la saison</li><li><strong>Depuis le Maïdo</strong><span>4 à 5h</span><br>Tout en descente</li><li><strong>Depuis Sans Souci</strong><span>5h</span><br>Par la canalisation des Orangers</li></ul>
+<p>Avant de partir, vérifiez la météo et l'ouverture des sentiers auprès de l'ONF.</p>
+<p style="margin-top:18px"><a class="btn" href="https://www.google.com/maps/place?q=place_id:ChIJ5_ubz1KFgiERdk5npjPoiUg" target="_blank" rel="noopener">Voir le gîte sur la carte</a></p></div>
+<figure><img src="img/ilet-des-lataniers.jpg" srcset="img/ilet-des-lataniers-640.jpg 640w, img/ilet-des-lataniers.jpg 1000w" sizes="(max-width:859px) 100vw, 75vw" width="1000" height="1000" alt="Les cases de l'îlet des Lataniers dans la verdure de Mafate" loading="lazy"><figcaption>L'îlet des Lataniers</figcaption></figure>
+</section>
+<section class="res" id="reserver">
+<div><h2>Dites à Pifane quand vous passez</h2><p style="margin-top:18px">Votre demande s'ouvre dans WhatsApp, déjà rédigée. Pifane vous confirme la place et le tarif de la demi-pension : dîner, nuit et petit déjeuner.</p>
+<div class="co"><a href="tel:+262692028514">0692 02 85 14</a><a href="mailto:pifanelatanier@gmail.com">pifanelatanier@gmail.com</a><p>Îlet des Lataniers, Mafate, La Réunion</p></div></div>
+<form action="https://wa.me/262692028514" method="get" target="_blank"><input type="hidden" name="text" value="Bonjour Pifane, je voudrais réserver une nuit au gîte.">
+<label>Date d'arrivée<input type="date" id="d" required></label>
+<div class="deux"><label>Personnes<input type="number" id="n" min="1" max="12" value="2" required inputmode="numeric"></label><label>Couchage<select id="c"><option>dortoir</option><option>chambre double</option><option>à voir ensemble</option></select></label></div>
+<label>Vous arrivez par<select id="p"><option>Deux Bras</option><option>le Maïdo</option><option>Sans Souci</option><option>un autre îlet</option></select></label>
+<label>Votre prénom<input id="q" autocomplete="given-name" required></label>
+<button class="btn p" type="submit">Écrire à Pifane sur WhatsApp</button></form>
+</section>
+</main>
+<footer><p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications consacrées à Chez Pifane.</p><p>Photos : Guide Réunion (guide-reunion.fr) et Office de tourisme de l'Ouest.</p>
+<p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></footer>
+<script>
+(function(){
+var d=document,$=function(s){return d.querySelector(s)},m=$('#menu'),o=$('.ouvrir'),f=$('.fermer');
+function set(on,focus){m.classList.toggle('on',on);o.setAttribute('aria-expanded',on);d.body.style.overflow=on?'hidden':'';if(on)f.focus();else if(focus)o.focus()}
+o.onclick=function(){set(true)};f.onclick=function(){set(false,true)};
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+d.addEventListener('keydown',function(e){if(!m.classList.contains('on'))return;if(e.key==='Escape')set(false,true);
+if(e.key==='Tab'){var a=m.querySelectorAll('a,button'),l=a[a.length-1];if(e.shiftKey&&d.activeElement===a[0]){e.preventDefault();l.focus()}else if(!e.shiftKey&&d.activeElement===l){e.preventDefault();a[0].focus()}}});
+var c=$('.coeur svg');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){c.classList.add('epars');
+var io=new IntersectionObserver(function(l){if(l[0].isIntersecting){c.classList.remove('epars');io.disconnect()}},{threshold:.35});io.observe(c);
+c.addEventListener('click',function(){c.classList.add('epars');setTimeout(function(){c.classList.remove('epars')},900)})}
+var j=$('#d'),t=new Date();j.min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('form').addEventListener('submit',function(){var n=+$('#n').value,x=j.value.split('-').reverse().join('/');
+this.elements.text.value='Bonjour Pifane, je m\'appelle '+$('#q').value.trim()+'. Je voudrais réserver une nuit en demi-pension le '+x+' pour '+n+(n>1?' personnes':' personne')+', couchage : '+$('#c').value+'. Arrivée par '+$('#p').value+'. Est-ce possible ? Merci !'});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Chez Pifane, gîte et snack à l&#x27;îlet des Lataniers, Mafate" defer></script>
+</body></html>
