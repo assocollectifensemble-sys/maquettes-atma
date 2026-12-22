@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Verger Delatre · Cueillette de goyaviers à La Plaine-des-Palmistes</title>
+<meta name="description" content="D'avril à août, cueillez vos goyaviers au Verger Delatre : 7 hectares au pied des remparts, tous les jours de 8 h à 16 h.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Verger Delatre · Cueillette de goyaviers">
+<meta property="og:description" content="7 hectares de goyaviers au pied des remparts, à La Plaine-des-Palmistes. D'avril à août, de 8 h à 16 h.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/verger-delatre-la-plaine-des-palmistes/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/verger-delatre-la-plaine-des-palmistes/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--jaune:#f5ea62;--jauneclair:#fbf6b8;--papier:#fdfcef;--vert:#163d25;--texte:#2f4a37;--feuille:#4f7f35;--rouge:#a81c2a;--ligne:#cfd5a6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;color:var(--texte);background:var(--papier);overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;color:var(--vert);line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5.4vw,3.6rem)}
+.w{width:min(1140px,100% - 40px);margin-inline:auto}
+section{padding:clamp(60px,8.5vw,112px) 0}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+.ruban{background:var(--vert);color:#fdfcef;text-align:center;font-size:13.5px;padding:9px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:999px;font:600 1rem Figtree,sans-serif;text-decoration:none;border:2px solid var(--rouge);background:var(--rouge);color:#fff;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#86121e}
+.btn.clair{background:transparent;color:var(--vert);border-color:var(--vert)}.btn.clair:hover{background:var(--vert);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* hero */
+.hero{background:var(--jaune);padding:clamp(28px,4vw,52px) 0 clamp(56px,7vw,90px);position:relative}
+.hero .w{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,6vw,84px);align-items:center}
+.nom{font:700 1.05rem Figtree,sans-serif;color:var(--vert);margin-bottom:22px}
+.hero h1{font-size:clamp(3rem,8.4vw,6.3rem);line-height:.96}
+.hero h1 em{font-style:normal;color:var(--rouge)}
+.hero p.i{max-width:40ch;margin-top:22px;font-size:1.16rem;color:var(--vert)}
+.tirage{position:relative;transform:rotate(2deg)}
+.tirage .cadre{overflow:hidden;border:12px solid #fff;box-shadow:0 18px 40px rgba(70,62,0,.28);aspect-ratio:4/5}
+.tirage img{height:100%;object-fit:cover;animation:zoom 22s ease-out both}
+@keyframes zoom{from{transform:scale(1.14)}to{transform:none}}
+#chute{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* onglets */
+.onglets{position:sticky;top:0;z-index:10;background:var(--papier);border-bottom:1px solid var(--ligne)}
+.onglets div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px 0}
+.onglets div::-webkit-scrollbar{display:none}
+.onglets a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--vert)}
+.onglets a:hover{background:var(--jauneclair)}
+.onglets a.on{background:var(--vert);color:#fff}
+/* seau */
+.jeu .tete{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;align-items:end;margin-bottom:34px}
+.scene{position:relative;background:#e3edcf;border-radius:22px;height:560px;overflow:hidden}
+.scene svg.br{position:absolute;inset:0;width:100%;height:100%}
+.g{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;background:none;padding:5px;cursor:pointer;transition:transform .75s cubic-bezier(.5,-.2,.8,1),opacity .15s .7s}
+.g svg{width:100%;height:100%;display:block;overflow:visible}
+.g:hover svg{transform:scale(1.1)}
+.g.pris{pointer-events:none;opacity:0}
+.g.non{animation:non .4s}
+@keyframes non{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.seau{position:absolute;left:50%;bottom:22px;width:190px;margin-left:-95px}
+.seau svg{display:block;width:100%;height:auto;overflow:visible}
+.seau .f{opacity:0;transition:opacity .2s}.seau .f.la{opacity:1}
+.dit{margin-top:18px;min-height:56px;font-size:1.12rem;font-weight:600;color:var(--vert)}
+.petit{font-size:.92rem}
+/* saison */
+.saison{background:var(--rouge);color:#fff}
+.saison h2{color:#fff}
+.mois{list-style:none;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:40px 0 34px;align-items:end}
+.mois li{text-align:center;font-weight:600;font-size:.95rem}
+.mois li::before{content:"";display:block;height:22px;border-radius:8px;background:#c4545f;margin-bottom:10px}
+.mois li.o::before{height:132px;background:var(--jaune)}
+.js .mois li.o::before{height:22px;transition:height .9s cubic-bezier(.2,.8,.2,1)}.js .mois.vu li.o::before{height:132px}
+.infos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.infos strong{display:block;font:400 1.6rem/1.15 Caprasimo,serif;color:var(--jaune);margin-bottom:6px}
+/* verger */
+.duo{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.duo>*{min-width:0}
+.duo+.duo{margin-top:clamp(48px,7vw,90px)}
+.duo.inv>:first-child{order:2}
+.ph{aspect-ratio:4/3;border-radius:18px;overflow:hidden}.ph.c{aspect-ratio:1}
+.ph img{height:100%;object-fit:cover}
+.duo p{margin-top:16px;max-width:50ch}
+.duo h3{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}.deux .ph{aspect-ratio:3/4}
+/* famille */
+.fam{background:var(--jauneclair)}
+.fam blockquote{font:400 clamp(2.3rem,7vw,5rem)/1 Caprasimo,serif;color:var(--rouge)}
+.fam cite{display:block;font-style:normal;font-weight:600;margin:14px 0 30px;color:var(--vert)}
+.fam .t{columns:2;column-gap:56px;max-width:920px}.fam .t p{break-inside:avoid;margin-bottom:14px}
+/* recettes */
+.rec{list-style:none;padding:0;margin-top:34px;border-top:2px solid var(--vert)}
+.rec li{display:grid;grid-template-columns:.8fr 1.2fr;gap:6px 30px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--ligne)}
+.rec b{font:400 clamp(1.5rem,3.4vw,2.2rem)/1.1 Caprasimo,serif;color:var(--rouge)}
+.avis{margin-top:44px;padding-left:22px;border-left:5px solid var(--jaune);max-width:62ch;color:var(--vert);font-size:1.15rem}
+.avis span{display:block;font-size:.95rem;margin-top:8px}
+/* offrir */
+.offrir{background:var(--vert);color:#e9f0dc}.offrir h2{color:var(--jaune)}
+.offrir p{margin-top:18px;max-width:48ch}
+/* venir */
+ol.route{list-style:none;padding:0;margin-top:26px;border-left:4px solid var(--feuille)}
+ol.route li{position:relative;padding:0 0 18px 26px}ol.route li:last-child{padding-bottom:0}
+ol.route li::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--rouge);border:4px solid var(--papier)}
+.venir .duo,.res .duo{align-items:start}
+.bon{list-style:none;padding:0;margin-top:20px}.bon li{padding:11px 0;border-bottom:1px solid var(--ligne)}
+.res{background:var(--jaune)}.res p{color:var(--vert)}
+form{background:#fff;border-radius:20px;padding:clamp(20px,3.4vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:600;color:var(--vert)}
+input,select{width:100%;min-width:0;min-height:50px;margin-top:6px;padding:10px 12px;font:inherit;color:var(--vert);background:#fff;border:1.5px solid #73856f;border-radius:10px}
+.pl{grid-column:1/-1}
+.tel{font:400 clamp(1.9rem,5vw,2.8rem)/1.1 Caprasimo,serif;color:var(--rouge);text-decoration:none;display:inline-block;padding:10px 0}
+footer{background:var(--vert);color:#e9f0dc;text-align:center;padding:40px 20px;font-size:.95rem}footer p+p{margin-top:12px}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.js .rv.vu{opacity:1;transform:none}
+@media(max-width:820px){
+ .hero .w,.duo,.jeu .tete,.infos{grid-template-columns:1fr}
+ .duo.inv>:first-child{order:0}
+ .tirage{max-width:330px;margin-inline:auto;width:88%}
+ .fam .t{columns:1}
+ .scene{height:520px}
+ .infos{gap:20px}
+ .mois{gap:3px}.mois li{font-size:.78rem}
+ .mois li i{display:none}
+}
+.mois i{font-style:normal}
+@media(max-width:480px){form,.rec li{grid-template-columns:1fr}.btn{width:100%}.g{width:50px;height:50px;margin:-25px 0 0 -25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#chute{display:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<p class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour le Verger Delatre</p>
+
+<header class="hero" id="haut">
+ <canvas id="chute" aria-hidden="true"></canvas>
+ <div class="w" style="position:relative">
+  <div>
+   <p class="nom">Verger Delatre, La Plaine-des-Palmistes</p>
+   <h1>Prenez un seau, le <em>goyavier</em> est mûr.</h1>
+   <p class="i">D’avril à août, 7 hectares s’ouvrent à la cueillette au pied des remparts, dans la fraîcheur des Hauts.</p>
+   <div class="acts"><a class="btn" href="#reserver">Réserver ma cueillette</a><a class="btn clair" href="tel:+262692563950">0692 56 39 50</a></div>
+  </div>
+  <div class="tirage"><div class="cadre"><img src="img/goyaviers-rouges.jpg" width="1037" height="1382" alt="Goyaviers rouges sur la branche au Verger Delatre" fetchpriority="high"></div></div>
+ </div>
+</header>
+
+<nav class="onglets" aria-label="Sommaire"><div class="w"><a href="#cueillir">Cueillir</a><a href="#saison">Saison</a><a href="#verger">Le verger</a><a href="#cuisine">En cuisine</a><a href="#venir">Venir</a><a href="#reserver">Réserver</a></div></nav>
+
+<main>
+<section class="jeu" id="cueillir">
+ <div class="w">
+  <div class="tete rv"><h2>À vous de cueillir</h2><p>Le bon fruit est rouge, légèrement foncé, et souple sous les doigts. Touchez les goyaviers mûrs pour remplir votre seau.</p></div>
+  <div class="scene" id="scene">
+   <svg class="br" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#7b5b3c" stroke-linecap="round"><path stroke-width="13" d="M-20 60C200 20 330 130 520 90S830 20 1020 90"/><path stroke-width="7" d="M180 58C190 140 130 190 110 270M420 100C400 170 330 200 300 280M620 78C640 160 690 190 700 280M850 55C860 140 900 190 890 290"/></g></svg>
+   <div id="feuilles" aria-hidden="true"></div>
+   <div class="seau" id="seau"><svg viewBox="0 0 190 170" aria-hidden="true"><path d="M22 52C30-28 160-28 168 52" fill="none" stroke="#5c6b60" stroke-width="5"/><ellipse cx="95" cy="54" rx="80" ry="17" fill="#6d0f1a"/><g id="tas"></g><path d="M15 54c0 9 36 18 80 18s80-9 80-18l-17 100c-2 9-30 14-63 14s-61-5-63-14Z" fill="#c2293a"/><path d="M34 84l10 62" stroke="#e36a76" stroke-width="6" stroke-linecap="round"/></svg></div>
+  </div>
+  <p class="dit" id="dit" aria-live="polite">Votre seau attend ses premiers fruits.</p>
+  <p class="petit">Illustration. Au verger, le tarif se calcule au seau de goyaviers cueillis.</p>
+ </div>
+</section>
+
+<section class="saison" id="saison">
+ <div class="w">
+  <h2 class="rv">Cinq mois de fruits rouges</h2>
+  <ul class="mois" aria-label="Le verger est ouvert d’avril à août"><li>Jan<i>v.</i></li><li>Fév<i>r.</i></li><li>Mar<i>s</i></li><li class="o">Avr<i>il</i></li><li class="o">Mai</li><li class="o">Jui<i>n</i></li><li class="o">Juil<i>.</i></li><li class="o">Aoû<i>t</i></li><li>Sep<i>t.</i></li><li>Oct<i>.</i></li><li>Nov<i>.</i></li><li>Déc<i>.</i></li></ul>
+  <div class="infos"><p><strong>De 8 h à 16 h</strong>Tous les jours en saison, en continu.</p><p><strong>Sur réservation</strong>C’est recommandé : la cueillette attire du monde.</p><p><strong>Un appel avant la route</strong>La messagerie vous donne les conditions d’accueil du jour.</p></div>
+ </div>
+</section>
+
+<section id="verger">
+ <div class="w">
+  <div class="duo rv"><div class="ph"><img loading="lazy" src="img/vue-depuis-le-verger.jpg" width="1152" height="864" alt="La Plaine-des-Palmistes et ses remparts vus depuis le verger"></div><div><h2>7 hectares face aux remparts</h2><p>Les goyaviers y poussent « sans engrais ni insecticide », à côté des bois de couleur des Hauts, juste après le sentier de Bras Cabot.</p></div></div>
+  <div class="duo inv rv"><div class="deux"><div class="ph"><img loading="lazy" src="img/fougere-arborescente.jpg" width="1037" height="1035" alt="Une fougère arborescente devant les pentes boisées"></div><div class="ph"><img loading="lazy" src="img/fougere-et-remparts.jpg" width="1152" height="864" alt="La végétation des Hauts autour du verger" style="object-position:35% 50%"></div></div><div><h3>Boire dans une feuille songe</h3><p>Au pied de la cascade coule une résurgence. On y prend l’eau dans une feuille songe, comme un secret des anciens.</p></div></div>
+  <div class="duo rv"><div class="ph"><img loading="lazy" src="img/abri-face-aux-montagnes.jpg" width="1152" height="864" alt="Un abri aux sièges en rondins, ouvert sur la plaine"></div><div><h3>S’asseoir sous l’abri</h3><p>Des rondins pour sièges, la plaine en contrebas : une belle place pour souffler, le seau à côté de soi.</p></div></div>
+ </div>
+</section>
+
+<section class="fam">
+ <div class="w rv">
+  <blockquote>« Il y en a énormément »</blockquote>
+  <cite>Mickaël Delatre, à l’ouverture de la saison 2026 (Zinfos974, 11 avril 2026)</cite>
+  <div class="t"><p>Son père a lancé l’exploitation il y a 26 ans et ouvert le verger au public. Mickaël poursuit cette tradition familiale.</p><p>On vient en famille ou entre amis, souvent avant le pique-nique du week-end, et les fidèles sont là dès les premiers fruits.</p></div>
+ </div>
+</section>
+
+<section id="cuisine">
+ <div class="w">
+  <div class="duo rv"><div><h2>Et une fois à la maison ?</h2><p>Le petit fruit acidulé se prête à tout. Voici ce que les cueilleurs en font.</p></div><div class="ph" style="aspect-ratio:9/5"><img loading="lazy" src="img/seaux-remplis.jpg" width="1080" height="600" alt="Deux seaux remplis de goyaviers fraîchement cueillis"></div></div>
+  <ul class="rec rv"><li><b>Confiture et gelée</b><span>Les grands classiques du goyavier.</span></li><li><b>Jus et sirop</b><span>Le sirop se marie très bien au champagne, confie une cueilleuse.</span></li><li><b>Rhum arrangé</b><span>Le choix d’une famille venue de Sainte-Suzanne.</span></li><li><b>Rougail</b><span>Avec les fruits encore verts, des piments et des oignons.</span></li></ul>
+  <p class="avis rv">« Endroit très agréable pour faire la cueillette des goyaviers en plus le propriétaire est compétent pour expliquer la préparation de confiture, de gelée et de pâte de fruits. »<span>Avis Google. Le verger y est noté 4,4 sur 5 par 69 visiteurs (décembre 2026).</span></p>
+ </div>
+</section>
+
+<section class="offrir">
+ <div class="w rv"><h2>À Noël, offrez une matinée au verger</h2><p>Une cueillette à vivre dès avril, en famille ou entre amis, avec des fruits à rapporter. Écrivez à Mickaël pour préparer la surprise.</p>
+ <div class="acts"><a class="btn" href="https://wa.me/262692563950?text=Bonjour%20Micka%C3%ABl%2C%20je%20voudrais%20offrir%20une%20cueillette%20de%20goyaviers%20pour%20No%C3%ABl.">Offrir une cueillette pour Noël</a></div></div>
+</section>
+
+<section class="venir" id="venir">
+ <div class="w duo">
+  <div class="rv"><h2>Suivez les panneaux jaunes</h2>
+   <ol class="route"><li>De Saint-Benoît, prenez la direction de La Plaine-des-Palmistes.</li><li>À la mairie, tournez à droite rue du Stade, jusqu’à la déchetterie.</li><li>Tournez à droite rue Pierre Cornu, sur environ 600 m.</li><li>Prenez à droite au pied de la montagne et suivez les panneaux du verger.</li></ol>
+   <div class="acts"><a class="btn clair" href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.1317072,55.61492483">Ouvrir l’itinéraire</a></div></div>
+  <div class="rv"><h3>Sur place</h3><ul class="bon"><li>Parking privé et sanitaires</li><li>Accueil des personnes à mobilité réduite</li><li>Point de vue et sentier de randonnée</li><li>Paiement en espèces ou par chèque</li><li>Chaussures fermées ou bottes conseillées par les visiteurs</li><li>Un verger réservé aux humains : les animaux restent à la maison</li></ul></div>
+ </div>
+</section>
+
+<section class="res" id="reserver">
+ <div class="w duo">
+  <div><h2>Réservez votre seau</h2><p>Choisissez votre jour, le message part sur le WhatsApp du verger. Mickaël vous confirme l’accueil.</p><p>Par téléphone :</p><a class="tel" href="tel:+262692563950">0692 56 39 50</a><p style="margin-top:4px">Rue Pierre Cornu, 97431 La Plaine-des-Palmistes<br><a href="mailto:delatre.mickael@wanadoo.fr">delatre.mickael@wanadoo.fr</a></p></div>
+  <form id="f"><label>Votre jour<input type="date" id="jour" required></label><label>Arrivée<select id="h"><option>8 h</option><option>9 h</option><option>10 h</option><option>11 h</option><option>12 h</option><option>13 h</option><option>14 h</option></select></label><label class="pl">Combien serez-vous ?<select id="n"><option>2 personnes</option><option>1 personne</option><option>3 ou 4 personnes</option><option>5 à 8 personnes</option><option>Un groupe de plus de 8</option></select></label><p class="pl petit" id="aide" aria-live="polite">Le verger ouvre d’avril à août.</p><button class="btn pl">Envoyer ma demande sur WhatsApp</button></form>
+ </div>
+</section>
+</main>
+
+<footer><p><b>Verger Delatre</b>, cueillette de goyaviers à La Plaine-des-Palmistes</p><p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications du Verger Delatre.</p><p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></footer>
+
+<script>
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.12});$$('.rv,.mois').forEach(e=>io.observe(e));
+// onglet actif
+const on=$$('.onglets a'),bar=$('.onglets div');const so=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)on.forEach(a=>{const y=a.hash=='#'+x.target.id;a.classList.toggle('on',y);if(y)bar.scrollTo({left:a.offsetLeft-bar.offsetLeft-60,behavior:calme?'auto':'smooth'})})}),{rootMargin:'-30% 0px -65%'});on.forEach(a=>so.observe($(a.hash)));
+// cueillette
+const fruit=(a,b)=>`<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3v9" stroke="#7b5b3c" stroke-width="3"/><circle cx="23" cy="26" r="16" fill="${a}"/><path d="M13 22a11 11 0 0 1 7-7" stroke="${b}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M18 41l2.500-4 2.500 4 2.500-4 2.500 4" stroke="#4a2b1d" stroke-width="2.500" fill="none"/></svg>`;
+const P=[[11,51],[21,27],[30,52],[41,27],[60,24],[70,52],[80,22],[89,54],[7,24],[50,40],[94,30],[24,43]],V=[3,8,9],S=$('#scene'),seau=$('#seau'),tas=$('#tas'),dit=$('#dit');let c=0;
+$('#feuilles').innerHTML=[[6,8],[15,16],[20,38],[28,40],[36,17],[46,12],[55,20],[66,12],[69,38],[75,14],[85,16],[90,40],[95,14],[12,37]].map(([x,y],i)=>`<svg viewBox="0 0 80 40" style="position:absolute;left:${x}%;top:${y}%;width:74px;margin:-18px 0 0 -37px;transform:rotate(${i*67%150-70}deg)"><path d="M2 20Q38-12 78 20 38 52 2 20Z" fill="${i%2?'#4f7f35':'#6c9a47'}"/><path d="M6 20h66" stroke="#35602a" stroke-width="2"/></svg>`).join('');
+tas.innerHTML=[[50,50],[80,54],[112,53],[140,50],[64,36],[96,38],[126,35],[80,22],[110,21]].map(([x,y])=>`<circle class="f" cx="${x}" cy="${y}" r="17" fill="#c01f31" stroke="#8d1321" stroke-width="2"/>`).join('');
+const N=P.length-V.length;
+P.forEach(([x,y],i)=>{const vert=V.includes(i),b=document.createElement('button');b.type='button';b.className='g';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',vert?'Goyavier encore vert':'Goyavier mûr');b.innerHTML=vert?fruit('#8fa83a','#c9da7c'):fruit('#b81d2e','#ee8a92');
+b.onclick=()=>{if(vert){b.classList.remove('non');void b.offsetWidth;b.classList.add('non');dit.textContent='Celui-ci est encore vert : deux jours de chaleur et il sera rouge.';return}
+if(b.classList.contains('pris'))return;const r=b.getBoundingClientRect(),s=seau.getBoundingClientRect();b.style.transform=`translate(${s.left+s.width/2-r.left-r.width/2}px,${s.top+40-r.top-r.height/2}px) rotate(200deg)`;b.classList.add('pris');b.tabIndex=-1;const k=c++;setTimeout(()=>tas.children[k].classList.add('la'),calme?0:700);
+dit.innerHTML=c<N?`${c} sur ${N}. ${c==1?'Beau premier fruit !':'Le seau se remplit.'}`:'Seau plein ! Il reste à cueillir les vrais. <a href="#reserver">Réserver ma cueillette</a>'};S.append(b)});
+// demande
+const j=$('#jour'),d=new Date(),iso=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10),m=d.getMonth();j.min=iso(m<3?new Date(d.getFullYear(),3,1):m>7?new Date(d.getFullYear()+1,3,1):d);
+const ok=()=>{const k=+j.value.slice(5,7),y=k>3&&k<9;$('#aide').textContent=!j.value||y?'Le verger ouvre d’avril à août.':'Choisissez un jour entre avril et août, pendant la saison des goyaviers.';return y};j.onchange=ok;
+$('#f').onsubmit=e=>{e.preventDefault();if(!ok())return j.focus();const q=new Date(j.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});open('https://wa.me/262692563950?text='+encodeURIComponent(`Bonjour Mickaël, je voudrais venir cueillir des goyaviers le ${q}, arrivée vers ${$('#h').value}. Nous serons : ${$('#n').value.toLowerCase()}. Est-ce possible ?`),'_blank','noopener')};
+// goyaviers qui tombent sur les bords du hero
+if(!calme){const v=$('#chute'),x=v.getContext('2d');let W,H,vis=true;const T=()=>{W=v.width=v.offsetWidth;H=v.height=v.offsetHeight};T();addEventListener('resize',T);const A=Array.from({length:20},(_,i)=>({c:i%2,u:Math.random(),y:Math.random(),r:5+Math.random()*6,s:.0007+Math.random()*.0011,f:i%3==0,a:Math.random()*6}));new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(v);
+(function t(){if(vis&&!document.hidden){x.clearRect(0,0,W,H);const E=W<900,B=E?5:Math.max(14,(W-1140)/2-26);A.forEach(p=>{p.y+=p.s;p.a+=.012;if(p.y>1.05){p.y=-.05;p.u=Math.random()}const X=(p.c?W-B+p.u*B:p.u*B)+Math.sin(p.a)*5;x.save();x.translate(X,p.y*H);x.rotate(p.a);if(E)x.scale(.5,.5);x.globalAlpha=.75;x.beginPath();if(p.f){x.fillStyle='#4f7f35';x.ellipse(0,0,p.r*1.7,p.r*.7,0,0,7)}else{x.fillStyle='#a81c2a';x.arc(0,0,p.r,0,7)}x.fill();x.restore()})}requestAnimationFrame(t)})()}
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Verger Delatre" defer></script>
+</body>
+</html>
