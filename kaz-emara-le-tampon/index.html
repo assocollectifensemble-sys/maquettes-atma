@@ -1,120 +1,479 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Kaz Emara · Maison classée 4 étoiles avec jacuzzi privé au Tampon</title>
-<meta name="description" content="Kaz Emara, au Tampon : 70 m² classés 4 étoiles en rez-de-jardin, 2 chambres, jacuzzi privé dans un jardin clos et verdoyant, jusqu’à 4 voyageurs. Réservez en direct auprès de Claudine.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Kaz Emara · Le Tampon, La Réunion">
-<meta property="og:description" content="Jacuzzi privé, jardin clos et l’accueil de Claudine, idéale pour visiter le volcan et le sud de l’île.">
-<meta property="og:image" content="https://maquettes.atma-digital.re/kaz-emara-le-tampon/img/01.jpg">
+<title>Kaz Emara · Location saisonnière 4 étoiles avec jacuzzi au Tampon</title>
+<meta name="description" content="Maison 70 m² en rez-de-jardin, 2 chambres, terrasse avec jacuzzi dans un jardin clos et verdoyant. Classée 4 étoiles, au Tampon, pour 4 personnes.">
+<meta property="og:title" content="Kaz Emara · votre havre de paix 4 étoiles au Tampon">
+<meta property="og:description" content="Jacuzzi privatif, jardin clos et verdoyant, barbecue en famille : une parenthèse de douceur pour 4, à 15 min des plages de Saint-Pierre.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/kaz-emara-le-tampon/img/jacuzzi-terrasse.jpg">
 <meta property="og:url" content="https://maquettes.atma-digital.re/kaz-emara-le-tampon/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --foret:#1d4434;      /* vert tropical du jardin */
+  --foret-2:#24533f;
+  --bois:#a8754a;       /* terrasse et jacuzzi en bois */
+  --bois-clair:#e9d6bf;
+  --creme:#f7f2ea;
+  --canard:#173f49;     /* le bleu de la cuisine */
+  --terre:#a84d2a;      /* le canapé terracotta */
+  --encre:#1f2522;
+  --gris:#5a615c;
+  --or:#d9b56a;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--terre)}
+
+/* Ruban */
+.ribbon{background:var(--foret);color:var(--bois-clair);text-align:center;font-size:.78rem;padding:.55rem 1rem;line-height:1.4}
+.ribbon b{color:#fff}
+
+/* Menu : famille 4, pilule flottante centrée */
+.pill{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:.25rem;
+  background:rgba(20,40,31,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-radius:999px;
+  padding:.35rem .4rem .35rem 1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:top .35s ease,padding .35s ease,box-shadow .35s;max-width:calc(100% - 1.5rem)}
+.pill.small{top:12px;padding:.25rem .3rem .25rem .95rem}
+.pill .brand{font-family:"Fraunces",serif;font-weight:700;font-size:1.05rem;text-decoration:none;white-space:nowrap;margin-right:.4rem}
+.pill .brand span{color:var(--or)}
+.pill nav{display:flex;gap:.1rem}
+.pill nav a{text-decoration:none;font-size:.88rem;font-weight:600;padding:.55rem .8rem;border-radius:999px;min-height:44px;display:flex;align-items:center;transition:background .25s}
+.pill nav a:hover,.pill nav a:focus-visible{background:rgba(255,255,255,.14)}
+.pill .cta{background:var(--or);color:#1b2a22;font-weight:700}
+.pill .cta:hover{background:#e6c47c}
+.pill-toggle{display:none;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;font:700 .85rem "Nunito Sans",sans-serif;padding:0 1rem;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (max-width:860px){
+  .pill{flex-wrap:wrap;justify-content:space-between;border-radius:26px;width:calc(100% - 1.5rem)}
+  .pill-toggle{display:block}
+  .pill nav{display:none;flex-basis:100%;flex-direction:column;padding:.4rem 0 .5rem}
+  .pill.open nav{display:flex}
+  .pill nav a{font-size:1rem;padding:.6rem .9rem}
+  .pill .cta{justify-content:center;margin-top:.3rem}
+}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:kb 26s ease-in-out infinite alternate;transform-origin:60% 55%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,18,.62) 0%,rgba(10,24,18,.25) 30%,rgba(10,24,18,.55) 58%,rgba(10,24,18,.9) 100%)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+#bulles{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-in{padding:9rem 0 4.5rem}
+.hero .kicker{display:inline-block;color:#fff;background:rgba(12,28,20,.72);padding:.35rem .85rem;border-radius:999px;text-shadow:none}
+.hero h1{font-size:clamp(3rem,10vw,6.4rem);margin:.4rem 0 .6rem;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero .stars{display:inline-block;color:var(--or);letter-spacing:.25em;font-size:1.05rem;background:rgba(12,28,20,.72);padding:.15rem .4rem .15rem .7rem;border-radius:999px;margin-bottom:.5rem}
+.hero p.lead{font-size:clamp(1.08rem,2.4vw,1.32rem);max-width:36rem;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.fade{opacity:0;transform:translateY(18px);animation:up 1.1s .2s ease forwards}
+.fade.d2{animation-delay:.45s}.fade.d3{animation-delay:.7s}
+@keyframes up{to{opacity:1;transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--or);color:#1b2a22;box-shadow:0 8px 24px rgba(217,181,106,.35);animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 8px 34px rgba(217,181,106,.6)}}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.85);color:#fff;background:rgba(0,0,0,.25)}
+.btn-vert{background:var(--foret);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Chiffres (signature E) */
+.chiffres{background:var(--foret);color:#fff;padding:2.2rem 0}
+.chiffres ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;text-align:center}
+.chiffres b{display:block;font-family:"Fraunces",serif;font-size:clamp(1.8rem,4vw,2.5rem);color:var(--or);line-height:1.1}
+.chiffres span{font-size:.88rem;color:#e8efe9}
+@media (max-width:760px){.chiffres ul{grid-template-columns:repeat(2,1fr);row-gap:1.4rem}.chiffres li:last-child{grid-column:1/-1}}
+
+section{padding:5rem 0}
+.titre{max-width:42rem;margin-bottom:2.2rem}
+.titre h2{font-size:clamp(2rem,5vw,3rem);margin:.4rem 0 .8rem;color:var(--foret)}
+.titre p{color:var(--gris);font-size:1.06rem}
+
+/* La maison */
+.maison{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center}
+.maison figure{border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px rgba(29,68,52,.18);aspect-ratio:4/3}
+.maison figure img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.maison blockquote{font-family:"Fraunces",serif;font-size:1.35rem;color:var(--foret);border-left:3px solid var(--or);padding-left:1rem;margin:1.2rem 0}
+.maison ul{list-style:none;margin-top:1rem;display:grid;gap:.5rem}
+.maison li{padding-left:1.6rem;position:relative}
+.maison li::before{content:"";position:absolute;left:0;top:.62em;width:.7rem;height:.7rem;border-radius:50%;background:var(--bois)}
+@media (max-width:860px){.maison{grid-template-columns:1fr;gap:2rem}}
+
+/* Jacuzzi & jardin */
+.jardin{background:linear-gradient(180deg,var(--creme),#eef0e6)}
+.mosaique{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:auto auto;gap:1rem}
+.mosaique figure{position:relative;border-radius:var(--r);overflow:hidden;margin:0}
+.mosaique img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.mosaique figure:hover img{transform:scale(1.05)}
+.mosaique figcaption{position:absolute;left:.8rem;bottom:.8rem;background:rgba(15,32,24,.78);color:#fff;font-size:.85rem;font-weight:600;padding:.35rem .8rem;border-radius:999px}
+.m1{grid-row:1/3;aspect-ratio:4/5}
+.m2,.m3{aspect-ratio:4/3}
+.m4{grid-column:2/4;aspect-ratio:16/7}
+.m4 img{object-position:50% 40%}
+.programme{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.programme div{background:#fff;border-radius:var(--r);padding:1.3rem 1.2rem;box-shadow:0 8px 24px rgba(29,68,52,.07);transition:transform .3s}
+.programme div:hover{transform:translateY(-4px)}
+.programme b{display:block;font-family:"Fraunces",serif;font-size:1.15rem;color:var(--foret);margin-bottom:.2rem}
+.programme span{color:var(--gris);font-size:.95rem}
+@media (max-width:760px){
+  .mosaique{grid-template-columns:1fr 1fr}
+  .m1{grid-column:1/3;grid-row:auto;aspect-ratio:4/5}
+  .m4{grid-column:1/3;aspect-ratio:4/3}
+  .programme{grid-template-columns:1fr}
+}
+
+/* Intérieur : galerie au doigt */
+.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.25rem 1.2rem;margin:0 -1.25rem;scrollbar-width:thin}
+.piece{flex:0 0 min(78%,360px);scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 28px rgba(29,68,52,.09)}
+.piece .ph{aspect-ratio:4/3;overflow:hidden}
+.piece img{width:100%;height:100%;object-fit:cover}
+.piece div.t{padding:1rem 1.1rem 1.2rem}
+.piece h3{font-size:1.2rem;color:var(--foret);margin-bottom:.25rem}
+.piece p{font-size:.94rem;color:var(--gris)}
+.rail-hint{font-size:.85rem;color:var(--gris);margin-top:.2rem}
+@media (min-width:1000px){.rail{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0 0 .5rem}.piece{flex:none}.rail-hint{display:none}}
+
+/* Équipements */
+.equip{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.equip ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.2rem}
+.equip li{display:flex;gap:.6rem;align-items:flex-start;font-size:.97rem}
+.equip li svg{flex:none;width:22px;height:22px;color:var(--bois);margin-top:.1rem}
+.equip figure{border-radius:var(--r);overflow:hidden;aspect-ratio:2/3;max-height:560px}
+.equip figure img{width:100%;height:100%;object-fit:cover}
+.bebe{margin-top:1.6rem;background:#fff;border-radius:var(--r);padding:1.1rem 1.2rem;border:1px dashed var(--bois)}
+@media (max-width:860px){.equip{grid-template-columns:1fr}.equip ul{grid-template-columns:1fr}.equip figure{aspect-ratio:4/5}}
+
+/* Avis */
+.avis{background:var(--canard);color:#fff;text-align:center}
+.avis blockquote{font-family:"Fraunces",serif;font-size:clamp(1.4rem,3.6vw,2.15rem);max-width:50rem;margin:0 auto 1rem;line-height:1.35}
+.avis blockquote::before{content:"“";display:block;font-size:4rem;line-height:.6;color:var(--or)}
+.avis cite{font-style:normal;color:#d6e6e9;font-size:.95rem}
+.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2.2rem}
+.notes div{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.6rem 1.2rem;font-size:.95rem}
+.notes b{color:var(--or)}
+
+/* Autour */
+.autour{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.autour div{background:#fff;border-radius:var(--r);padding:1.5rem 1.3rem;border-top:4px solid var(--bois)}
+.autour b{font-family:"Fraunces",serif;font-size:2rem;color:var(--terre);display:block;line-height:1}
+.autour p{margin-top:.5rem;color:var(--gris)}
+@media (max-width:760px){.autour{grid-template-columns:1fr}}
+
+/* Séjour / tarifs */
+.sejour{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.carte{background:#fff;border-radius:var(--r);padding:1.8rem 1.6rem;box-shadow:0 10px 30px rgba(29,68,52,.08)}
+.carte h3{color:var(--foret);font-size:1.4rem;margin-bottom:.5rem}
+.prix{font-family:"Fraunces",serif;font-size:2.6rem;color:var(--terre);line-height:1}
+.prix small{font-size:1rem;color:var(--gris);font-family:"Nunito Sans",sans-serif}
+.carte .note{font-size:.85rem;color:var(--gris);margin-top:.6rem}
+@media (max-width:760px){.sejour{grid-template-columns:1fr}}
+
+/* Noël */
+.noel{position:relative;background:radial-gradient(120% 90% at 80% 0%,#2a5a46 0%,var(--foret) 55%,#13301f 100%);color:#fff;overflow:hidden}
+.noel .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;position:relative;z-index:1}
+.noel h2{font-size:clamp(2rem,5vw,3rem);margin:.4rem 0 .8rem}
+.noel .kicker{color:var(--or)}
+.noel p{color:#e6eee8;font-size:1.05rem}
+.noel ul{list-style:none;margin:1.1rem 0 0;display:grid;gap:.45rem}
+.noel li::before{content:"✦ ";color:var(--or)}
+.noel figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:0 20px 50px rgba(0,0,0,.35);border:6px solid rgba(255,255,255,.08)}
+.noel figure img{width:100%;height:100%;object-fit:cover}
+.etoiles{position:absolute;inset:0;pointer-events:none}
+.etoiles i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--or);opacity:.5;animation:scint 3.5s ease-in-out infinite}
+@keyframes scint{50%{opacity:.08;transform:scale(.5)}}
+@media (max-width:860px){.noel .grid{grid-template-columns:1fr}.noel figure{aspect-ratio:4/3}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.coord{list-style:none;display:grid;gap:1rem}
+.coord li{display:flex;gap:.8rem;align-items:flex-start}
+.coord svg{width:24px;height:24px;color:var(--terre);flex:none;margin-top:.15rem}
+.coord a{font-weight:700;text-decoration-color:var(--bois);text-underline-offset:3px;overflow-wrap:anywhere}
+.accueil{background:var(--bois-clair);border-radius:var(--r);padding:1.6rem 1.5rem}
+.accueil h3{color:var(--foret);font-size:1.35rem;margin-bottom:.5rem}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+
+footer{background:#13261c;color:#cfd9d2;text-align:center;padding:2.4rem 1.2rem 2rem;font-size:.9rem}
+footer p+p{margin-top:.6rem}
+.vague{display:block;width:100%;height:46px}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.reveal.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.fade{opacity:1;transform:none}
+  #bulles{display:none}
+}
+</style>
 </head>
 <body>
-<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> · page privée, tarifs sur demande</div>
-<header class="hero">
- <div class="wrap g">
-  <div class="txt">
-   <p class="sur">Gîte &amp; villa · Le Tampon</p>
-   <h1>Kaz <em>Emara</em></h1>
-   <p class="lead">Dans un cadre agréable au Tampon, une maison classée 4 étoiles avec jacuzzi, idéale pour visiter le volcan et le sud de l’île.</p>
-   <ul class="labels"><li>★ 4,99 · 69 avis</li><li>Superhôte</li><li>Coup de cœur voyageurs</li><li>Classée 4 étoiles</li></ul>
-   <div class="btns"><a class="btn plein" href="#reserver">Demander mes dates</a><a class="btn ligne" href="#galerie">Voir les photos</a></div>
-  </div>
-  <div class="photo"><img src="img/01.jpg" srcset="img/01-m.jpg 700w, img/01.jpg 1400w" sizes="(min-width:820px) 45vw, 90vw" alt="Le jacuzzi en bois de la Kaz Emara, sur la terrasse entourée de plantes tropicales" width="1400" height="933" fetchpriority="high"></div>
- </div>
- <svg class="relief" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L200 46 L360 70 L560 18 L700 58 L880 34 L1040 66 L1220 28 L1360 60 L1500 42 V120 H0Z" fill="rgba(61,107,58,.13)"/><path d="M0 92 C260 64 520 118 760 92 S1220 62 1500 92 V120 H0Z" fill="#ece2cf"/></svg>
+
+<div class="ribbon">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour Kaz Emara</div>
+
+<header class="pill" id="pill">
+  <a class="brand" href="#top">Kaz <span>Emara</span></a>
+  <button class="pill-toggle" id="pillToggle" aria-expanded="false" aria-controls="pillNav">Menu</button>
+  <nav id="pillNav" aria-label="Menu principal">
+    <a href="#maison">La maison</a>
+    <a href="#jacuzzi">Jacuzzi &amp; jardin</a>
+    <a href="#interieur">Intérieur</a>
+    <a href="#sejour">Séjour</a>
+    <a class="cta" href="#contact">Réserver</a>
+  </nav>
 </header>
 
-<section class="forts"><div class="wrap">
- <div class="rev"><p class="sur">L'essentiel</p><h2>Votre cocon <em>au cœur du Sud</em></h2></div>
- <div class="cartes">
-  <div class="rev"><b>Jacuzzi privé</b><p>Sur la terrasse, dans un jardin clos et verdoyant, avec barbecue et chaises longues.</p></div>
-  <div class="rev"><b>Classée 4 étoiles</b><p>70 m² soigneusement décorés en rez-de-jardin, avec tout le confort d’une maison moderne.</p></div>
-  <div class="rev"><b>Pensée pour les familles</b><p>Deux chambres avec lit double ; lit parapluie, chaise haute et rehausseur sur simple demande.</p></div>
-  <div class="rev"><b>L’accueil de Claudine</b><p>Claudine est Superhôte, répond dans l’heure et vous accueille à l’arrivée pour vous présenter la maison.</p></div>
- </div>
-</div></section>
+<main id="top">
+<section class="hero" aria-label="Kaz Emara">
+  <div class="bg">
+    <img src="img/jacuzzi-terrasse.jpg" srcset="img/jacuzzi-terrasse-800.jpg 800w, img/jacuzzi-terrasse.jpg 1920w" sizes="100vw" alt="Le jacuzzi en bois de la Kaz Emara sur sa terrasse, sous le voile d'ombrage, entouré de plantes" fetchpriority="high">
+  </div>
+  <canvas id="bulles" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="kicker fade">Le Tampon · Île de La Réunion</p>
+    <h1 class="fade d2">Kaz Emara</h1>
+    <p class="lead fade d3"><span class="stars" aria-label="Classée 4 étoiles">★★★★</span><br>Location saisonnière avec jacuzzi située au Tampon pour 4 personnes, dans un jardin clos et verdoyant.</p>
+    <div class="btns fade d3">
+      <a class="btn btn-or" href="https://wa.me/262692654106?text=Bonjour%20Claudine%2C%20je%20voudrais%20conna%C3%AEtre%20les%20disponibilit%C3%A9s%20de%20la%20Kaz%20Emara" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Mes dates sur WhatsApp</a>
+      <a class="btn btn-ghost" href="tel:+262692654106">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+        0692 65 41 06</a>
+    </div>
+  </div>
+</section>
 
-<section class="gal" id="galerie"><div class="wrap">
- <div class="rev"><p class="sur">La maison en images</p><h2>Entrez, <em>le jacuzzi vous attend</em></h2></div>
- <div class="galerie"><a href="img/01.jpg"><img src="img/01-m.jpg" srcset="img/01-m.jpg 700w, img/01.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="Le jacuzzi en bois sur la terrasse, entouré de plantes tropicales" loading="lazy" width="700" height="467"></a><a href="img/02.jpg"><img src="img/02-m.jpg" srcset="img/02-m.jpg 700w, img/02.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="La terrasse du jacuzzi, ses chaises longues et sa voile d’ombrage" loading="lazy" width="700" height="467"></a><a href="img/03.jpg"><img src="img/03-m.jpg" srcset="img/03-m.jpg 700w, img/03.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="La terrasse couverte, ses transats rayés et ses plantes en fleurs" loading="lazy" width="700" height="467"></a><a href="img/04.jpg"><img src="img/04-m.jpg" srcset="img/04-m.jpg 700w, img/04.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="Deux transats sur la pelouse du jardin clos, entre palmiers et verdure" loading="lazy" width="700" height="467"></a><a href="img/05.jpg"><img src="img/05-m.jpg" srcset="img/05-m.jpg 700w, img/05.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="Le séjour lumineux, son canapé en cuir et ses baies vitrées" loading="lazy" width="700" height="467"></a><a href="img/06.jpg"><img src="img/06-m.jpg" srcset="img/06-m.jpg 700w, img/06.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="La grande table à manger en bois, face au jardin" loading="lazy" width="700" height="467"></a><a href="img/07.jpg"><img src="img/07-m.jpg" srcset="img/07-m.jpg 700w, img/07.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="La cuisine équipée, façades blanches et mur bleu profond" loading="lazy" width="700" height="467"></a><a href="img/08.jpg"><img src="img/08-m.jpg" srcset="img/08-m.jpg 700w, img/08.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="Une chambre au lit double, linge blanc et décor de paniers tressés" loading="lazy" width="700" height="467"></a><a href="img/09.jpg"><img src="img/09-m.jpg" srcset="img/09-m.jpg 700w, img/09.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="Une chambre au linge vert d’eau, sobre et apaisante" loading="lazy" width="700" height="467"></a><a href="img/10.jpg"><img src="img/10-m.jpg" srcset="img/10-m.jpg 700w, img/10.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="La salle de bain, vasque en pierre et meuble en bois" loading="lazy" width="700" height="467"></a><a href="img/11.jpg"><img src="img/11-m.jpg" srcset="img/11-m.jpg 700w, img/11.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="La douche à l’italienne et son mur en pierre naturelle" loading="lazy" width="700" height="467"></a><a href="img/12.jpg"><img src="img/12-m.jpg" srcset="img/12-m.jpg 700w, img/12.jpg 1400w" sizes="(min-width:900px) 33vw, 50vw" alt="Un détail de décoration : fleurs séchées sur fond bleu" loading="lazy" width="700" height="467"></a></div>
-</div></section>
+<div class="chiffres" aria-label="La Kaz Emara en chiffres">
+  <ul class="wrap">
+    <li><b>4 ★</b><span>classée 4 étoiles</span></li>
+    <li><b>70 m²</b><span>en rez-de-jardin</span></li>
+    <li><b>2</b><span>chambres doubles</span></li>
+    <li><b>4</b><span>voyageurs + lit parapluie bébé</span></li>
+    <li><b>4,99/5</b><span>sur Airbnb, hôte Superhost</span></li>
+  </ul>
+</div>
 
-<section class="equip" id="equipements"><div class="wrap g">
- <div class="rev"><p class="sur">Équipements</p><h2>Tout le confort <em>d’une maison moderne</em></h2><p class="note">4 voyageurs · 2 chambres · 2 lits · 1 salle de bain</p><p class="note">70 m² de plain-pied, au rez-de-chaussée de la maison, avec entrée privée et 2 places de parking.</p></div>
- <div class="listes">
-  <div class="rev"><h3>Chambres &amp; salle de bain</h3><ul><li>Deux chambres avec lit double et literie de qualité</li><li>Grand dressing dans chaque chambre</li><li>Linge de lit en coton, serviettes fournies</li><li>Oreillers et couvertures supplémentaires</li><li>Salle de bain en pierre naturelle, douche à l’italienne</li><li>Sèche-cheveux, shampoing, après-shampoing, gel douche</li><li>Lave-linge, fer et table à repasser</li></ul></div>
-  <div class="rev"><h3>Cuisine &amp; séjour</h3><ul><li>Cuisine intégralement agencée : vaisselle, verrerie, ustensiles</li><li>Lave-vaisselle, four, micro-ondes, plaques de cuisson</li><li>Machine à café Dolce Gusto, bouilloire, grille-pain</li><li>Cuiseur vapeur, blender, marmite à riz</li><li>Grande table à manger</li><li>TV écran plat avec Netflix, wifi</li><li>Livres et jeux de société, ventilateurs portables</li></ul></div>
-  <div class="rev"><h3>Jardin &amp; famille</h3><ul><li>Jacuzzi privé sur la terrasse</li><li>Jardin clos et verdoyant, vue sur la montagne</li><li>Barbecue et ses ustensiles</li><li>Mobilier d’extérieur et chaises longues</li><li>Aire de jeux extérieure pour les enfants</li><li>Lit parapluie, chaise haute, rehausseur sur demande</li><li>Livres, jouets et vaisselle pour les enfants</li></ul></div>
- </div>
-</div></section>
+<section id="maison">
+  <div class="wrap maison">
+    <figure class="reveal"><img src="img/maison-montagne.jpg" alt="La maison blanche de la Kaz Emara, son allée et les hauteurs du Tampon en arrière-plan" loading="lazy"></figure>
+    <div class="reveal">
+      <p class="kicker">La maison</p>
+      <h2 class="titre" style="margin:0;font-size:clamp(2rem,5vw,3rem);color:var(--foret)">Un havre de paix au cœur du Tampon</h2>
+      <blockquote>« Notre havre de paix classé 4 étoiles, niché au cœur du Tampon. »</blockquote>
+      <p>Située dans un cadre agréable, la Kaz Emara offre tout le confort d'une maison moderne : 70 m² soigneusement décorés, en rez-de-jardin, pensés pour un séjour à quatre.</p>
+      <ul>
+        <li>2 chambres avec lit double, literie de qualité et grand dressing</li>
+        <li>Une cuisine intégralement agencée et pensée pour votre séjour</li>
+        <li>Un séjour avec grande table à manger, TV écran plat et Netflix</li>
+        <li>Une salle de bain en pierre naturelle avec douche à l'italienne</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<section class="avisS" id="avis"><div class="wrap">
- <div class="rev"><p class="sur">Ils en parlent</p><h2><em>4,99</em> sur 5, <span class="nb">69 avis voyageurs</span></h2>
- <p class="note">99 % des évaluations à 5 étoiles. Coup de cœur voyageurs, Claudine est Superhôte.</p>
- <ul class="scores"><li>Propreté <b>5,0</b></li><li>Précision <b>4,9</b></li><li>Arrivée <b>4,9</b></li><li>Communication <b>5,0</b></li><li>Emplacement <b>4,8</b></li><li>Qualité-prix <b>4,8</b></li></ul></div>
- <div class="avgrid"><figure class="avis rev"><blockquote>« Un lieu de vacance idyllique. Tout était juste parfait. Nous avons séjourné 4 nuits dans cette magnifique location … La décoration est trés soignée, le mobilier de qualité et la literie plus que confortable. Nous avons appréciés la multitude de petits détails qui montrent que Claudine et sont mari sont aux petits soins pour leurs hôtes. … l'espace extérieur joue beaucoup dans le bien être global : le jardin est trés beau et bien planté (oiseaux de paradis, bannaniers) et posséde un spa trés luxueux. Certainement notre meilleure expérience air bnb. »</blockquote><figcaption><b>Jérémy</b> · novembre 2026</figcaption></figure><figure class="avis rev"><blockquote>« Très bon accueil. Logement parfait pour les petits et les grands en plus, très beau intérieur comme extérieur. La localisation à Le Tampon nous a beaucoup plu pour sa douceur de vivre, il y fait toujours bon en était proche de la côte. Très bon séjour chez Claudine 🌞🌞 »</blockquote><figcaption><b>Anne</b> · novembre 2026</figcaption></figure><figure class="avis rev"><blockquote>« On a passé un très bon séjour, les hôtes étaient hyper accueillant et très agréable, le lieux était vraiment reposant et correspondait à nos attentes, l’un des meilleurs escapades qu’on a pu faire, … On reviendra on en est certain ! »</blockquote><figcaption><b>Capucine</b> · France · octobre 2026</figcaption></figure><figure class="avis rev"><blockquote>« Magnifique logement !!!! On s'y sent comme à la maison 😁 »</blockquote><figcaption><b>Mathieu</b> · octobre 2026</figcaption></figure><figure class="avis rev"><blockquote>« Que dire .... En deux mots PERFECTION , CLASSE »</blockquote><figcaption><b>Corinne</b> · France · décembre 2026</figcaption></figure></div>
- <p class="src rev">Extraits d'avis publiés sur l'annonce Airbnb de la Kaz Emara. <a data-annonce target="_blank" rel="noopener">Lire les 69 avis</a></p>
-</div></section>
+<section id="jacuzzi" class="jardin">
+  <div class="wrap">
+    <div class="titre reveal">
+      <p class="kicker">Jacuzzi &amp; jardin</p>
+      <h2>Une parenthèse de douceur, au jardin</h2>
+      <p>Une terrasse avec jacuzzi dans un jardin clos et verdoyant, avec barbecue : l'endroit idéal pour profiter du jacuzzi après une journée au volcan.</p>
+    </div>
+    <div class="mosaique">
+      <figure class="m1 reveal"><img src="img/jacuzzi-jardin-tropical.jpg" alt="Le jacuzzi en bois parmi les palmiers et les plantes du jardin" loading="lazy"><figcaption>Le jacuzzi privatif</figcaption></figure>
+      <figure class="m2 reveal"><img src="img/transats-terrasse.jpg" alt="Fauteuils de jardin blancs sur la terrasse ombragée" loading="lazy"><figcaption>La terrasse</figcaption></figure>
+      <figure class="m3 reveal"><img src="img/jardin-tropical.jpg" alt="Le jardin tropical de la Kaz Emara, pelouse et plantes en fleurs" loading="lazy"><figcaption>Le jardin clos</figcaption></figure>
+      <figure class="m4 reveal"><img src="img/jacuzzi-terrasse.jpg" alt="Vue d'ensemble de la terrasse et du jacuzzi en plein soleil" loading="lazy"><figcaption>En plein soleil</figcaption></figure>
+    </div>
+    <div class="programme">
+      <div class="reveal"><b>Détente</b><span>dans un jacuzzi privatif</span></div>
+      <div class="reveal"><b>Moments de calme</b><span>sur la terrasse</span></div>
+      <div class="reveal"><b>Barbecue</b><span>en famille, au jardin</span></div>
+    </div>
+  </div>
+</section>
 
-<section class="quartier" id="quartier"><div class="wrap g">
- <div class="rev"><p class="sur">Le quartier</p><h2>Le Tampon, <em>la douceur de vivre</em></h2></div>
- <ul class="lieux">
-  <li class="rev"><b>Un quartier calme et résidentiel</b><span>Proche de toutes commodités, avec une laverie à proximité.</span></li>
-  <li class="rev"><b>Le volcan</b><span>La Kaz Emara est idéale pour partir à la découverte du volcan et du sud de l’île.</span></li>
-  <li class="rev"><b>Les plages de Saint-Pierre</b><span>À 20 minutes, pour vos après-midi à la plage.</span></li>
-  <li class="rev"><b>Les sentiers de randonnée</b><span>Tout proches, pour vos randonnées dans le Sud.</span></li>
-  <li class="rev"><b>Un climat doux</b><span>« il y fait toujours bon », note une voyageuse, tout en restant proche de la côte.</span></li>
- </ul>
-</div></section>
+<section id="interieur">
+  <div class="wrap">
+    <div class="titre reveal">
+      <p class="kicker">À l'intérieur</p>
+      <h2>Soigneusement décorée, pièce après pièce</h2>
+      <p>Des assiettes au mur, du bois, de la pierre naturelle et une touche de bleu canard : chaque pièce a son caractère.</p>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Galerie des pièces, faites défiler">
+      <article class="piece"><div class="ph"><img src="img/salon-800.jpg" alt="Le séjour lumineux, canapé terracotta et grandes baies vitrées" loading="lazy"></div><div class="t"><h3>Le séjour</h3><p>Lumineux, ouvert sur le jardin, avec TV écran plat, connexion internet et Netflix.</p></div></article>
+      <article class="piece"><div class="ph"><img src="img/cuisine-bleue-800.jpg" alt="La cuisine équipée aux murs bleu canard" loading="lazy"></div><div class="t"><h3>La cuisine</h3><p>Four, lave-vaisselle, grille-pain, cuiseur vapeur, blender, marmite à riz… tout est là.</p></div></article>
+      <article class="piece"><div class="ph"><img src="img/salle-a-manger-800.jpg" alt="La grande table à manger en bois devant les baies vitrées" loading="lazy"></div><div class="t"><h3>La grande table</h3><p>Une grande table à manger pour les repas à quatre, face au jardin.</p></div></article>
+      <article class="piece"><div class="ph"><img src="img/chambre-assiettes-800.jpg" alt="Chambre au lit double blanc, assiettes décoratives au mur" loading="lazy"></div><div class="t"><h3>Chambre 1</h3><p>Lit double, literie de qualité, grand dressing, fer et table à repasser.</p></div></article>
+      <article class="piece"><div class="ph"><img src="img/chambre-vert-d-eau-800.jpg" alt="Chambre au lit double avec coussins vert d'eau" loading="lazy"></div><div class="t"><h3>Chambre 2</h3><p>Lit double, linge frais aux tons vert d'eau et grand dressing.</p></div></article>
+      <article class="piece"><div class="ph"><img src="img/salle-de-bain-pierre-800.jpg" alt="Salle de bain en pierre naturelle, vasque et miroir en bois" loading="lazy"></div><div class="t"><h3>La salle de bain</h3><p>Joliment décorée de pierre naturelle : douche à l'italienne, vasque et machine à laver.</p></div></article>
+    </div>
+    <p class="rail-hint">Faites glisser pour visiter →</p>
+  </div>
+</section>
 
-<section class="pratique" id="infos"><div class="wrap">
- <div class="rev"><p class="sur">Infos pratiques</p><h2>Pour <em>préparer votre arrivée</em></h2></div>
- <div class="cartes">
-  <div class="rev"><b>Arrivée</b><p>À partir de 15 h, accueil par Claudine et remise des clés après la présentation du logement</p></div>
-  <div class="rev"><b>Départ</b><p>Avant 10 h ; dépôt de bagages possible avant ou après vos horaires</p></div>
-  <div class="rev"><b>Voyageurs</b><p>Jusqu’à 4 voyageurs, bébés en plus, idéale en couple ou en famille</p></div>
-  <div class="rev"><b>Ambiance</b><p>Une maison paisible et non-fumeur, réservée aux voyageurs : vos animaux restent confiés à leur garde habituelle</p></div>
-  <div class="rev"><b>Au départ</b><p>Vaisselle lavée et rangée (ou lave-vaisselle lancé), draps laissés sur les lits</p></div>
-  <div class="rev"><b>Longs séjours</b><p>Séjours de 28 nuits et plus bienvenus</p></div>
-  <div class="rev"><b>Tarifs</b><p>Sur demande, selon vos dates</p></div>
-  <div class="rev"><b>Taxe de séjour</b><p>Collectée par l’hôte pour les réservations en direct</p></div>
-  <div class="rev"><b>Paiement</b><p>Espèces ou virement bancaire</p></div>
- </div>
-</div></section>
+<section class="jardin" style="padding-top:4rem">
+  <div class="wrap equip">
+    <div class="reveal">
+      <p class="kicker">Tout le confort</p>
+      <h2 style="font-size:clamp(1.9rem,4.6vw,2.7rem);color:var(--foret);margin:.4rem 0 1.4rem">Posez vos valises, tout est prêt</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Wifi et connexion internet</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>TV écran plat et Netflix</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Jacuzzi et barbecue</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Lave-vaisselle et micro-ondes</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Machine à laver privative</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Réfrigérateur, four et plaque de cuisson</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>2 places de parking</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Fer et table à repasser</li>
+      </ul>
+      <div class="bebe"><b>Avec un tout-petit ?</b> Lit parapluie, chaise haute et rehausseur de chaise sont à disposition sur simple demande.</div>
+    </div>
+    <figure class="reveal"><img src="img/etagere-assiettes.jpg" alt="Étagère décorée d'assiettes colorées à la Kaz Emara" loading="lazy"></figure>
+  </div>
+</section>
 
-<section class="reserver" id="reserver"><div class="wrap g">
- <div class="rev"><p class="sur">Réserver en direct</p><h2>Parlez-nous de <em>vos dates</em></h2><p class="lead2">Claudine vous répond personnellement avec les tarifs de votre séjour.</p>
-  <div class="btns"><a class="btn plein" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn ligne" data-tel data-aff href="#">Appeler</a></div></div>
- <form id="demande" class="rev" novalidate onsubmit="return false">
-  <div class="row"><label>Arrivée<input type="date" name="arrivee" required></label><label>Départ<input type="date" name="depart" required></label></div>
-  <div class="row"><label>Voyageurs<select name="voyageurs"><option>2 voyageurs</option><option>1 voyageur</option><option>3 voyageurs</option><option>4 voyageurs</option></select></label><label>Votre nom<input type="text" name="nom" autocomplete="name" required></label></div>
-  <label>Téléphone ou e-mail<input type="text" name="contact" autocomplete="email" required></label>
-  <label>Un mot pour Claudine (facultatif)<textarea name="message" rows="3" placeholder="Occasion spéciale, heure d’arrivée, lit parapluie…"></textarea></label>
-  <button class="btn plein" type="submit">Envoyer ma demande</button>
-  <p class="rgpd">Vos informations servent uniquement à répondre à votre demande de séjour et sont conservées le temps de cet échange. Pour les consulter ou les faire effacer, écrivez simplement à Claudine.</p>
-  <div id="ok" hidden><p><b>Demande prête.</b> Dans la version en ligne, elle arrive directement à Claudine. Pour cette démonstration, <span class="canal">envoyez-la sur WhatsApp</span> :</p><a class="btn plein" target="_blank" rel="noopener" href="#">Ouvrir WhatsApp avec ma demande</a></div>
- </form>
-</div></section>
+<section class="avis" aria-label="Avis des voyageurs">
+  <div class="wrap reveal">
+    <blockquote>Très bon séjour à Kaz Emara, grâce à l'accueil de Claudine et Camille qui sont très chaleureux. Ils partagent avec plaisir leur connaissance de cette très belle région.</blockquote>
+    <cite>Une voyageuse, recommandation sur la page Facebook de Kaz Emara, février 2026</cite>
+    <div class="notes">
+      <div><b>100 %</b> recommandé sur Facebook (5 avis)</div>
+      <div>Parmi les logements <b>préférés des voyageurs</b> sur Airbnb</div>
+      <div><b>4,99/5</b> sur Airbnb · 69 évaluations</div>
+      <div>Hôte <b>Superhost</b></div>
+    </div>
+  </div>
+</section>
 
-<footer id="mentions"><div class="wrap">
- <div class="gf">
-  <div><b>Kaz Emara</b><br>Le Tampon, La Réunion<br>Adresse exacte communiquée à la confirmation.<br><br><b>Location proposée par un particulier</b><br>Annonce d’un particulier.<br>Meublé classé 4 étoiles.</div>
-  <div><b>N° d'enregistrement du meublé de tourisme</b><br><span id="numero"></span><br><br><b>Déclaration en mairie</b><br>Numéro à compléter.</div>
-  <div><b>Mentions légales</b><br>Éditeur : Claudine, propriétaire (nom, adresse, téléphone, e-mail et SIRET à compléter).<br>Directeur de la publication : à compléter.<br>Hébergement du site : nom, adresse et téléphone à compléter.<br>Médiateur de la consommation : à compléter.<br>Conception : Atma Digital (Aurélie &amp; Jonathan), La Réunion.<br>Photos et avis : issus de l'annonce Airbnb de la Kaz Emara.</div>
-  <div><b>Conditions de location</b><br>Contrat écrit et état descriptif remis à chaque réservation.<br>Arrhes ou acompte, date du solde et conditions d’annulation : précisés au contrat.<br>Dépôt de garantie : montant et modalités précisés au contrat.<br>Taxe de séjour : par personne et par nuit, collectée par l’hôte, indiquée à part du prix.<br>Conditions générales de location : page dédiée à venir.</div>
- </div>
- <p class="fin">© Kaz Emara · Maquette imaginée par Jonathan · ATMA Digital</p>
-</div></footer>
+<section id="autour">
+  <div class="wrap">
+    <div class="titre reveal">
+      <p class="kicker">Autour de la Kaz</p>
+      <h2>Idéale pour visiter le volcan et le sud de l'île</h2>
+      <p>Dans un cadre agréable au Tampon, la Kaz Emara est un point de départ tout trouvé pour explorer le Sud, des plages au Piton de la Fournaise.</p>
+    </div>
+    <div class="autour">
+      <div class="reveal"><b>15 min</b><p>des plages de Saint-Pierre</p></div>
+      <div class="reveal"><b>1 h</b><p>du Piton de la Fournaise, le volcan</p></div>
+      <div class="reveal"><b>Tout près</b><p>un arrêt de bus et un commerce alimentaire</p></div>
+    </div>
+  </div>
+</section>
 
-<div id="barre"><a class="btn plein" href="#reserver">Demander mes dates</a><a class="btn ligne" data-wa target="_blank" rel="noopener" href="#">WhatsApp</a></div>
-<div id="lb" role="dialog" aria-label="Galerie photos"><button class="x" aria-label="Fermer">×</button><button class="p" aria-label="Précédente">‹</button><img alt=""><button class="s" aria-label="Suivante">›</button></div>
-<script src="js/config.js"></script><script src="js/app.js"></script>
+<section id="sejour" class="jardin">
+  <div class="wrap">
+    <div class="titre reveal">
+      <p class="kicker">Votre séjour</p>
+      <h2>Réserver la Kaz Emara</h2>
+      <p>Claudine vous accueille à votre arrivée et vous remet les clés après la présentation du logement.</p>
+    </div>
+    <div class="sejour">
+      <div class="carte reveal">
+        <h3>La semaine</h3>
+        <p class="prix">700 € <small>/ semaine</small></p>
+        <p>Pour 4 personnes, toute la maison en rez-de-jardin avec le jacuzzi.</p>
+        <p class="note">Tarif 2026 publié sur reunion.fr.</p>
+      </div>
+      <div class="carte reveal">
+        <h3>Vos dates, en un message</h3>
+        <p>Week-end détente, vacances scolaires ou séjour au volcan : écrivez directement à Claudine pour connaître les disponibilités.</p>
+        <div class="btns">
+          <a class="btn btn-vert" href="https://wa.me/262692654106?text=Bonjour%20Claudine%2C%20je%20voudrais%20conna%C3%AEtre%20les%20disponibilit%C3%A9s%20de%20la%20Kaz%20Emara" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-vert" style="background:var(--terre)" href="mailto:kaz.emara974@gmail.com?subject=Disponibilit%C3%A9s%20Kaz%20Emara">E-mail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="etoiles" id="etoiles" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="kicker">Offrir pour Noël</p>
+      <h2>Offrez une parenthèse de douceur à la Kaz Emara</h2>
+      <p>Pour remercier vos proches avec bien plus que des mots : un séjour à offrir, au cœur du Tampon.</p>
+      <ul>
+        <li>Détente dans le jacuzzi privatif</li>
+        <li>Moments de calme sur la terrasse</li>
+        <li>Barbecue en famille au jardin</li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-or" href="https://wa.me/262692654106?text=Bonjour%20Claudine%2C%20je%20voudrais%20offrir%20un%20s%C3%A9jour%20%C3%A0%20la%20Kaz%20Emara%20pour%20No%C3%ABl" target="_blank" rel="noopener">Offrir un séjour</a>
+      </div>
+    </div>
+    <figure class="reveal"><img src="img/jacuzzi-jardin-tropical.jpg" alt="Le jacuzzi de la Kaz Emara au milieu des palmiers" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <p class="kicker">Contact</p>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--foret);margin:.4rem 0 1.4rem">La Kaz Emara vous dit à très bientôt</h2>
+      <ul class="coord">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><a href="https://www.google.com/maps/search/?api=1&amp;query=45%20chemin%20Isautier%2097430%20Le%20Tampon" target="_blank" rel="noopener">45 chemin Isautier, 97430 Le Tampon</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span><a href="tel:+262692654106">0692 65 41 06</a> (appel ou WhatsApp)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><a href="mailto:kaz.emara974@gmail.com">kaz.emara974@gmail.com</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span><a href="https://www.facebook.com/people/Kaz-Emara/100083366581622/" target="_blank" rel="noopener">Kaz Emara sur Facebook</a></span></li>
+      </ul>
+    </div>
+    <div class="accueil reveal">
+      <h3>Arrivée en douceur</h3>
+      <p>Depuis la rue du Général de Gaulle, au rond-point, prenez la première sortie sur le chemin Isautier : la Kaz Emara se trouve au n° 45, sur la gauche. Deux places de parking vous attendent.</p>
+      <div class="btns">
+        <a class="btn btn-vert" href="https://wa.me/262692654106?text=Bonjour%20Claudine%2C%20je%20voudrais%20conna%C3%AEtre%20les%20disponibilit%C3%A9s%20de%20la%20Kaz%20Emara" target="_blank" rel="noopener">Écrire à Claudine</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Kaz Emara.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<script>
+(()=>{
+const pill=document.getElementById('pill'),tg=document.getElementById('pillToggle');
+tg.addEventListener('click',()=>{const o=pill.classList.toggle('open');tg.setAttribute('aria-expanded',o);tg.textContent=o?'Fermer':'Menu'});
+pill.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{pill.classList.remove('open');tg.setAttribute('aria-expanded',false);tg.textContent='Menu'}));
+addEventListener('scroll',()=>pill.classList.toggle('small',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const et=document.getElementById('etoiles');
+for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3.5)+'s';et.appendChild(s)}
+if(reduce)return;
+/* Univers : bulles du jacuzzi qui montent doucement */
+const c=document.getElementById('bulles'),x=c.getContext('2d');let W,H,B=[],run=true,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+function bulle(init){return{x:Math.random()*W,y:init?Math.random()*H:H+20,r:2+Math.random()*7,v:.25+Math.random()*.6,a:Math.random()*6.28,o:.18+Math.random()*.3}}
+size();for(let i=0;i<26;i++)B.push(bulle(true));
+addEventListener('resize',size);
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(loop)});
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(loop)}else if(!v)run=false}).observe(c);
+function loop(){if(!run)return;x.clearRect(0,0,W,H);
+for(const b of B){b.y-=b.v;b.a+=.02;const bx=b.x+Math.sin(b.a)*6;
+x.beginPath();x.arc(bx,b.y,b.r,0,6.283);x.strokeStyle='rgba(255,255,255,'+b.o+')';x.lineWidth=1.2;x.stroke();
+x.beginPath();x.arc(bx-b.r*.35,b.y-b.r*.35,b.r*.25,0,6.283);x.fillStyle='rgba(255,255,255,'+(b.o+.15)+')';x.fill();
+if(b.y<-20)Object.assign(b,bulle(false))}
+requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
 <script src="/outils/cta.js" data-nom="Kaz Emara" defer></script>
-</body></html>
+</body>
+</html>
