@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Un monde en couleurs · Broderie personnalisée à Saint-Pierre et au Tampon</title>
+<meta name="description" content="Doudous, capes de bain, couvertures et cadeaux brodés au prénom. Broderies sur place, deux boutiques à Saint-Pierre et au Tampon.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Un monde en couleurs · Broderie personnalisée">
+<meta property="og:description" content="Écrivez un prénom, choisissez un fil, et regardez-le se broder. Saint-Pierre et Le Tampon.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/un-monde-en-couleurs-saint-pierre/img/ensemble-baleine.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/un-monde-en-couleurs-saint-pierre/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Pacifico&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--fil:#a8245a;--fil-clair:#e58fb3;--prune:#412b42;--encre:#33233a;--doux:#66546b;--fond:#f8f5fa;--lin:#ece4f0;--blanc:#fff;--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;color:var(--encre);background:var(--fond);overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.6vw,3rem)}
+h3{font-size:1.25rem}
+.w{width:min(1140px,100% - 40px);margin-inline:auto}
+section{padding:clamp(64px,9vw,116px) 0}
+:focus-visible{outline:3px solid var(--fil);outline-offset:3px;border-radius:6px}
+.ruban{background:var(--prune);color:#fff;text-align:center;font-size:14px;padding:9px 16px;line-height:1.4}
+
+header{position:sticky;top:0;z-index:20;background:var(--fond);border-bottom:2px dashed var(--lin)}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:24px}
+.logo{font-family:Pacifico,cursive;font-size:1.4rem;color:var(--fil);text-decoration:none;white-space:nowrap;transition:color .4s}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;font-weight:600;font-size:16px;padding:12px 0;background:linear-gradient(90deg,var(--fil) 60%,transparent 0) 0 calc(100% - 8px)/12px 2px repeat-x;background-size:12px 0;transition:background-size .2s}
+nav a:hover,nav a.ici{background-size:12px 2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:12px;font-weight:700;text-decoration:none;text-align:center;border:2px solid var(--fil);background:var(--fil);color:#fff;transition:background .4s,border-color .4s,transform .2s;outline:2px dashed transparent;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn.clair{background:transparent;color:var(--fil)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(64px,8vw,100px);position:relative}
+.hero .w{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.7vw,4.5rem)}
+.hero h1 em{font-family:Pacifico,cursive;font-style:normal;color:var(--fil);font-size:.94em;line-height:1.35;display:inline-block;transition:color .4s}
+.hero p{font-size:1.15rem;color:var(--doux);margin:20px 0 30px;max-width:32em}
+.photo{position:relative;border-radius:28px;padding:12px;border:3px dashed var(--fil);transition:border-color .4s}
+.photo .cadre{overflow:hidden;border-radius:18px;aspect-ratio:1/1}
+.photo img{height:100%;object-fit:cover;animation:zoom 22s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.09)}}
+#brins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+
+.atelier{background:var(--prune);color:#fff}
+.atelier .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.atelier .intro{color:#e6dbe8;margin:14px 0 26px}
+.tambour{position:relative;max-width:500px;width:100%;margin-inline:auto}
+.tambour svg{display:block;width:100%;height:auto}
+label,.lab{display:block;font-weight:700;margin-bottom:8px}
+fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+input[type=text],select{width:100%;min-height:52px;border-radius:12px;border:2px solid #a58fac;background:#fff;color:var(--encre);font:600 18px Figtree,sans-serif;padding:0 14px}
+.choix{display:flex;flex-wrap:wrap;gap:10px}
+.fil{width:46px;height:46px;border-radius:50%;border:3px solid #fff;cursor:pointer;background:repeating-linear-gradient(12deg,var(--c) 0 4px,var(--d) 4px 6px);transition:transform .2s}
+.fil[aria-pressed=true]{transform:scale(1.14);box-shadow:0 0 0 3px var(--prune),0 0 0 6px #fff}
+.motif{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid #a58fac;background:transparent;color:#fff;font:600 16px Figtree,sans-serif;cursor:pointer}
+.motif[aria-pressed=true]{background:#fff;color:var(--prune);border-color:#fff}
+.atelier .btn{margin-top:28px;background:#fff;color:var(--prune);border-color:#fff}
+.petit{font-size:15px;color:#d8c9dc;margin-top:12px}
+#nomsvg{transition:fill .3s}
+.pique{animation:pique 1.5s ease-out both}
+@keyframes pique{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -5% -30% -5%)}}
+
+.tete{max-width:680px;margin-bottom:38px}
+.tete p{color:var(--doux);margin-top:12px}
+.grille{display:grid;gap:30px}
+.rang{display:flex;gap:20px}.paire{display:contents}
+.art{flex:var(--a) 1 0;min-width:0}
+.art .v{border-radius:var(--r);overflow:hidden;aspect-ratio:var(--a);background:var(--lin)}
+.art img{height:100%;object-fit:cover;transition:transform .6s}
+.art:hover img{transform:scale(1.05)}
+.art .l{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:12px;padding-bottom:10px;border-bottom:2px dashed #cdbdd3}
+.prix{font-weight:700;color:var(--fil);white-space:nowrap;transition:color .4s}
+.note{font-size:15px;color:var(--doux);margin-top:26px}
+
+.avis{background:var(--lin);text-align:center}
+.avis blockquote{font-family:"Young Serif",serif;font-size:clamp(1.45rem,3.6vw,2.4rem);line-height:1.32;max-width:24em;margin:0 auto 18px;text-wrap:balance}
+.avis p{color:#59475e}
+
+.duo .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.duo .v{border-radius:28px;overflow:hidden}
+.duo p{margin:16px 0 26px;color:var(--doux)}
+
+.defile{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(20px,calc((100vw - 1140px)/2)) 18px;scrollbar-width:thin;scrollbar-color:var(--fil) var(--lin)}
+.defile figure{flex:0 0 min(76vw,370px);scroll-snap-align:center;border-radius:var(--r);overflow:hidden;aspect-ratio:1/1}
+.defile img{height:100%;object-fit:cover}
+
+.venir{background:var(--lin)}
+.lieux{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.lieu{background:#fff;border-radius:22px;padding:clamp(24px,3.6vw,40px)}
+.lieu p{margin:10px 0 0}
+.lieu .btns{margin-top:24px}
+.lieu .btn{padding-inline:20px}
+footer{background:var(--prune);color:#e9dfec;padding:44px 0 40px;text-align:center;font-size:15px}
+footer .logo{color:#fff;display:inline-block;margin-bottom:10px}
+footer p+p{margin-top:12px}
+.barre{display:none}
+.couture{display:block;width:100%;height:34px}
+.couture path{fill:none;stroke:var(--fil);stroke-width:3;stroke-linecap:round;stroke-dasharray:13 9;transition:stroke .4s}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.js .rv.vu{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .hero .w,.atelier .w,.duo .w,.lieux{grid-template-columns:minmax(0,1fr)}
+ .grille,.rang{display:grid;gap:26px}.paire{display:flex;gap:14px}
+ .art .l{flex-direction:column;gap:2px}
+ .art h3{font-size:1.1rem}
+ nav{display:none}
+ header .w{justify-content:center;min-height:58px}
+ body{padding-bottom:68px}
+ .barre{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:30;background:#fff;border-top:2px dashed #cdbdd3}
+ .barre a{display:flex;align-items:center;justify-content:center;min-height:62px;font-weight:700;font-size:14px;text-decoration:none;color:var(--encre)}
+ .barre a:last-child{background:var(--fil);color:#fff;transition:background .4s}
+ .atelier .tambour{max-width:360px}
+}
+@media(max-width:480px){.hero .btn,.lieu .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#brins{display:none}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Un monde en couleurs</div>
+<header><div class="w">
+<a class="logo" href="#haut">Un monde en couleurs</a>
+<nav aria-label="Navigation principale"><a href="#essai">Essayer un prénom</a><a href="#creations">Créations</a><a href="#ensembles">Ensembles</a><a href="#venir">Les boutiques</a></nav>
+</div></header>
+
+<main id="haut">
+<section class="hero"><canvas id="brins" aria-hidden="true"></canvas><div class="w">
+<div>
+<h1>Son prénom, brodé <em>fil après fil</em></h1>
+<p>Doudous, capes de bain, couvertures, cadeaux de naissance, de baptême ou d’anniversaire. Les broderies se font sur place, et deux boutiques vous accueillent, à Saint-Pierre et au Tampon.</p>
+<div class="btns"><a class="btn" href="#essai">Essayer un prénom</a><a class="btn clair" href="#creations">Voir les créations</a></div>
+</div>
+<div class="photo"><div class="cadre"><img src="img/ensemble-baleine.jpg" width="1067" height="1128" alt="Cape de bain baleine, serviette et doudou lapin bleus, brodés au même prénom"></div></div>
+</div></section>
+
+<section class="atelier" id="essai"><div class="w">
+<div class="tambour rv">
+<svg viewBox="0 0 500 520" role="img" aria-labelledby="tsvg"><title id="tsvg">Aperçu de la broderie dans un tambour</title>
+<defs>
+<pattern id="satin" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="5" height="5" id="p1" fill="#a8245a"/><rect width="1.6" height="5" id="p2" fill="#e58fb3"/></pattern>
+<pattern id="toile" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fbf7f1"/><path d="M0 0h3v3H0zM3 3h3v3H3z" fill="#f1ebe2"/></pattern>
+<filter id="relief" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="1.3" flood-color="#33233a" flood-opacity=".38"/></filter>
+</defs>
+<rect x="226" y="6" width="48" height="34" rx="7" fill="#b98a55"/><rect x="238" y="0" width="24" height="16" rx="4" fill="#d9b98a"/>
+<circle cx="250" cy="274" r="236" fill="#c99b65"/><circle cx="250" cy="274" r="222" fill="#e2bf8f"/><circle cx="250" cy="274" r="211" fill="url(#toile)"/>
+<g id="ouvrage" filter="url(#relief)">
+<g id="motifsvg" fill="url(#satin)"></g>
+<text id="nomsvg" x="250" y="318" text-anchor="middle" font-family="Pacifico,cursive" font-size="96" fill="url(#satin)">Léa</text>
+</g>
+<path d="M120 384q65 26 130 0t130 0" fill="none" id="trait" stroke="#a8245a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="12 9"/>
+</svg>
+</div>
+<div class="rv">
+<h2>Écrivez un prénom, il se brode sous vos yeux</h2>
+<p class="intro">Choisissez votre fil et votre motif, puis envoyez l’idée à la boutique.</p>
+<label for="nom">Le prénom ou le petit mot</label>
+<input type="text" id="nom" maxlength="14" value="Léa" autocomplete="off" spellcheck="false">
+<fieldset><legend>Le fil</legend><div class="choix" id="fils"></div></fieldset>
+<fieldset><legend>Le motif</legend><div class="choix" id="motifs"></div></fieldset>
+<fieldset><label for="objet">À broder sur</label>
+<select id="objet"><option value="un doudou">Un doudou</option><option value="une cape de bain">Une cape de bain</option><option value="une couverture">Une couverture</option><option value="des bavoirs">Des bavoirs</option><option value="une gigoteuse">Une gigoteuse</option><option value="un protège-carnet de santé">Un protège-carnet de santé</option><option value="un sac">Un sac</option></select></fieldset>
+<a class="btn" id="envoi" href="https://wa.me/262692935409">Envoyer mon idée sur WhatsApp</a>
+<p class="petit">Aperçu d’ambiance : les fils et les motifs se choisissent ensuite en boutique.</p>
+</div>
+</div></section>
+
+<section id="creations"><div class="w">
+<div class="tete rv"><h2>À offrir, à câliner, à garder</h2><p>Chaque pièce reçoit son prénom, son dessin ou son petit mot.</p></div>
+<div class="grille">
+<div class="rang">
+<div class="paire">
+<article class="art rv" style="--a:0.800"><div class="v"><img width="960" height="1200" loading="lazy" src="img/doudou-girafe.jpg" alt="Doudou girafe jaune brodé Zoli mamzel"></div><div class="l"><h3>Doudou</h3><span class="prix">22 €</span></div></article>
+<article class="art rv" style="--a:0.800"><div class="v"><img width="665" height="831" loading="lazy" src="img/cape-licorne.jpg" alt="Cape de bain rose brodée d’une licorne"></div><div class="l"><h3>Cape de bain</h3><span class="prix">35 €</span></div></article>
+</div>
+<div class="paire">
+<article class="art rv" style="--a:1.334"><div class="v"><img width="1195" height="896" loading="lazy" src="img/couverture-terracotta.jpg" alt="Couverture terracotta brodée au prénom"></div><div class="l"><h3>Couverture</h3><span class="prix">25 €</span></div></article>
+<article class="art rv" style="--a:0.800"><div class="v"><img width="896" height="1120" loading="lazy" src="img/gigoteuse.jpg" alt="Gigoteuse claire brodée au prénom"></div><div class="l"><h3>Gigoteuse</h3><span class="prix">35 €</span></div></article>
+</div>
+</div>
+<div class="rang">
+<div class="paire">
+<article class="art rv" style="--a:1.612"><div class="v"><img width="1175" height="729" loading="lazy" src="img/bavoirs.jpg" alt="Trois bavoirs brodés, blanc, bleu et rose"></div><div class="l"><h3>Lot de 3 bavoirs</h3><span class="prix">20 €</span></div></article>
+<article class="art rv" style="--a:1.110"><div class="v"><img width="896" height="807" loading="lazy" src="img/protege-carnet.jpg" alt="Protège-carnet de santé brodé d’un panda"></div><div class="l"><h3>Protège-carnet</h3><span class="prix">28 €</span></div></article>
+</div>
+<div class="paire">
+<article class="art rv" style="--a:0.800"><div class="v"><img width="768" height="960" loading="lazy" src="img/sacs.jpg" alt="Trois sacs en toile personnalisés"></div><div class="l"><h3>Sac personnalisé</h3><span class="prix">25 €</span></div></article>
+<article class="art rv" style="--a:0.934"><div class="v"><img width="1014" height="1086" loading="lazy" src="img/coffret.jpg" alt="Coffret de naissance rose brodé au prénom"></div><div class="l"><h3>Coffret de luxe</h3><span class="prix">130 €</span></div></article>
+</div>
+</div>
+</div>
+<p class="note">Prix relevés sur les publications de la boutique, d’août à octobre 2026.</p>
+</div></section>
+
+<section class="avis"><div class="w rv">
+<blockquote>« Broderie fait sur place, peut être récupéré le jour même »</blockquote>
+<p>Avis Google, avril 2026 · 5/5 sur 8 avis Google · recommandé à 98 % sur Facebook (38 avis)</p>
+</div></section>
+
+<section class="duo"><div class="w">
+<div class="v rv"><img loading="lazy" src="img/oursons-parrain-marraine.jpg" alt="Deux oursons brodés : Veux-tu être mon parrain ? Veux-tu être ma marraine ?"></div>
+<div class="rv"><h2>« Veux-tu être ma marraine ? »</h2><p>Deux oursons posent la grande question à votre place. Une jolie façon de l’annoncer avant un baptême, avec les mots de votre choix.</p>
+<a class="btn" href="https://wa.me/262692935409?text=Bonjour%2C%20je%20voudrais%20un%20ourson%20brod%C3%A9%20pour%20un%20parrain%20ou%20une%20marraine.">Demander un ourson</a></div>
+</div></section>
+
+<svg class="couture" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 17q75-26 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0"/></svg>
+
+<section id="ensembles" style="padding-top:clamp(44px,6vw,80px)">
+<div class="w tete rv" style="max-width:1140px"><h2>Tout assorti, du doudou à la couverture</h2><p>Quelques ensembles publiés par la boutique. Faites glisser pour les découvrir.</p></div>
+<div class="defile" tabindex="0" role="region" aria-label="Galerie des ensembles brodés">
+<figure><img loading="lazy" src="img/ensemble-moutarde.jpg" alt="Ensemble moutarde et blanc brodé au prénom, 50 euros"></figure>
+<figure><img loading="lazy" src="img/ensemble-marine.jpg" alt="Ensemble bleu marine et blanc brodé au prénom"></figure>
+<figure><img loading="lazy" src="img/ensemble-renard.jpg" alt="Ensemble renard, jaune et orange"></figure>
+<figure><img loading="lazy" src="img/ensemble-rose.jpg" alt="Ensemble licorne rose"></figure>
+<figure><img loading="lazy" src="img/ensemble-etoiles.jpg" alt="Cape blanche et couverture marine étoilée"></figure>
+</div></section>
+
+<section class="venir" id="venir"><div class="w">
+<div class="tete rv"><h2>Deux boutiques dans le Sud</h2></div>
+<div class="lieux">
+<div class="lieu rv"><h3>Saint-Pierre</h3><p>2c rue François Isautier, 97410 Saint-Pierre<br>En face de la CAF</p><p><b>Du lundi au samedi, 9 h à 17 h</b></p>
+<div class="btns"><a class="btn" href="tel:+262692935409">0692 93 54 09</a><a class="btn clair" href="https://www.google.com/maps/search/?api=1&amp;query=Un%20monde%20en%20couleurs%20Saint-Pierre%20R%C3%A9union&amp;query_place_id=ChIJx26MUWqhgiERZEe61cc9XeI">Itinéraire</a></div></div>
+<div class="lieu rv"><h3>Le Tampon</h3><p>109 rue Hubert Delisle, Le Tampon</p><p>Un appel, et la boutique vous indique ses horaires.</p>
+<div class="btns"><a class="btn clair" href="https://www.google.com/maps/search/?api=1&amp;query=109%20rue%20Hubert%20Delisle%20Le%20Tampon">Itinéraire</a></div></div>
+</div>
+<p class="note">Suivez les nouveautés sur <a href="https://www.facebook.com/profile.php?id=100064488830112">Facebook</a> et <a href="https://www.instagram.com/un_monde_en_couleurs_974">Instagram</a>, ou écrivez à <a href="mailto:un.monde.en.couleurs@hotmail.com">un.monde.en.couleurs@hotmail.com</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="w"><span class="logo">Un monde en couleurs</span>
+<p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Un monde en couleurs.</p>
+<p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></div></footer>
+<nav class="barre" aria-label="Accès rapides"><a href="#essai">Essayer</a><a href="#creations">Créations</a><a href="#venir">Venir</a><a href="tel:+262692935409">Appeler</a></nav>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},R=document.documentElement;
+var F=[['Framboise','#a8245a','#e58fb3'],['Turquoise','#0c6a73','#6cc3c9'],['Violet','#69408f','#b795d6'],['Marine','#1f3f73','#7f9fd0'],['Terracotta','#a3432a','#e39a80'],['Vert feuille','#3b6a35','#93c08a']];
+var M={'Cœur':'M250 214c-46-34-58-54-44-72 13-16 34-10 44 8 10-18 31-24 44-8 14 18 2 38-44 72z','Étoile':'M250 122l13 30 33 3-25 22 8 33-29-18-29 18 8-33-25-22 33-3z','Papillon':'M247 170c-14-40-62-48-62-20 0 20 24 28 42 26-22 4-30 34-10 38 16 3 28-18 30-34zM253 170c14-40 62-48 62-20 0 20-24 28-42 26 22 4 30 34 10 38-16 3-28-18-30-34zM248 158h4v54h-4z','Prénom seul':''};
+var fil=0,mot='Cœur',nom=$('nom'),t=$('nomsvg'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function ajuste(){t.setAttribute('font-size',96);var l=t.getComputedTextLength();if(l>330)t.setAttribute('font-size',Math.max(30,96*330/l))}
+function rejoue(){var o=$('ouvrage');o.classList.remove('pique');o.getBoundingClientRect();o.classList.add('pique')}
+function maj(anim){
+ var n=nom.value.trim()||'Léa',c=F[fil];
+ t.textContent=n;ajuste();
+ $('motifsvg').innerHTML=M[mot]?'<path d="'+M[mot]+'"/>':'';
+ t.setAttribute('y',M[mot]?318:300);
+ $('p1').setAttribute('fill',c[1]);$('p2').setAttribute('fill',c[2]);$('trait').setAttribute('stroke',c[1]);
+ R.style.setProperty('--fil',c[1]);R.style.setProperty('--fil-clair',c[2]);
+ var m=M[mot]?', avec le motif '+mot.toLowerCase():'';
+ $('envoi').href='https://wa.me/262692935409?text='+encodeURIComponent('Bonjour, je voudrais faire broder « '+n+' » sur '+$('objet').value+', fil '+c[0].toLowerCase()+m+'.');
+ if(anim)rejoue();
+}
+function boutons(zone,liste,cree,choisit){liste.forEach(function(x,i){var b=document.createElement('button');b.type='button';cree(b,x);b.setAttribute('aria-pressed',i===0);b.onclick=function(){[].forEach.call(zone.children,function(k){k.setAttribute('aria-pressed',k===b)});choisit(x,i);maj(true)};zone.appendChild(b)})}
+boutons($('fils'),F,function(b,x){b.className='fil';b.title=x[0];b.setAttribute('aria-label','Fil '+x[0]);b.style.setProperty('--c',x[1]);b.style.setProperty('--d',x[2])},function(x,i){fil=i});
+boutons($('motifs'),Object.keys(M),function(b,x){b.className='motif';b.textContent=x},function(x){mot=x});
+var att;nom.oninput=function(){maj(false);clearTimeout(att);att=setTimeout(rejoue,350)};
+$('objet').onchange=function(){maj(false)};
+maj(false);if(document.fonts)document.fonts.load('96px Pacifico').then(function(){maj(false)});
+
+var rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');if(x.target.classList.contains('tambour'))rejoue();io.unobserve(x.target)}})},{threshold:.12});
+ rv.forEach(function(x){io.observe(x)});
+ var liens=document.querySelectorAll('header nav a');
+ var is=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)liens.forEach(function(l){l.classList.toggle('ici',l.hash==='#'+x.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});
+ document.querySelectorAll('section[id]').forEach(function(s){is.observe(s)});
+}
+setTimeout(function(){rv.forEach(function(x){x.classList.add('vu')})},2500);
+
+/* Brins de fil qui flottent derrière le hero */
+if(calme)return;
+var cv=$('brins'),g=cv.getContext('2d'),W,H,B=[],visible=true;
+function taille(){var d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+taille();addEventListener('resize',taille);
+for(var i=0;i<20;i++)B.push({x:Math.random(),y:Math.random(),a:Math.random()*6,l:16+Math.random()*24,v:.00025+Math.random()*.0004,c:F[i%6][2]});
+new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)requestAnimationFrame(dessine)}).observe(cv);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&visible)requestAnimationFrame(dessine)});
+var der=0;
+function dessine(ts){
+ if(document.hidden||!visible||ts===der)return;der=ts;
+ g.clearRect(0,0,W,H);g.lineWidth=2.4;g.lineCap='round';g.globalAlpha=.36;
+ B.forEach(function(b){b.y+=b.v;b.a+=.006;if(b.y>1.05){b.y=-.05;b.x=Math.random()}
+  g.save();g.translate(b.x*W+Math.sin(b.a)*16,b.y*H);g.rotate(Math.sin(b.a*.7));g.strokeStyle=b.c;g.beginPath();g.moveTo(-b.l,0);g.bezierCurveTo(-b.l/2,-b.l*.6,b.l/2,b.l*.6,b.l,0);g.stroke();g.restore()});
+ requestAnimationFrame(dessine)}
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Un monde en couleurs" defer></script>
+</body>
+</html>
