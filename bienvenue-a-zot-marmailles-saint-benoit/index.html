@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bienvenue à Zot Marmailles · Deux studios à Beauvallon, Saint-Benoît</title>
+<meta name="description" content="Deux studios équipés sur un terrain arboré de 400 m², à Beauvallon, Saint-Benoît. À partir de 280 € la semaine.">
+<meta property="og:title" content="Bienvenue à Zot Marmailles · Saint-Benoît">
+<meta property="og:description" content="Deux studios au calme sur un terrain arboré, dans l'Est de La Réunion.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/bienvenue-a-zot-marmailles-saint-benoit/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/bienvenue-a-zot-marmailles-saint-benoit/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mur:#f5dc8e;--mur2:#eccb68;--volet:#1d2b27;--volet2:#2c403a;--blanc:#fff;--gris:#eef1ef;--bois:#c89b63;--rouge:#a8231c;--feuille:#2f6b45;--encre:#1b2421;--doux:#4b5853}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--encre);background:var(--blanc);overflow-x:clip}
+h1,h2,h3,.titre{font-family:"Gabarito",system-ui,sans-serif;line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(32px,5.4vw,54px);letter-spacing:-.02em}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:clamp(64px,9vw,110px) 0}
+.ruban{background:var(--volet);color:#fff;text-align:center;font-size:14px;padding:9px 16px}
+
+/* menu : pilule flottante */
+.pil{position:sticky;top:12px;z-index:40;height:0}
+.pil details,.pil .large{position:absolute;left:50%;transform:translateX(-50%);top:14px;background:var(--blanc);border-radius:28px;box-shadow:0 8px 28px rgba(29,43,39,.2)}
+.pil .large{display:none;align-items:center;gap:4px;padding:6px;white-space:nowrap}
+.pil a{text-decoration:none;font-weight:700}
+.pil .large a{padding:10px 16px;border-radius:22px;font-size:16px}
+.pil .large a:hover{background:var(--gris)}
+.pil .large a.go{background:var(--rouge);color:#fff}
+.pil details{width:min(330px,100% - 40px)}
+.pil summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 20px;font-weight:700}
+.pil summary::-webkit-details-marker{display:none}
+.pil summary span:last-child{color:var(--rouge)}
+.pil details a{display:block;padding:12px 20px;border-top:1px solid #dde3e0}
+@media(min-width:800px){.pil .large{display:flex}.pil details{display:none}}
+
+/* accueil */
+.hero{position:relative;background:var(--mur);overflow:hidden;padding:110px 0 90px}
+.hero .w{position:relative;z-index:2;display:grid;gap:44px;align-items:center}
+.hero h1{font-size:clamp(46px,8.4vw,92px);letter-spacing:-.035em}
+.hero h1 span{display:block}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:32em;margin:20px 0 28px}
+.ombre{position:absolute;z-index:0;fill:#e6c25a;opacity:.55;transform-origin:100% 0;animation:balance 9s ease-in-out infinite alternate}
+.ombre.a{right:-60px;top:-50px;width:560px}
+.ombre.b{left:-160px;bottom:-190px;width:460px;transform-origin:0 100%;animation-duration:12s}
+@keyframes balance{from{rotate:-3deg}to{rotate:4deg}}
+#feuilles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.plein{background:var(--rouge);color:#fff}.trait{border:2px solid var(--volet)}
+.fen{position:relative;width:min(100%,540px);margin-inline:auto;perspective:1300px}
+.fen .cadre{border:12px solid var(--volet);background:var(--volet);box-shadow:0 26px 50px rgba(74,54,4,.28)}
+.fen img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.fen .appui{height:16px;background:var(--blanc);margin:0 -14px;box-shadow:0 10px 16px rgba(74,54,4,.2)}
+.vol{position:absolute;top:0;bottom:16px;width:50%;background:repeating-linear-gradient(180deg,var(--volet2) 0 13px,var(--volet) 13px 18px);border:9px solid var(--volet);animation:ouvre 2.2s .5s cubic-bezier(.6,0,.2,1) forwards;backface-visibility:hidden}
+.vol.g{left:0;transform-origin:0 50%}.vol.d{right:0;transform-origin:100% 50%;--s:1}
+@keyframes ouvre{to{transform:rotateY(calc(-104deg*var(--sens)));opacity:0}}
+.vol.g{--sens:1}.vol.d{--sens:-1}
+
+/* reperes */
+.rep{border-bottom:1px solid #d9dfdc;padding:34px 0}
+.rep dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
+.rep dt{font-family:"Gabarito";font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.1}
+.rep dd{color:var(--doux);font-size:17px}
+
+/* studios */
+.stu{display:grid;gap:40px;align-items:start}
+.stu p{margin-top:18px;max-width:34em}
+.pho{display:grid;gap:22px}
+.pho img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+figcaption{font-size:16px;color:var(--doux);margin-top:8px}
+.eq{list-style:none;margin-top:28px;border-top:2px solid var(--encre)}
+.eq li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #d9dfdc}
+.eq span{color:var(--doux);text-align:right}
+
+/* composeur */
+.sem{background:var(--feuille);color:#fff}
+.sem>.w>p{margin-top:14px;max-width:36em}
+.comp{display:grid;gap:36px;margin-top:40px}
+.portes{display:grid;grid-template-columns:1fr 1fr;gap:16px;border:0}
+.portes legend,.ch>span{font-weight:700;margin-bottom:12px;display:block}
+.portes label{position:relative;cursor:pointer;display:block;text-align:center}
+.portes input{position:absolute;opacity:0;width:100%;height:100%;inset:0;z-index:2;cursor:pointer}
+.por{display:flex;gap:8px;justify-content:center;align-items:flex-end;height:190px;background:var(--mur);border-radius:12px 12px 0 0;padding:0 12px;perspective:700px;border:4px solid transparent;border-bottom:0}
+.seuil{position:relative;width:min(74px,44%);height:142px;background:#fff4c9;border:5px solid #fff;border-bottom:0}
+.bat{position:absolute;inset:0;background:var(--bois);transform-origin:0 50%;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.bat::after{content:"";position:absolute;right:7px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--volet)}
+.portes input:checked~.por .bat{transform:rotateY(-68deg)}
+.portes input:checked~.por{border-color:#fff}
+.portes input:focus-visible~.por{outline:3px solid #fff;outline-offset:3px}
+.nom{display:block;background:#fff;color:var(--encre);border-radius:0 0 12px 12px;padding:12px 8px;font-weight:700;line-height:1.3}
+.nom small{display:block;font-size:15px;font-weight:400;color:var(--doux)}
+.ill{font-size:15px;margin-top:10px}
+.ch{display:block;margin-bottom:22px}
+.ch input,.ch select{width:100%;min-height:54px;border:0;border-radius:10px;padding:0 16px;font:inherit;color:var(--encre);background:#fff}
+.sem :focus-visible{outline-color:#fff}
+.recap{background:var(--volet);border-radius:12px;padding:24px}
+.recap .titre{font-size:25px;line-height:1.2}
+.recap p{margin:10px 0 18px}
+.recap .btn{width:100%;background:var(--mur);color:var(--encre)}
+
+/* venir */
+.ven .cote{display:grid;gap:40px;margin-top:34px}
+.route h3{font-size:25px;margin-bottom:16px}
+.route ol{list-style:none;border-left:5px solid var(--volet);margin-left:10px}
+.route li{position:relative;padding:0 0 22px 28px}
+.route li::before{content:"";position:absolute;left:-14px;top:4px;width:23px;height:23px;border-radius:50%;background:#fff;border:5px solid var(--volet)}
+.route li:last-child{padding-bottom:0;font-weight:700}
+.route li:last-child::before{background:var(--rouge)}
+.adr{margin-top:44px;padding-top:28px;border-top:2px solid var(--encre);display:grid;gap:22px}
+.pres{background:var(--gris)}
+.pres ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:22px;font-family:"Gabarito";font-weight:700;font-size:clamp(23px,3.4vw,34px);line-height:1.3}
+.pres p{margin-top:18px;max-width:38em}
+.con{background:var(--mur)}
+.con .g{display:grid;gap:34px;align-items:end}
+.con .tel{font-family:"Gabarito";font-weight:800;font-size:clamp(36px,7vw,68px);line-height:1.1;text-decoration:none;white-space:nowrap}
+.con .mail{overflow-wrap:anywhere}
+footer{background:var(--volet);color:#fff;padding:36px 20px;text-align:center;font-size:16px}
+footer p+p{margin-top:10px}
+@media(min-width:800px){
+ .hero .w{grid-template-columns:1.05fr 1fr}
+ .hero{padding:130px 0 110px}
+ .rep dl{grid-template-columns:repeat(4,1fr)}
+ .stu{grid-template-columns:1fr 1.1fr;gap:70px}.stu .tx{position:sticky;top:100px}
+ .comp{grid-template-columns:1.1fr 1fr;gap:56px}
+ .ven .cote,.con .g{grid-template-columns:1fr 1fr;gap:60px}
+ .adr{grid-template-columns:1fr auto;align-items:center}
+}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.js .rv.vu{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.vol,#feuilles{display:none}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Bienvenue à Zot Marmailles</div>
+<nav class="pil" aria-label="Menu principal">
+ <div class="large"><a href="#studios">Les studios</a><a href="#semaine">Votre semaine</a><a href="#venir">Venir</a><a href="#autour">Autour</a><a class="go" href="#contact">Réserver</a></div>
+ <details><summary><span>Zot Marmailles</span><span>Menu</span></summary><a href="#studios">Les studios</a><a href="#semaine">Votre semaine</a><a href="#venir">Venir</a><a href="#autour">Autour</a><a href="#contact">Réserver</a></details>
+</nav>
+<main>
+<header class="hero">
+ <svg class="ombre a" viewBox="0 0 400 300" aria-hidden="true"><g id="br"><path d="M400 0C290 40 170 90 40 230l6 5C180 110 300 62 400 12z"/><ellipse cx="80" cy="150" rx="58" ry="17" transform="rotate(62 80 150)"/><ellipse cx="140" cy="100" rx="60" ry="18" transform="rotate(66 140 100)"/><ellipse cx="215" cy="62" rx="56" ry="17" transform="rotate(72 215 62)"/><ellipse cx="120" cy="215" rx="58" ry="17" transform="rotate(12 120 215)"/><ellipse cx="185" cy="165" rx="62" ry="18" transform="rotate(16 185 165)"/><ellipse cx="262" cy="120" rx="60" ry="18" transform="rotate(24 262 120)"/><ellipse cx="335" cy="85" rx="50" ry="16" transform="rotate(32 335 85)"/></g></svg>
+ <svg class="ombre b" viewBox="0 0 400 300" aria-hidden="true"><use href="#br" transform="rotate(180 200 150)"/></svg>
+ <canvas id="feuilles" aria-hidden="true"></canvas>
+ <div class="w">
+  <div>
+   <h1><span>Bienvenue</span><span>à Zot</span><span>Marmailles</span></h1>
+   <p>Deux studios équipés sur un terrain arboré de 400 m², au calme de Beauvallon, à Saint-Benoît.</p>
+   <div class="btns"><a class="btn plein" href="#semaine">Composer ma semaine</a><a class="btn trait" href="tel:+262693922860">Appeler</a></div>
+  </div>
+  <div class="fen"><div class="cadre"><img src="img/coin-repas.jpg" width="960" height="640" alt="Le coin repas : table ronde, chaises noires et télévision au mur" fetchpriority="high"></div><div class="vol g" aria-hidden="true"></div><div class="vol d" aria-hidden="true"></div><div class="appui"></div></div>
+ </div>
+</header>
+
+<div class="rep"><dl class="w">
+ <div><dt>2 studios</dt><dd>pour 2 personnes chacun</dd></div>
+ <div><dt>400 m²</dt><dd>de terrain arboré</dd></div>
+ <div><dt>280 €</dt><dd>la semaine, prix de départ</dd></div>
+ <div><dt>14 h</dt><dd>arrivée, et départ à 10 h</dd></div>
+</dl></div>
+
+<section id="studios"><div class="w stu">
+ <div class="tx rv">
+  <h2>Posez les sacs, tout est là</h2>
+  <p>Une vraie cuisine pour préparer le repas du soir, une table ronde pour le partager, la climatisation pour bien dormir. Un endroit calme, idéal pour se reposer après une randonnée.</p>
+  <ul class="eq">
+   <li><b>Lave-linge</b><span>privatif</span></li>
+   <li><b>Climatisation</b><span>dans le studio</span></li>
+   <li><b>Wifi</b><span>accès internet gratuit</span></li>
+   <li><b>Télévision</b><span>par satellite</span></li>
+   <li><b>Fer et planche</b><span>à repasser</span></li>
+   <li><b>Parking</b><span>privé</span></li>
+  </ul>
+ </div>
+ <div class="pho">
+  <figure class="rv"><img src="img/cuisine.jpg" width="960" height="640" loading="lazy" alt="La cuisine en L : meubles blancs, four, hotte et lave-linge noirs"><figcaption>La cuisine équipée, ouverte sur la lumière</figcaption></figure>
+  <figure class="rv"><img src="img/piece-de-vie.jpg" width="960" height="640" loading="lazy" alt="La pièce de vie avec la cuisine et la table ronde"><figcaption>La pièce de vie, de la table à la cuisine</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="sem" id="semaine"><div class="w">
+ <h2>Quelle porte on vous ouvre ?</h2>
+ <p>Choisissez vos studios et votre date d'arrivée : votre demande se rédige toute seule, prête à partir sur WhatsApp.</p>
+ <form class="comp" id="f" onsubmit="return false">
+  <div><fieldset class="portes"><legend>Vos studios</legend>
+   <label><input type="radio" name="s" value="1" checked><span class="por"><span class="seuil"><span class="bat"></span></span></span><span class="nom">Un studio<small>jusqu'à 2 personnes</small></span></label>
+   <label><input type="radio" name="s" value="2"><span class="por"><span class="seuil"><span class="bat"></span></span><span class="seuil"><span class="bat"></span></span></span><span class="nom">Les deux studios<small>jusqu'à 4 personnes</small></span></label>
+  </fieldset><p class="ill">Illustration</p></div>
+  <div>
+   <label class="ch"><span>Votre arrivée</span><input type="date" id="d"></label>
+   <label class="ch"><span>Votre séjour</span><select id="n"><option value="1">1 semaine</option><option value="2">2 semaines</option><option value="3">3 semaines</option><option value="4">4 semaines</option></select></label>
+   <div class="recap" aria-live="polite"><div class="titre" id="r1">Une semaine à Beauvallon</div><p id="r2">Arrivée à partir de 14 h, départ avant 10 h.</p><a class="btn" id="go" target="_blank" rel="noopener" href="https://wa.me/262693922860?text=Bonjour%2C%20je%20voudrais%20r%C3%A9server%20une%20semaine%20%C3%A0%20Zot%20Marmailles.">Envoyer ma demande</a></div>
+  </div>
+ </form>
+</div></section>
+
+<section class="ven" id="venir"><div class="w">
+ <h2>Sortie 24, puis 1 km</h2>
+ <div class="cote">
+  <div class="route rv"><h3>Depuis Saint-Denis</h3><ol><li>2X2 voies, prendre la sortie 24</li><li>Au stop, tourner à droite</li><li>Remonter la route sur 1 km</li><li>Les studios sont au n° 88</li></ol></div>
+  <div class="route rv"><h3>Depuis Saint-Benoît</h3><ol><li>2X2 voies, prendre la sortie 24</li><li>Au stop, tourner à gauche et passer sous la 2X2 voies</li><li>Remonter la route sur 1 km</li><li>Les studios sont au n° 88</li></ol></div>
+ </div>
+ <div class="adr"><p><b>88 A - 88 Ter chemin Furcy Pitou</b><br>Beauvallon, Rivière des Roches, 97470 Saint-Benoît</p><a class="btn trait" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.014676,55.683037">Ouvrir l'itinéraire</a></div>
+</div></section>
+
+<section class="pres" id="autour"><div class="w rv">
+ <h2>À proximité des studios</h2>
+ <ul><li>La rivière</li><li>Un sentier de randonnée</li><li>L'arrêt de bus</li><li>Les commerces alimentaires</li><li>Le centre commercial</li></ul>
+ <p>Les supermarchés se rejoignent facilement par la 2X2 voies. Le soir, chacun retrouve le calme de son studio.</p>
+</div></section>
+
+<section class="con" id="contact"><div class="w g">
+ <div><h2>On vous garde la clé ?</h2><p style="margin:16px 0 20px">Un appel ou un message, en français ou en anglais.</p><a class="tel" href="tel:+262693922860">06 93 92 28 60</a></div>
+ <div><p class="mail" style="margin-bottom:18px"><a href="mailto:mariecatiando@gmail.com">mariecatiando@gmail.com</a></p><div class="btns"><a class="btn plein" target="_blank" rel="noopener" href="https://wa.me/262693922860?text=Bonjour%2C%20j%27aimerais%20s%C3%A9journer%20%C3%A0%20Zot%20Marmailles.">Écrire sur WhatsApp</a><a class="btn trait" href="tel:+262693922860">Appeler</a></div></div>
+</div></section>
+</main>
+<footer>
+ <p><b>Bienvenue à Zot Marmailles</b><br>88 A - 88 Ter chemin Furcy Pitou, 97470 Saint-Benoît</p>
+ <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Bienvenue à Zot Marmailles.</p>
+ <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+<script>
+(()=>{
+ const $=i=>document.getElementById(i),R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.documentElement.classList.add('js');
+ const rv=[...document.querySelectorAll('.rv')],tout=()=>rv.forEach(e=>e.classList.add('vu'));
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.1});rv.forEach(e=>io.observe(e))}else tout();
+ setTimeout(tout,2500);
+ const men=document.querySelector('.pil details');men.addEventListener('click',e=>{if(e.target.tagName==='A')men.open=false});
+ // composeur
+ const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),fr=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const a=new Date();a.setHours(12,0,0,0);$('d').min=iso(a);const p=new Date(a);p.setDate(p.getDate()+14);$('d').value=iso(p);
+ function maj(){
+  const s=document.querySelector('[name=s]:checked').value,n=+$('n').value,v=$('d').value;
+  const st=s==='2'?'les deux studios':'un studio',se=n+(n>1?' semaines':' semaine');
+  $('r1').textContent=(s==='2'?'Les deux studios':'Un studio')+', '+se;
+  let m=`Bonjour, je voudrais réserver ${st} à Zot Marmailles pour ${se}`;
+  if(v){const d=new Date(v+'T12:00'),f=new Date(d);f.setDate(f.getDate()+7*n);
+   $('r2').textContent=`Arrivée ${fr(d)} à partir de 14 h, départ ${fr(f)} avant 10 h.`;m+=`, du ${fr(d)} au ${fr(f)}`}
+  else $('r2').textContent='Arrivée à partir de 14 h, départ avant 10 h.';
+  $('go').href='https://wa.me/262693922860?text='+encodeURIComponent(m+'. Est-ce possible ? Merci !');
+ }
+ $('f').addEventListener('input',maj);maj();
+ // feuilles qui tombent
+ if(R)return;
+ const c=$('feuilles'),x=c.getContext('2d');let W,H,on=true,vis=true,id=0;
+ const T=()=>{const k=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0)};T();addEventListener('resize',T);
+ const L=Array.from({length:18},()=>({x:Math.random(),y:Math.random(),s:6+Math.random()*7,v:.0004+Math.random()*.0006,o:Math.random()*6}));
+ const F=()=>{id=0;if(!on||!vis)return;x.clearRect(0,0,W,H);x.fillStyle='rgba(47,107,69,.34)';for(const f of L){f.y+=f.v;f.o+=.016;if(f.y>1.05){f.y=-.05;f.x=Math.random()}x.save();x.translate(f.x*W+Math.sin(f.o)*22,f.y*H);x.rotate(Math.sin(f.o)+.6);x.beginPath();x.moveTo(-f.s,0);x.quadraticCurveTo(0,-f.s*.7,f.s,0);x.quadraticCurveTo(0,f.s*.7,-f.s,0);x.fill();x.restore()}go()},go=()=>{if(!id)id=requestAnimationFrame(F)};
+ document.addEventListener('visibilitychange',()=>{on=!document.hidden;go()});
+ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(c);
+ go();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Bienvenue à Zot Marmailles" defer></script>
+</body>
+</html>
