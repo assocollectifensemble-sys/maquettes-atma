@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Au Fond à Gauche · Foodcourt & bar plein air à Saint-Pierre</title>
+<meta name="description" content="Street-food asiatique, texane et italienne, corner sucré, bar plein air et soirées : 40 allée de la Zone, Saint-Pierre.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Au Fond à Gauche · Foodcourt & bar à Saint-Pierre">
+<meta property="og:description" content="Quatre cuisines, un bar plein air et une scène, au bout de l'allée de la Zone.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/au-fond-a-gauche-saint-pierre/img/bar-soir.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/au-fond-a-gauche-saint-pierre/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#141a2e;--nuit2:#1f2742;--rouge:#c4212f;--rose:#ff5fa8;--lagon:#0b6f70;--menthe:#c9f2dc;--ampoule:#ffd98a;--papier:#fff;--encre:#141a2e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.06rem/1.6 Figtree,system-ui,sans-serif;color:var(--encre);background:var(--nuit);overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(1.9rem,5.6vw,4rem)}
+:focus-visible{outline:3px solid var(--ampoule);outline-offset:3px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.ruban{background:var(--menthe);color:var(--encre);text-align:center;font-size:.86rem;padding:8px 16px;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:6px;font-weight:800;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateX(-6px)}
+.plein{background:var(--rouge);color:#fff}.creux{background:var(--nuit);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+
+/* entrée */
+.tete{position:absolute;z-index:5;left:0;right:0;top:0;padding-top:18px}
+.tete .w{display:flex;justify-content:space-between;align-items:center}
+.logo{width:92px;height:auto;border-radius:4px}
+.tete nav{display:flex;gap:6px;background:var(--nuit);border-radius:6px;padding:4px}
+.tete nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:4px}
+.tete nav a:hover{background:var(--rouge)}
+.hero{position:relative;color:#fff;background:var(--nuit);overflow:hidden;min-height:min(860px,calc(100svh - 38px));display:flex;align-items:flex-end}
+.fond{position:absolute;inset:0;overflow:hidden}
+.fond img{height:100%;object-fit:cover;object-position:70% 50%;animation:zoom 24s ease-in-out infinite alternate}
+.fond::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,26,46,.94) 0,rgba(20,26,46,.84) 38%,rgba(20,26,46,.1) 66%),linear-gradient(0deg,rgba(20,26,46,.85),transparent 40%)}
+@keyframes zoom{to{transform:scale(1.07)}}
+.mot{position:relative;padding:150px 0 72px}
+.mot h1{font-size:clamp(2.7rem,7.2vw,5.9rem);max-width:8.5em}
+.mot h1 span{display:block;animation:gauche .9s cubic-bezier(.2,.8,.2,1) both}
+.mot h1 span:nth-child(2){animation-delay:.14s;color:var(--ampoule)}
+@keyframes gauche{from{transform:translateX(70px);opacity:0}}
+.mot .intro{max-width:31em;margin:20px 0 26px;font-size:1.16rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.etat{display:inline-flex;gap:10px;align-items:center;margin-bottom:18px;font-weight:600}
+.etat i{width:12px;height:12px;border-radius:50%;background:var(--ampoule);flex:none}
+.etat.oui i{background:#5fe39a;box-shadow:0 0 0 5px rgba(95,227,154,.25)}
+
+/* guirlande */
+.guir{display:block;width:100%;height:74px;overflow:visible}
+.guir path{fill:none;stroke:currentColor;stroke-width:2}
+.guir circle{fill:#8a8fa3;transition:fill .5s,filter .5s}
+.guir.on circle{fill:#f7b733;filter:drop-shadow(0 0 7px #ffcf6b)}
+
+/* cuisines */
+.cuis{background:var(--papier);padding:0 0 88px}
+.cuis .haut{display:grid;grid-template-columns:1.1fr .9fr;gap:24px 60px;align-items:end;padding:46px 0 34px}
+.cuis .haut p{max-width:34em}
+.plats{aspect-ratio:21/10;object-fit:cover;object-position:50% 60%}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:10px 48px;padding:30px 0;border-bottom:2px solid var(--encre)}
+.liste h3{font-size:clamp(1.7rem,4.2vw,3.1rem);color:var(--c);transition:transform .35s}
+.liste li:hover h3{transform:translateX(-10px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.duo img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+
+/* midi / soir */
+.heures{display:grid;grid-template-columns:1fr 1fr}
+.pan{padding:0 0 60px}
+.pan>img{aspect-ratio:16/10;object-fit:cover}
+.pan>div{padding:36px clamp(20px,5vw,72px) 0}
+.midi{background:var(--menthe)}.soir{background:var(--nuit2);color:#fff}
+.pan p{margin-top:12px;max-width:30em}
+.pan table{width:100%;border-collapse:collapse;margin-top:22px;font-size:1.1rem}
+.pan th{text-align:left;font-weight:600}.pan td{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.pan th,.pan td{padding:11px 0;border-bottom:1px solid currentColor}
+.pan tr.auj th::after{content:" · aujourd’hui";font-weight:800}
+
+/* semaine */
+.sem{background:var(--nuit);color:#fff;padding:0 0 90px}
+.sem h2{margin:44px 0 14px}
+.sem .s{max-width:38em}
+.sem ol{list-style:none;padding:0;margin:40px 0 0}
+.sem li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 28px;align-items:baseline;padding:20px 0;border-top:1px solid #56608a}
+.sem li b{color:var(--ampoule);font-weight:800}
+.sem li h3{font-size:clamp(1.25rem,3vw,2.1rem)}
+.sem li p{grid-column:2;color:#dfe4f5}
+.sem li em{font-style:normal;font-weight:800;grid-row:1;grid-column:3}
+.sem .note{margin-top:26px;max-width:44em;color:#dfe4f5}
+
+/* pratique */
+.prat{background:var(--lagon);color:#fff;padding:76px 0}
+.prat .w{display:grid;grid-template-columns:1fr 1fr;gap:34px 70px;align-items:start}
+.prat blockquote{margin:0;font:400 clamp(1.4rem,3.1vw,2.3rem)/1.18 Bungee,sans-serif}
+.prat cite{display:block;font:400 1rem/1.5 Figtree,sans-serif;margin-top:16px}
+.prat ul{margin:0;padding:0;list-style:none}
+.prat li{padding:12px 0;border-bottom:1px solid #7fc4bf}
+.prat li b{font-weight:800}
+
+/* venir */
+.venir{background:var(--rouge);color:#fff;padding:84px 0 90px;overflow:hidden}
+.panneau{display:block;width:min(760px,100%);height:auto;margin:0 0 30px}
+.panneau circle{fill:#fff;animation:chasse 1.6s linear infinite}
+@keyframes chasse{0%,100%{fill:#ffd98a}50%{fill:#8e1420}}
+.venir address{font-style:normal;font-size:1.25rem;margin:18px 0 26px}
+.venir .plein{background:#fff;color:var(--encre)}
+.pied{background:var(--nuit);color:#e4e8f6;padding:36px 0 40px;font-size:.92rem;text-align:center}
+.pied p+p{margin-top:10px}
+.barre{display:none}
+.js .ap{opacity:0;transform:translateX(44px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .ap.vu{opacity:1;transform:none}
+
+@media(max-width:800px){
+ body{padding-bottom:66px}
+ .tete nav{display:none}.logo{width:84px}
+ .hero{display:block;min-height:0}
+ .fond{position:relative;height:min(58svh,470px)}
+ .fond img{object-position:50% 60%}
+ .fond::after{background:linear-gradient(0deg,#141a2e 0,rgba(20,26,46,0) 34%)}
+ .mot{padding:8px 0 54px}
+ .cuis .haut,.heures,.prat .w,.liste li{grid-template-columns:minmax(0,1fr)}
+ .plats{aspect-ratio:4/3}
+ .sem li{grid-template-columns:1fr auto}
+ .sem li h3,.sem li p{grid-column:1/-1}.sem li em{grid-column:2}
+ .barre{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--rouge);padding-bottom:env(safe-area-inset-bottom)}
+ .barre a{display:grid;place-items:center;min-height:60px;font-weight:800;font-size:.9rem;text-decoration:none;color:var(--encre)}
+ .barre a:first-child{background:var(--rouge);color:#fff}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .ap{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Au Fond à Gauche</div>
+
+<header class="hero" id="haut">
+  <div class="fond"><picture><source media="(max-width:800px)" srcset="img/bar-soir-mobile.jpg"><img src="img/bar-soir.jpg" alt="Le bar rouge d'Au Fond à Gauche à la tombée de la nuit, sous les guirlandes" fetchpriority="high"></picture></div>
+  <div class="tete"><div class="w"><a href="#haut"><img class="logo" src="img/logo.png" width="228" height="226" alt="Au Fond à Gauche, Food Court"></a>
+    <nav aria-label="Menu principal"><a href="#manger">Manger</a><a href="#heures">Horaires</a><a href="#soirees">Soirées</a><a href="#venir">Venir</a></nav></div></div>
+  <div class="w mot">
+    <p class="etat" id="etat"><i></i><span>Du mardi soir au samedi soir</span></p>
+    <h1><span>Allée de la Zone,</span><span>au fond à gauche.</span></h1>
+    <p class="intro">Street-food, bar plein air et « secret spot » de Saint-Pierre. Chacun choisit sa cuisine, tout le monde partage la même table.</p>
+    <div class="actions"><a class="btn plein" href="https://www.google.com/maps/dir/?api=1&destination=Au+Fond+%C3%A0+Gauche+Foodcourt+40+all%C3%A9e+de+la+Zone+97410+Saint-Pierre">J'y vais</a><a class="btn creux" href="#manger">On mange quoi ?</a></div>
+  </div>
+</header>
+
+<main>
+<section class="cuis" id="manger">
+  <svg class="guir" style="color:#141a2e" aria-hidden="true"></svg>
+  <div class="w">
+    <div class="haut"><h2 class="ap">Quatre cuisines, une seule tablée</h2><p class="ap">Plusieurs indépendants cuisinent ici leurs spécialités. L'un prend un bao, l'autre un panuozzo, et les bouchées à partager circulent au milieu.</p></div>
+  </div>
+  <img class="plats" src="img/plats.jpg" alt="Assiettes de street-food asiatique, burger et frites alignés sur le comptoir" loading="lazy">
+  <div class="w">
+    <ul class="liste">
+      <li class="ap" style="--c:#c4212f"><h3>Asiatique</h3><div><p>Bao burgers faits maison, du pain aux marinades, avec leurs frites maison. Salades bo bun à la réunionnaise et bouchées à partager. Quand l'hiver arrive, place aux soupes et aux brèdes péi.</p>
+        <div class="duo"><img src="img/nems.jpg" alt="Rouleaux frits dorés, crudités et sauce" loading="lazy"><img src="img/assiette.jpg" alt="Bouchées panées, salade et sauce, burger en arrière-plan" loading="lazy"></div></div></li>
+      <li class="ap" style="--c:#8a3b12"><h3>Texane</h3><p>L'esprit barbecue du Texas : marinades, cuisson fumée, burgers du moment et petites bouchées à partager.</p></li>
+      <li class="ap" style="--c:#0b6f70"><h3>Italienne</h3><p>Des panuozzos, à mi-chemin entre le panini et la calzone, dans une vraie pâte à pizza. Et aussi des salades de riz noir et des assiettes à partager.</p></li>
+      <li class="ap" style="--c:#b0206a"><h3>Corner sucré</h3><p>Gaufres, glaces et milkshakes. La gaufre existe aussi en version salée.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="heures" id="heures" aria-label="Horaires">
+  <div class="pan midi"><img src="img/terrasse.jpg" alt="La terrasse de jour : transats colorés, tables en bois, plantes et voiles d'ombrage" loading="lazy">
+    <div><h2>Le midi</h2><p>Transats colorés, tables en bois et voiles d'ombrage : la pause déjeuner prend l'air.</p>
+    <table><tr data-j="3"><th scope="row">Mercredi</th><td>11h – 14h</td></tr><tr data-j="4"><th scope="row">Jeudi</th><td>11h – 14h</td></tr><tr data-j="5"><th scope="row">Vendredi</th><td>11h – 14h</td></tr><tr data-j="6"><th scope="row">Samedi</th><td>11h – 14h</td></tr></table></div></div>
+  <div class="pan soir"><img src="img/guirlandes.jpg" alt="Les guirlandes allumées au-dessus de la terrasse, la nuit" loading="lazy">
+    <div><h2>Le soir</h2><p>Les guirlandes s'allument. Happy hour de 18h à 19h, et jusqu'à 20h pour les Mardis Fous.</p>
+    <table><tr data-j="2"><th scope="row">Mardi</th><td>18h – 22h</td></tr><tr data-j="3"><th scope="row">Mercredi</th><td>18h – 22h</td></tr><tr data-j="4"><th scope="row">Jeudi</th><td>18h – 23h</td></tr><tr data-j="5"><th scope="row">Vendredi</th><td>18h – minuit</td></tr><tr data-j="6"><th scope="row">Samedi</th><td>18h – minuit</td></tr></table></div></div>
+</section>
+
+<section class="sem" id="soirees">
+  <svg class="guir" style="color:#8e97bd" aria-hidden="true"></svg>
+  <div class="w">
+    <h2 class="ap">Une semaine au fond à gauche</h2>
+    <p class="s ap">Un soir on joue, le lendemain on rit, puis on chante. Voici le programme du 8 au 12 décembre 2026, pour donner le ton.</p>
+    <ol>
+      <li class="ap"><b>Mardi</b><h3>Jeux de société</h3><em>18h30</em><p>L'association Kriké Kraké apporte ses jeux, deux animateurs expliquent les règles.</p></li>
+      <li class="ap"><b>Mercredi</b><h3>Stand-up</h3><em>19h30</em><p>Les humoristes de la Comedy School 974. Entrée gratuite, participation au chapeau.</p></li>
+      <li class="ap"><b>Jeudi</b><h3>Karaoké</h3><em>19h</em><p>Le micro est à vous, avec Da't Événements.</p></li>
+      <li class="ap"><b>Vendredi</b><h3>Pitch ta/ton pote</h3><em>19h30</em><p>Un PowerPoint délirant pour présenter son dalon célibataire, puis DJ set.</p></li>
+      <li class="ap"><b>Samedi</b><h3>Concert jazz</h3><em>20h</em><p>Olli Soikkeli & Friends sur scène.</p></li>
+    </ol>
+    <p class="note">Les prochaines dates s'annoncent sur Instagram.</p>
+    <p style="margin-top:20px"><a class="btn plein" href="https://www.instagram.com/aufondagauche.foodcourt/">Voir la programmation</a></p>
+  </div>
+</section>
+
+<section class="prat">
+  <div class="w">
+    <blockquote class="ap">« Bien manger, bien boire et surtout passer un bon moment ensemble »<cite>L'esprit de la maison, publié sur Instagram le 27 juillet 2026</cite></blockquote>
+    <ul class="ap">
+      <li><b>Entrée libre</b>, on s'installe où l'on veut</li>
+      <li><b>200 couverts</b> en terrasse</li>
+      <li><b>Parking privé</b> et accès aux personnes à mobilité réduite</li>
+      <li><b>En famille</b> : menu enfant, et les animaux sont les bienvenus</li>
+      <li><b>Wifi gratuit</b></li>
+      <li><b>Paiement</b> par carte, espèces ou tickets restaurant</li>
+    </ul>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="w">
+    <svg class="panneau" id="panneau" viewBox="0 0 760 190" role="img" aria-label="Flèche lumineuse pointant vers la gauche"><path d="M12 95 108 12V52H748V138H108V178Z" fill="#141a2e" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><text x="428" y="113" text-anchor="middle" fill="#fff" font-family="Bungee,Impact,sans-serif" font-size="50">C'EST PAR LÀ</text></svg>
+    <h2>On vous garde un bout de table</h2>
+    <address>40 allée de la Zone, ZI Nord 2<br>97410 Saint-Pierre<br><a href="tel:+262692304009">06 92 30 40 09</a></address>
+    <div class="actions"><a class="btn plein" href="https://www.google.com/maps/dir/?api=1&destination=Au+Fond+%C3%A0+Gauche+Foodcourt+40+all%C3%A9e+de+la+Zone+97410+Saint-Pierre">Ouvrir l'itinéraire</a><a class="btn creux" href="sms:+262692304009">Envoyer un SMS</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="pied"><div class="w">
+  <p>L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications d'Au Fond à Gauche.</p>
+  <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</div></footer>
+<nav class="barre" aria-label="Accès rapides"><a href="https://www.google.com/maps/dir/?api=1&destination=Au+Fond+%C3%A0+Gauche+Foodcourt+40+all%C3%A9e+de+la+Zone+97410+Saint-Pierre">Y aller</a><a href="#manger">Manger</a><a href="#soirees">Soirées</a><a href="tel:+262692304009">Appeler</a></nav>
+
+<script>
+(()=>{
+const d=document,N="http://www.w3.org/2000/svg";d.documentElement.classList.add("js");
+const pt=(s,x,y,r)=>{const c=d.createElementNS(N,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",r);s.append(c);return c};
+// guirlandes : la corde pend, les ampoules s'allument de droite à gauche
+const g=[...d.querySelectorAll(".guir")];let lw=0;
+const corde=()=>{if(innerWidth===lw)return;lw=innerWidth;g.forEach(s=>{s.replaceChildren();const n=Math.max(2,Math.round(lw/330)),p=lw/n;let t="M0 4";
+ for(let i=0;i<n;i++)t+=` Q${p*(i+.5)} 78 ${p*(i+1)} 4`;const h=d.createElementNS(N,"path");h.setAttribute("d",t);s.append(h);
+ for(let i=0;i<n;i++)for(let k=1;k<7;k++){const u=k/7,x=p*(i+u),c=pt(s,x,4+148*u*(1-u)+7,6);c.style.transitionDelay=(1-x/lw)*1.1+"s"}})};
+corde();addEventListener("resize",corde);
+// flèche lumineuse
+const f=d.getElementById("panneau");[...Array(20)].forEach((_,i)=>[64,126].forEach(y=>{pt(f,724-i*31.5,y,4).style.animationDelay=-(20-i)*.16+"s"}));
+const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add(x.target.matches(".guir")?"on":"vu");o.unobserve(x.target)}}),{threshold:.12});
+d.querySelectorAll(".ap,.guir").forEach(x=>o.observe(x));
+setTimeout(()=>d.querySelectorAll(".ap").forEach(x=>x.classList.add("vu")),2500);
+// ouvert ou fermé, à l'heure de La Réunion (UTC+4)
+const H={2:[[18,22]],3:[[11,14],[18,22]],4:[[11,14],[18,23]],5:[[11,14],[18,24]],6:[[11,14],[18,24]]},J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const etat=()=>{const n=new Date(Date.now()+144e5),j=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60,iso=n.toISOString().slice(0,10),e=d.getElementById("etat");let t,ok=false;
+ const conge=iso>="2026-12-20"&&iso<="2027-01-05",hh=x=>x===24?"minuit":x+"h";
+ if(conge)t="En vacances jusqu'au 5 janvier, à très vite";
+ else{const c=(H[j]||[]).find(a=>h>=a[0]&&h<a[1]);if(c){ok=true;t="Ouvert en ce moment, jusqu'à "+hh(c[1])}
+  else for(let k=0;k<8&&!t;k++){const q=(j+k)%7,a=(H[q]||[]).find(a=>k||a[0]>h);if(a)t="Prochaine ouverture : "+(k?k===1?"demain":J[q]:"aujourd'hui")+" à "+a[0]+"h"}}
+ e.classList.toggle("oui",ok);e.lastElementChild.textContent=t;
+ d.querySelectorAll("[data-j]").forEach(r=>r.classList.toggle("auj",!conge&&+r.dataset.j===j))};
+etat();setInterval(etat,6e4);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Au Fond à Gauche" defer></script>
+</body>
+</html>
