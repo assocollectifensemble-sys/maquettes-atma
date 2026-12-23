@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DCT Création · Découpe et gravure laser à La Rivière Saint-Louis</title>
+<meta name="description" content="Horloges, plaques, boîtes à bijoux et cadeaux de naissance en bois et plexiglas, découpés et gravés sur mesure à La Rivière Saint-Louis.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="DCT Création · Découpe et gravure laser">
+<meta property="og:description" content="Écrivez un prénom, choisissez une matière, et regardez le laser le découper.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/dct-creation-saint-louis/img/horloge-tortue.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/dct-creation-saint-louis/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#232c44;--nuit2:#1a2135;--fluo:#dcf03f;--tilleul:#ecd6ab;--clair:#f7f3ea;--brun:#3b2616;--rose:#b23a62;--gris:#555a6b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 18px/1.6 Gabarito,system-ui,sans-serif;color:var(--nuit2);background:var(--clair);overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5.2vw,3.7rem)}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding:clamp(64px,9vw,120px) 0}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:4px}
+.nuit :focus-visible,header :focus-visible,#menu :focus-visible{outline-color:var(--fluo)}
+.nuit{background:var(--nuit);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:8px;font:700 18px/1.2 Gabarito,sans-serif;text-decoration:none;text-align:center;border:2px solid var(--fluo);background:var(--fluo);color:var(--nuit2);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 26px #dcf03f66}
+.btn.vide{background:transparent;color:#fff;border-color:#8f9ab8}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+header{position:sticky;top:0;z-index:30;background:var(--nuit);color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+.logo{font-weight:800;font-size:1.35rem;text-decoration:none;letter-spacing:-.01em;padding:10px 0}
+.logo b{color:var(--fluo);font-weight:800}
+.mbtn{min-height:46px;padding:0 18px;border-radius:8px;border:2px solid #8f9ab8;background:transparent;color:#fff;font:700 17px Gabarito,sans-serif;cursor:pointer}
+#menu{position:fixed;inset:0;z-index:40;background:var(--fluo);color:var(--nuit2);display:flex;flex-direction:column;padding:11px 20px 28px;overflow:auto;visibility:hidden;clip-path:circle(0 at calc(100% - 60px) 34px);transition:clip-path .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s}
+#menu.ouvert{visibility:visible;clip-path:circle(150% at calc(100% - 60px) 34px);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+#menu :focus-visible{outline-color:var(--nuit2)}
+#menu .mbtn{align-self:flex-end;border-color:var(--nuit2);color:var(--nuit2)}
+#menu nav{width:min(1200px,100%);margin:auto;display:grid}
+#menu nav a{display:flex;align-items:baseline;gap:20px;text-decoration:none;font-weight:800;font-size:clamp(1.5rem,min(7.4vh,9vw),4.4rem);line-height:1.1;padding:10px 0;border-bottom:2px solid #1a213540}
+#menu nav a span{font-size:1rem;font-weight:600;min-width:26px}
+#menu nav a:hover{padding-left:14px}
+#menu nav a{transition:padding .25s}
+
+.hero{padding:clamp(20px,3vw,40px) 0 clamp(70px,9vw,120px);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(20px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5.9rem);line-height:.96}
+.hero h1 em{font-style:normal;color:var(--fluo)}
+.hero p{font-size:1.2rem;color:#d5dbea;margin:22px 0 30px;max-width:29em}
+.hero figure{margin-right:clamp(-90px,-5vw,0px)}
+.hero figure img{-webkit-mask:radial-gradient(closest-side,#000 80%,transparent 100%);mask:radial-gradient(closest-side,#000 80%,transparent 100%)}
+
+.trait{display:block;width:100%;height:clamp(60px,9vw,120px);margin-top:calc(clamp(60px,9vw,120px) * -.5);position:relative;z-index:2;pointer-events:none;overflow:visible}
+
+.atelier .w{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(28px,5vw,72px);align-items:center}
+.atelier .intro{margin:14px 0 26px;color:var(--gris)}
+.plan{background:var(--nuit2);border-radius:14px;padding:clamp(8px,1.6vw,18px);position:sticky;top:90px}
+.plan svg{display:block;width:100%;height:auto}
+.plan p{color:#d5dbea;font-size:16px;padding:10px 8px 4px;min-height:42px}
+label,legend{display:block;font-weight:700;margin-bottom:8px;padding:0}
+fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}
+input[type=text]{width:100%;min-height:54px;border-radius:8px;border:2px solid #7b8196;background:#fff;color:var(--nuit2);font:600 20px Gabarito,sans-serif;padding:0 16px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.op{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 14px;border-radius:8px;border:2px solid #b9b5a8;background:#fff;color:var(--nuit2);font:600 16px Gabarito,sans-serif;cursor:pointer}
+.op i{width:20px;height:20px;border-radius:4px;background:var(--c);border:1px solid #0004}
+.op[aria-pressed=true]{background:var(--nuit2);color:#fff;border-color:var(--nuit2)}
+.atelier .btns{margin-top:28px}
+.atelier .btn.vide{color:var(--nuit2);border-color:var(--nuit2)}
+.petit{font-size:16px;color:var(--gris);margin-top:12px}
+
+.tags{background:var(--tilleul);padding:clamp(54px,7vw,90px) 0}
+.tags h2{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--brun)}
+.tags ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:26px 30px;margin-top:38px}
+.tags button{position:relative;border:0;cursor:pointer;background:var(--f);color:var(--t);font:400 clamp(1.3rem,3vw,2.1rem)/1.3 Pacifico,cursive;padding:14px 32px 18px 62px;min-height:68px;border-radius:14px;clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 50%);transition:transform .35s cubic-bezier(.3,1.7,.5,1);transform-origin:30px 50%;transform:rotate(var(--r))}
+.tags button::before{content:"";position:absolute;left:30px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--tilleul)}
+.tags button:hover,.tags button:focus-visible{transform:rotate(0) scale(1.05)}
+.tags button:focus-visible{text-decoration:underline;text-underline-offset:6px}
+
+.tete{max-width:760px;margin-bottom:44px}
+.tete p{color:var(--gris);margin-top:14px;font-size:1.1rem}
+.mur{columns:3;column-gap:26px}
+.mur figure{break-inside:avoid;margin:0 0 30px}
+.mur img{border-radius:10px}
+.mur figcaption{display:flex;justify-content:space-between;gap:14px;padding-top:11px;font-weight:600;line-height:1.3}
+.mur figcaption b{white-space:nowrap;color:var(--rose);font-weight:800}
+.tarifs{margin-top:34px;display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(20px,4vw,60px)}
+.tarifs h3{font-size:1.7rem}
+.tarifs dl{columns:2;column-gap:44px}
+.tarifs dl div{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #1a213533}
+.tarifs dd{margin:0;font-weight:800;white-space:nowrap}
+
+.etapes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px);margin-top:46px}
+.etapes li{border-top:3px solid var(--fluo);padding-top:18px}
+.etapes h3{font-size:1.45rem;margin-bottom:9px}
+.etapes p{color:#d5dbea}
+.venir .w{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center}
+.venir address{font-style:normal;font-size:1.25rem;margin:22px 0 6px}
+.venir .h{font-size:1.25rem;margin-bottom:8px}
+#etat{font-weight:700;color:var(--rose);min-height:1.6em;margin-bottom:22px}
+.venir .btn.vide{color:var(--nuit2);border-color:var(--nuit2)}
+.venir img{border-radius:12px}
+footer{background:var(--nuit2);color:#d5dbea;padding:34px 0;font-size:16px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{display:inline-block;padding:10px 0}
+
+@media(max-width:860px){
+ .hero .w,.atelier .w,.venir .w,.tarifs{grid-template-columns:1fr}
+ .hero figure{order:-1;margin:0 -14px -6px}
+ .plan{position:static;order:-1}
+ .atelier .w>div:first-child{display:contents}
+ .atelier .haut{order:-2}
+ .mur{columns:2;column-gap:14px}
+ .mur figcaption{display:block;font-size:16px}
+ .mur figcaption b{display:block}
+ .etapes{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ body{font-size:17px}
+ .btn{width:100%}
+ .etapes,.tarifs dl{grid-template-columns:1fr;columns:1}
+ .tags ul{gap:18px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#haut">DCT <b>Création</b></a><button class="mbtn" id="ouvre" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+ <button class="mbtn" id="ferme">Fermer</button>
+ <nav>
+  <a href="#atelier"><span>01</span>Mon prénom au laser</a>
+  <a href="#creations"><span>02</span>Créations</a>
+  <a href="#commander"><span>03</span>Commander</a>
+  <a href="#venir"><span>04</span>Venir à l'atelier</a>
+  <a href="tel:+262692242513"><span>05</span>06 92 24 25 13</a>
+ </nav>
+</div>
+
+<main id="haut">
+<section class="hero nuit"><div class="w">
+ <div>
+  <h1>Votre idée, découpée <em>au laser</em></h1>
+  <p>Horloges, plaques, boîtes à bijoux, cadeaux de naissance : DCT Création découpe et grave le bois et le plexiglas sur mesure, à La Rivière Saint-Louis.</p>
+  <div class="btns"><a class="btn" href="#atelier">Essayer avec un prénom</a><a class="btn vide" href="https://m.me/DCTCreation974" rel="noopener">Écrire sur Messenger</a></div>
+ </div>
+ <figure><img src="img/horloge-tortue.jpg" width="1400" height="1198" alt="Horloge en bois découpé, gravée d'une tortue, de poissons et d'un palmier, réalisée par DCT Création" fetchpriority="high"></figure>
+</div></section>
+<svg class="trait" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path id="ligne" d="M0 60H330C350 60 352 22 380 22S408 60 430 60H560L585 28 610 92 635 28 660 60H800C800 20 860 20 860 60S920 100 920 60H1200" fill="none" stroke="#b23a62" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+
+<section class="atelier" id="atelier"><div class="w">
+ <div>
+  <div class="haut"><h2>Un prénom, une matière, et le laser s'allume</h2>
+  <p class="intro">Composez votre idée ici, puis envoyez-la à l'atelier. Elle sert de point de départ à votre création.</p></div>
+  <div>
+   <label for="nom">Prénom ou petit mot</label>
+   <input type="text" id="nom" maxlength="14" value="La Réunion" autocomplete="off">
+   <fieldset><legend>Forme</legend><div class="choix" id="formes"></div></fieldset>
+   <fieldset><legend>Bois</legend><div class="choix" id="bois"></div></fieldset>
+   <fieldset><legend>Plexiglas</legend><div class="choix" id="plexi"></div></fieldset>
+   <fieldset><legend>Pour quelle occasion ?</legend><div class="choix" id="occ"></div></fieldset>
+   <div class="btns"><a class="btn" id="envoi" href="https://m.me/DCTCreation974" rel="noopener">Envoyer mon idée sur Messenger</a><a class="btn vide" id="sms" href="sms:+262692242513">L'envoyer par SMS</a></div>
+   <p class="petit">Vous avez une photo ou un modèle ? Joignez-le à votre message, l'atelier s'en inspire.</p>
+  </div>
+ </div>
+ <div class="plan">
+  <svg viewBox="0 0 600 440" role="img" aria-labelledby="desc">
+   <title id="desc">Aperçu de votre création</title>
+   <defs><pattern id="grille" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#33405f" stroke-width="1"/></pattern>
+   <filter id="lueur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+   <rect width="600" height="440" rx="8" fill="url(#grille)"/>
+   <path id="piece"/>
+   <path id="veine" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+   <text id="mot" x="300" text-anchor="middle" font-family="Pacifico, cursive" font-size="90"></text>
+   <path id="coupe" fill="none" stroke="#dcf03f" stroke-width="3"/>
+   <g id="point"><circle r="13" fill="#dcf03f" filter="url(#lueur)"/><circle r="5" fill="#fff"/></g>
+  </svg>
+  <p id="resume" aria-live="polite"></p>
+ </div>
+</div></section>
+
+<section class="tags" aria-labelledby="t-occ"><div class="w">
+ <h2 id="t-occ">Quel grand jour allez-vous graver ?</h2>
+ <ul>
+  <li><button data-occ="Naissance" style="--f:#a83358;--t:#fff;--r:-3deg">Naissance</button></li>
+  <li><button data-occ="Baptême" style="--f:#fff8e8;--t:#3b2616;--r:2deg">Baptême</button></li>
+  <li><button data-occ="Mariage" style="--f:#3b2616;--t:#fff;--r:-1.5deg">Mariage</button></li>
+  <li><button data-occ="Anniversaire" style="--f:#2f5d48;--t:#fff;--r:3deg">Anniversaire</button></li>
+ </ul>
+</div></section>
+
+<section id="creations"><div class="w">
+ <div class="tete"><h2>Sorties de l'atelier</h2><p>Chaque modèle se personnalise : prénom, date, couleur, petit mot gravé.</p></div>
+ <div class="mur">
+  <figure><img loading="lazy" src="img/fleur-naissance.jpg" width="1000" height="1333" alt="Fleur de naissance rose avec prénom, taille et poids gravés"><figcaption>Fleur de naissance<b>29 €</b></figcaption></figure>
+  <figure><img loading="lazy" src="img/boite-lotus.jpg" width="1000" height="1000" alt="Boîte à bijoux en bois ajouré, lotus gravé sur le couvercle"><figcaption>Boîte à bijoux Lotus<b>49 €</b></figcaption></figure>
+  <figure><img loading="lazy" src="img/arbre-racines.jpg" width="1000" height="1333" alt="Arbre de famille en bois avec des cœurs colorés"><figcaption>Arbre des racines, un cœur par proche</figcaption></figure>
+  <figure><img loading="lazy" src="img/plaque-reunion.jpg" width="1000" height="1333" alt="Plaque en plexiglas jaune fluo gravée La Réunion"><figcaption>Plaque La Réunion, plexiglas<b>22 €</b></figcaption></figure>
+  <figure><img loading="lazy" src="img/boite-paon.jpg" width="1000" height="1000" alt="Boîte à bijoux en bois ajouré décorée d'un paon"><figcaption>Boîte à bijoux Paon<b>55 €</b></figcaption></figure>
+  <figure><img loading="lazy" src="img/arbre-coeurs.jpg" width="1000" height="750" alt="Arbre vert aux cœurs rouges avec un texte gravé"><figcaption>Arbre aux cœurs et son poème</figcaption></figure>
+  <figure><img loading="lazy" src="img/nuage-naissance.jpg" width="1000" height="1333" alt="Nuage vert suspendu avec prénom et petits nuages gravés"><figcaption>Nuage de naissance<b>19 €</b></figcaption></figure>
+  <figure><img loading="lazy" src="img/papillon.jpg" width="1000" height="1000" alt="Porte-bijoux papillon rose aux motifs dorés"><figcaption>Porte-bijoux Papillon<b>39 €</b></figcaption></figure>
+  <figure><img loading="lazy" src="img/maison-maman.jpg" width="1000" height="1333" alt="Petite maison en bois gravée et fleurie"><figcaption>Maison fleurie et son mot gravé</figcaption></figure>
+ </div>
+ <div class="tarifs">
+  <div><h3>Encore des idées, dès 6 €</h3><p class="petit">Prix de départ publiés par l'atelier, à confirmer selon la taille et la personnalisation.</p></div>
+  <dl>
+   <div><dt>Bougeoir</dt><dd>6 €</dd></div><div><dt>Porte-clé</dt><dd>dès 7 €</dd></div><div><dt>Marque-page</dt><dd>10 €</dd></div><div><dt>Plaque en bois 10 × 15 cm</dt><dd>15 €</dd></div><div><dt>Médaille</dt><dd>19 €</dd></div>
+   <div><dt>Tirelire japonaise</dt><dd>dès 29 €</dd></div><div><dt>Trophée</dt><dd>34 €</dd></div><div><dt>Arbre de vie 30 cm</dt><dd>40 €</dd></div><div><dt>Horloge en bois 30 cm</dt><dd>55 €</dd></div><div><dt>Horloge avec votre photo 30 cm</dt><dd>79 €</dd></div>
+  </dl>
+ </div>
+</div></section>
+
+<section class="nuit" id="commander"><div class="w">
+ <h2>De votre message à votre cadeau</h2>
+ <ol class="etapes">
+  <li><h3>Vous écrivez</h3><p>Une idée, une photo, un prénom : par Messenger ou au 06 92 24 25 13.</p></li>
+  <li><h3>Vous réservez</h3><p>Un acompte par lien SumUp, à distance. Paiement en 3 ou 4 fois dès 100 €.</p></li>
+  <li><h3>Le laser travaille</h3><p>Comptez 3 à 10 jours selon les commandes en cours.</p></li>
+  <li><h3>Vous récupérez</h3><p>À l'atelier, ou en point de livraison certains samedis du mois, pour 10 €.</p></li>
+ </ol>
+</div></section>
+
+<section class="venir" id="venir"><div class="w">
+ <div>
+  <h2>Passez voir les modèles en vrai</h2>
+  <address>3 rue des Plantes<br>La Rivière Saint-Louis, 97421</address>
+  <p class="h">Du mardi au samedi, de 9 h à 17 h</p>
+  <p id="etat"></p>
+  <div class="btns"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=3+rue+des+Plantes+97421+La+Rivi%C3%A8re+Saint-Louis+R%C3%A9union" rel="noopener">Itinéraire</a><a class="btn vide" href="tel:+262692242513">Appeler le 06 92 24 25 13</a></div>
+ </div>
+ <img loading="lazy" src="img/arbre-de-vie.jpg" width="1000" height="571" alt="Arbre de vie en bois ajouré posé sur une planche">
+</div></section>
+</main>
+<footer><div class="w"><span>DCT Création, 3 rue des Plantes, La Rivière Saint-Louis</span><a href="https://www.facebook.com/profile.php?id=100092039903236" rel="noopener">Suivre l'atelier sur Facebook</a></div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Menu plein écran */
+var m=$('menu'),o=$('ouvre'),f=$('ferme'),fond=[document.querySelector('header'),$('haut'),document.querySelector('footer')];
+function menu(v){m.classList.toggle('ouvert',v);o.setAttribute('aria-expanded',v);fond.forEach(function(e){e.inert=v});document.body.style.overflow=v?'hidden':'';if(v)setTimeout(function(){f.focus()},60);else o.focus({preventScroll:true})}
+o.onclick=function(){menu(true)};f.onclick=function(){menu(false)};
+m.querySelectorAll('a').forEach(function(a){a.onclick=function(){menu(false)}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('ouvert'))menu(false)});
+
+/* Atelier */
+function petales(){var d='';for(var i=0;i<=180;i++){var a=i/180*Math.PI*2-Math.PI/2,r=162+34*Math.cos(5*(a+Math.PI/2));d+=(i?'L':'M')+(300+r*Math.cos(a)).toFixed(1)+' '+(226+r*Math.sin(a)).toFixed(1)}return d+'Z'}
+var F={'Nuage':['M150 335a80 80 0 0 1-10-158a95 95 0 0 1 170-62a80 80 0 0 1 130 50a86 86 0 0 1 20 170Z',340,262],
+'Cœur':['M300 405C120 290 50 210 90 125C130 40 250 48 300 135C350 48 470 40 510 125C550 210 480 290 300 405Z',340,225],
+'Fleur':[petales(),265,240],
+'Rond':['M300 40A180 180 0 0 1 300 400A180 180 0 0 1 300 40Z',300,236]};
+var MAT={bois:[['Tilleul','#e6c78f','#4a2c14'],['Vert','#3f7a5c','#fff'],['Marron','#7a4a2a','#fff'],['Rose','#dc8ba0','#4a1526'],['Noir','#2b2829','#f1d9a8']],
+plexi:[['Doré pailleté','#d3a63c','#3a2503'],['Transparent','#cfe3ee','#1d3a52'],['Rose','#f06d9b','#3d0a20'],['Bleu','#2b6fd6','#fff'],['Rouge','#c92a35','#fff'],['Noir','#101218','#fff']]};
+var E={forme:'Nuage',mat:MAT.bois[0],fam:'bois',occ:''},piece=$('piece'),coupe=$('coupe'),mot=$('mot'),pt=$('point'),raf;
+function grp(id,L,cl,fait){L.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='op';if(x[1]&&typeof x!=='string'){b.style.setProperty('--c',x[1]);b.innerHTML='<i></i>'}b.appendChild(document.createTextNode(typeof x==='string'?x:x[0]));b._v=x;b.onclick=function(){fait(x);maj();laser()};$(id).appendChild(b)})}
+grp('formes',Object.keys(F),0,function(x){E.forme=x});
+grp('bois',MAT.bois,0,function(x){E.mat=x;E.fam='bois'});
+grp('plexi',MAT.plexi,0,function(x){E.mat=x;E.fam='plexiglas'});
+grp('occ',['Naissance','Baptême','Mariage','Anniversaire'],0,function(x){E.occ=E.occ===x?'':x});
+function maj(){
+ [['formes',E.forme],['bois',E.mat],['plexi',E.mat],['occ',E.occ]].forEach(function(g){[].forEach.call($(g[0]).children,function(b){b.setAttribute('aria-pressed',b._v===g[1])})});
+ var s=F[E.forme],n=$('nom').value.trim()||'Votre mot';
+ piece.setAttribute('d',s[0]);coupe.setAttribute('d',s[0]);$('veine').setAttribute('d',s[0]);piece.setAttribute('fill',E.mat[1]);piece.setAttribute('fill-opacity',E.mat[0]==='Transparent'?.82:1);
+ mot.textContent=n;mot.setAttribute('fill',E.mat[2]);mot.setAttribute('font-size',90);
+ var l=mot.getComputedTextLength(),t=Math.min(104,90*s[1]/(l||1));mot.setAttribute('font-size',t);mot.setAttribute('y',s[2]+t*.12);
+ var r='« '+n+' », forme '+E.forme.toLowerCase()+', '+E.fam+' '+E.mat[0].toLowerCase()+(E.occ?', pour : '+E.occ.toLowerCase():'');
+ $('resume').textContent=r;
+ var msg='Bonjour DCT Création ! Voici mon idée : '+r+'. Est-ce réalisable, et à quel prix ?';
+ $('envoi').href='https://m.me/DCTCreation974?text='+encodeURIComponent(msg);$('sms').href='sms:+262692242513?body='+encodeURIComponent(msg)}
+function fini(){piece.style.opacity=mot.style.opacity=1;coupe.style.opacity=pt.style.opacity=0}
+function laser(){
+ cancelAnimationFrame(raf);if(calme)return fini();
+ var L=coupe.getTotalLength(),t0;coupe.style.strokeDasharray=L;coupe.style.opacity=pt.style.opacity=1;piece.style.opacity=.16;mot.style.opacity=0;
+ (function pas(t){if(t===undefined){raf=requestAnimationFrame(pas);return}t0=t0||t;var k=Math.min(1,(t-t0)/1700),p=coupe.getPointAtLength(L*k);
+  coupe.style.strokeDashoffset=L*(1-k);pt.setAttribute('transform','translate('+p.x+' '+p.y+')');
+  piece.style.opacity=.16+.84*Math.max(0,(k-.8)/.2);mot.style.opacity=Math.max(0,(k-.7)/.3);
+  if(k<1)raf=requestAnimationFrame(pas);else fini()})()}
+var att;$('nom').oninput=function(){maj();clearTimeout(att);att=setTimeout(laser,450)};
+document.querySelectorAll('[data-occ]').forEach(function(b){b.onclick=function(){E.occ=b.dataset.occ;maj();$('atelier').scrollIntoView();setTimeout(function(){$('nom').focus({preventScroll:true});laser()},calme?0:650)}});
+maj();fini();if(document.fonts)document.fonts.load('90px Pacifico').then(maj);
+new IntersectionObserver(function(e,io){if(e[0].isIntersecting){laser();io.disconnect()}},{threshold:.5}).observe(document.querySelector('.plan'));
+
+/* Trait de découpe qui suit le défilement */
+var li=$('ligne');li.setAttribute('pathLength',1);
+if(!calme){li.style.strokeDasharray=1;var tr=document.querySelector('.trait'),suit=function(){var y=tr.getBoundingClientRect().top/innerHeight;li.style.strokeDashoffset=Math.max(0,Math.min(1,(y-.35)/.6))};addEventListener('scroll',suit,{passive:true});suit()}
+
+/* Ouvert en ce moment, heure de La Réunion */
+var d=new Date(Date.now()+4*36e5),j=d.getUTCDay(),h=d.getUTCHours();
+$('etat').textContent=(j>1&&h>=9&&h<17)?"L'atelier est ouvert à cette heure-ci":(j>1&&h<9)?"Ouverture aujourd'hui à 9 h":(j>1&&j<6)?'Prochaine ouverture : demain à 9 h':j===1?'Prochaine ouverture : demain à 9 h':'Prochaine ouverture : mardi à 9 h';
+})();
+</script>
+<script src="/outils/cta.js" data-nom="DCT Création" defer></script>
+</body>
+</html>
