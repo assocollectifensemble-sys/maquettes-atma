@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>C.MODE · Prêt-à-porter féminin et retouches aux Trois-Bassins</title>
+<meta name="description" content="Boutique C.MODE, au centre-ville des Trois-Bassins : pièces uniques, toutes tailles, accessoires et atelier de retouche.">
+<meta property="og:type" content="website"><meta property="og:title" content="C.MODE · Les Trois-Bassins">
+<meta property="og:description" content="Des pièces uniques, de la tête aux pieds, et l'art de la retouche.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/c-mode-trois-bassins/img/vitrine.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/c-mode-trois-bassins/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#1a2c52;--encre:#1b2233;--or:#e3bd6b;--rouge:#b3121f;--eau:#dfe9e2;--papier:#fff;--gris:#4d5565;--titre:"Bodoni Moda",Didot,Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 17px/1.6 Karla,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titre);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.3rem)}h3{font-size:1.4rem}p{margin:0;max-width:60ch}
+.ruban{background:var(--eau);color:var(--encre);text-align:center;font-size:14px;padding:9px 16px}.ruban p{margin:auto;max-width:none}
+/* l'enseigne de la boutique */
+.enseigne{background:var(--nuit);color:var(--or);text-align:center;padding:20px 16px 22px}
+.enseigne b{font:700 clamp(1.9rem,7vw,3.6rem)/1 var(--titre);letter-spacing:.06em;display:block}
+.enseigne i{display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#e8303c;margin:0 .07em}
+.enseigne span{display:block;margin-top:9px;color:#fff;font-size:16px}
+/* sommaire en étiquettes de vêtement */
+.tags{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #d5ddd8}
+.tags ul{list-style:none;display:flex;gap:10px;margin:0 auto;padding:10px 20px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%}
+.tags ul::-webkit-scrollbar{display:none}
+.tags a{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 17px 0 13px;background:var(--eau);text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 70%,0 30%);transition:background .25s,color .25s}
+.tags a::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--nuit)}
+.tags a:hover,.tags a.ici{background:var(--nuit);color:#fff}
+.tags a:focus-visible{outline-offset:-4px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(34px,6vw,76px) 0}
+.hero h1{font-size:clamp(2.6rem,7vw,5.1rem)}.hero p{margin:22px 0 28px;font-size:1.15rem;color:var(--gris)}
+.cousu{position:relative;padding:13px;background:var(--eau)}
+.cousu::after{content:"";position:absolute;inset:6px;border:2px dashed var(--rouge);pointer-events:none}
+.cadre{overflow:hidden}.cadre img{width:100%;height:auto}
+.hero .cadre{aspect-ratio:1/1.05}.hero .cadre img{height:100%;object-fit:cover;animation:lent 18s ease-in-out infinite alternate}
+@keyframes lent{to{transform:scale(1.07)}}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font-weight:700;text-decoration:none;background:var(--rouge);color:#fff;border:2px solid var(--rouge);transition:transform .2s,background .2s}
+.b:hover{transform:translateY(-2px);background:#920d18}.b.c{background:#fff;color:var(--nuit);border-color:var(--nuit)}.b.c:hover{background:var(--eau)}
+/* le fil */
+.fil{display:block;width:100%;height:110px;overflow:visible}
+.fil .pt{fill:none;stroke:var(--rouge);stroke-width:2.5;stroke-dasharray:13 9;stroke-linecap:round}
+.fil .mk{fill:none;stroke:#fff;stroke-width:14}
+.retouche{background:var(--eau);padding:clamp(56px,8vw,104px) 0}
+.tete{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 60px;align-items:end;margin-bottom:42px}
+.etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.etapes li:nth-child(2){margin-top:44px}.etapes li:nth-child(3){margin-top:88px}
+.etapes .cadre{aspect-ratio:3/4;background:#fff}.etapes img{height:100%;object-fit:cover;transition:transform .8s}
+.etapes li:hover img{transform:scale(1.03)}.etapes h3{margin:16px 0 4px}
+.serv{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:space-between;margin-top:46px}
+.serv p{font:500 clamp(1.25rem,2.6vw,1.7rem)/1.3 var(--titre)}
+.silh{padding:clamp(56px,8vw,104px) 0}
+.silh>.w>p{margin:16px 0 36px;color:var(--gris)}
+.rang{display:grid;grid-template-columns:230px 1fr;gap:30px;padding:28px 0;border-top:2px dashed #c3cfc7;align-items:start}
+.rang h3{font-size:clamp(1.6rem,3vw,2.2rem)}.rang p{color:var(--gris);font-size:16px;margin-top:6px}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ph figure{margin:0}.ph .cadre{aspect-ratio:1/1;background:var(--eau)}.ph img{height:100%;object-fit:cover;transition:transform .7s}.ph figure:hover img{transform:scale(1.06)}
+figcaption{font-size:15px;padding-top:7px;color:var(--gris)}
+.note{margin-top:22px;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
+.avis{background:var(--nuit);color:#fff;padding:clamp(54px,8vw,92px) 0}
+.avis blockquote{margin:0;font:500 clamp(1.6rem,4.2vw,2.9rem)/1.25 var(--titre);max-width:24ch}
+.avis cite{display:block;margin-top:20px;font:400 16px/1.5 Karla,sans-serif;color:var(--or)}
+.avis .w{display:grid;grid-template-columns:1.5fr 1fr;gap:34px 60px;align-items:center}
+.venir{padding:clamp(56px,8vw,104px) 0;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.venir .cadre{aspect-ratio:9/10}.venir .cadre img{height:100%;object-fit:cover}
+.venir address{font-style:normal;margin:18px 0 22px}
+table{border-collapse:collapse;width:100%;margin-bottom:26px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #d5ddd8;font-weight:400;vertical-align:top}td{text-align:right}
+tr.auj th,tr.auj td{font-weight:700;background:var(--eau)}
+footer{background:#f1f5f2;padding:32px 20px 40px;text-align:center;font-size:15px;color:var(--gris)}footer p{margin:6px auto}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.js .rv.vu{opacity:1;transform:none}
+@media(max-width:800px){
+.hero,.tete,.avis .w,.venir{grid-template-columns:1fr}.hero{gap:30px}
+.tags ul{width:auto;gap:8px;padding:9px 14px}.tags a{padding:0 13px 0 11px;font-size:15px}
+.etapes{grid-template-columns:1fr;gap:34px}.etapes li:nth-child(n){margin-top:0}.etapes li:nth-child(2){margin-left:34px}
+.rang{grid-template-columns:1fr;gap:16px}.ph{grid-template-columns:1fr 1fr}
+.act .b,.serv .b,.note .b{width:100%}.fil{height:70px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style><script>document.documentElement.classList.add('js')</script></head><body>
+<div class="ruban"><p>Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour C.MODE</p></div>
+<header class="enseigne"><b aria-label="C.MODE">C<i></i>MODE</b><span>Prêt-à-porter féminin, Les Trois-Bassins</span></header>
+<nav class="tags" aria-label="Sommaire"><ul><li><a href="#retouche">Retouche</a></li><li><a href="#collection">Boutique</a></li><li><a href="#avis">Avis</a></li><li><a href="#venir">Venir</a></li></ul></nav>
+<main>
+<section class="w hero"><div><h1>Votre pièce est unique, vous aussi.</h1>
+<p>Une seule pièce par coloris, des vêtements de toutes tailles, une attention particulière aux femmes rondes : C.MODE vous habille de la tête aux pieds.</p>
+<div class="act"><a class="b" href="https://wa.me/262692457778?text=Bonjour%20C.MODE%2C%20j%27aimerais%20conna%C3%AEtre%20vos%20derniers%20arrivages.">Demander les arrivages</a><a class="b c" href="#venir">Voir les horaires</a></div></div>
+<div class="cousu"><div class="cadre"><img src="img/vitrine.jpg" width="850" height="950" alt="Quatre robes sur mannequins dans la vitrine de la boutique C.MODE"></div></div></section>
+
+<svg class="fil" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="-20" width="1200" height="150"><path class="mk" d="M0 60C180 0 300 110 480 62S700 -8 700 48 610 88 640 44 960 100 1200 40"/></mask></defs><path class="pt" mask="url(#m)" d="M0 60C180 0 300 110 480 62S700 -8 700 48 610 88 640 44 960 100 1200 40"/></svg>
+
+<section class="retouche" id="retouche"><div class="w"><div class="tete rv"><h2>L'art de la retouche</h2><p>« Trop courte ? Ne la jetez plus, transformez-la ! » En mai, une robe courte est repartie de la boutique avec un volant fluide et une nouvelle silhouette.</p></div>
+<ol class="etapes">
+<li class="rv"><div class="cadre"><img loading="lazy" src="img/robe-avant.jpg" width="900" height="1200" alt="Robe beige à fleurs blanches sur cintre, avant la retouche"></div><h3>La robe courte</h3><p>Une robe fleurie, prête pour une seconde vie.</p></li>
+<li class="rv"><div class="cadre"><img loading="lazy" src="img/volant-atelier.jpg" width="900" height="1200" alt="Volant crème froncé posé sur la table de couture"></div><h3>Le volant</h3><p>Un tissu crème, froncé pour donner du mouvement.</p></li>
+<li class="rv"><div class="cadre"><img loading="lazy" src="img/robe-apres.jpg" width="896" height="1196" alt="La même robe, allongée par un volant crème"></div><h3>La nouvelle silhouette</h3><p>La même robe, plus longue et désormais unique.</p></li></ol>
+<div class="serv rv"><p>Ourlets, ajustements, transformations créatives</p><a class="b" href="https://wa.me/262692457778?text=Bonjour%20C.MODE%2C%20j%27aimerais%20faire%20retoucher%20un%20v%C3%AAtement.">Parler de ma retouche</a></div></div></section>
+
+<section class="silh" id="collection"><div class="w"><h2 class="rv">De la tête aux pieds</h2><p class="rv">Vêtements, accessoires, bijoux, maroquinerie, lingerie : composez toute votre tenue au même endroit.</p>
+<div class="rang rv"><div><h3>Robes et chapeaux</h3><p>Dentelle délicate, imprimés tendance, coupes fluides et confortables.</p></div><div class="ph">
+<figure><div class="cadre"><img loading="lazy" src="img/robe-fleurie.jpg" width="512" height="384" alt="Robe fleurie à fond beige"></div><figcaption>Robe fleurie</figcaption></figure>
+<figure><div class="cadre"><img loading="lazy" src="img/robe-jean.jpg" width="512" height="384" alt="Robe en jean sur mannequin"></div><figcaption>Robe jean</figcaption></figure>
+<figure><div class="cadre"><img loading="lazy" src="img/robe-evasee.jpg" width="512" height="384" alt="Robe évasée à lacet sur mannequin"></div><figcaption>Robe évasée à lacet</figcaption></figure>
+<figure><div class="cadre"><img loading="lazy" src="img/chapeau-feutre.jpg" width="512" height="384" alt="Chapeau en feutre orné d'une chaîne dorée"></div><figcaption>Chapeau en feutre bleu</figcaption></figure></div></div>
+<div class="rang rv"><div><h3>Sacs et chaussures</h3><p>Du sac en cuir à la mule à talon, le détail qui termine la tenue.</p></div><div class="ph">
+<figure><div class="cadre"><img loading="lazy" src="img/sac-cuir.jpg" width="512" height="384" alt="Sac en cuir marron foncé"></div><figcaption>Sac en cuir</figcaption></figure>
+<figure><div class="cadre"><img loading="lazy" src="img/petit-sac.jpg" width="512" height="384" alt="Petit sac bandoulière en cuir camel"></div><figcaption>Petit sac bandoulière</figcaption></figure>
+<figure><div class="cadre"><img loading="lazy" src="img/mules-nude.jpg" width="512" height="384" alt="Mules vernies couleur nude"></div><figcaption>Mules vernies nude</figcaption></figure>
+<figure><div class="cadre"><img loading="lazy" src="img/ballerines.jpg" width="512" height="384" alt="Ballerines noires"></div><figcaption>Ballerines noires</figcaption></figure></div></div>
+<div class="rang rv"><div><h3>Bijoux</h3></div><p>Colliers et sautoirs pour les décolletés, bracelets à accumuler, boucles d'oreilles pour illuminer le visage.</p></div>
+<div class="note rv"><p>Ces modèles donnent un aperçu du style de la boutique. Chaque pièce étant unique, la sélection change au fil des arrivages.</p><a class="b c" href="https://www.facebook.com/profile.php?id=100078744315170">Suivre C.MODE sur Facebook</a></div></div></section>
+
+<section class="avis" id="avis"><div class="w"><blockquote class="rv">« Les pièces sont uniques ce sont des vêtements et des accessoires de marque »<cite>Signé Camille, avis publié sur Facebook</cite></blockquote><p class="rv">« C'Mode, pour que chaque femme se sente unique. » La boutique vous accueille aux Trois-Bassins depuis 2014.</p></div></section>
+
+<section class="w venir" id="venir"><div class="cousu rv"><div class="cadre"><img loading="lazy" src="img/devanture.jpg" width="900" height="950" alt="Devanture de la boutique C.MODE avec ses mannequins"></div></div>
+<div class="rv"><h2>Passez en boutique</h2><address>9 rue du Général de Gaulle, 97426 Les Trois-Bassins<br>Au centre-ville, en face de la station</address>
+<table><caption style="text-align:left;font-weight:700;padding:0 0 8px" id="etat">Horaires d'ouverture</caption><tbody>
+<tr data-j="1"><th scope="row">Lundi</th><td>8 h à 12 h</td></tr><tr data-j="2345"><th scope="row">Mardi à vendredi</th><td>8 h à 12 h, 14 h à 17 h</td></tr><tr data-j="6"><th scope="row">Samedi</th><td>8 h à 12 h</td></tr></tbody></table>
+<div class="act"><a class="b" href="tel:+262692457778">Appeler le 0692 45 77 78</a><a class="b c" href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.1062632,55.2952529">Itinéraire</a></div></div></section>
+</main>
+<footer><p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de C.MODE.</p><p class="atma-credit" style="font-size:13px;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></footer>
+<script>
+(function(){var calme=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(s){return [].slice.call(document.querySelectorAll(s))};
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');o.unobserve(e.target)}})},{threshold:.08});$('.rv').forEach(function(e){o.observe(e)});
+var liens=$('.tags a'),s=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting)liens.forEach(function(a){a.classList.toggle('ici',a.hash==='#'+e.target.id)})})},{rootMargin:'-40% 0px -55%'});$('section[id]').forEach(function(e){s.observe(e)})}else $('.rv').forEach(function(e){e.classList.add('vu')});
+var m=document.querySelector('.mk'),svg=document.querySelector('.fil');
+if(!calme){var L=m.getTotalLength(),t=0;m.style.strokeDasharray=L;function f(){t=0;var r=svg.getBoundingClientRect(),p=(innerHeight*1.02-r.top)/(innerHeight*.6);m.style.strokeDashoffset=L*(1-Math.max(.12,Math.min(1,p)))}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}
+var d=new Date(Date.now()+4*36e5),j=d.getUTCDay(),h=d.getUTCHours();$('tr[data-j]').forEach(function(r){if(r.dataset.j.indexOf(j)>-1)r.classList.add('auj')});
+var ouv=j>0&&((h>=8&&h<12)||(j>1&&j<6&&h>=14&&h<17));if(ouv)document.getElementById('etat').textContent="Horaires : c'est ouvert en ce moment"})();
+</script><script src="/outils/cta.js" data-nom="C.MODE" defer></script>
+</body></html>
