@@ -20,10 +20,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .bl{display:inline-flex;align-items:center;min-height:44px;font-weight:700}.act{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:1.6rem}
 .bloc{max-width:1500px;margin:auto;padding:clamp(3.5rem,8vw,7rem) var(--g)}.bloc.pg{padding-top:clamp(1.5rem,4vw,3.5rem)}.chapo{font-size:1.25rem;line-height:1.45}
 .tb{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.4rem 3rem;margin-bottom:2rem}.tb h2,.tb h1{margin:0}.tb p{margin:0;max-width:44ch}
-/* accueil : la page sort du four et refroidit */
-.chaud .tete{background:var(--feu)}.hero{position:relative;background:var(--feu);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:min(86svh,860px);padding:1rem var(--g) 3rem;gap:1rem}
-@supports(animation-timeline:scroll()){.chaud{animation:froid linear both;animation-timeline:scroll()}.chaud .tete{background:inherit}.hero{background:none}}
-@keyframes froid{0%,3%{background-color:#ff5a1f}14%{background-color:#ffa04d}26%{background-color:#ffe0ad}42%,to{background-color:#eaf5f2}}
+/* accueil : la page chauffe du lagon pâle au blanc pur */
+.chaud .tete{background:#dceeea}.hero{position:relative;background:#dceeea;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:min(86svh,860px);padding:1rem var(--g) 3rem;gap:1rem}
+@supports(animation-timeline:scroll()){.chaud{animation:chauffe linear both;animation-timeline:scroll()}.chaud .tete{background:inherit}.hero{background:none}}
+@keyframes chauffe{0%{background-color:#dceeea}20%{background-color:#eaf5f2}45%{background-color:#f7fbfa}70%,to{background-color:#fff}}
 .hero h1{font-size:clamp(2.7rem,7.300vw,6rem);line-height:.92;position:relative;z-index:2;font-stretch:125%;animation:gonfle 1.500s var(--ease)}.hero h1 span{display:block;white-space:nowrap}@keyframes gonfle{from{font-stretch:55%}}
 .ht{position:relative;z-index:2;pointer-events:none}.ht a{pointer-events:auto}.ht p{font-size:1.2rem;max-width:40ch}
 .scene{position:relative;display:grid;justify-items:center;--x:0;--y:0;perspective:1000px}.ved{grid-area:1/1;position:relative;width:min(100%,640px);opacity:0;visibility:hidden;transform:scale(.8);filter:blur(14px);transition:opacity .5s,transform .9s var(--ease),filter .6s,visibility 0s .5s;text-decoration:none}.ved.on{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:0s}

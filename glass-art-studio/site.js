@@ -25,6 +25,6 @@ const m=()=>{const v=+$('[name=tech]:checked').value,k=v===120;$('#ldate').hidde
 const b=$('.barre'),a=$('.achat');if(b&&a)new IntersectionObserver(x=>b.classList.toggle('vu',!x[0].isIntersecting&&x[0].boundingClientRect.top<0)).observe(a);
 const sc=$('.scene');if(sc){const v=$$('.ved');$('.tourne').onclick=()=>{const i=v.findIndex(x=>x.classList.contains('on'));v[i].classList.remove('on');v[(i+1)%v.length].classList.add('on')};
 if(!calme)$('.hero').addEventListener('pointermove',e=>{sc.style.setProperty('--x',(e.clientX/innerWidth*2-1).toFixed(2));sc.style.setProperty('--y',(e.clientY/innerHeight*2-1).toFixed(2))},{passive:true});
-const t=$('.temp');let f=0;const m=()=>{f=0;const h=Math.min(1,scrollY/((document.documentElement.scrollHeight-innerHeight)*.42));t.textContent=Math.round(28+1122*Math.pow(1-h,1.6)).toLocaleString('fr-FR')+'\u00a0°C'};m();addEventListener('scroll',()=>{f||(f=requestAnimationFrame(m))},{passive:true})}
+const t=$('.temp');let f=0;const m=()=>{f=0;const h=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));t.textContent=Math.round(28+1122*h).toLocaleString('fr-FR')+'\u00a0°C'};m();addEventListener('scroll',()=>{f||(f=requestAnimationFrame(m))},{passive:true})}
 const pc=$('#piece');if(pc){try{pc.value=sessionStorage.piece||pc.value}catch(e){}}
 maj()})();
