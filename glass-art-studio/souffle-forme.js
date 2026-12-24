@@ -3,9 +3,11 @@
 
 // Profils extérieurs [rayon, hauteur], du centre de la base jusqu'à la lèvre.
 // cm : tailles plausibles, à confirmer avec Mikaël (chantier-v2/A-VALIDER-MIKAEL.md).
+// flamme : pièce travaillée au chalumeau ; les autres se soufflent à la canne. onde : part du souffle qui marque la silhouette.
+const SPHERE = Array.from({ length: 15 }, (_, i) => { const a = i / 14 * 2.985; return [.76 * Math.sin(a), .76 - .76 * Math.cos(a)]; }); // une vraie sphère, jusqu'au col
 export const FORMES = [
-  { id: 'boule', n: 'Boule à suspendre', dim: 'de diamètre', cm: [7, 14], larg: 1, pend: 1, ep: .036, noms: ['Lune', 'Perle'],
-    p: [[0, 0], [.28, .055], [.52, .21], [.69, .47], [.74, .74], [.69, 1.01], [.52, 1.27], [.30, 1.42], [.15, 1.49], [.115, 1.56], [.125, 1.62]] },
+  { id: 'boule', n: 'Boule à suspendre', dim: 'de diamètre', cm: [7, 14], larg: 1, pend: 1, ronde: 1, ep: .036, noms: ['Lune', 'Perle'],
+    flamme: 1, onde: 0, p: [...SPHERE, [.098, 1.545], [.088, 1.585]] },
   { id: 'goutte', n: 'Vase goutte', dim: 'de haut', cm: [14, 28], ep: .044, noms: ['Goutte', 'Pluie'],
     p: [[0, 0], [.28, 0], [.42, .03], [.58, .22], [.66, .50], [.60, .82], [.43, 1.14], [.26, 1.42], [.165, 1.68], [.15, 1.86], [.21, 2]] },
   { id: 'flacon', n: 'Flacon', dim: 'de haut', cm: [10, 20], ep: .048, noms: ['Secret', 'Élixir'],
@@ -18,7 +20,10 @@ export const FORMES = [
     p: [[0, 0], [.32, 0], [.44, .035], [.60, .22], [.68, .5], [.66, .8], [.56, 1.05], [.49, 1.22], [.52, 1.34]] },
   { id: 'suspension', n: 'Suspension lumineuse', dim: 'de diamètre', cm: [16, 30], larg: 1, ouvre: 1, pend: 1, lum: 2, bas: 1, ep: .04, noms: ['Méduse', 'Cloche'],
     p: [[.92, 0], [.935, .06], [.90, .25], [.80, .52], [.62, .80], [.40, 1.02], [.22, 1.15], [.13, 1.27], [.12, 1.42]] },
+  { id: 'larme', n: 'Goutte à suspendre', dim: 'de haut', cm: [4, 8], pend: 1, flamme: 1, onde: .3, ep: .05, noms: ['Rosée', 'Larme'],
+    p: [[0, 0], [.17, .022], [.34, .10], [.47, .25], [.52, .44], [.49, .65], [.39, .88], [.27, 1.10], [.175, 1.29], [.115, 1.45], [.088, 1.56]] },
 ];
+export const ORDRE = [0, 7, 1, 2, 3, 4, 5, 6]; // ordre d'affichage ; l'indice, lui, reste celui des codes déjà partagés
 // c : teinte transmise par une paroi ; d : densité ; s : pastille de l'interface.
 export const COULEURS = [
   { n: 'Bleu lagon', de: 'du lagon', c: [.10, .70, .80], d: 1, s: '#19a9c6' },
@@ -73,6 +78,7 @@ for (const f of FORMES) {
   // La bulle fermée, au bout de la canne, avant l'ouverture du col.
   const h = Math.max(f.H, f.R * 1.35), r = f.R * .94;
   f.bulle = courbe([[0, 0], [.42, .045], [.76, .19], [.96, .42], [.97, .60], [.74, .82], [.40, .93]].map(([a, b]) => [a * r, b * h]).concat([[.12, h * .985], [.10, h * 1.05]]), N);
+  if (f.flamme) f.bulle = f.final; // au chalumeau, la boule est ronde dès le premier souffle
 }
 
 // p = {forme, couleur, decor, g: souffle reçu 0..1, emp: 6 valeurs 0..7, ouv: ouverture du col 0..1}
@@ -84,7 +90,7 @@ export function profil(p, sortie = new Float32Array(NPOINTS * 4)) {
   for (let i = 0; i < N; i++) {
     const u = i / (N - 1), e = u * 5, a = Math.floor(e), t = doux(0, 1, e - a);
     // L'empreinte : chaque sixième du souffle gonfle ou affine un anneau de la pièce.
-    const onde = (mix(p.emp[a], p.emp[Math.min(5, a + 1)], t) - moy) / 7 * .2 * Math.sin(Math.PI * borne(u * 1.06)) * k1;
+    const onde = (mix(p.emp[a], p.emp[Math.min(5, a + 1)], t) - moy) / 7 * .14 * (f.onde ?? 1) * Math.sin(Math.PI * borne(u * 1.06)) * k1;
     const s = [0, 1].map(k => mix(GOUTTE[i][k], mix(f.bulle[i][k], f.final[i][k], k2) * taille, k1));
     ext.push([s[0] * (1 + onde), s[1]]);
   }
@@ -139,9 +145,10 @@ export function decoder(texte) {
 }
 export const afficher = c => `GAS-${c.slice(0, 4)}-${c.slice(4)}`;
 export const nommer = p => `${FORMES[p.forme].noms[p.emp.reduce((a, b) => a + b, 0) % 2]} ${COULEURS[p.couleur].de}`;
+export const mesures = p => { const d = dimensions(p); return FORMES[p.forme].ronde ? `${d.d} cm de diamètre` : `${d.h} × ${d.d} cm`; }; // une sphère se dit par son seul diamètre
 export function decrire(p) {
   const f = FORMES[p.forme], d = dimensions(p);
-  return `${f.n}, ${COULEURS[p.couleur].n.toLowerCase()}, ${DECORS[p.decor].t}, environ ${d.h} cm de haut et ${d.d} cm de diamètre`;
+  return `${f.n}, ${COULEURS[p.couleur].n.toLowerCase()}, ${DECORS[p.decor].t}, environ ${f.ronde ? '' : `${d.h} cm de haut et `}${d.d} cm de diamètre`;
 }
 
 // Silhouette SVG : vignettes des formes et dessin de repli.

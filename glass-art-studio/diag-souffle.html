@@ -1,0 +1,67 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Vérifier mon micro · Glass Art Studio</title><link rel="icon" href="icone.svg">
+<style>
+:root{--encre:#12303a;--doux:#3f5c66;--feu:#c2410c;--lagon:#dceeea}
+*{box-sizing:border-box}body{margin:0;background:var(--lagon);color:var(--encre);font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 18px 60px}h1{font-size:1.7rem;line-height:1.15;margin:.2em 0 .5em}h2{font-size:1.1rem;margin:0 0 10px}
+section{background:#fff;border-radius:14px;padding:18px;margin:16px 0}button{font:600 1.05rem system-ui,sans-serif;min-height:54px;width:100%;border-radius:12px;border:2px solid var(--feu);background:var(--feu);color:#fff;cursor:pointer;margin-top:10px}
+button.clair{background:#fff;color:var(--feu)}button:disabled{opacity:.55}button:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+.j{margin:14px 0}.j div{display:flex;justify-content:space-between;font-size:.95rem}.j b{font-variant-numeric:tabular-nums}.b{display:block;height:22px;background:#e6eeee;border-radius:11px;overflow:hidden}.b i{display:block;height:100%;width:100%;background:#1d7a86;transform:scaleX(0);transform-origin:0 50%}.b.f i{background:var(--feu)}
+#etat{font-size:1.15rem;font-weight:600;min-height:3em;margin:0}#precision{margin:.4em 0 0;color:var(--doux)}
+dl{margin:0;font-size:.92rem}dt{color:var(--doux);margin-top:8px}dd{margin:0;overflow-wrap:anywhere}textarea{width:100%;height:190px;font:13px/1.4 ui-monospace,monospace;margin-top:12px;border:1px solid #9fb6b8;border-radius:10px;padding:10px}a{color:var(--encre)}
+</style></head><body><main>
+<h1>Vérifier mon micro</h1>
+<p>Touchez le bouton, acceptez le micro, puis soufflez trois fois vers le bas du téléphone, à une dizaine de centimètres. Le son est analysé en direct et reste sur votre appareil.</p>
+<section><p id="etat" role="status">Prêt à écouter.</p><p id="precision"></p>
+<button id="ouvrir" type="button">Ouvrir le micro</button>
+<div class="j"><div><span>Niveau entendu</span><b id="tn">…</b></div><span class="b"><i id="n"></i></span></div>
+<div class="j"><div><span>Plancher de la pièce</span><b id="ts">…</b></div><span class="b"><i id="s"></i></span></div>
+<div class="j"><div><span>Souffle reconnu</span><b id="tf">…</b></div><span class="b f"><i id="f"></i></span></div></section>
+<section><h2>Relevé à envoyer</h2><p style="margin:0">Après dix secondes de souffle, ou dès qu’un message apparaît, copiez le relevé et collez-le dans Telegram.</p>
+<button id="copier" class="clair" type="button">Copier le relevé</button><textarea id="releve" readonly aria-label="Relevé"></textarea></section>
+<section><h2>Ce que dit votre téléphone</h2><dl id="infos"></dl></section>
+<p><a href="sur-mesure.html">Revenir à l’atelier</a></p>
+</main>
+<script type="module">
+import { ecouter, autorisationMicro, politiqueMicro } from './souffle-micro.js';
+const $ = i => document.getElementById(i), infos = {}, pc = x => Math.round(x * 100) + ' %', barre = (i, v) => $(i).style.transform = `scaleX(${Math.min(1, Math.max(0, v))})`;
+let micro = null, mesures = [], t = 0, prochain = 0, max = 0, fmax = 0, vus = 0, en = false, invite = 0, wake = 0;
+const poser = (k, v) => { infos[k] = String(v); $('infos').replaceChildren(...Object.entries(infos).flatMap(([a, b]) => { const x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; return [x, y]; })); ecrire(); };
+function ecrire() {
+  $('releve').value = ['RELEVÉ DU MICRO, Glass Art Studio (v3)', ...Object.entries(infos).map(([a, b]) => `${a} : ${b}`),
+    mesures.length ? `Résumé : ${t.toFixed(0)} s, niveau maximal ${max.toFixed(0)} dB, souffle maximal ${pc(fmax)}, souffles reconnus ${vus}\ntemps | niveau dB | plancher dB | seuil | voix | force` : 'Mesures : en attente', ...mesures].join('\n');
+}
+const oui = b => b === null || b === undefined ? 'inconnu' : b ? 'oui' : 'non';
+poser('Date', new Date().toLocaleString('fr-FR')); poser('Navigateur (user agent)', navigator.userAgent);
+poser('Page sécurisée (isSecureContext)', oui(window.isSecureContext)); poser('Fonction micro présente (getUserMedia)', oui(!!navigator.mediaDevices?.getUserMedia));
+poser('Micro permis par la page (Permissions-Policy)', oui(politiqueMicro())); poser('Page dans un cadre', oui(window.top !== window));
+const accord = async k => poser(k, await autorisationMicro()); accord('Accord avant (permissions.query)');
+navigator.userAgentData?.getHighEntropyValues?.(['model', 'platformVersion', 'fullVersionList']).then(u => poser('Appareil', `${u.model || 'modèle réservé'} · ${u.platform} ${u.platformVersion} · ${(u.fullVersionList || []).map(b => b.brand + ' ' + b.version).join(', ')}`)).catch(() => 0);
+const micros = () => navigator.mediaDevices?.enumerateDevices?.().then(l => poser('Micros vus par le navigateur', l.filter(d => d.kind === 'audioinput').length)).catch(() => 0); micros();
+fetch(location.href, { method: 'HEAD', cache: 'no-store' }).then(r => poser('En-tête Permissions-Policy', r.headers.get('permissions-policy') || 'absent')).catch(() => 0);
+
+function suivi(m, dt) {
+  if (m.etat === 'accord') { $('etat').textContent = 'Touchez Autoriser dans la demande du téléphone.'; return; }
+  t += dt; max = Math.max(max, m.db); fmax = Math.max(fmax, m.force); if (m.force > .12 && !en) { en = true; vus++; } if (m.force < .05) en = false;
+  barre('n', m.niveau); barre('s', (m.sol + 62) / 50); barre('f', m.force); $('tn').textContent = m.db.toFixed(0) + ' dB'; $('ts').textContent = m.sol.toFixed(0) + ' dB'; $('tf').textContent = pc(m.force);
+  $('etat').textContent = m.etat === 'muet' ? 'Le micro est ouvert et silencieux : rallumez-le dans les réglages rapides du téléphone, ou terminez l’appel en cours.' : m.etat === 'souffle' ? 'Souffle reconnu !' : 'Le téléphone écoute. Soufflez vers le bas de l’appareil.';
+  if (t >= prochain) { prochain = t + .2; mesures.push([t.toFixed(1), m.db.toFixed(0), m.sol.toFixed(0), m.seuil.toFixed(1), m.voix.toFixed(2), m.force.toFixed(2)].join(' | ')); if (mesures.length > 50) mesures.shift(); }
+  if (t > wake) { wake = t + 1; if (document.activeElement !== $('releve')) ecrire(); }
+}
+$('ouvrir').onclick = () => {
+  if (micro) { micro.fermer(); micro = null; $('ouvrir').textContent = 'Ouvrir le micro'; $('etat').textContent = 'Micro fermé. Le relevé est prêt.'; ecrire(); return; }
+  const debut = performance.now(), p = ecouter(suivi); // appel direct, dans le geste
+  mesures = []; t = prochain = max = fmax = vus = wake = 0; max = -100; en = false; $('ouvrir').disabled = true; $('precision').textContent = '';
+  p.then(m => {
+    micro = m; $('ouvrir').textContent = 'Fermer le micro'; poser('Résultat', 'micro ouvert'); poser('Délai de l’accord', Math.round(performance.now() - debut) + ' ms');
+    poser('Fréquence', m.freq + ' Hz'); poser('Micro', m.piste.label || 'nom réservé'); poser('Piste', `${m.piste.readyState}, coupée par le système : ${oui(m.piste.muted)}`); poser('Réglages appliqués (getSettings)', JSON.stringify(m.piste.getSettings()));
+  }, e => {
+    $('etat').textContent = e.conseil || e.message; $('precision').textContent = e.precision || ''; $('ouvrir').textContent = 'Réessayer';
+    poser('Résultat', 'micro fermé'); poser('Erreur', e.name); poser('Détail', e.message); poser('Délai avant réponse', e.delai + ' ms'); poser('Lecture', { site: 'blocage par le réglage du site dans le navigateur', systeme: 'blocage par le navigateur ou par Android, réponse immédiate', refus: 'demande affichée puis refusée' }[e.cause] || e.cause);
+  }).finally(() => { $('ouvrir').disabled = false; accord('Accord après (permissions.query)'); micros(); });
+};
+$('copier').onclick = async () => {
+  ecrire(); const z = $('releve'); let bon = false; try { await navigator.clipboard.writeText(z.value); bon = true; } catch (e) { z.focus(); z.select(); bon = document.execCommand('copy'); }
+  $('copier').textContent = bon ? 'Relevé copié, collez-le dans Telegram' : 'Appuyez longuement sur le texte pour le copier'; setTimeout(() => $('copier').textContent = 'Copier le relevé', 4000);
+};
+addEventListener('pagehide', () => micro?.fermer());
+</script></body></html>

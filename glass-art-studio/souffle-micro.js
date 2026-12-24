@@ -1,62 +1,138 @@
 // Reconnaître un souffle au micro. Le son est lu en mémoire, image par image : aucun enregistrement, aucun envoi.
 //
-// Un souffle dans un micro = un bruit fort, riche en graves, étalé (spectre « plat ») et irrégulier.
-// Une voix = des harmoniques régulières. On mesure donc trois choses :
-//   1. le niveau au-dessus du calme de la pièce (calibré à l'ouverture, puis suivi lentement) ;
-//   2. la platitude du spectre (1 = bruit, 0 = note) ;
-//   3. la périodicité, par autocorrélation entre 75 et 420 Hz (voix proche de 1, souffle proche de 0).
+// Un vrai souffle dans un téléphone est un grondement de vent : graves massifs, micro saturé, spectre très penché,
+// parfois raboté par la réduction de bruit du système après une fraction de seconde. On se fonde donc sur le NIVEAU :
+//   1. le plancher est le bas (10 %) des dix dernières secondes : un souffle de quelques secondes le laisse en place ;
+//   2. une attaque nette ouvre le souffle, un seuil plus bas le maintient, et la force retombe lentement ;
+//   3. une voix ou une note (hauteur nette, graves profonds absents) est seulement freinée ;
+//   4. une porte absolue (PORTE, en décibels pleine échelle) garde une pièce calme au repos ;
+//   5. si le niveau bouge pendant trois secondes au-dessous du seuil, le seuil s'abaisse.
 const borne = x => Math.min(1, Math.max(0, x)), rampe = (a, b, x) => { const t = borne((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const dB = p => 10 * Math.log10(p + 1e-14);
+const FENETRE = 10, SOL_BAS = -62, SOL_OUVERTURE = -42, SEUIL = 9, SEUIL_FIN = 5.5, PORTE = -44;
 
 export class Detecteur {
-  constructor(freq) { this.f = freq; this.calme = []; this.sol = null; this.force = 0; this.tenue = 0; this.crete = 26; }
+  constructor(freq) {
+    this.f = freq; this.t = 0; this.passe = []; this.sol = null; this.seuil = SEUIL; this.crete = 24;
+    this.force = 0; this.tenue = 0; this.tenu = 0; this.souffle = false; this.voix = 0; this.attente = 0; this.vide = 0;
+  }
   // onde : échantillons (Float32Array de 2048) ; spectre : décibels par bande ; dt : secondes depuis la mesure précédente.
   mesurer(onde, spectre, dt) {
-    const pas = this.f / (spectre.length * 2), bande = (a, b) => { let s = 0, l = 0, n = 0; for (let i = Math.max(1, Math.round(a / pas)); i <= b / pas; i++) { const p = 10 ** (Math.max(-140, spectre[i]) / 10); s += p; l += Math.log(p); n++; } return { db: 10 * Math.log10(s + 1e-14), plat: Math.exp(l / n) / (s / n + 1e-20) }; };
-    const grave = bande(60, 500), large = bande(300, 5000), niveau = Math.max(grave.db, large.db);
-    if (this.sol === null) { // calibration : la médiane résiste à un bruit bref
-      this.calme.push(niveau); this.duree = (this.duree || 0) + dt;
-      if (this.duree > .8 && this.calme.length > 7) this.sol = Math.max(-95, this.calme.sort((a, b) => a - b)[this.calme.length >> 1]);
-      return { pret: false, force: 0 };
-    }
-    const ecart = niveau - this.sol, per = this.periodicite(onde);
-    // 0,56 : platitude théorique d'un bruit pur mesuré sur une seule fenêtre.
-    const souffle = rampe(.10, .30, large.plat) * (1 - rampe(.45, .72, per));
-    const vise = ecart > 9 ? souffle * rampe(9, this.crete, ecart) : 0;
-    // Tenue : un claquement bref s'efface, un souffle s'installe en un dixième de seconde.
-    this.tenue = vise > .12 ? Math.min(.3, this.tenue + dt) : Math.max(0, this.tenue - dt * 2);
-    const cible = this.tenue > .1 ? vise : 0;
-    this.force += (cible - this.force) * (1 - Math.exp(-dt / (cible > this.force ? .07 : .16)));
-    if (cible > .5) this.crete += (Math.min(52, Math.max(20, ecart * 1.12)) - this.crete) * dt * .5; // s'adapte au micro et à la distance
-    if (ecart < 6) this.sol += (niveau - this.sol) * dt * .4;
-    return { pret: true, force: this.force < .03 ? 0 : this.force, ecart, plat: large.plat, per };
+    this.t += dt; let max = 0; for (const v of onde) { const a = Math.abs(v); if (a > max) max = a; }
+    this.vide = max < 1e-5 ? this.vide + dt : 0;
+    const pas = this.f / (spectre.length * 2), somme = (a, b) => { let s = 0; for (let i = Math.max(1, Math.round(a / pas)); i <= b / pas && i < spectre.length; i++) s += 10 ** (Math.max(-140, spectre[i]) / 10); return s; };
+    // +8,2 dB : gain de la fenêtre d'analyse, pour lire des décibels pleine échelle.
+    const profond = somme(20, 75), reste = somme(75, 8000), niveau = Math.max(-100, dB(profond + reste) + 8.2);
+    const brut = borne((niveau + 62) / 50);
+    this.plancher(niveau);
+    const ecart = niveau - this.sol, pret = this.t > .3, per = ecart > 4 ? this.hauteur(onde) : 0;
+    // Frein : hauteur nette ET peu d'énergie sous 75 Hz (le vent en déborde, une voix en est dépourvue).
+    const note = rampe(.55, .8, per) * rampe(-3, -12, dB(profond) - dB(reste));
+    this.voix += (note - this.voix) * (1 - Math.exp(-dt / (note > this.voix ? .06 : .5)));
+    const frein = 1 - .9 * rampe(.25, .7, this.voix);
+
+    const net = ecart > this.seuil && niveau > PORTE; this.tenue = net ? this.tenue + dt : Math.max(0, this.tenue - dt * 2);
+    if (!this.souffle && this.tenue > .14) this.souffle = true;
+    if (this.souffle && (ecart < Math.min(SEUIL_FIN, this.seuil * .7) || niveau < PORTE - 5)) { this.fin = (this.fin || 0) + dt; if (this.fin > .22) this.souffle = false; } else this.fin = 0;
+    const vise = this.souffle ? .45 + .55 * rampe(this.seuil, this.crete, ecart) : 0;
+    // Tenue : la réduction de bruit du téléphone rabote un souffle continu ; la force suit la baisse avec retard.
+    this.tenu = vise > this.tenu ? vise : this.tenu + (vise - this.tenu) * (1 - Math.exp(-dt / (this.souffle ? 1.6 : .22)));
+    const cible = pret ? this.tenu * frein : 0;
+    this.force += (cible - this.force) * (1 - Math.exp(-dt / (cible > this.force ? .06 : .12)));
+    if (this.souffle) this.crete += (Math.min(40, Math.max(14, ecart * .9)) - this.crete) * (1 - Math.exp(-dt / 1.2));
+    const force = this.force < .04 ? 0 : borne(this.force), actif = force > .12;
+    this.attente = actif ? 0 : this.attente + dt;
+    this.sensibilite(actif, niveau, dt);
+    return { pret, force, niveau: brut, etat: this.vide > 2.5 ? 'muet' : !pret ? 'ouverture' : actif ? 'souffle' : 'ecoute', attente: this.attente, db: niveau, sol: this.sol, ecart, seuil: this.seuil, per, voix: this.voix };
   }
-  periodicite(x) {
-    // Signal réduit à ~8 kHz (moyenne), filtré des grondements, puis autocorrélation normalisée.
+  plancher(niveau) {
+    const p = this.passe; if (niveau > -99) p.push([this.t, niveau]); while (p.length && p[0][0] < this.t - FENETRE) p.shift();
+    if (!p.length) { this.sol = SOL_BAS; return; }
+    const v = p.map(x => x[1]).sort((a, b) => a - b), bas = v[Math.floor(v.length * .1)];
+    // Un souffle lancé dès l'ouverture est jugé sur un plancher plafonné ; une pièce bruyante est admise après une fenêtre complète.
+    this.sol = Math.max(SOL_BAS, this.t < FENETRE * .9 ? Math.min(bas, SOL_OUVERTURE) : bas);
+  }
+  // Le niveau bouge mais tout reste sous le seuil : le seuil descend doucement ; il remonte quand un souffle franc arrive.
+  sensibilite(actif, niveau, dt) {
+    if (actif) { if (niveau - this.sol > SEUIL + 6) this.seuil += (SEUIL - this.seuil) * dt * .3; return; }
+    if (this.attente < 3) return;
+    const r = this.passe.filter(x => x[0] > this.t - 3).map(x => x[1]).sort((a, b) => a - b); if (r.length < 20) return;
+    const haut = r[Math.floor(r.length * .85)];
+    if (haut - this.sol > 5 && haut > PORTE && this.voix < .3) this.seuil = Math.max(5.5, this.seuil - dt * 1.5);
+  }
+  // Hauteur d'une voix : pic d'autocorrélation entre 75 et 420 Hz, précédé d'un vrai creux (un grondement décroît d'un seul tenant).
+  hauteur(x) {
     const k = Math.max(1, Math.round(this.f / 8000)), n = Math.floor(x.length / k), y = new Float32Array(n), fe = this.f / k; let lent = 0;
     for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < k; j++) s += x[i * k + j]; s /= k; lent += (s - lent) * .12; y[i] = s - lent; }
-    let max = 0; const m = Math.min(n >> 1, Math.floor(fe / 75));
-    for (let d = Math.floor(fe / 420); d <= m; d++) { let a = 0, b = 1e-12, c = 1e-12; for (let i = 0; i < n - d; i++) { a += y[i] * y[i + d]; b += y[i] * y[i]; c += y[i + d] * y[i + d]; } max = Math.max(max, a / Math.sqrt(b * c)); }
+    let max = 0, creux = 1; const m = Math.min(n >> 1, Math.floor(fe / 75)), d0 = Math.floor(fe / 420);
+    for (let d = 2; d <= m; d++) {
+      let a = 0, b = 1e-12, c = 1e-12; for (let i = 0; i < n - d; i++) { a += y[i] * y[i + d]; b += y[i] * y[i]; c += y[i + d] * y[i + d]; }
+      const r = a / Math.sqrt(b * c); if (r < creux) creux = r; if (d >= d0 && creux < .35 && r > max) max = r;
+    }
     return max;
   }
 }
 
+// ---------- Micro refusé ou absent : une erreur lisible ----------
+const CADENAS = 'Autorisez le micro pour souffler : touchez le cadenas à gauche de l’adresse, puis Autorisations, Micro.';
+export class ErreurMicro extends Error {
+  constructor(name, cause, infos = {}) {
+    super(infos.detail || name); this.name = name; this.cause = cause;
+    Object.assign(this, { autorisation: 'inconnue', delai: 0, sansInvite: false, detail: '' }, infos);
+    const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent, appli = /Ecosia/i.test(ua) ? 'Ecosia' : 'votre navigateur';
+    const reglages = /Android/i.test(ua) ? `Dans les réglages du téléphone : Applications, ${appli}, Autorisations, Micro, puis Autoriser.`
+      : /iPhone|iPad/i.test(ua) ? `Dans Réglages, ouvrez ${appli === 'Ecosia' ? 'Ecosia' : 'Safari'}, puis Micro, et choisissez Autoriser.` : 'Vérifiez aussi l’accès au micro dans les réglages de votre ordinateur.';
+    this.conseil = { absent: /Android|iPhone|iPad/i.test(ua) ? CADENAS : 'Branchez un micro pour souffler, ou continuez avec le doigt.', occupe: 'Le micro est pris par une autre application : fermez-la, puis touchez Réessayer.',
+      indisponible: 'Ouvrez cette page dans Chrome ou Safari pour souffler avec votre bouche.', politique: 'Ouvrez cette page dans Chrome ou Safari pour souffler avec votre bouche.' }[cause] || CADENAS;
+    this.precision = ['site', 'systeme', 'refus', 'absent', 'occupe', 'autre'].includes(cause) ? reglages : '';
+  }
+}
+export const politiqueMicro = () => { try { const p = document.permissionsPolicy || document.featurePolicy; return p ? p.allowsFeature('microphone') : null; } catch (e) { return null; } };
+// État de l'accord : granted, prompt, denied ; « inconnue » quand le navigateur garde l'information pour lui.
+export async function autorisationMicro() {
+  try { return await Promise.race([navigator.permissions.query({ name: 'microphone' }).then(r => r.state), new Promise(f => setTimeout(f, 400, 'inconnue'))]); } catch (e) { return 'inconnue'; }
+}
+export function causeMicro({ name, detail = '', autorisation, delai, politique }) {
+  if (name === 'NotFoundError' || name === 'DevicesNotFoundError') return autorisation === 'denied' ? 'site' : 'absent';
+  if (name === 'NotReadableError' || name === 'AbortError' || name === 'TrackStartError') return 'occupe';
+  if (name !== 'NotAllowedError' && name !== 'SecurityError' && name !== 'PermissionDeniedError') return 'autre';
+  if (politique === false) return 'politique';
+  if (/system/i.test(detail)) return 'systeme';
+  if (autorisation === 'denied' && delai < 300) return 'site';
+  return delai < 300 ? 'systeme' : 'refus'; // refus éclair : le navigateur ou le système a répondu à la place de la personne
+}
+
 // Ouvre le micro (à appeler dans le geste du visiteur) et transmet chaque mesure à suivi(mesure, dt).
+// Rejette une ErreurMicro ; pendant la demande d'accord, suivi reçoit etat 'accord'.
 export async function ecouter(suivi) {
-  if (!navigator.mediaDevices?.getUserMedia) throw new Error('micro indisponible');
-  const ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+  const politique = politiqueMicro();
+  if (!navigator.mediaDevices?.getUserMedia) throw new ErreurMicro(window.isSecureContext === false ? 'SecurityError' : 'NotSupportedError', 'indisponible', { detail: window.isSecureContext === false ? 'page hors https' : 'getUserMedia absent' });
+  // La demande part en premier, dans le geste même.
+  const debut = performance.now(), demande = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  let ctx = null; try { ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume().catch(() => 0); } catch (e) { /* nouvel essai après l'accord */ }
+  const avant = autorisationMicro();
+  const patience = setInterval(() => suivi({ pret: false, force: 0, niveau: 0, etat: 'accord', attente: (performance.now() - debut) / 1000 }, .25), 250);
   let flux;
-  try { flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); } catch (e) { ctx.close(); throw e; }
-  await ctx.resume();
-  const an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; an.minDecibels = -140;
-  const source = ctx.createMediaStreamSource(flux); source.connect(an);
+  try {
+    flux = await demande.catch(e => { if (['OverconstrainedError', 'NotReadableError', 'AbortError'].includes(e.name)) return navigator.mediaDevices.getUserMedia({ audio: true }); throw e; });
+  } catch (e) {
+    const delai = Math.round(performance.now() - debut), autorisation = await autorisationMicro(), infos = { detail: e.message || '', autorisation, avant: await avant, delai, politique };
+    ctx?.close(); throw new ErreurMicro(e.name || 'Error', causeMicro({ name: e.name, ...infos }), { ...infos, sansInvite: delai < 300 });
+  } finally { clearInterval(patience); }
+  const piste = flux.getAudioTracks()[0]; let source, an;
+  try {
+    if (!ctx || ctx.state === 'closed') ctx = new (window.AudioContext || window.webkitAudioContext)();
+    await Promise.race([ctx.resume(), new Promise(f => setTimeout(f, 600))]); // Safari peut laisser cette promesse en suspens
+    an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; an.minDecibels = -140;
+    source = ctx.createMediaStreamSource(flux); source.connect(an);
+  } catch (e) { flux.getTracks().forEach(t => t.stop()); ctx?.close(); throw new ErreurMicro(e.name || 'Error', 'autre', { detail: e.message, autorisation: 'granted' }); }
   const det = new Detecteur(ctx.sampleRate), onde = new Float32Array(2048), spectre = new Float32Array(1024);
-  let av = performance.now();
+  let av = performance.now(), ouvert = true;
   const id = setInterval(() => {
     const m = performance.now(), dt = Math.min(.5, (m - av) / 1000); av = m;
+    if (ctx.state !== 'running') ctx.resume().catch(() => 0);
     an.getFloatTimeDomainData(onde); an.getFloatFrequencyData(spectre);
-    if (spectre[4] === -Infinity && spectre[40] === -Infinity) spectre.fill(-140);
     suivi(det.mesurer(onde, spectre, dt), dt);
   }, 33);
-  let ouvert = true;
-  return { get ouvert() { return ouvert; }, fermer() { if (!ouvert) return; ouvert = false; clearInterval(id); flux.getTracks().forEach(t => t.stop()); source.disconnect(); ctx.close(); } };
+  return { get ouvert() { return ouvert; }, piste, freq: ctx.sampleRate, delai: Math.round(av - debut), fermer() { if (!ouvert) return; ouvert = false; clearInterval(id); flux.getTracks().forEach(t => t.stop()); source.disconnect(); ctx.close(); } };
 }
