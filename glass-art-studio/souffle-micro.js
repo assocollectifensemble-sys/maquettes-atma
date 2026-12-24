@@ -4,17 +4,19 @@
 // parfois raboté par la réduction de bruit du système après une fraction de seconde. On se fonde donc sur le NIVEAU :
 //   1. le plancher est le bas (10 %) des dix dernières secondes : un souffle de quelques secondes le laisse en place ;
 //   2. une attaque nette ouvre le souffle, un seuil plus bas le maintient, et la force retombe lentement ;
-//   3. une voix ou une note (hauteur nette, graves profonds absents) est seulement freinée ;
+//   3. une voix ou une musique se trahit par des raies fines qui tiennent d'une image à l'autre et par une hauteur nette :
+//      le doute monte vite, retombe en quelques secondes, et freine la force ; un souffle qui dure sans reprise s'épuise ;
 //   4. une porte absolue (PORTE, en décibels pleine échelle) garde une pièce calme au repos ;
 //   5. si le niveau bouge pendant trois secondes au-dessous du seuil, le seuil s'abaisse.
 const borne = x => Math.min(1, Math.max(0, x)), rampe = (a, b, x) => { const t = borne((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const dB = p => 10 * Math.log10(p + 1e-14);
-const FENETRE = 10, SOL_BAS = -62, SOL_OUVERTURE = -42, SEUIL = 9, SEUIL_FIN = 5.5, PORTE = -44;
+const FENETRE = 10, SOL_BAS = -62, SOL_OUVERTURE = -42, SEUIL = 9, SEUIL_FIN = 5.5, PORTE = -44, M0 = 4, M1 = 5.5;
 
 export class Detecteur {
   constructor(freq) {
     this.f = freq; this.t = 0; this.passe = []; this.sol = null; this.seuil = SEUIL; this.crete = 24;
     this.force = 0; this.tenue = 0; this.tenu = 0; this.souffle = false; this.voix = 0; this.attente = 0; this.vide = 0;
+    this.raies = []; this.tenues = 0; this.nbRaies = 0; this.fond = 0; this.chant = 0; this.timbre = 0; this.monte = 0; this.bandes = null; this.doute = 0; this.long = 0;
   }
   // onde : échantillons (Float32Array de 2048) ; spectre : décibels par bande ; dt : secondes depuis la mesure précédente.
   mesurer(onde, spectre, dt) {
@@ -29,11 +31,13 @@ export class Detecteur {
     // Frein : hauteur nette ET peu d'énergie sous 75 Hz (le vent en déborde, une voix en est dépourvue).
     const note = rampe(.55, .8, per) * rampe(-3, -12, dB(profond) - dB(reste));
     this.voix += (note - this.voix) * (1 - Math.exp(-dt / (note > this.voix ? .06 : .5)));
-    const frein = 1 - .9 * rampe(.25, .7, this.voix);
+    this.syllabes([somme(150, 400), somme(400, 1000), somme(1000, 2500), somme(2500, 6000)].map(dB), dt); this.douter(spectre, pas, ecart, per, dB(profond) - dB(reste), dt);
+    const frein = (1 - .9 * rampe(.25, .7, this.voix)) * (1 - .97 * rampe(.2, .55, this.doute)) * (1 - .9 * rampe(7, 9.5, this.long));
 
     const net = ecart > this.seuil && niveau > PORTE; this.tenue = net ? this.tenue + dt : Math.max(0, this.tenue - dt * 2);
     if (!this.souffle && this.tenue > .14) this.souffle = true;
     if (this.souffle && (ecart < Math.min(SEUIL_FIN, this.seuil * .7) || niveau < PORTE - 5)) { this.fin = (this.fin || 0) + dt; if (this.fin > .22) this.souffle = false; } else this.fin = 0;
+    this.long = this.souffle ? this.long + dt : Math.max(0, this.long - dt * 8); // une expiration tient quelques secondes, une radio joue sans reprendre son souffle
     const vise = this.souffle ? .45 + .55 * rampe(this.seuil, this.crete, ecart) : 0;
     // Tenue : la réduction de bruit du téléphone rabote un souffle continu ; la force suit la baisse avec retard.
     this.tenu = vise > this.tenu ? vise : this.tenu + (vise - this.tenu) * (1 - Math.exp(-dt / (this.souffle ? 1.6 : .22)));
@@ -43,7 +47,23 @@ export class Detecteur {
     const force = this.force < .04 ? 0 : borne(this.force), actif = force > .12;
     this.attente = actif ? 0 : this.attente + dt;
     this.sensibilite(actif, niveau, dt);
-    return { pret, force, niveau: brut, etat: this.vide > 2.5 ? 'muet' : !pret ? 'ouverture' : actif ? 'souffle' : 'ecoute', attente: this.attente, db: niveau, sol: this.sol, ecart, seuil: this.seuil, per, voix: this.voix };
+    return { pret, force, niveau: brut, etat: this.vide > 2.5 ? 'muet' : !pret ? 'ouverture' : actif ? 'souffle' : 'ecoute', attente: this.attente, db: niveau, sol: this.sol, ecart, seuil: this.seuil, per, voix: this.voix, doute: this.doute };
+  }
+  // Syllabes et percussions : le niveau de chaque bande bondit sans cesse ; un souffle monte une fois, puis tient.
+  syllabes(b, dt) {
+    const a = this.bandes; let m = 0; if (a) for (let i = 0; i < 4; i++) m += Math.min(12, Math.max(0, b[i] - Math.max(-85, a[i]) - 5));
+    this.bandes = b; this.monte += (m * .033 / dt - this.monte) * (1 - Math.exp(-dt / .9));
+  }
+  // Raies fines (150 à 3500 Hz) : une corde vocale ou un instrument en tient plusieurs pendant un dixième de seconde, un souffle en sème au hasard.
+  douter(S, pas, ecart, per, grave, dt) {
+    if (ecart > 6) {
+      const p = new Set(); for (let i = Math.max(5, Math.round(150 / pas)); i < 3500 / pas; i++) if (S[i] >= S[i - 1] && S[i] >= S[i + 1] && S[i] > (S[i - 4] + S[i + 4] + S[i - 5] + S[i + 5]) / 4 + 10) p.add(i);
+      this.raies.push(p); const o = this.raies.length > 4 ? this.raies.shift() : null; let c = 0; if (o) for (const i of p) if (o.has(i) || o.has(i - 1) || o.has(i + 1)) c++;
+      const k = 1 - Math.exp(-dt / .7); this.tenues += (c - this.tenues) * k; this.nbRaies += (p.size - this.nbRaies) * k; this.chant += ((per > .7 && grave < -5 ? 1 : 0) - this.chant) * k;
+      this.fond += (p.size - this.fond) * (1 - Math.exp(-dt / 2)); this.timbre = Math.max(this.chant, this.timbre - dt * .03);
+    } else this.raies.length = 0;
+    const note = Math.max(rampe(4.6, 6.4, this.nbRaies) * rampe(.8, 1.7, this.tenues), rampe(5.8, 6.8, this.nbRaies) * rampe(.15, .5, this.tenues), rampe(.4, .75, this.chant) * rampe(3.4, 5, this.nbRaies), rampe(4.9, 5.7, this.fond) * rampe(.1, .4, this.tenues), rampe(M0, M1, this.monte) * rampe(.03, .09, this.timbre)) * (ecart > 6 ? 1 : 0);
+    this.doute += (note - this.doute) * (1 - Math.exp(-dt / (note > this.doute ? .25 : 3.5)));
   }
   plancher(niveau) {
     const p = this.passe; if (niveau > -99) p.push([this.t, niveau]); while (p.length && p[0][0] < this.t - FENETRE) p.shift();

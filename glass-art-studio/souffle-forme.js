@@ -41,6 +41,16 @@ export const DECORS = [
 ];
 
 export const SEUIL = .35; // part de souffle qui mène la paraison à la plus petite taille de la forme
+// La croissance, partagée avec le banc d'essai : un départ franc compte davantage, pour qu'un souffle bref se voie autant qu'un long.
+export function croitre(j, dt) {
+  const elan = 1 + 3 * Math.exp(-j.duree / .5), chaleur = .45 + .55 * borne((j.chaud - .35) / .4);
+  j.g = Math.min(1, j.g + dt * .13 * elan * j.force * chaleur); j.duree += dt; j.chaud = Math.max(.42, j.chaud - dt * .15);
+}
+// Voix ou musique reconnue après coup : le verre revient doucement à sa dernière taille sûre (celle d'avant ce son).
+export function reprendre(j, doute, souffle, dt) {
+  if (j.sur === undefined || (!souffle && doute < .1)) j.sur = j.g;
+  if (doute > .5 && j.g < 1) j.g = Math.max(j.sur, j.g - dt * .12);
+}
 const N = 56, NI = 40, NL = 5;
 export const NPOINTS = N + NI + 2 * NL;
 const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

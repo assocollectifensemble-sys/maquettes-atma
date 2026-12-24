@@ -71,7 +71,7 @@ void main(){
 
 // Le lieu : l'atelier devant le four, la scène sombre, la table de lumière. Un seul calcul, en demi-définition.
 const LIEU = COMMUN + `
-varying vec2 vUv; uniform mat4 uInv; uniform vec3 uCam,uTeinte; uniform sampler2D tMat,tSil; uniform float uOmbre,uH,uPied,uLueur,uFeu,uLampe; uniform vec2 uCentre; uniform float uQ,uChaud,uAsp;
+varying vec2 vUv; uniform mat4 uInv; uniform vec3 uCam,uTeinte; uniform sampler2D tMat,tSil; uniform float uOmbre,uH,uPied,uLueur,uFeu,uLampe; uniform vec2 uCentre; uniform float uQ,uChaud,uAsp,uCaus;
 float eau(vec2 w){ return pow(1.-min(texture2D(tMat,w+vec2(uT*.006,uT*.004)).a,texture2D(tMat,w*1.27+vec2(.4-uT*.005,uT*.007)).a),7.); }
 // Reflet de la pièce dans le sol poli : le rayon repart vers le haut et traverse la vraie silhouette.
 vec4 reflet(vec3 p,vec3 d){ if(uOmbre<.01||p.z<0.) return vec4(0.); float t=p.z/max(.05,-d.z),h=(-d.y*t-uPied)/uH,x=abs(p.x+d.x*t); if(h<0.||h>1.) return vec4(0.);
@@ -111,6 +111,11 @@ vec3 theatre(vec3 o,vec3 d){
     vec3 sol=vec3(.010,.020,.023)+vec3(.36,.40,.39)*exp(-l*l*.42*(1.+.5*(serre-1.))); sol*=.62+.78*texture2D(tMat,p.xz*.12).r+.30*(texture2D(tMat,p.xz*.95).r-.47); vec3 L=normalize(vec3(-.42,1.,.20)); float dens=0.,foyer=0.;
     if(uOmbre>.01&&l<5.) for(int i=0;i<14;i++){ float y=(float(i)+.5)/14.; vec3 q=p+L*((y*uH+uPied)/L.y); float r=texture2D(tSil,vec2(y,.5)).r*1.2,b=length(q.xz),f=.03+.07*(y*uH+uPied); float k=ss(r+f,r-f,b); dens=max(dens,k*(.6+.4*ss(r*.5,r,b))); foyer+=k*exp(-b*b/(r*r*.12+.004))/14.; }
     vec3 tc=mix(uTeinte,vec3(1.,.42,.12),min(1.,uChaud*1.7)); sol*=mix(vec3(1.),tc*.75+.03,dens*uOmbre*.92); sol+=vec3(1.5,.42,.07)*min(1.,uChaud)*uOmbre*exp(-l*l*.75)*.55; sol+=(tc*1.1+.22)*foyer*uOmbre*(.45+3.6*eau(p.xz*.13));
+    if(uCaus>.01){ // la caustique : le faisceau traverse le verre et pose sa couleur au sol, en nappe, en croissants et en filaments
+      float rm=max(.12,max(texture2D(tSil,vec2(.3,.5)).r,texture2D(tSil,vec2(.6,.5)).r)*1.275); vec2 ax=normalize(-L.xz),q=p.xz-ax*(rm*.55+(uPied+uH*.5)*.46); q=vec2(dot(q,ax),dot(q,vec2(-ax.y,ax.x)))/rm; q.x*=.62;
+      float w=texture2D(tMat,q*.10+.3).r-.47,k=length(q)+w*.55,an=atan(q.y,q.x+.35)+w*1.2,f=ss(1.45,.25,k); // q : repère de la tache, étiré dans le sens de la lumière
+      float cr=exp(-pow((k-.80-.10*cos(an*3.+w*5.))*9.,2.))+.8*exp(-pow((k-.42-.10*sin(an*2.+1.))*11.,2.)),fi=eau(q*.085+.2)+.7*eau(q*.17+.6);
+      sol+=(tc*1.35+.10)*uCaus*uOmbre*(f*.34+cr*(.40+.6*ss(-1.,.8,q.x))+f*fi*2.6)*exp(-uPied*.4); }
     float ct=l/max(.2,texture2D(tSil,vec2(.05,.5)).r*1.2); sol*=1.-.7*uOmbre*exp(-max(0.,ct-.8)*4.)*exp(-uPied*6.);
     float F=.10+.55*pow(1.-clamp(-d.y,0.,1.),5.); vec2 m=w; m.y=-(o.y+d.y*((-3.4-o.z)/d.z))-cy-.15; float em=dot(m*vec2(1.,.6),m*vec2(1.,.6))*serre; sol+=vec3(.21,.31,.32)*exp(-em*.80)*F; // le fond se mire dans le sol
     vec4 re=reflet(p,d); sol=mix(sol,re.rgb*.9,re.a*(.22+F)); sol+=vec3(1.,.72,.36)*uLampe*.30*exp(-l*l*.6); c=mix(mur,sol,ss(-3.4,-1.6,p.z)); } }
@@ -171,8 +176,8 @@ void main(){ vec4 w=uInv*vec4(vUv*2.-1.,1.,1.); vec3 d=normalize(w.xyz/w.w-uCam)
   gl_FragColor=vec4(c+(h21(gl_FragCoord.xy)-.5)*.003,1.); }`;
 
 const ENV = `
-uniform sampler2D tNuit,tJour,tTh;
-vec3 env(vec3 d,float l){ vec2 e=vec2(atan(d.z,d.x)/(2.*PI),asin(clamp(d.y,-1.,1.))/PI+.5); vec3 c=vec3(0.); float wn=1.-uJour-uTh; if(wn>.002)c+=textureLod(tNuit,e,l).rgb*wn; if(uJour>.002)c+=textureLod(tJour,e,l).rgb*uJour; if(uTh>.002)c+=textureLod(tTh,e,l).rgb*uTh; return c*8.; }`;
+uniform sampler2D tNuit,tJour,tTh; uniform float uBal;
+vec3 env(vec3 d,float l){ vec2 e=vec2(atan(d.z,d.x)/(2.*PI),asin(clamp(d.y,-1.,1.))/PI+.5); vec3 c=vec3(0.); float wn=1.-uJour-uTh; if(wn>.002)c+=textureLod(tNuit,e,l).rgb*wn; if(uJour>.002)c+=textureLod(tJour,e,l).rgb*uJour; if(uTh>.002)c+=textureLod(tTh,e+vec2(uBal,0.),l).rgb*uTh; return c*8.; }`;
 
 const VERRE_V = `
 attribute vec2 aP; // indice dans le profil, position le long de la paroi
@@ -195,26 +200,26 @@ void main(){
     float lg=sqrt(max(0.,R*R-ri*ri*(1.-c*c)))-ri*c;
   #endif
   lg=mix(lg,e*(1.+.5*(1.-c)),ss(.75,.2,vNr)*.7);
-  vec2 q=vec2(vQ.x,u); float on=texture2D(tMat,q*vec2(2.,1.)).r; n=normalize(n+(on-.47)*mix(.040,.014,uRond)*vec3(1.,.5,-1.)); // le verre fait main ondule un peu
+  vec2 q=vec2(vQ.x,u); float on=texture2D(tMat,q*vec2(2.,1.)).r; n=normalize(n+(on-.47)*mix(.040,.020,uRond)*vec3(1.,.5,-1.)); // le verre fait main ondule un peu
   vec3 nv=mat3(viewMatrix)*n; vec2 suv=gl_FragCoord.xy/uTaille; float rasant=1.-c;
   vec2 dev=-nv.xy*vec2(uTaille.y/uTaille.x,1.)*(.012+.16*rasant*rasant*rasant+min(lg,.5)*.13);
   // Bulles prises dans la masse
   float bul=0.,bs=0.,br=0.;
-  if(uDecor>2.5&&uDecor<3.5){ vec2 g=q*vec2(3.,2.); vec4 m=texture2D(tMat,g); float r=.09+.20*fract(m.b*7.3); r*=step(.22,m.b); float w=fwidth(m.g)+.012; bul=ss(r+w,r-w,m.g)*uDecorF; br=bul*ss(r*.45,r*.95,m.g); bs=bul*ss(.075,.02,texture2D(tMat,g+vec2(.006,-.010)).g-.02); dev+=nv.yx*bul*.02;
-    vec2 g3=q*vec2(6.,4.)+nv.xy*.05+.41; vec4 m3=texture2D(tMat,g3); float r3=.10+.16*fract(m3.b*5.1); r3*=step(.40,m3.b)*ss(0.,.3,uDecorF*1.3-fract(m3.b*9.)); float w3=fwidth(m3.g)+.015,b3=ss(r3+w3,r3-w3,m3.g)*.75; br=max(br,b3*ss(r3*.35,r3*.95,m3.g)*.8); bs+=b3*ss(.07,.02,texture2D(tMat,g3+vec2(.005,-.008)).g)*.6; dev+=nv.yx*b3*.03; }
+  if(uDecor>2.5&&uDecor<3.5){ vec2 g=q*vec2(3.,2.); vec4 m=texture2D(tMat,g); float r=.12+.23*fract(m.b*7.3); r*=step(.22,m.b); float w=fwidth(m.g)+.012; bul=ss(r+w,r-w,m.g)*uDecorF; br=bul*ss(r*.45,r*.95,m.g); bs=bul*ss(.075,.02,texture2D(tMat,g+vec2(.006,-.010)).g-.02); dev+=nv.yx*bul*.02;
+    vec2 g3=q*vec2(6.,4.)+nv.xy*.05+.41; vec4 m3=texture2D(tMat,g3); float r3=.13+.18*fract(m3.b*5.1); r3*=step(.40,m3.b)*ss(0.,.3,uDecorF*1.3-fract(m3.b*9.)); float w3=fwidth(m3.g)+.015,b3=ss(r3+w3,r3-w3,m3.g)*.75; br=max(br,b3*ss(r3*.35,r3*.95,m3.g)*.8); bs+=b3*ss(.07,.02,texture2D(tMat,g3+vec2(.005,-.008)).g)*.6; dev+=nv.yx*b3*.03; }
   vec3 fond=texture2D(tFond,clamp(suv+dev,.002,.998)).rgb; if(uQ>1.5){ fond.r=texture2D(tFond,clamp(suv+dev*.95,.002,.998)).r; fond.b=texture2D(tFond,clamp(suv+dev*1.06,.002,.998)).b; } // légère dispersion
   vec3 rd=refract(-V,n,.70); fond=mix(fond,min(env(rd,2.5),vec3(1.6))*.85,ss(.60,1.,rasant)*.62);
   vec3 col=fond*pow(uTeinte,vec3(lg*uDens*9.));
   // Décor dans l'épaisseur
   float bord=ss(0.,.10,u)*ss(1.,.90,u); vec3 lum=min(vec3(.20)+env(n,6.5)*.55,vec3(1.02)); float hd=0.,opd=0.; // hd, opd : ce que le décor change à l'incandescence
   if(uDecor>.5&&uDecor<1.5){ // torsade : des cannes d'ivoire étirées à la main, chacune sa largeur, son pas et son fil
-    float vn=texture2D(tMat,vec2(q.x,q.y*.35+.2)).r-.47,vf=texture2D(tMat,vec2(q.x*2.,q.y*.9+.6)).r-.47,s=(q.x+q.y*(.58+.16*sin(q.y*5.))+vn*.085)*7.,id=mod(floor(s),7.),h1=h21(vec2(id,3.1)),h2=h21(vec2(id,8.7)),f=abs(fract(s)-.5+(h2-.5)*.22),w=fwidth(s)*1.1+.004;
-    float la=(.055+.135*h1)*(1.+.9*vf)*mix(1.,.45,ss(.55,1.,u)),k=ss(la+w,la-w,f),coeur=ss(la,.0,f),fil=ss(.016+w,.016-w,abs(f-la-.075-.05*h2))*step(.35,h2)*.8,vo=ss(la*2.6,la,f)*.16; // ruban, fil, voile laiteux
+    float vn=texture2D(tMat,vec2(q.x,q.y*.35+.2)).r-.47,vf=texture2D(tMat,vec2(q.x*2.,q.y*.9+.6)).r-.47,s=(q.x+q.y*(.52+.16*sin(q.y*5.))+.15*(ss(.62,1.,q.y)-ss(.34,0.,q.y))+vn*.13)*7.,id=mod(floor(s),7.),h1=h21(vec2(id,3.1)),h2=h21(vec2(id,8.7)),f=abs(fract(s)-.5+(h2-.5)*.22),w=fwidth(s)*1.1+.004;
+    float la=(.055+.135*h1)*max(.25,1.+1.5*vf+.38*sin(q.y*(5.+7.*h2)+h1*19.))*mix(1.,.45,ss(.55,1.,u)),k=ss(la+w,la-w,f),coeur=ss(la,.0,f),fil=ss(.016+w,.016-w,abs(f-la-.075-.05*h2))*step(.35,h2)*.8,vo=ss(la*2.6,la,f)*.16; // ruban, fil, voile laiteux
     float m=max(max(k*(.62+.36*coeur),fil),vo)*ss(.01,.14,u)*ss(0.,.18,uDecorF*1.18-u*.55-h1*.40);
   #ifndef FACE
     m*=.5;
   #endif
-  hd=m*.95-.42*uDecorF*(1.-m); opd=m*.95; col=mix(col,mix(vec3(1.,.95,.84),vec3(.90,.88,.84),h2)*lum*(.86+.20*coeur),m*.92); }
+  hd=m*1.5-.62*min(1.,uDecorF*1.6)*(1.-m); opd=m*.95; col=mix(col,mix(vec3(1.,.95,.84),vec3(.90,.88,.84),h2)*lum*(.86+.20*coeur),m*.92); }
   else if(uDecor>1.5&&uDecor<2.5){ // fritte : des grains ramassés sur le marbre, fondus dans la paroi, étirés par le souffle
     float tot=0.,cl=0.; vec3 cf=vec3(0.); vec2 et=vec2(1.,mix(1.,.72,uDecorF));
     for(int i=0;i<3;i++){ float k=float(i); vec2 g=q*et*(i==0?vec2(2.,1.4):i==1?vec2(4.,3.):vec2(7.,5.))+vec2(0.,.37*k)+nv.xy*.012*k; vec4 a=texture2D(tMat,g); float w=fwidth(a.g)+.02,id=fract(a.b*7.31),al=step(i==0?.42:.34,a.b);
@@ -223,14 +228,14 @@ void main(){
   #ifndef FACE
     tot*=.6;
   #endif
-    col=mix(col,cf*lum,tot); hd=(cl*.6-.2)*uDecorF; opd=tot*.85; }
+    col=mix(col,cf*lum,tot); hd=(cl*1.5-.5)*min(1.,uDecorF*1.6); opd=tot*.9; }
   else if(uDecor>3.5){ // feuille de métal : déchirée par le soufflage, en lambeaux, craquelures et poussière
     vec4 b=texture2D(tMat,q*vec2(7.,5.)); vec2 qd=q-nv.xy*vec2(.030,.045)+(vec2(b.r,texture2D(tMat,q.yx*vec2(6.,7.)+.31).r)-.47)*.085; vec4 a=texture2D(tMat,qd*vec2(2.,1.4)+.13),k=texture2D(tMat,qd*vec2(3.,2.6)+.41);
-    float dech=a.r*.62+b.r*.30+texture2D(tMat,q*vec2(19.,14.)).r*.16,w=fwidth(dech)+.006; float m=ss(.525-w,.535+w,dech)*mix(.50,1.,ss(.53,.60,dech+(b.g-.4)*.05));
-    m*=ss(.0,.03+fwidth(k.a),k.a-.035*b.r); float gr=ss(.10+fwidth(b.g),.05,b.g)*step(.62,b.b)*ss(.44,.52,dech); m=max(m*(.80+.20*b.r),gr)*bord*ss(0.,.22,uDecorF*1.22-(1.-a.r));
+    float dech=a.r*.62+b.r*.30+texture2D(tMat,q*vec2(19.,14.)).r*.16*(1.-.7*step(4.5,uDecor))+.052*step(4.5,uDecor),w=fwidth(dech)+.006; float m=ss(.525-w,.535+w,dech)*mix(.50,1.,ss(.53,.60,dech+(b.g-.4)*.05));
+    m*=ss(.0,.03+fwidth(k.a),k.a-.035*b.r); float gr=ss(.10+fwidth(b.g),.05,b.g)*step(.62,b.b)*ss(.44,.52,dech)*(1.-step(4.5,uDecor)); m=max(m*(.80+.20*b.r),gr)*bord*ss(0.,.22,uDecorF*1.22-(1.-a.r));
     float arg=step(4.5,uDecor),pli=texture2D(tMat,qd*vec2(9.,6.)+.7).r-.47; // l'argent : plis plus vifs, creux gris, bords jaunis au contact du verre
     vec3 nm=normalize(n+(vec3(b.r,texture2D(tMat,q.yx*6.).r,a.r)-.47)*(.95+.55*arg)+pli*.7*arg),f0=mix(vec3(1.,.66,.20),mix(vec3(.90,.92,.94),vec3(.93,.80,.52),ss(.10,.0,dech-.535)*.75),arg); vec3 mt=f0*(min(env(reflect(-V,nm),3.5),vec3(3.2))*.80+min(env(nm,6.),vec3(1.1))*mix(.55,.30,arg)+.08)*mix(1.,.95+1.1*ss(-.16,.22,pli),arg)+arg*vec3(.20,.21,.22)*(uJour+uTh*.5); mt+=f0*2.2*pow(clamp(dot(reflect(-V,nm),normalize(vec3(-.5,.6,.6))),0.,1.),24.)*(uJour+uTh+.4); mt*=mix(vec3(1.),pow(uTeinte,vec3(.55)),mix(.52,.32,arg)*(1.+.5*rasant)); col=mix(col,mt,m*(1.-.30*rasant*rasant)); hd=-.86*m; opd=m*.9; }
-  col=mix(col,col*.50+env(reflect(-V,normalize(n-.5*nv.yxz)),4.)*.10,br*.8)+bs*(uJour*1.2+.5);
+  col=mix(col,col*.50+env(reflect(-V,normalize(n-.5*nv.yxz)),4.)*.10,br*.95)+bs*(uJour*1.7+uTh*1.3+.6); if(uDecor>2.5&&uDecor<3.5)hd=min(bs,1.)*.9-br*.75;
   // Lampe ou bougie : le verre s'allume dans la masse
   if(uLampe>.01){ float dl=length(vP-uLampePos); col+=pow(uTeinte,vec3(.55))*vec3(1.25,.92,.62)*uLampe*(.10+lg*1.7)/(.35+dl*dl*1.6); }
   // Incandescence
@@ -285,11 +290,11 @@ void main(){ vec2 uv=vUv; if(uBrume>.001){ float k=uBrume*ss(.0,.35,vUv.y); uv+=
 const COPIE = 'precision highp float; varying vec2 vUv; uniform sampler2D tFond; void main(){ gl_FragColor=texture2D(tFond,vUv); }';
 const CLAIR = 'precision highp float; varying vec2 vUv; uniform sampler2D tFond; uniform vec2 uPas; uniform float uSeuil; void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++){ vec2 o=vec2(i<2?-1.:1.,(i&1)==0?-1.:1.); c+=min(texture2D(tFond,vUv+o*uPas).rgb,vec3(6.)); } c*=.25; float m=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(uSeuil,uSeuil+.9,m),1.); }';
 const FLOU = 'precision highp float; varying vec2 vUv; uniform sampler2D tFond; uniform vec2 uPas; void main(){ vec3 c=texture2D(tFond,vUv).rgb*.2042; c+=(texture2D(tFond,vUv+uPas*1.4).rgb+texture2D(tFond,vUv-uPas*1.4).rgb)*.3034; c+=(texture2D(tFond,vUv+uPas*3.3).rgb+texture2D(tFond,vUv-uPas*3.3).rgb)*.0945; gl_FragColor=vec4(c,1.); }';
-const FINAL = COMMUN + `varying vec2 vUv; uniform sampler2D tFond,tHalo; uniform float uHalo,uVoile;
+const FINAL = COMMUN + `varying vec2 vUv; uniform sampler2D tFond,tHalo; uniform float uHalo,uVoile,uNoir;
 void main(){ vec3 c=texture2D(tFond,vUv).rgb+texture2D(tHalo,vUv).rgb*uHalo; 
   vec2 p=vUv-.5; c*=1.-(1.-uJour)*min(.9,1.35*dot(p,p)+1.1*dot(p,p)*dot(p,p));
   float m=max(c.r,max(c.g,c.b)),k=m>.76?.76+.24*(1.-exp(-(m-.76)/.62)):m; c*=k/max(m,1e-4); c=mix(c,vec3(k),ss(1.6,7.,m)*.75); // les tons clairs restent exacts, les éclats s'arrondissent
-  c=mix(c,vec3(1.),uVoile); c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c)); gl_FragColor=vec4(c+(h21(gl_FragCoord.xy+fract(uT)*61.)-.5)*mix(.026,.010,uJour),1.); }`;
+  c*=1.-uNoir; c=mix(c,vec3(1.),uVoile); c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c)); gl_FragColor=vec4(c+(h21(gl_FragCoord.xy+fract(uT)*61.)-.5)*mix(.026,.010,uJour),1.); }`;
 
 const NIVEAUX = [{ dpr: .8, ms: 0, halo: 0 }, { dpr: 1.1, ms: 0, halo: 1 }, { dpr: 1.5, ms: 4, halo: 1 }, { dpr: 2, ms: 4, halo: 1 }];
 
@@ -300,15 +305,15 @@ export class SceneVerre {
     r.autoClear = false; const gl = r.getContext(); this.hdr = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float') ? HalfFloatType : UnsignedByteType;
     // État visé et état affiché ; chaque valeur glisse de l'un vers l'autre.
     this.piece = { forme: 0, couleur: 0, decor: 0, g: 1, ouv: 1, emp: [4, 4, 4, 4, 4, 4] };
-    this.vise = { jour: 1, chaud: 0, canne: 0, pose: 1, fini: 1, tangage: .2, zoom: 1, dx: 0, dy: 0, cadre: 1, tour: .25, feu: 1, loin: 0, az: 0, th: 0, masse: 1 };
-    this.a = { ...this.vise }; this.vit = {}; this.lacet = .6; this.elan = 0; this.lueur = 0; this.voile = 0; this.mou = 0; this.t = 0; this.apparait = 1;
+    this.vise = { jour: 1, chaud: 0, canne: 0, pose: 1, fini: 1, tangage: .2, zoom: 1, dx: 0, dy: 0, cadre: 1, tour: .25, feu: 1, loin: 0, az: 0, th: 0, masse: 1, pont: 0, tourne: 0, noir: 0, serre: 0 };
+    this.a = { ...this.vise }; this.vit = {}; this.lacet = .6; this.elan = 0; this.lueur = 0; this.voile = 0; this.mou = 0; this.t = 0; this.apparait = 1; this.rythme = {};
     this.niveau = o.niveau ?? (innerWidth < 800 ? 3 : 2); this.fixe = o.niveau !== undefined; this.mesures = [];
     this.profA = new Float32Array(NPOINTS * 4); this.profB = new Float32Array(NPOINTS * 4); this.prof = new Float32Array(NPOINTS * 4); this.morph = 1;
     this.teinte = new Vector3(...COULEURS[0].c); this.dens = 1; this.decorVu = 0; this.decorF = 0;
     this.construire(); this.redimensionner();
   }
   construire() {
-    const U = this.U = { uT: { value: 0 }, uJour: { value: 1 }, uTh: { value: 0 }, uQ: { value: 2 }, uOrg: { value: 0 }, uGonf: { value: 0 }, uFlou: { value: 0 }, uBrume: { value: 0 }, uAsp: { value: 1 }, tTh: { value: null }, tMat: { value: null }, tNuit: { value: null }, tJour: { value: null }, tSil: { value: null }, tProfil: { value: null }, tFond: { value: null }, tHalo: { value: null }, uTeinte: { value: this.teinte }, uDens: { value: 1 }, uEp: { value: .04 }, uChaud: { value: 0 }, uLampe: { value: 0 }, uLampePos: { value: new Vector3() }, uDecor: { value: 0 }, uDecorF: { value: 0 }, uBasOuv: { value: 0 }, uMat: { value: .4 }, uTaille: { value: new Vector2() }, uHaut: { value: 1 }, uMou: { value: new Vector2() }, uInv: { value: new Matrix4() }, uCam: { value: new Vector3() }, uOmbre: { value: 1 }, uH: { value: 1 }, uPied: { value: 0 }, uLueur: { value: 0 }, uFeu: { value: 1 }, uCentre: { value: new Vector2() }, uBout: { value: 0 }, uPas: { value: new Vector2() }, uSeuil: { value: 1 }, uHalo: { value: 1 }, uVoile: { value: 0 }, uGeste: { value: 0 }, uRond: { value: 0 }, uContact: { value: 0 }, uVif: { value: 0 }, uBoutB: { value: 0 }, uDpr: { value: 1 }, uForce: { value: 1 } };
+    const U = this.U = { uT: { value: 0 }, uJour: { value: 1 }, uTh: { value: 0 }, uQ: { value: 2 }, uOrg: { value: 0 }, uGonf: { value: 0 }, uFlou: { value: 0 }, uBrume: { value: 0 }, uAsp: { value: 1 }, tTh: { value: null }, tMat: { value: null }, tNuit: { value: null }, tJour: { value: null }, tSil: { value: null }, tProfil: { value: null }, tFond: { value: null }, tHalo: { value: null }, uTeinte: { value: this.teinte }, uDens: { value: 1 }, uEp: { value: .04 }, uChaud: { value: 0 }, uLampe: { value: 0 }, uLampePos: { value: new Vector3() }, uDecor: { value: 0 }, uDecorF: { value: 0 }, uBasOuv: { value: 0 }, uMat: { value: .4 }, uTaille: { value: new Vector2() }, uHaut: { value: 1 }, uMou: { value: new Vector2() }, uInv: { value: new Matrix4() }, uCam: { value: new Vector3() }, uOmbre: { value: 1 }, uH: { value: 1 }, uPied: { value: 0 }, uLueur: { value: 0 }, uFeu: { value: 1 }, uCentre: { value: new Vector2() }, uBout: { value: 0 }, uPas: { value: new Vector2() }, uSeuil: { value: 1 }, uHalo: { value: 1 }, uVoile: { value: 0 }, uNoir: { value: 0 }, uCaus: { value: 0 }, uBal: { value: 0 }, uGeste: { value: 0 }, uRond: { value: 0 }, uContact: { value: 0 }, uVif: { value: 0 }, uBoutB: { value: 0 }, uDpr: { value: 1 }, uForce: { value: 1 } };
     const mat = (v, f, o = {}, u = {}) => new ShaderMaterial({ uniforms: { ...U, ...u }, vertexShader: v, fragmentShader: f, ...o });
     this.ortho = new OrthographicCamera(-1, 1, 1, -1, 0, 1); this.quad = new Mesh(new PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.sQuad = new Scene(); this.sQuad.add(this.quad);
     const pl = f => mat(PLEIN, f, { depthTest: false, depthWrite: false });
@@ -339,10 +344,13 @@ export class SceneVerre {
     const cercle = (rx, ry, y0, n = 40) => Array.from({ length: n + 1 }, (_, i) => [rx * Math.cos(i / n * 6.2831853), y0 + ry * Math.sin(i / n * 6.2831853)]);
     // La bélière : une goutte de verre posée sur le col, étirée puis refermée en anneau ; un fil de lin la traverse.
     const plein = creux => mat(METAL_V, BAGUETTE_F, {}, { uCreux: { value: creux } }), mAnse = plein(0);
-    this.anse = [tourner([[.001, .050], [.034, .044], [.062, .022], [.082, -.006], [.090, -.034]], mAnse, 32, this.sFace), tuyau(cercle(.074, .086, .122), .021, mAnse, true, this.sFace)];
-    this.fil = tuyau(cercle(.020, .27, .27, 48), .0075, metal([.42, .33, .22], 7), true);
+    this.anse = [tourner([[.001, .050], [.044, .046], [.074, .024], [.090, -.006], [.095, -.034]], mAnse, 32, this.sFace), tuyau(cercle(.086, .098, .136), .031, mAnse, true, this.sFace)];
+    this.fil = tuyau(cercle(.020, .27, .285, 48), .0075, metal([.42, .33, .22], 7), true);
     // Le tube de verre soufflé, puis le chalumeau : bec percé, corps, pied, deux tuyaux.
     this.tube = tourner([[.050, .03], [.084, .0], [.074, -.10], [.066, -.24], [.066, -9]], plein(1), 40, this.sFace);
+    // Le pontil d'acier (à la canne) ou la baguette de verre (au chalumeau), et la pastille de verre chaud qui les colle au fond.
+    this.baguette = tourner([[.001, .0], [.050, -.004], [.050, -9]], this.tube.material, 32, this.sFace); this.pontil = tourner([[.001, -.03], [.052, -.03], [.056, -.06], [.046, -.12], [.046, -9]], acier);
+    this.pastille = tourner([[.001, .012], [.085, .012], [.098, -.012], [.086, -.045], [.052, -.085]], mAnse, 32, this.sFace);
     const L1 = Math.hypot(.46, 1), axe = this.axe = new Vector3(-.46 / L1, 1 / L1, 0), bec = this.bec = new Vector3(FOYER[0] + .43, FOYER[1] - .935, FOYER[2]); const penche = new Matrix4().makeTranslation(bec.x, bec.y, bec.z).multiply(new Matrix4().makeRotationZ(Math.atan2(.46, 1)));
     const inox = metal([.60, .59, .57], 2.4), cuivre = metal([.88, .58, .26], 2.6); this.bruleur = [tourner([[.001, -.004], [.098, -.004], [.108, .0], [.120, -.012], [.124, -.05], [.124, -.17], [.112, -.19]], cuivre), tourner([[.112, -.17], [.092, -.20], [.092, -.46], [.120, -.48], [.120, -.60], [.085, -.63], [.085, -.80]], inox)]; this.bruleur.forEach(x => x.matrix.copy(penche));
     const pied = tourner([[.001, .10], [.06, .10], [.07, .05], [.26, .035], [.28, .0], [.28, -.03]], noir); pied.matrix.makeTranslation(bec.x + .24, -1.05, bec.z); this.bruleur.push(pied);
@@ -370,7 +378,7 @@ export class SceneVerre {
   }
   // Changer la pièce : le profil se transforme en douceur, la teinte glisse, le décor se fond.
   changer(p, vite) { const f = p.forme !== undefined && p.forme !== this.piece.forme; if (f) { this.profA.set(this.prof); this.morph = vite || this.calme ? 1 : 0; } Object.assign(this.piece, p); if (vite) { this.teinte.set(...COULEURS[this.piece.couleur].c); this.dens = COULEURS[this.piece.couleur].d; this.decorVu = this.piece.decor; this.decorF = this.piece.decor ? 1 : 0; } }
-  viser(o, vite) { Object.assign(this.vise, o); if (vite) Object.assign(this.a, o); }
+  viser(o, vite) { Object.assign(this.vise, o); if (vite) { Object.assign(this.a, o); this.vit = {}; this.flam = undefined; } } // vite : une coupe franche
   geler() { // recalcule le profil et la silhouette de l'ombre
     const i = this.infos = profil(this.piece, this.profB); const m = this.morph >= 1 ? 1 : doux(0, 1, this.morph);
     if (m >= 1) this.prof.set(this.profB); else for (let k = 0; k < this.prof.length; k++) this.prof[k] = mix(this.profA[k], this.profB[k], m);
@@ -381,14 +389,14 @@ export class SceneVerre {
   image(dt) { // avance d'un pas puis dessine
     dt = Math.min(dt, .3); this.t += dt; /* les suivis sont exponentiels, donc stables : la mise en scène garde l'heure réelle sur un appareil lent */ const a = this.a, v = this.vise, U = this.U, f = FORMES[this.piece.forme], rap = this.calme ? 14 : 1;
     if (this.morph < 1) this.morph = Math.min(1, this.morph + dt / .75);
-    for (const k in v) a[k] = vers(a[k], v[k], dt, rap * ({ jour: 2.2, th: 3.4, az: 1.5, masse: 5, feu: 2, chaud: 2.4, canne: 5, pose: 2.6, fini: 4, dx: 4, dy: 4, cadre: 3, loin: 2.6, tangage: 5 }[k] || 5));
+    for (const k in v) a[k] = vers(a[k], v[k], dt, rap * ({ jour: 2.2, th: 3.4, az: 1.5, masse: 5, feu: 2, chaud: 2.4, canne: 5, pose: 2.6, fini: 4, dx: 4, dy: 4, cadre: 3, loin: 2.6, tangage: 5, pont: 2.6, tourne: 2.4, noir: v.noir ? 9 : 1.5, serre: 4, ...this.rythme }[k] || 5));
     for (const k of ['jour', 'th']) if (Math.abs(a[k] - v[k]) < .004) a[k] = v[k];
     const c = COULEURS[this.piece.couleur]; this.teinte.lerp(new Vector3(...c.c), 1 - Math.exp(-dt * 6 * rap)); this.dens = vers(this.dens, c.d, dt, 6);
-    if (this.decorVu !== this.piece.decor) { this.decorF -= dt * 5 * rap; if (this.decorF <= 0) { this.decorF = 0; this.decorVu = this.piece.decor; } } else this.decorF = Math.min(this.decorVu ? 1 : 0, this.decorF + dt * 3);
+    if (this.decorVu !== this.piece.decor) { this.decorF -= dt * 5 * rap; if (this.decorF <= 0) { this.decorF = 0; this.decorVu = this.piece.decor; } } else this.decorF = Math.min(this.decorVu ? 1 : 0, this.decorF + dt * 1.5);
     this.lacet += dt * (this.calme ? 0 : a.tour) + this.elan * dt; this.elan *= Math.exp(-dt * 2.4); this.voile = Math.max(0, this.voile - dt * 1.6);
     const inf = this.geler(), pend = f.pend ? 1 : 0, H = this.haut, pied = pend * .62, tip = -.18;
     // Placement : tête en bas sur la canne (pose 0), puis posée ou suspendue (pose 1).
-    const pose = doux(0, 1, a.pose), yc = mix(tip + H / 2 - .05, pied + H / 2, pose), ang = (1 - pose) * Math.PI;
+    const pose = doux(0, 1, a.pose), yc = mix(tip + H / 2 - .05, pied + H / 2, pose), tourne = doux(0, 1, a.tourne), ang = (1 - Math.max(pose, tourne)) * Math.PI;
     const balance = pend && !this.calme ? Math.sin(this.t * .9) * .018 * pose : 0, trou = [-.55, 1.4], lo = doux(0, 1, a.loin);
     // Le geste : la canne s'incline et plonge au cœur du four, le verre tourne toujours.
     if (a.jour > .6 || this.flam === undefined) this.flam = !!f.flamme; const flam = this.flam, inc = 1.12 * lo; // le décor change quand la scène est au jour
@@ -396,8 +404,8 @@ export class SceneVerre {
     const ms = Math.max(.001, a.masse), M = G.clone().multiply(new Matrix4().makeTranslation(0, tip * (1 - ms), 0)).multiply(new Matrix4().makeScale(ms, ms, ms)).multiply(new Matrix4().makeTranslation(0, yc + Math.sin(pose * Math.PI) * .35, 0)).multiply(new Matrix4().makeRotationZ(ang + balance)).multiply(new Matrix4().makeRotationY(this.lacet)).multiply(new Matrix4().makeTranslation(0, -H / 2, 0));
     for (const m of [...this.face, this.dos]) { m.matrix.copy(M); m.matrixWorldNeedsUpdate = true; }
     // Cadrage : la caméra garde toute la pièce visible, quel que soit l'écran.
-    const Hf = f.H, Rf = f.R, vie = this.calme ? 0 : 1 - a.jour, cible = new Vector3(0, mix(tip + Hf * .46, pied + Hf / 2 + pend * .06, pose), 0), tan = Math.tan(this.cam.fov * Math.PI / 360), asp = this.w / this.h;
-    this.vit.hc = vers(this.vit.hc ?? Hf, Math.max(Hf + (pend && !f.lum ? .2 : 0), 1.3), dt, 4 * rap); this.vit.rc = vers(this.vit.rc ?? Rf, Rf, dt, 4 * rap); this.vit.y = vers(this.vit.y ?? cible.y, cible.y, dt, 5 * rap); cible.y = this.vit.y;
+    const Hf = mix(f.H, H, a.serre), Rf = mix(f.R, inf.rayon, a.serre), mini = mix(1.3, .2, a.serre), vie = this.calme ? 0 : 1 - a.jour, cible = new Vector3(0, mix(tip + Hf * .46, pied + Hf / 2 + pend * .06, pose), 0), tan = Math.tan(this.cam.fov * Math.PI / 360), asp = this.w / this.h;
+    this.vit.hc = vers(this.vit.hc ?? Hf, Math.max(Hf + (pend && !f.lum ? .2 : 0), mini), dt, 4 * rap); this.vit.rc = vers(this.vit.rc ?? Rf, Rf, dt, 4 * rap); this.vit.y = vers(this.vit.y ?? cible.y, cible.y, dt, 5 * rap); cible.y = this.vit.y;
     this.vit.z = vers(this.vit.z ?? (this.o.zone || 1), this.o.zone || 1, dt, 4 * rap); this.vit.zx = vers(this.vit.zx ?? (this.o.zoneX || 1), this.o.zoneX || 1, dt, 4 * rap);
     const zone = this.vit.z, D = Math.max(this.vit.hc / 2 / tan / zone, this.vit.rc / (tan * asp) / this.vit.zx) * 1.34 * a.cadre / a.zoom, tg = a.tangage;
     const az = a.az + vie * .022 * Math.sin(this.t * .37), te = tg + vie * .010 * Math.sin(this.t * .53 + 1); // caméra à l'épaule, à peine
@@ -405,15 +413,19 @@ export class SceneVerre {
     this.cam.position.set(cible.x + Math.sin(az) * Math.cos(te) * D, cible.y + Math.sin(te) * D, cible.z + Math.cos(az) * Math.cos(te) * D); this.cam.lookAt(cible); this.cam.aspect = asp; this.cam.setViewOffset(this.w, this.h, a.dx * this.w, a.dy * this.h, this.w, this.h); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
     U.uInv.value.multiplyMatrices(this.cam.matrixWorld, this.cam.projectionMatrixInverse); U.uCam.value.copy(this.cam.position);
     const lum = f.lum ? a.fini * pose * (.92 + (f.lum === 1 && !this.calme ? .08 * Math.sin(this.t * 9 + Math.sin(this.t * 5) * 2) : 0)) : 0;
-    U.uT.value = this.calme ? 3 : this.t; U.uJour.value = a.jour; U.uDens.value = this.dens; U.uEp.value = f.ep * mix(2.4, 1, doux(0, .9, this.piece.g)) * (1 + .5 * (1 - doux(0, .35, this.piece.g))); U.uChaud.value = Math.max(0, a.chaud + this.lueur * .22 * Math.min(1, a.chaud * 2)); U.uDecor.value = this.decorVu; U.uDecorF.value = this.decorF * mix(.12, 1, doux(.02, .85, this.piece.g)) * doux(0, .06, this.piece.g); U.uBasOuv.value = f.bas ? doux(.25, .6, this.piece.ouv) : 0;
+    U.uT.value = this.calme ? 3 : this.t; U.uJour.value = a.jour; U.uDens.value = this.dens; U.uEp.value = f.ep * mix(2.4, 1, doux(0, .9, this.piece.g)) * (1 + .5 * (1 - doux(0, .35, this.piece.g))); U.uChaud.value = Math.max(0, a.chaud + this.lueur * .22 * Math.min(1, a.chaud * 2)); U.uDecor.value = this.decorVu; U.uDecorF.value = this.decorF * mix(.42, 1, doux(.02, .7, this.piece.g)) * doux(0, .10, this.piece.g); U.uBasOuv.value = f.bas ? doux(.25, .6, this.piece.ouv) : 0;
     U.uHaut.value = H; U.uOmbre.value = doux(.75, 1, a.pose) * Math.min(1, a.jour + a.th) * this.apparait; U.uH.value = H; U.uPied.value = pied; U.uLueur.value = a.chaud * (.4 + this.lueur); U.uFeu.value = a.feu * (1 + .10 * this.lueur) * (1 - .52 * lo); U.uCentre.value.set(trou[0], trou[1]); U.uLampe.value = lum; U.uForce.value = (1 - a.jour) * (.6 + this.lueur + lo); U.uBout.value = a.chaud; U.uVoile.value = this.voile * this.voile; U.uHalo.value = NIVEAUX[this.niveau].halo ? mix(.55, .30, a.jour) : 0; U.uSeuil.value = mix(1.0, 1.35, a.jour);
-    const mol = Math.min(1, a.chaud) * (1 - pose), ph = this.lacet, pen = this.calme ? .3 : 1, k = mol * pen / Math.max(.5, H * H); // la masse penche : une part tourne avec la canne, une part suit la pesanteur
+    const mol = Math.min(1, a.chaud) * (1 - pose), ph = this.lacet, pen = this.calme ? .3 : 1, k = mol * pen * (1 - tourne) * (f.ronde ? .3 : 1) / Math.max(.5, H * H); // la masse penche : une part tourne avec la canne, une part suit la pesanteur
     const wx = .055 * Math.sin(this.t * .9), wz = .05; U.uMou.value.set(k * (.085 + this.mou * 2 + wx * Math.cos(ph) - wz * Math.sin(ph)), k * (.018 + wx * Math.sin(ph) + wz * Math.cos(ph)));
-    U.uOrg.value = f.flamme ? mix(.0012, .014, mol) : mix(.0035, .036, mol); U.uRond.value = f.flamme ? 1 : 0; U.uGeste.value = flam ? 1 : 0; U.tNuit.value = this.rtFixes[flam ? 4 : 1].texture; U.uGonf.value = this.lueur * mol * (.022 + .008 * Math.sin(this.t * 9)); U.uTh.value = a.th; U.uAsp.value = asp; U.uQ.value = this.niveau;
+    U.uOrg.value = f.ronde ? mix(.0012, .003, mol) : f.flamme ? mix(.0012, .010, mol) : mix(.0035, .036, mol); U.uRond.value = f.flamme ? 1 : 0; U.uGeste.value = flam ? 1 : 0; U.tNuit.value = this.rtFixes[flam ? 4 : 1].texture; U.uGonf.value = this.lueur * mol * (f.ronde ? .012 : .022); U.uNoir.value = a.noir; U.uCaus.value = a.th * Math.max(0, 1 - a.chaud * 1.6); U.uBal.value = this.calme ? 0 : .055 * Math.sin(this.t * .7) * a.th; U.uTh.value = a.th; U.uAsp.value = asp; U.uQ.value = this.niveau;
     const nuit = Math.max(0, 1 - a.jour - a.th); U.uFlou.value = nuit * mix(.011, .0030, lo) + a.th * .004; U.uBrume.value = this.calme ? 0 : nuit;
-    const tenu = a.canne > .02 && nuit > .12; this.canne.visible = tenu && !flam; this.tube.visible = tenu && flam; const outil = flam ? this.tube : this.canne; outil.matrix.copy(G).multiply(new Matrix4().makeTranslation(0, tip + .16 - 7 * (1 - doux(0, 1, a.canne)), 0)).multiply(new Matrix4().makeRotationY(this.lacet)); outil.matrixWorldNeedsUpdate = true;
+    const voir0 = a.masse > .02, tenu = a.canne > .02 && nuit > .12; this.canne.visible = tenu && !flam; this.tube.visible = tenu && flam; const outil = flam ? this.tube : this.canne; outil.matrix.copy(G).multiply(new Matrix4().makeTranslation(0, tip + .16 - 7 * (1 - doux(0, 1, a.canne)), 0)).multiply(new Matrix4().makeRotationY(this.lacet)); outil.matrixWorldNeedsUpdate = true;
     for (const x of this.bruleur) { x.visible = flam && nuit > .12; x.matrixWorldNeedsUpdate = true; } this.dards.forEach((x, i) => { x.visible = flam && nuit > .12 && (!i || lo > .05); });
-    U.uVif.value = nuit * nuit * (.92 + .08 * Math.sin(this.t * 17) * (this.calme ? 0 : 1)); U.uContact.value = doux(.45, 1, lo); U.uBoutB.value = a.chaud * (flam ? 1 : 0); /* la bélière refroidit au rythme de la boule */
+    U.uVif.value = nuit * nuit * (.92 + .08 * Math.sin(this.t * 17) * (this.calme ? 0 : 1)); U.uContact.value = doux(.45, 1, lo); U.uBoutB.value = a.chaud; /* la bélière refroidit au rythme de la boule */
+    // Le pontil : il touche le fond de la pièce et la suit partout, retournement compris.
+    const pris = a.pont > .02 && nuit > .12 && voir0; this.pontil.visible = pris && !flam; this.baguette.visible = pris && flam; this.pastille.visible = pris;
+    if (pris) { const P = M.clone().multiply(new Matrix4().makeTranslation(0, inf.bas - 6 * (1 - doux(0, 1, a.pont)), 0)); for (const x of [this.pontil, this.baguette, this.pastille]) { x.matrix.copy(P); x.matrixWorldNeedsUpdate = true; } }
+    this.dards.forEach(x => { x.material.uniforms.uLarg.value = .72 * mix(1, 1.45, Math.min(1, inf.rayon / .76)); }); // une grande boule reçoit une flamme plus large
     const fin = a.fini * doux(.9, 1, a.pose); this.cordon.visible = !!pend && fin > .05; const anse = !!pend && !f.lum; this.cordon.position.set(0, pied + H + (anse ? 5.13 : 4.45) + (1 - fin) * 3, 0); this.cordon.scale.set(anse ? .8 : 1, 1, anse ? .8 : 1); this.douille.visible = !!pend && !!f.lum && fin > .05;
     const va = anse ? doux(.35, 1, this.piece.ouv) * (1 - .999 * (1 - doux(.0, .5, Math.max(a.jour + a.th, a.pose)))) : 0; // la bélière se forme à la flamme, avec le col
     for (const x of this.anse) { x.visible = va > .03; x.matrix.copy(M).multiply(new Matrix4().makeTranslation(0, H, 0)).multiply(new Matrix4().makeScale(va, va, va)); x.matrixWorldNeedsUpdate = true; }
