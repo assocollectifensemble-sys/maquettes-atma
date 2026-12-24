@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DjeefProd Photographie · Photographe et vidéaste à Saint-Denis, La Réunion</title>
+<meta name="description" content="Mariages, anniversaires, baptêmes, communions et shootings photo : Djeef, photographe et vidéaste à Saint-Denis, se déplace sur toute l'île.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DjeefProd Photographie · La Réunion">
+<meta property="og:description" content="Photographe et vidéaste pour vos mariages, anniversaires, baptêmes et communions, sur toute l'île.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/djeefprod-photographie-saint-denis/img/bouquet.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/djeefprod-photographie-saint-denis/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#f3f5ec;--encre:#17231c;--feuille:#24382c;--citron:#ecd94f;--lilas:#d9bfd6;--doux:#4b5a50;--filet:#17231c2e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--papier);color:var(--encre);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5.4vw,4rem)}
+p{text-wrap:pretty}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid #7a4d74;outline-offset:3px}
+.ruban{background:var(--feuille);color:#fff;text-align:center;font-size:13.5px;line-height:1.4;padding:9px 16px}
+.tete{position:sticky;top:0;z-index:20;background:var(--papier);border-bottom:1px solid var(--filet)}
+.tete .w{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:12px}
+.marque{font:400 1.4rem/1 Gloock,serif;text-decoration:none;padding:12px 0}
+.ouvre,.ferme{font:600 16px/1 "Instrument Sans",sans-serif;background:none;border:1.5px solid currentColor;color:inherit;border-radius:3px;min-height:44px;padding:0 20px;cursor:pointer}
+.panneau{position:fixed;inset:0;z-index:50;background:var(--citron);color:var(--encre);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s;overflow:auto;padding:12px 20px 40px}
+.panneau.on{visibility:visible;clip-path:inset(0);transition:clip-path .55s cubic-bezier(.2,.8,.2,1)}
+.panneau .haut{display:flex;justify-content:flex-end}
+.panneau ol{list-style:none;padding:0;max-width:1100px;margin:3vh auto 0}
+.panneau li a{display:flex;gap:20px;align-items:baseline;text-decoration:none;font:400 clamp(1.9rem,7.6vw,4.4rem)/1.1 Gloock,serif;padding:12px 0;border-bottom:1px solid var(--filet)}
+.panneau li span{font:500 15px/1 "Instrument Sans",sans-serif}
+.panneau li a:hover{padding-left:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:3px;font-weight:600;text-decoration:none;text-align:center;background:var(--encre);color:#fff;border:0;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.c{background:var(--citron);color:var(--encre)}
+.btn.l{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .w{position:relative;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,6vw,80px) 0 clamp(52px,7vw,96px)}
+h1{font-size:clamp(2.15rem,10.4vw,4rem)}
+@media(min-width:861px){h1{font-size:clamp(2.6rem,4.9vw,4.3rem)}}
+.mot{display:block;overflow:hidden;padding-bottom:.14em}
+.mot b{display:inline-block;white-space:nowrap;font-weight:400;background:linear-gradient(var(--citron),var(--citron)) 0 88%/100% .3em no-repeat;transition:transform .4s cubic-bezier(.3,.8,.3,1)}
+.mot b.sort{transform:translateY(115%)}
+.hero .txt>p{font-size:1.15rem;margin-top:22px;max-width:33em;color:var(--doux)}
+.viseur{position:relative;padding:18px}
+.viseur .cadre{overflow:hidden;aspect-ratio:3/2}
+.viseur img{height:100%;object-fit:cover;object-position:50% 45%}
+.js .viseur img{animation:net 2.6s ease-out both,zoom 18s ease-in-out 2.6s infinite alternate}
+@keyframes net{0%{filter:blur(16px);transform:scale(1.1)}45%{filter:blur(3px)}62%{filter:blur(7px)}100%{filter:blur(0);transform:scale(1.02)}}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+.viseur i{position:absolute;width:34px;height:34px;border:solid var(--encre);border-width:0}
+.viseur i:nth-of-type(1){left:0;top:0;border-width:2px 0 0 2px}.viseur i:nth-of-type(2){right:0;top:0;border-width:2px 2px 0 0}
+.viseur i:nth-of-type(3){left:0;bottom:0;border-width:0 0 2px 2px}.viseur i:nth-of-type(4){right:0;bottom:0;border-width:0 2px 2px 0}
+section{padding:clamp(64px,9vw,128px) 0}
+/* grands jours */
+.jours{background:var(--feuille);color:#fff}
+.jours .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,84px);align-items:center}
+.jours ul{list-style:none;padding:0;margin-top:26px}
+.jours li{border-top:1px solid #ffffff40}
+.jours li a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;text-decoration:none;font:400 clamp(1.4rem,3vw,2rem)/1.2 Gloock,serif;transition:padding .25s,color .25s}
+.jours li a:hover{padding-left:12px;color:var(--citron)}
+.jours li small{font:500 15px/1 "Instrument Sans",sans-serif;color:var(--citron)}
+.jours .p{aspect-ratio:4/5;overflow:hidden}.jours .p img{height:100%;object-fit:cover;object-position:46% 50%}
+/* mise au point */
+.point{padding:0;position:relative;background:#1b261e;color:#fff}
+.scene{position:relative;height:min(86vh,820px);min-height:520px;overflow:hidden;touch-action:pan-y;cursor:crosshair;--x:58%;--y:56%}
+.scene img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:60% 50%}
+.scene .flou{filter:blur(14px) brightness(.72);transform:scale(1.06)}
+.scene .nette{-webkit-mask:radial-gradient(circle 190px at var(--x) var(--y),#000 72%,transparent);mask:radial-gradient(circle 190px at var(--x) var(--y),#000 72%,transparent)}
+.scene .bague{position:absolute;left:var(--x);top:var(--y);width:120px;height:120px;margin:-60px;border:1.5px solid var(--citron);border-radius:3px;pointer-events:none}
+.legende{background:#1b261e;padding:34px 0 60px}
+.legende .w{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 60px;align-items:end}
+.legende p{color:#e3e9e2}
+/* maternité + vidéo */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.duo p{margin-top:20px;max-width:34em;color:var(--doux);font-size:1.08rem}
+.haute{aspect-ratio:4/5;overflow:hidden}.haute img{height:100%;object-fit:cover;object-position:50% 50%}
+.video{background:var(--lilas)}.video .duo p{color:#33293a}
+.carre{aspect-ratio:1;overflow:hidden}.carre img{height:100%;object-fit:cover}
+/* planche */
+.planche{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px}
+.planche button{position:relative;border:0;padding:0;background:#dfe4d6;cursor:zoom-in;overflow:hidden;aspect-ratio:1}
+.planche button.h{grid-row:span 2;aspect-ratio:auto}.planche button.l{grid-column:span 2;aspect-ratio:auto}
+.planche button.pano{grid-column:1/-1;aspect-ratio:3.6}
+.planche img{height:100%;object-fit:cover;transition:transform .6s}
+.planche button:hover img{transform:scale(1.05)}
+dialog{border:0;padding:0;background:#101812;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto}
+dialog .b{display:flex;justify-content:flex-end;padding:12px 16px}
+dialog .v{min-height:0;display:flex;align-items:center;justify-content:center;padding:0 12px}
+dialog img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+dialog .n{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 22px}
+/* musique */
+.scenej{border-block:1px solid var(--filet)}
+.scenej blockquote{font:400 clamp(1.7rem,4.4vw,3.3rem)/1.18 Gloock,serif;max-width:20em;text-wrap:balance}
+.scenej p{margin-top:22px;color:var(--doux);max-width:44em}
+/* demande */
+.demande{background:var(--citron)}
+.demande .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,72px);align-items:start}
+.demande .intro p{margin-top:18px;max-width:30em}
+form{background:var(--papier);padding:clamp(20px,3.4vw,40px);border-radius:3px;min-width:0}
+fieldset{border:0;padding:0;margin-bottom:22px;min-width:0}
+legend,.lab{font-weight:600;margin-bottom:10px;display:block;padding:0}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{position:relative}
+.choix input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.choix span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid #17231c80;border-radius:3px}
+.choix input:checked+span{background:var(--encre);color:#fff;border-color:var(--encre)}
+.choix input:focus-visible+span{outline:3px solid #7a4d74;outline-offset:2px}
+.ligne{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.ligne>div{min-width:0}
+form input[type=date],form input[type=text]{width:100%;min-width:0;min-height:50px;font:inherit;color:inherit;background:#fff;border:1.5px solid #17231c80;border-radius:3px;padding:8px 12px;-webkit-appearance:none;appearance:none}
+.apercu{background:#e3e9d8;padding:16px 18px;margin-bottom:20px;overflow-wrap:anywhere}
+form .btn{width:100%}
+/* contact */
+.coord{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+.coord>div{border-top:2px solid var(--encre);padding-top:16px;min-width:0}
+.coord a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;font-weight:600}
+footer{background:var(--encre);color:#e3e9e2;padding:40px 0 48px;text-align:center;font-size:15px}
+footer p+p{margin-top:10px}
+.js .r{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .r.vu{opacity:1;transform:none}
+@media(max-width:860px){
+ .hero .w,.jours .w,.duo,.legende .w,.demande .w{grid-template-columns:minmax(0,1fr)}
+ .hero .w{padding-top:30px}.viseur{padding:12px}
+ .video .carre{order:2}
+ .planche{grid-template-columns:repeat(2,1fr);gap:8px}
+ .planche button.pano{aspect-ratio:2.4}
+ .coord{grid-template-columns:minmax(0,1fr)}
+ .scene{height:72vh}
+}
+@media(max-width:480px){.ligne{grid-template-columns:minmax(0,1fr)}.actions .btn{width:100%}.scene .nette{-webkit-mask-image:radial-gradient(circle 140px at var(--x) var(--y),#000 72%,transparent);mask-image:radial-gradient(circle 140px at var(--x) var(--y),#000 72%,transparent)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b> — créée avec plaisir pour DjeefProd Photographie</div>
+<header class="tete"><div class="w"><a class="marque" href="#haut">DjeefProd</a><button class="ouvre" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div></header>
+<nav class="panneau" id="menu" aria-label="Menu principal">
+ <div class="haut"><button class="ferme" type="button">Fermer</button></div>
+ <ol>
+  <li><a href="#jours"><span>01</span>Les grands jours</a></li>
+  <li><a href="#shooting"><span>02</span>Le shooting</a></li>
+  <li><a href="#video"><span>03</span>La vidéo</a></li>
+  <li><a href="#regard"><span>04</span>Le regard de Djeef</a></li>
+  <li><a href="#demande"><span>05</span>Votre date</a></li>
+ </ol>
+</nav>
+<main id="haut">
+<div class="hero"><canvas aria-hidden="true"></canvas><div class="w">
+ <div class="txt">
+  <h1>Djeef met au point <span class="mot"><b id="mot">votre mariage</b></span></h1>
+  <p>Photographe et vidéaste à La Bretagne, Saint-Denis. Il se déplace sur toute l'île pour garder chaque moment «&nbsp;mémorable et inoubliable&nbsp;».</p>
+  <div class="actions"><a class="btn" href="#demande">Proposer ma date</a><a class="btn l" href="tel:+262692586529">0692 58 65 29</a></div>
+ </div>
+ <div class="viseur"><i></i><i></i><i></i><i></i><div class="cadre"><img src="img/bouquet.jpg" width="960" height="640" alt="Bouquet de mariée aux roses jaunes, photographié par DjeefProd" fetchpriority="high"></div></div>
+</div></div>
+
+<section class="jours" id="jours"><div class="w">
+ <div class="p r"><img src="img/flutes.jpg" width="960" height="640" loading="lazy" alt="Deux flûtes de champagne et les mains des mariés, photo DjeefProd"></div>
+ <div class="r"><h2>Les jours qu'on se raconte longtemps</h2>
+  <ul>
+   <li><a href="#demande" data-ev="un mariage">Mariage <small>Choisir</small></a></li>
+   <li><a href="#demande" data-ev="un anniversaire">Anniversaire <small>Choisir</small></a></li>
+   <li><a href="#demande" data-ev="un baptême">Baptême <small>Choisir</small></a></li>
+   <li><a href="#demande" data-ev="une communion">Communion <small>Choisir</small></a></li>
+  </ul></div>
+</div></section>
+
+<section class="point" aria-label="Faites la mise au point">
+ <div class="scene" id="scene"><img class="flou" src="img/lezard-s.jpg" alt="" loading="lazy"><img class="nette" src="img/lezard.jpg" loading="lazy" alt="Petit lézard vert sur une branche, photo DjeefProd"><div class="bague" aria-hidden="true"></div></div>
+ <div class="legende"><div class="w"><h2>À vous de faire la mise au point</h2><p>Glissez le doigt ou la souris sur l'image. Djeef a publié ce petit lézard vert avec ces mots : «&nbsp;Une petite goutte d'eau pour moi&nbsp;».</p></div></div>
+</section>
+
+<section id="shooting"><div class="w duo">
+ <div class="r"><h2>Un shooting, là où vous vous sentez bien</h2>
+  <p>Une grossesse, un portrait, un lieu que vous aimez : Djeef vient à vous, partout à La Réunion, avec le temps qu'il faut pour trouver la lumière et le geste juste.</p>
+  <div class="actions"><a class="btn" href="#demande" data-ev="un shooting photo">Imaginer mon shooting</a></div></div>
+ <div class="haute r"><img src="img/maternite.jpg" srcset="img/maternite-s.jpg 734w, img/maternite.jpg 1000w" sizes="(max-width:860px) 92vw, 540px" width="1000" height="1500" loading="lazy" alt="Future maman en robe de dentelle, les mains sur le ventre, en noir et blanc"></div>
+</div></section>
+
+<section class="video" id="video"><div class="w duo">
+ <div class="carre r"><img src="img/stabilisateur.jpg" srcset="img/stabilisateur-s.jpg 760w, img/stabilisateur.jpg 960w" sizes="(max-width:860px) 92vw, 540px" width="960" height="960" loading="lazy" alt="Stabilisateur de caméra coiffé d'un chapeau de paille"></div>
+ <div class="r"><h2>Et quand ça bouge, il filme</h2>
+  <p>Les pas de danse, les voix, les rires : la vidéo garde ce que la photo laisse deviner. Djeef est photographe et vidéaste, pour réunir les deux souvenirs autour d'une même journée.</p>
+  <div class="actions"><a class="btn" href="#demande" data-type="photo et vidéo">Demander photo et vidéo</a></div></div>
+</div></section>
+
+<section id="regard"><div class="w">
+ <h2 class="r">Le regard de Djeef, entre deux fêtes</h2>
+ <div class="planche">
+  <button type="button" class="l"><img src="img/loup-s.jpg" srcset="img/loup-s.jpg 760w, img/loup.jpg 1500w" sizes="(max-width:860px) 92vw, 590px" data-g="img/loup.jpg" loading="lazy" alt="Loup blanc debout sur un tronc, en forêt"></button>
+  <button type="button" class="h"><img src="img/palmiers-s.jpg" data-g="img/palmiers.jpg" loading="lazy" alt="Palmiers sous un ciel chargé de nuages"></button>
+  <button type="button"><img src="img/fleurs-mauves-s.jpg" data-g="img/fleurs-mauves.jpg" loading="lazy" alt="Petites fleurs mauves"></button>
+  <button type="button"><img src="img/cactus-s.jpg" data-g="img/cactus.jpg" loading="lazy" alt="Cactus en pot, en noir et blanc"></button>
+  <button type="button"><img src="img/suricate-s.jpg" data-g="img/suricate.jpg" loading="lazy" alt="Suricate dressé sur un rocher"></button>
+  <button type="button"><img src="img/jeune-fleur-s.jpg" data-g="img/jeune-fleur.jpg" loading="lazy" alt="Jeune plante aux fleurs orangées"></button>
+  <button type="button" class="pano"><img src="img/plage-s.jpg" data-g="img/plage.jpg" loading="lazy" alt="Plage en panoramique, toits de paille et eau turquoise"></button>
+ </div>
+</div></section>
+
+<section class="scenej"><div class="w r">
+ <blockquote>«&nbsp;Un moment vraiment magnifique, des musiciens extraordinaires.&nbsp;»</blockquote>
+ <p>Les mots de Djeef après la journée musicale du 11 novembre 2026, organisée par Sud Association Musique, dont il a signé les photos. Il est aussi coach vocal : la scène, il la connaît des deux côtés.</p>
+</div></section>
+
+<section class="demande" id="demande"><div class="w">
+ <div class="intro"><h2>Parlez-lui de votre date</h2><p>Trois choix, et votre message est prêt. Il s'ouvre dans WhatsApp, vous le relisez, vous l'envoyez à Djeef.</p></div>
+ <form id="f">
+  <fieldset><legend>Vous préparez</legend><div class="choix">
+   <label><input type="radio" name="ev" value="un mariage" checked><span>Mariage</span></label>
+   <label><input type="radio" name="ev" value="un anniversaire"><span>Anniversaire</span></label>
+   <label><input type="radio" name="ev" value="un baptême"><span>Baptême</span></label>
+   <label><input type="radio" name="ev" value="une communion"><span>Communion</span></label>
+   <label><input type="radio" name="ev" value="un shooting photo"><span>Shooting</span></label>
+  </div></fieldset>
+  <fieldset><legend>Vous aimeriez</legend><div class="choix">
+   <label><input type="radio" name="ty" value="photo" checked><span>Photo</span></label>
+   <label><input type="radio" name="ty" value="vidéo"><span>Vidéo</span></label>
+   <label><input type="radio" name="ty" value="photo et vidéo"><span>Photo et vidéo</span></label>
+  </div></fieldset>
+  <div class="ligne"><div><label class="lab" for="d">La date</label><input type="date" id="d"></div><div><label class="lab" for="l">La commune</label><input type="text" id="l" autocomplete="address-level2" maxlength="60"></div></div>
+  <p class="apercu" id="ap" aria-live="polite">Bonjour Djeef, je prépare un mariage et j'aimerais un reportage photo. Êtes-vous disponible ?</p>
+  <a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/262692586529?text=Bonjour%20Djeef%2C%20je%20pr%C3%A9pare%20un%20mariage%20et%20j%27aimerais%20un%20reportage%20photo.%20%C3%8Ates-vous%20disponible%20%3F">Envoyer à Djeef sur WhatsApp</a>
+ </form>
+</div></section>
+
+<section id="contact"><div class="w"><h2>Joindre DjeefProd</h2>
+ <div class="coord">
+  <div><h3>Par téléphone</h3><a href="tel:+262692586529">0692 58 65 29</a></div>
+  <div><h3>Par écrit</h3><a href="mailto:djeefprod@outlook.fr">djeefprod@outlook.fr</a><br><a href="https://www.facebook.com/profile.php?id=100076599392086" target="_blank" rel="noopener">DjeefProd sur Facebook</a></div>
+  <div><h3>Sur place</h3><p style="margin-top:10px">La Bretagne, Saint-Denis.<br>Déplacements sur toute l'île.</p></div>
+ </div></div></section>
+</main>
+<footer><div class="w"><p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de DjeefProd Photographie.</p><p class="atma-credit" style="font-size:12px;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></div></footer>
+<dialog id="lb" aria-label="Photo en grand"><div class="b"><button class="ferme" type="button">Fermer</button></div><div class="v"><img alt="" src="img/loup-s.jpg"></div><div class="n"><button class="ferme" type="button" data-p="-1">Précédente</button><button class="ferme" type="button" data-p="1">Suivante</button></div></dialog>
+<script>
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// menu
+const m=$('#menu'),o=$('.ouvre'),x=$('#menu .ferme'),ouvrir=v=>{m.classList.toggle('on',v);o.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':'';v?setTimeout(()=>x.focus(),60):o.focus({preventScroll:true})};
+o.onclick=()=>ouvrir(true);x.onclick=()=>ouvrir(false);m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>ouvrir(false)));
+m.addEventListener('keydown',e=>{if(e.key==='Escape')ouvrir(false);if(e.key==='Tab'){const f=[...m.querySelectorAll('button,a')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+// apparitions, avec filet de sécurité
+const r=$$('.r'),io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});r.forEach(e=>io.observe(e));setTimeout(()=>r.forEach(e=>e.classList.add('vu')),2500);
+// mot vivant
+const mots=['votre mariage','votre anniversaire','votre baptême','votre communion'],b=$('#mot');let i=0;
+if(!calme)setInterval(()=>{if(document.hidden)return;b.classList.add('sort');setTimeout(()=>{b.textContent=mots[i=(i+1)%mots.length];b.classList.remove('sort')},420)},3200);
+// mise au point
+const s=$('#scene');let touche=false;const pos=(X,Y)=>{s.style.setProperty('--x',X+'%');s.style.setProperty('--y',Y+'%')};
+const suit=e=>{touche=true;const q=s.getBoundingClientRect();pos((e.clientX-q.left)/q.width*100,(e.clientY-q.top)/q.height*100)};s.addEventListener('pointermove',suit);s.addEventListener('pointerdown',suit);
+// bokeh du hero + dérive douce de la mise au point
+if(!calme){const c=$('.hero canvas'),g=c.getContext('2d');let W,H;const t=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};t();addEventListener('resize',t);
+const cl=['236,217,79','217,191,214','120,150,120'],P=Array.from({length:24},(_,k)=>({x:Math.random(),y:Math.random(),r:12+Math.random()*46,v:.00012+Math.random()*.0003,p:Math.random()*6,c:cl[k%3]}));
+const f=n=>{if(!document.hidden){if(scrollY<H+200){g.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;if(p.y<-.1)p.y=1.1;g.beginPath();g.arc((p.x+Math.sin(n/6000+p.p)*.02)*W,p.y*H,p.r,0,7);g.fillStyle='rgba('+p.c+','+(.1+.07*Math.sin(n/1800+p.p))+')';g.fill()})}
+if(!touche)pos(58+Math.sin(n/2600)*12,56+Math.cos(n/3300)*8)}requestAnimationFrame(f)};requestAnimationFrame(f)}
+// planche
+const d=$('#lb'),im=d.querySelector('img'),ph=$$('.planche img');let k=0;const montre=n=>{k=(n+ph.length)%ph.length;im.src=ph[k].dataset.g;im.alt=ph[k].alt};
+ph.forEach((p,n)=>p.parentNode.onclick=()=>{montre(n);d.showModal()});d.querySelector('.b button').onclick=()=>d.close();d.querySelectorAll('[data-p]').forEach(q=>q.onclick=()=>montre(k+ +q.dataset.p));d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')montre(k+1);if(e.key==='ArrowLeft')montre(k-1)});
+// message
+const F=$('#f'),D=$('#d'),L=$('#l'),n=new Date();D.min=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const maj=()=>{const ev=F.ev.value,ty=F.ty.value,dt=D.value?' le '+new Date(D.value+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'',li=L.value.trim()?' (commune : '+L.value.trim()+')':'';
+const T='Bonjour Djeef, je prépare '+ev+dt+li+(ev==='un shooting photo'?(ty==='photo'?'.':' et j\'aimerais aussi de la vidéo.'):' et j\'aimerais un reportage '+ty+'.')+' Êtes-vous disponible ?';$('#ap').textContent=T;$('#wa').href='https://wa.me/262692586529?text='+encodeURIComponent(T)};
+F.addEventListener('input',maj);F.addEventListener('submit',e=>e.preventDefault());
+$$('[data-ev],[data-type]').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.ev)F.ev.value=a.dataset.ev;if(a.dataset.type)F.ty.value=a.dataset.type;maj()}));maj();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="DjeefProd Photographie" defer></script>
+</body></html>
