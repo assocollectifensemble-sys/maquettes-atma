@@ -26,13 +26,13 @@ export const FORMES = [
 export const ORDRE = [0, 7, 1, 2, 3, 4, 5, 6]; // ordre d'affichage ; l'indice, lui, reste celui des codes déjà partagés
 // c : teinte transmise par une paroi ; d : densité ; s : pastille de l'interface.
 export const COULEURS = [
-  { n: 'Bleu lagon', de: 'du lagon', c: [.10, .70, .80], d: 1, s: '#19a9c6' },
-  { n: 'Bleu nuit', de: 'de nuit australe', c: [.10, .22, .76], d: .8, s: '#2446b8' },
-  { n: 'Vert fougère', de: 'des fougères', c: [.16, .64, .28], d: 1, s: '#2f9b52' },
-  { n: 'Ambre', de: "d'ambre", c: [.92, .50, .08], d: 1, s: '#d98a1c' },
-  { n: 'Rouge lave', de: 'de lave', c: [.86, .07, .06], d: .9, s: '#cf2424' },
-  { n: 'Rose héliconia', de: "d'héliconia", c: [.93, .26, .46], d: .85, s: '#e5527f' },
-  { n: 'Violet jacaranda', de: 'de jacaranda', c: [.50, .30, .84], d: .62, s: '#7d55c7' },
+  { n: 'Bleu lagon', de: 'du lagon', c: [.11, .60, .78], d: 2, s: '#30a9c6' },
+  { n: 'Bleu nuit', de: 'de nuit australe', c: [.11, .11, .64], d: 1.6, s: '#3a4eb8' },
+  { n: 'Vert fougère', de: 'des fougères', c: [.11, .52, .17], d: 2, s: '#3a9b52' },
+  { n: 'Ambre', de: "d'ambre", c: [.91, .44, .11], d: 2, s: '#d68841' },
+  { n: 'Rouge lave', de: 'de lave', c: [.84, .11, .11], d: 1.8, s: '#cc4544' },
+  { n: 'Rose héliconia', de: "d'héliconia", c: [.98, .13, .34], d: 1.7, s: '#e4547f' },
+  { n: 'Violet jacaranda', de: 'de jacaranda', c: [.24, .11, .68], d: 1.24, s: '#7e5dc8' },
   { n: 'Cristal', de: 'de cristal', c: [.80, .92, .90], d: .5, s: '#dcefed' },
 ];
 export const DECORS = [
@@ -44,7 +44,7 @@ export const SEUIL = .35; // part de souffle qui mène la paraison à la plus pe
 // La croissance, partagée avec le banc d'essai : un départ franc compte davantage, pour qu'un souffle bref se voie autant qu'un long.
 export function croitre(j, dt) {
   const elan = 1 + 3 * Math.exp(-j.duree / .5), chaleur = .45 + .55 * borne((j.chaud - .35) / .4);
-  j.g = Math.min(1, j.g + dt * .13 * elan * j.force * chaleur); j.duree += dt; j.chaud = Math.max(.42, j.chaud - dt * .15);
+  j.g = Math.min(1, j.g + dt * .13 * elan * j.force * chaleur * (1 - .55 * borne((j.g - .7) / .3))); j.duree += dt; j.chaud = Math.max(.42, j.chaud - dt * .15);
 }
 // Voix ou musique reconnue après coup : le verre revient doucement à sa dernière taille sûre (celle d'avant ce son).
 export function reprendre(j, doute, souffle, dt) {
