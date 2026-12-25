@@ -27,7 +27,7 @@ export const ORDRE = [0, 7, 1, 2, 3, 4, 5, 6]; // ordre d'affichage ; l'indice, 
 // c : teinte transmise par une paroi ; d : densité ; s : pastille de l'interface.
 export const COULEURS = [
   { n: 'Bleu lagon', de: 'du lagon', c: [.11, .60, .78], d: 2, s: '#30a9c6' },
-  { n: 'Bleu nuit', de: 'de nuit australe', c: [.11, .11, .64], d: 1.6, s: '#3a4eb8' },
+  { n: 'Bleu nuit', de: 'de nuit australe', c: [.11, .11, .64], d: 1, s: '#3a4eb8' },
   { n: 'Vert fougère', de: 'des fougères', c: [.11, .52, .17], d: 2, s: '#3a9b52' },
   { n: 'Ambre', de: "d'ambre", c: [.91, .44, .11], d: 2, s: '#d68841' },
   { n: 'Rouge lave', de: 'de lave', c: [.84, .11, .11], d: 1.8, s: '#cc4544' },
@@ -46,6 +46,14 @@ export function croitre(j, dt) {
   const elan = 1 + 3 * Math.exp(-j.duree / .5), chaleur = .45 + .55 * borne((j.chaud - .35) / .4);
   j.g = Math.min(1, j.g + dt * .13 * elan * j.force * chaleur * (1 - .55 * borne((j.g - .7) / .3))); j.duree += dt; j.chaud = Math.max(.42, j.chaud - dt * .15);
 }
+// Au micro, la première seconde (1,3 s) pousse à un tiers ; le reste attend en réserve et arrive dès que le souffle est confirmé (doute bas).
+export function croitreMicro(j, doute, dt) {
+  if (!j.duree) j.reserve = 0; const av = j.g; croitre(j, dt); const gain = j.g - av;
+  if (doute > .3) j.connu = false; // un souffle déjà reconnu dispense les bouffées suivantes de l'attente
+  if ((j.duree < 1.3 && !j.connu) || doute > .15 || (j.soupcon || 0) > .3) { j.g = av + gain * .33; if (doute < .3) j.reserve += gain * .67; else j.reserve = 0; }
+  else { j.connu = true; verser(j, dt); }
+}
+export function verser(j, dt) { if (j.reserve > 0) j.connu = true; const v = Math.min(j.reserve || 0, dt * .7); j.reserve = (j.reserve || 0) - v; j.g = Math.min(1, j.g + v); }
 // Voix ou musique reconnue après coup : le verre revient doucement à sa dernière taille sûre (celle d'avant ce son).
 export function reprendre(j, doute, souffle, dt) {
   if (j.sur === undefined || (!souffle && doute < .1)) j.sur = j.g;

@@ -47,7 +47,7 @@ export class Detecteur {
     const force = this.force < .04 ? 0 : borne(this.force), actif = force > .12;
     this.attente = actif ? 0 : this.attente + dt;
     this.sensibilite(actif, niveau, dt);
-    return { pret, force, niveau: brut, etat: this.vide > 2.5 ? 'muet' : !pret ? 'ouverture' : actif ? 'souffle' : 'ecoute', attente: this.attente, db: niveau, sol: this.sol, ecart, seuil: this.seuil, per, voix: this.voix, doute: this.doute };
+    return { pret, force, niveau: brut, etat: this.vide > 2.5 ? 'muet' : !pret ? 'ouverture' : actif ? 'souffle' : 'ecoute', attente: this.attente, db: niveau, sol: this.sol, ecart, seuil: this.seuil, per, voix: this.voix, doute: this.doute, soupcon: rampe(.5, .85, this.tenues) * rampe(2.8, 3.6, this.nbRaies) };
   }
   // Syllabes et percussions : le niveau de chaque bande bondit sans cesse ; un souffle monte une fois, puis tient.
   syllabes(b, dt) {
