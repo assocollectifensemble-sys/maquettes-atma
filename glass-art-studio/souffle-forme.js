@@ -127,7 +127,7 @@ export function profil(p, sortie = new Float32Array(NPOINTS * 4)) {
     if (!basOuvert && i === N + NL + NI - 1) { x = 0; y = 1; l = 1; }
     sortie.set([tout[i][0], tout[i][1], x / l, y / l], i * 4);
   }
-  return { points: sortie, haut: ext[N - 1][1], rayon: Math.max(...ext.map(q => q[0])), col: ext[N - 1][0], base: ext[8][0], bas: Math.min(...ext.map(q => q[1])) };
+  return { points: sortie, haut: ext[N - 1][1], rayon: Math.max(...ext.map(q => q[0])), col: ext[N - 1][0], gorge: Math.min(...inte.filter(q => q[1] > ext[N - 1][1] - .15 && q[1] > inte[0][1] - .13).map(q => q[0])), base: ext[8][0], bas: Math.min(...ext.map(q => q[1])) };
 }
 const echelle = p => { const f = FORMES[p.forme]; return mix(f.cm[0] / f.cm[1], 1, borne((p.g - SEUIL) / (1 - SEUIL))); };
 export const taille = p => { const [a, b] = FORMES[p.forme].cm; return Math.round(mix(a, b, borne((p.g - SEUIL) / (1 - SEUIL)))); };

@@ -6,19 +6,20 @@ import { ecouter } from './souffle-micro.js';
 const S = document.getElementById('souffle'), $ = (s, r = S) => r.querySelector(s), $$ = (s, r = S) => [...r.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, tactile = matchMedia('(pointer:coarse)').matches;
 const args = new URLSearchParams(location.search), borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const REPOS = { froid: 0, fil: 0, bris: 0, couche: 0, gros: 0, pince: 0, soir: 0 };
+const REPOS = { froid: 0, fil: 0, bris: 0, couche: 0, gros: 0, pince: 0, soir: 0, aube: 0, profil: 0, ecart: 0 };
 const JOUR = { ...REPOS, jour: 1, chaud: 0, canne: 0, pose: 1, fini: 1, cadre: 1, zoom: 1, tour: .25, loin: 0, th: 0, az: 0, masse: 1, pont: 0, tourne: 0, noir: 0, serre: .6 }, FEU = { ...REPOS, jour: 0, th: 0, az: .24, canne: 1, pose: 0, fini: 0, zoom: 1, cadre: 1, tangage: .03, pont: 0, tourne: 0, noir: 0, serre: 0 };
 const SCENE = { ...REPOS, jour: 0, th: 1, chaud: .6, canne: 0, pose: 1, fini: 1, loin: 0, az: .12, cadre: 1, tour: .55, pont: 0, tourne: 0, serre: 1 }; // la révélation : un faisceau, un sol poli, la pièce seule
+const FICHE = { ...SCENE, chaud: 0, aube: 1, az: 0, cadre: .9, zoom: 1, tour: .25, serre: .6 }; // la fiche : la même scène, où le matin se lève derrière la pièce
 const regard = f => tangage(f) + (FORMES[f].bas || FORMES[f].id === 'coupe' ? 0 : .10); // sur la fiche, l'œil monte : la lèvre s'ouvre et le sol se voit
 const tangage = f => FORMES[f].bas ? -.1 : FORMES[f].id === 'coupe' ? .36 : .18;
 const neutre = () => [4, 4, 4, 4, 4, 4];
 // Deux gestes de verrier : la pièce choisie décide du four ou du chalumeau, et des mots de chaque étape.
 const CANNE = { nom: 'À la canne, devant le four', aller: 'Passer au four', sortir: 'Sortir la pièce du four', duree: 10,
   chauffe: ['La canne plonge dans le four et cueille le verre en fusion.', 'Le verre tourne dans le four. Il passe du rouge à l’orange.', 'Il blanchit : le voilà souple comme du miel.'],
-  pret: 'Le verre est prêt. À vous de lui donner votre souffle.', retour: 'Beau souffle. La pièce retourne au four, elle rougit à nouveau.', encore: 'Elle est souple à nouveau. Soufflez quand vous voulez.', pontil: 'Le pontil prend la pièce par le fond.', coup: 'un coup sec la libère de la canne.', froid: 'Le col refroidit, une ligne le marque.', libre: 'Elle est libre, tenue par le pontil.', col: 'Le col s’ouvre au feu.', fin: 'Elle refroidit : sa couleur apparaît.' };
+  pret: 'Le verre est prêt. À vous de lui donner votre souffle.', retour: 'La pièce retourne au four, elle rougit à nouveau.', encore: 'Elle est souple à nouveau. Soufflez quand vous voulez.', pontil: 'Le pontil prend la pièce par le fond.', coup: 'un coup sec la libère de la canne.', froid: 'Le col refroidit, une ligne le marque.', libre: 'Elle est libre, tenue par le pontil.', col: 'Le col s’ouvre au feu.', fin: 'Elle refroidit : sa couleur apparaît.' };
 const FLAMME = { nom: 'Au chalumeau, dans la flamme', aller: 'Passer à la flamme', sortir: 'Sortir la pièce de la flamme', duree: 10,
   chauffe: ['Le tube de verre entre dans la flamme du chalumeau.', 'Il tourne sur lui-même. Son bout rougit et s’arrondit.', 'Il blanchit : le voilà souple comme du miel.'],
-  pret: 'Le verre est prêt. Soufflez dans le tube, votre pièce va naître.', retour: 'Beau souffle. La pièce retourne à la flamme, elle rougit à nouveau.', encore: 'Elle est souple à nouveau. Soufflez quand vous voulez.', pontil: 'Une baguette de verre prend la pièce par le fond.', coup: 'un coup sec la libère du tube.', froid: 'L’attache refroidit, une ligne la marque.', libre: 'Elle est libre, tenue par la baguette.', col: 'L’attache se forme à la flamme.', fin: 'Elle refroidit : sa couleur apparaît.' };
+  pret: 'Le verre est prêt. Soufflez dans le tube, votre pièce va naître.', retour: 'La pièce retourne à la flamme, elle rougit à nouveau.', encore: 'Elle est souple à nouveau. Soufflez quand vous voulez.', pontil: 'Une baguette de verre prend la pièce par le fond.', coup: 'un coup sec la libère du tube.', froid: 'L’attache refroidit, une ligne la marque.', libre: 'Elle est libre, tenue par la baguette.', col: 'L’attache se forme à la flamme.', fin: 'Elle refroidit : sa couleur apparaît.' };
 // Le décor se ramasse avant le souffle : la masse chaude roule sur la matière et l'emporte.
 const ROULER = ['', 'Elle roule sur les baguettes d’ivoire et les emporte.', 'Elle roule sur la fritte et ramasse les grains de couleur.', 'Elle roule sur les picots : chaque creux gardera une bulle d’air.', 'Elle roule sur la feuille d’or et l’emporte.', 'Elle roule sur la feuille d’argent et l’emporte.'];
 const geste = () => FORMES[piece.forme].flamme ? FLAMME : CANNE;
@@ -43,6 +44,7 @@ ${choix('forme', 'Forme', FORMES, (o, i) => vignette(i))}${choix('couleur', 'Cou
 <div class="cours" hidden><p class="oreille" aria-hidden="true"><span>${tactile ? 'Votre téléphone vous écoute' : 'Votre micro vous écoute'}</span><i></i></p><button type="button" class="bt feu pret" data-a="finir" disabled>Ma pièce est prête</button><button type="button" class="bt clair tenir">Maintenir pour souffler</button><a class="lien verif" href="diag-souffle.html">Vérifier mon micro</a></div></div>
 <div class="p-fiche"><p class="sur"></p><label class="nomme"><span class="cache">Nom de la pièce</span><input class="nom" maxlength="36" autocomplete="off" spellcheck="false"></label><figure class="empreinte" hidden><svg viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true"><path/></svg><figcaption>Votre souffle a signé la pièce : ${tactile ? 'touchez' : 'survolez'} la ligne</figcaption></figure><dl></dl><button type="button" class="bt feu" data-a="demander">Demander cette pièce à Mikaël</button><p class="promesse">Mikaël vous répond avec un prix et un délai. Il la souffle, puis elle refroidit lentement dans l’arche.</p><div class="deux"><button type="button" class="bt trait" data-a="partager">Partager</button><button type="button" class="bt trait" data-a="encore">Souffler une autre pièce</button></div><p class="retour" role="status"></p></div>`;
 S.insertAdjacentHTML('beforeend', '<button type="button" class="lien abreger" data-a="abreger" hidden>Voir ma pièce tout de suite</button>');
+$('.consigne').insertAdjacentHTML('beforebegin', `<p class="promis"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span><b>Avec votre bouche, dans le micro</b>, ou ${tactile ? 'au doigt' : 'à la souris'}</span></p>`);
 const dire = t => { const e = $('.consigne'); if (e.textContent === t) return; e.textContent = t; if (t && !calme) e.animate?.([{ opacity: 0, transform: 'translateY(12px)', filter: 'blur(5px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 750, easing: 'cubic-bezier(.16,1,.3,1)' }); };
 const battre = () => { if (!calme) $('.mesure b').animate?.([{ transform: 'scale(1)' }, { transform: 'scale(1.09)', color: '#ffd9a3' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' }); }; // le pendant visuel de la vibration
 const apres = (ms, f) => minuteurs.push(setTimeout(f, ms));
@@ -60,10 +62,10 @@ function aller(e) {
 // La pièce occupe l'espace laissé libre par le titre et le panneau.
 function cadrer() {
   ajuster(); if (!scene) return; const c = S.getBoundingClientRect(), p = $('.pan').getBoundingClientRect(), t = $('.entete').getBoundingClientRect(), large = c.width >= 900;
-  scene.redimensionner(c.width, c.height);
   const feu = etape === 'cueillir' || etape === 'souffler' || etape === 'reveler';
+  scene.plafond = feu ? 2 : 3; scene.redimensionner(c.width, c.height);
   const haut = large ? (feu ? 90 : 30) : t.bottom - c.top + 6, bas = large ? (etape === 'reveler' ? c.height * .85 : feu ? p.top - c.top - 14 : c.height - 40) : p.top - c.top - (etape === 'fiche' ? Math.min(44, (p.top - c.top) * .1) : 8), droite = large && !feu ? p.left - c.left : c.width;
-  const plate = !feu && etape !== 'fiche' && c.width > c.height && c.height < 600 && FORMES[piece.forme].id === 'coupe', zone = borne((bas - haut) / c.height, .25, 1) * (plate ? .76 : 1); // téléphone couché : la coupe, vue de haut, reste sous le titre
+  const plate = !feu && etape !== 'fiche' && c.width > c.height && c.height < 600 && FORMES[piece.forme].id === 'coupe', zone = borne((bas - haut) / c.height, .25, 1) * (plate ? .76 : !large && !feu && etape !== 'fiche' && bas - haut < 180 && FORMES[piece.forme].id === 'coupe' ? .86 : 1); // téléphone couché : la coupe, vue de haut, reste sous le titre
   scene.o.zone = zone; scene.o.zoneX = droite / c.width;
   scene.viser({ dy: .5 - (haut + bas) / 2 / c.height, dx: .5 - droite / 2 / c.width });
 }
@@ -105,7 +107,7 @@ addEventListener('popstate', () => {
 // ---------- Chauffer : l'idée fond, le verre entre dans le feu, rougit, blanchit, puis ressort ----------
 let fondre = 0, auFeu = 0, sorti = false, roule = 0; // auFeu : secondes passées dans le feu
 function cueillir() {
-  Object.assign(jeu, { g: 0, force: 0, doigt: 0, tenue: 0, chaud: 1.1, parts: [], nb: 0, actif: false, silence: 0, pret: false, enCours: false, feu: 0, duree: 0, sur: 0, plein: false, trace: [] }); entrer();
+  Object.assign(jeu, { g: 0, force: 0, doigt: 0, tenue: 0, chaud: 1.1, parts: [], nb: 0, g0: 0, actif: false, silence: 0, pret: false, enCours: false, feu: 0, duree: 0, sur: 0, plein: false, trace: [] }); entrer();
   const G = geste(), froid = G === FLAMME ? .12 : .55; auFeu = 0; sorti = false; roule = 0; scene.reste = 0; $('[data-a=passer]').textContent = G.sortir; $('.pan').style.setProperty('--br', 0);
   aller('cueillir'); dire(G.chauffe[0]); $('[data-a=passer]').focus({ preventScroll: true });
   scene.viser({ ...FEU, chaud: 1.1, tour: 1.1, feu: .8 }); fondre = 1;
@@ -168,9 +170,11 @@ function bloquer(e) {
   if (!calme) $('.blocage').animate?.([{ transform: 'translateY(14px)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)' }); // chaque nouvel essai se voit
 }
 function fermerMicro() { essai++; demande = false; micro?.fermer(); micro = null; jeu.mic = 0; jeu.doute = 0; jeu.actif = false; jeu.doigt = 0; const d = $('.pan').dataset; delete d.micro; delete d.ecoute; delete d.relais; }
+const centimetres = (g = jeu.g) => Math.max(g > 0 ? 1 : 0, Math.round(taille({ ...piece, g }) * (g < SEUIL ? g / SEUIL : 1)));
+const gagne = () => jeu.g - (jeu.g0 ?? 0) > .025 && (jeu.doigt || (jeu.doute || 0) < .4); // seul le verre gagné compte : une voix laisse la pièce à sa taille, et le texte neutre
+const franc = () => jeu.g - jeu.g0 > .08 && jeu.pic < .15; // l'éloge attend la fin du souffle : au banc, 58 souffles sur 60 le reçoivent, aucune voix, aucune musique (tests/voix-regle.mjs)
 function mesurer() {
-  const p = { ...piece, g: Math.max(jeu.g, 0) }, k = jeu.g < SEUIL ? jeu.g / SEUIL : 1;
-  $('.cm').textContent = Math.max(jeu.g > 0 ? 1 : 0, Math.round(taille(p) * k)); $('.jauge i').style.clipPath = `inset(0 ${(100 - jeu.g * 100).toFixed(1)}% 0 0)`; $('.pan').style.setProperty('--f', jeu.force.toFixed(2));
+  $('.cm').textContent = centimetres(); $('.jauge i').style.clipPath = `inset(0 ${(100 - jeu.g * 100).toFixed(1)}% 0 0)`; $('.pan').style.setProperty('--f', jeu.force.toFixed(2));
 }
 const pres = () => .8 + .26 * jeu.g; // au feu, on s'approche d'une petite pièce ; une grande garde de l'air autour d'elle
 // Appelé à chaque image : fait vivre le verre.
@@ -184,20 +188,21 @@ function vivre(dt) {
   if (jeu.doigt) { jeu.tenue += dt; } else jeu.tenue = 0;
   const main = jeu.doigt ? borne(jeu.tenue / .5) * borne((4.2 - jeu.tenue) / 1.6) : 0, f = Math.max(main, jeu.mic || 0);
   jeu.force += (f - jeu.force) * (1 - Math.exp(-dt * 12)); if (jeu.force < .02) jeu.force = 0;
-  const souffle = jeu.actif && jeu.force > .06;
+  const souffle = jeu.actif && jeu.force > .06; jeu.pic = Math.max(jeu.pic || 0, jeu.doigt ? 0 : jeu.doute || 0);
   if (souffle && jeu.g >= 1) { jeu.silence = 0; } // taille maximale : la pièce attend votre accord
   else if (souffle) {
-    if (!jeu.enCours) { jeu.enCours = true; jeu.duree = 0; jeu.nb++; navigator.vibrate?.(14); dire('Votre souffle est là : le verre grandit.'); }
+    if (!jeu.enCours) { jeu.enCours = true; jeu.duree = 0; jeu.nb++; jeu.g0 = jeu.g; jeu.dit = 0; jeu.pic = 0; }
     if (jeu.feu) { jeu.feu = 0; scene.viser({ loin: 0, az: .24, cadre: 1, feu: .5 }); } // souffler suffit à sortir la pièce du feu : chacun son rythme
-    jeu.silence = 0; const av = Math.floor(jeu.g * 6); croitre(jeu, dt); jeu.trace.push([jeu.force, dt]); const k = Math.min(5, Math.floor(jeu.g * 6)), q = jeu.parts[k] || (jeu.parts[k] = [0, 0]); q[0] += jeu.force * dt; q[1] += dt;
+    jeu.silence = 0; const av = Math.floor(jeu.g * 6); croitre(jeu, dt); if (!jeu.dit && jeu.doigt && gagne() && jeu.duree > .1) { jeu.dit = 1; navigator.vibrate?.(14); dire('Votre souffle est là : le verre grandit.'); } jeu.trace.push([jeu.force, dt]); const k = Math.min(5, Math.floor(jeu.g * 6)), q = jeu.parts[k] || (jeu.parts[k] = [0, 0]); q[0] += jeu.force * dt; q[1] += dt;
     if (k > av) { navigator.vibrate?.(22); battre(); }
   } else if (jeu.feu) { // la réchauffe : cinq secondes au feu, le verre rougit et s'assouplit
     jeu.feu += dt; jeu.chaud = Math.min(1.18, jeu.chaud + dt * .17);
     if (jeu.feu > 5) { jeu.feu = 0; scene.viser({ loin: 0, az: .24, cadre: 1, feu: .5 }); dire(jeu.g < SEUIL ? geste().encore : 'Encore un souffle pour l’agrandir, ou gardez cette taille.'); }
   } else {
     jeu.chaud = Math.max(.8, jeu.chaud - dt * .02);
-    if (jeu.enCours && (jeu.silence += dt) > .35) { jeu.enCours = false; if (jeu.g >= 1) { /* elle reste devant vous */ } else if (jeu.duree > .5) { jeu.feu = .001; dire(geste().retour); scene.viser({ loin: 1, az: 0, cadre: pres(), feu: .85 }); } }
+    if (jeu.enCours && (jeu.silence += dt) > .35) { jeu.enCours = false; if (jeu.g >= 1) { /* elle reste devant vous */ } else if (jeu.duree > .5 && gagne()) { const n = centimetres() - centimetres(jeu.g0); jeu.feu = .001; dire(`${n > 0 && franc() ? `Beau souffle : ${n} cm de plus. ` : ''}${geste().retour}`); scene.viser({ loin: 1, az: 0, cadre: pres(), feu: .85 }); } }
   }
+  if (jeu.feu && !jeu.doigt && jeu.g0 !== undefined && (jeu.doute || 0) > .5 && !gagne()) { jeu.feu = 0; scene.viser({ loin: 0, az: .24, cadre: 1, feu: .5 }); } // la voix se reconnaît parfois après coup : la pièce reste devant vous
   reprendre(jeu, jeu.doigt ? 0 : jeu.doute || 0, souffle, dt); // une voix ou une chanson reconnue après coup : le verre revient à sa taille d'avant
   // Un son qui n'est pas un souffle : on le dit, puis la consigne revient dès que le calme revient.
   if (souffle || jeu.feu) jeu.bruit = false;
@@ -233,56 +238,58 @@ function finir() {
   if (etape !== 'souffler') return; const G = geste(), ms = calme ? .12 : 1; departG = jeu.g; depart = [...scene.piece.emp]; piece.emp = empreinte(); piece.g = Math.round(borne(jeu.g, SEUIL) * 63) / 63; piece.ouv = 1; nom = nommer(piece); courbe = dessiner(jeu.trace);
   scene.lueur = 0; scene.mou = 0; ouvrir = 0; ouvre = false; aller('reveler'); dire(G.pontil); jeu.feu = 0; $('.pan').classList.remove('au-feu'); navigator.vibrate?.(20);
   scene.prise = 1; scene.viser({ chaud: .8, tour: .7, feu: .6, loin: 0, az: .24, cadre: 1.12, pont: 1, serre: .5 });
-  apres(1100 * ms, () => { dire(G.froid); scene.viser({ froid: 1, fil: 1, chaud: .6, tour: .35, gros: calme ? 0 : 1 }); });
+  apres(1100 * ms, () => { dire(G.froid); scene.viser({ froid: 1, fil: 1, chaud: .6, tour: .35, profil: 1 }); });
   apres(3000 * ms, () => {
     dire(`${tactile ? 'Touchez' : 'Cliquez'} la pièce : ${G.coup}`);
-    coup = () => { coup = null; retarder(); navigator.vibrate?.([35, 40, 12]); tinter(); scene.casser?.(); dire(G.libre); scene.elan = calme ? 0 : 2.2; scene.viser({ canne: 0 }); suite(G, ms); }; apres(3400 * ms, () => coup?.());
+    coup = () => { coup = null; retarder(); navigator.vibrate?.([35, 40, 12]); claquer(); scene.casser?.(); dire(G.libre); scene.viser({ ecart: 1 }); suite(G, ms); }; apres(3400 * ms, () => coup?.());
   });
 }
 function suite(G, ms) {
   apres(500 * ms, () => { $('.abreger').hidden = false; });
-  apres(950 * ms, () => scene.viser({ tourne: 1, gros: 0 }));
-  apres(2300 * ms, () => { dire(G.col); scene.viser({ loin: 1, az: .5, tangage: FORMES[piece.forme].bas ? -.34 : .46, chaud: 1.05, froid: 0, bris: 0, tour: 1.1, feu: .7, cadre: pres(), pince: G === CANNE ? 1 : 0 }); });
-  apres(3100 * ms, () => { ouvre = true; });
+  apres(1000 * ms, () => scene.viser({ canne: 0 })); // la canne s'écarte d'abord de quelques centimètres : les deux tiges et la cassure se lisent, puis elle sort
+  apres(1450 * ms, () => { scene.elan = calme ? 0 : 1.6; scene.viser({ tourne: 1, profil: 0 }); });
+  apres(2600 * ms, () => { dire(G.col); scene.viser({ loin: 1, az: .5, tangage: FORMES[piece.forme].bas ? -.34 : .46, chaud: 1.05, froid: 0, bris: 0, tour: 1.1, feu: .7, cadre: pres(), pince: G === CANNE ? 1 : 0 }); });
+  apres(3300 * ms, () => { ouvre = true; });
   apres(5000 * ms, () => scene.viser({ pince: 0 }));
-  apres(5900 * ms, () => scene.viser({ noir: 1 }));
+  apres(5900 * ms, () => { dire(''); scene.viser({ noir: 1 }); });
   apres(6450 * ms, () => { // coupe : la pièce est posée, la caméra part de loin et s'approche pendant que la couleur monte
     ouvrir = 1; scene.changer({ ouv: 1, emp: [...piece.emp], g: piece.g }); scene.viser({ ...SCENE, tangage: tangage(piece.forme), cadre: calme ? 1 : 1.5, noir: 1 }, true);
     scene.rythme = { cadre: .85, chaud: 1.1 }; scene.viser({ noir: 0, cadre: .98 }); dire(G.fin);
   });
   apres(7100 * ms, () => scene.viser({ chaud: 0 }));
-  apres(9300 * ms, () => { scene.rythme = { cadre: .8, chaud: 1.1, tangage: .9 }; scene.viser({ cadre: .74, tour: .9, tangage: tangage(piece.forme) + (FORMES[piece.forme].bas ? -.06 : .14) }); dire(`Voici ${nom}.`); }); // le regard s'approche de la lèvre et du décor
+  apres(9300 * ms, () => { scene.rythme = { cadre: .8, chaud: 1.1, tangage: .9 }; scene.viser({ cadre: .74, tour: .9, tangage: tangage(piece.forme) + (FORMES[piece.forme].bas ? -.06 : .14) }); dire(`Voici ${nom}.`); });
+  apres(10300 * ms, () => scene.viser({ aube: 1 })); // le regard s'approche de la lèvre et du décor
   apres(calme ? 1400 : 11300, montrerFiche);
 }
-const montrerFiche = () => { scene.voile = calme ? 0 : .3; fiche(true); };
+const montrerFiche = () => { scene.voile = 0; fiche(true); };
 const lien = () => { const u = new URL('sur-mesure.html', location.href); u.search = ''; u.searchParams.set('piece', afficher(coder(piece))); if (nom !== nommer(piece)) u.searchParams.set('nom', nom); if (courbe) u.searchParams.set('s', courbe.map(v => v.toString(32)).join('')); return u.href; };
 const resume = () => `« ${nom} » : ${decrire(piece)}.\nCode de création : ${afficher(coder(piece))}\nLa revoir en 3D : ${lien()}`;
 let vue = '';
 function remplir() {
   const t = resume(), p = document.getElementById('piece'); if (p) p.value = t;
-  const d = { id: FORMES[piece.forme].id, nom, desc: decrire(piece), taille: mesures(piece), code: afficher(coder(piece)), lien: lien(), vue };
+  const d = { id: FORMES[piece.forme].id, nom, desc: decrire(piece), taille: mesures(piece), cm: taille(piece), geste: geste().nom, code: afficher(coder(piece)), lien: lien(), vue };
   document.dispatchEvent(new CustomEvent('creation', { detail: d }));
   try { sessionStorage.piece = t; sessionStorage.creation = JSON.stringify(d); } catch (e) { /* stockage fermé : le champ suffit */ } }
 const PROMESSE = 'Mikaël vous répond avec un prix et un délai. Il la souffle, puis elle refroidit lentement dans l’arche.';
 function fiche(focus) {
-  ouvrir = 1; nee = !!focus; scene.changer({ ...piece, emp: [...piece.emp] }); scene.viser({ ...JOUR, soir: 1, cadre: .9, tangage: regard(piece.forme) }); vue = '';
+  ouvrir = 1; nee = !!focus; scene.changer({ ...piece, emp: [...piece.emp] }); scene.viser({ ...FICHE, tangage: regard(piece.forme) }); vue = '';
   $('.sur').textContent = [FORMES[piece.forme].n, COULEURS[piece.couleur].n.toLowerCase(), DECORS[piece.decor].n.toLowerCase()].join(', ');
-  const fo = window.FOURCHETTES?.[FORMES[piece.forme].id]; $('.promesse').textContent = fo ? `Entre ${fo[0]} et ${fo[1]} €. Mikaël vous confirme le prix et le délai.` : PROMESSE;
+  $('.promesse').textContent = window.BUDGET?.(FORMES[piece.forme].id, taille(piece)) ?? PROMESSE;
   $('.nom').value = nom; $('.empreinte').hidden = !courbe; if (courbe) $('.empreinte path').setAttribute('d', trait(courbe, 320, 40));
-  $('.p-fiche dl').innerHTML = [['Fabrication', geste().nom], ['Taille estimée', mesures(piece)], ['Code', afficher(coder(piece))]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  $('.retour').textContent = ''; history.replaceState(history.state, '', lien()); remplir(); aller('fiche'); if (focus && !calme) { S.classList.add('grand'); apres(1500, () => { S.classList.remove('grand'); cadrer(); }); } dire(`${nom} est née. ${decrire(piece)}.`); if (focus) { S.scrollIntoView({ block: 'start', behavior: 'instant' }); $('[data-a=demander]').focus({ preventScroll: true }); }
+  $('.p-fiche dl').innerHTML = [['Fabrication', geste().nom.replace(/(,.*)/, '<span>$1</span>')], ['Taille estimée', mesures(piece)], ['Code', afficher(coder(piece))]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('.retour').textContent = ''; history.replaceState(history.state, '', lien()); remplir(); aller('fiche'); if (focus && !calme) { S.classList.add('grand'); apres(1500, () => { S.classList.remove('grand'); cadrer(); }); apres(2700, rejouer); } dire(`${nom} est née. ${decrire(piece)}.`); if (focus) { S.scrollIntoView({ block: 'start', behavior: 'instant' }); $('[data-a=demander]').focus({ preventScroll: true }); }
   carte = null; apres(focus && !calme ? 2300 : 900, preparer);
 }
 // La carte à partager : 1080 × 1350, la pièce, son nom, l'atelier.
 async function preparer() {
   await document.fonts.load('800 80px Anybody').catch(() => 0); if (etape !== 'fiche') return;
   if (!vue) { vue = scene.photo(360, 450).toDataURL('image/jpeg', .86); remplir(); }
-  const c = scene.photo(1080, 1350), x = c.getContext('2d'); x.fillStyle = '#22100a'; x.textBaseline = 'alphabetic';
+  const c = scene.photo(1080, 1350), x = c.getContext('2d'); x.fillStyle = '#ffeedd'; x.textBaseline = 'alphabetic';
   let t = 92; do { x.font = `800 ${t}px Anybody, sans-serif`; t -= 4; } while (x.measureText(nom).width > 936 && t > 30);
   x.fillText(nom, 72, 1150); x.font = '500 32px Albert, sans-serif';
   x.fillText([FORMES[piece.forme].n, COULEURS[piece.couleur].n, DECORS[piece.decor].n].join(', '), 72, 1204);
   x.fillText(`Environ ${mesures(piece)}, ${afficher(coder(piece))}`, 72, 1248);
-  if (courbe) { x.save(); x.translate(72, 1268); x.fillStyle = COULEURS[piece.couleur].s === '#dcefed' ? '#22100a' : COULEURS[piece.couleur].s; x.fill(new Path2D(trait(courbe, 936, 54))); x.restore(); }
+  if (courbe) { x.save(); x.translate(72, 1268); x.fillStyle = '#ff9a5c'; x.fill(new Path2D(trait(courbe, 936, 54))); x.restore(); }
   x.font = '800 30px Anybody, sans-serif'; x.fillText('Glass Art Studio', 72, 90, 420); x.font = '500 28px Albert, sans-serif'; x.fillText('L’Hermitage, La Réunion', 72, 128, 420); // à gauche du fil
   carte = await new Promise(f => c.toBlob(f, 'image/jpeg', .92)); S.dataset.carte = '1';
 }
@@ -310,6 +317,13 @@ function demander() {
   v.animate([{ transform: `translate(${x - a.left}px,${y - a.top}px) scale(${l / a.width},${h / a.height})` }, { transform: 'none' }], { duration: 950, easing: 'cubic-bezier(.3,.9,.25,1)' }).finished.then(fin, fin);
   f.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 600 });
 }
+// Le souffle rejoué : la ligne se redessine pendant que sa lumière monte dans le verre, du premier au dernier instant.
+let rejeu = 0;
+function rejouer() {
+  if (!courbe || etape !== 'fiche') return; const n = ++rejeu, F = $('.empreinte'), t0 = performance.now(); F.classList.add('rejoue');
+  const pas = t => { const u = borne((t - t0) / 2600); if (n !== rejeu || etape !== 'fiche') { if (n === rejeu) F.classList.remove('rejoue'); return; } scene.litU = u; scene.lit = .35 + .65 * courbe[Math.min(31, Math.floor(u * 32))] / 31; F.style.setProperty('--u', u.toFixed(3)); if (u < 1) requestAnimationFrame(pas); else F.classList.remove('rejoue'); };
+  requestAnimationFrame(pas);
+}
 function encore() { garder(); vue = ''; try { sessionStorage.removeItem('creation'); sessionStorage.removeItem('piece'); } catch (e) { /* stockage fermé */ } document.dispatchEvent(new CustomEvent('creation', { detail: null })); history.replaceState(history.state, '', location.pathname); composer(); $('[data-o=forme]').click(); }
 
 // ---------- Gestes ----------
@@ -321,7 +335,7 @@ S.addEventListener('click', e => {
 S.addEventListener('change', e => { const m = /^s-(\w+)$/.exec(e.target.name || ''); if (m) choisir(m[1], +e.target.value); });
 $('.nom').addEventListener('input', e => { nom = e.target.value.trim() || nommer(piece); carte = null; ajuster(); history.replaceState(history.state, '', lien()); remplir(); retarder(); apres(700, preparer); });
 // Toucher la signature allume, dans le verre, l'anneau soufflé à cet instant.
-for (const t of ['pointerdown', 'pointermove']) $('.empreinte').addEventListener(t, e => { if (!scene) return; const q = $('.empreinte svg').getBoundingClientRect(); scene.litU = borne((e.clientX - q.left) / q.width); scene.lit = 1; $('.empreinte').style.setProperty('--u', scene.litU.toFixed(3)); });
+for (const t of ['pointerdown', 'pointermove']) $('.empreinte').addEventListener(t, e => { if (!scene) return; rejeu++; $('.empreinte').classList.remove('rejoue'); const q = $('.empreinte svg').getBoundingClientRect(); scene.litU = borne((e.clientX - q.left) / q.width); scene.lit = 1; $('.empreinte').style.setProperty('--u', scene.litU.toFixed(3)); });
 const tenir = $('.tenir'), presser = e => { e.preventDefault(); jeu.doigt = 1; tenir.classList.add('on'); }, lacher = () => { jeu.doigt = 0; tenir.classList.remove('on'); };
 tenir.addEventListener('pointerdown', presser); tenir.addEventListener('contextmenu', e => e.preventDefault());
 // Lecteur d'écran ou commande vocale : une activation simple vaut une expiration de trois secondes.
@@ -336,6 +350,13 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') lacher(); });
 // Toucher la pièce finie la fait tinter : plus elle est grande, plus la note est grave.
 let son;
+// Le coup sec : un claquement bref, puis le verre libéré qui chante à peine.
+function claquer() {
+  try { son = son || new (window.AudioContext || window.webkitAudioContext)(); son.resume(); } catch (e) { return; }
+  const t = son.currentTime + .01, n = Math.round(son.sampleRate * .09), b = son.createBuffer(1, n, son.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / son.sampleRate * 85);
+  const s = son.createBufferSource(), h = son.createBiquadFilter(), g = son.createGain(); s.buffer = b; h.type = 'highpass'; h.frequency.value = 1900; g.gain.value = .42; s.connect(h).connect(g).connect(son.destination); s.start(t);
+  [[4180, .09, .05], [6730, .06, .035], [2950, .03, .5]].forEach(([f, v, l]) => { const o = son.createOscillator(), a = son.createGain(); o.frequency.value = f; a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(1e-4, t + l); o.connect(a).connect(son.destination); o.start(t); o.stop(t + l + .02); });
+}
 function tinter() {
   try { son = son || new (window.AudioContext || window.webkitAudioContext)(); son.resume(); } catch (e) { return; }
   const f = 2600 * (9 / taille(piece)) ** .8 + 300, t = son.currentTime;
@@ -364,7 +385,7 @@ class SceneDessin {
   image(dt) {
     this.t += dt; for (const k in this.vise) this.a[k] = (this.a[k] ?? this.vise[k]) + (this.vise[k] - (this.a[k] ?? this.vise[k])) * (1 - Math.exp(-dt * 4));
     const { x, a, w, h } = this, v = silhouette(this.piece), [bx, by, bw, bh] = v.boite.split(' ').map(Number), H = FORMES[this.piece.forme].H, e = Math.min(h * (this.o.zone || 1) * .7 / H, w * (this.o.zoneX || 1) * .36 / FORMES[this.piece.forme].R), cx = w * (.5 - a.dx), cy = h * (.5 - a.dy), t = Math.min(1, a.chaud), c = COULEURS[this.piece.couleur].s;
-    x.setTransform(this.k, 0, 0, this.k, 0, 0); x.fillStyle = a.jour > .5 ? '#dceeea' : '#1a0b06'; x.fillRect(0, 0, w, h); x.save(); x.translate(cx, cy); if (a.pose < .5) x.scale(1, -1); x.scale(e, e); x.translate(0, -(by + bh / 2));
+    x.setTransform(this.k, 0, 0, this.k, 0, 0); x.fillStyle = a.jour > .5 ? '#dceeea' : a.aube > .5 ? '#d9b993' : '#1a0b06'; x.fillRect(0, 0, w, h); x.save(); x.translate(cx, cy); if (a.pose < .5) x.scale(1, -1); x.scale(e, e); x.translate(0, -(by + bh / 2));
     const g = x.createLinearGradient(bx, 0, bx + bw, 0), teinte = t > .3 ? '#ff7a1f' : c; g.addColorStop(0, teinte); g.addColorStop(.3, t > .3 ? '#ffd9a3' : '#ffffffcc'); g.addColorStop(.55, teinte); g.addColorStop(1, teinte); x.globalAlpha = .85; x.fillStyle = g; const p = new Path2D(v.d); x.fill(p); x.globalAlpha = 1; x.lineWidth = .025; x.strokeStyle = teinte; x.stroke(p); x.restore();
   }
   photo(w, h) { const c = document.createElement('canvas'), s = Object.assign(Object.create(SceneDessin.prototype), this, { canvas: c, x: c.getContext('2d'), w, h, k: 1, o: { zone: .7, zoneX: 1 }, a: { ...this.vise, dx: 0, dy: .055 }, vise: { ...this.vise, dx: 0, dy: .055 } }); c.width = w; c.height = h; s.image(0); return c; }
@@ -378,14 +399,17 @@ async function ouvrir3d() {
   try { if (args.has('dessin')) throw 0; const { SceneVerre } = await import('./souffle-scene.js'); scene = new SceneVerre(cv, { calme, niveau: args.has('q') ? +args.get('q') : undefined }); S.dataset.rendu = '3d'; }
   catch (e) { const n = cv.cloneNode(); cv.replaceWith(n); cv = n; scene = new SceneDessin(cv, {}); S.dataset.rendu = 'dessin'; }
   brancher(cv);
-  cv.addEventListener('webglcontextlost', () => { const n = cv.cloneNode(); scene.arreter(); const s = new SceneDessin(n, scene.o); s.changer(scene.piece); s.viser(scene.vise); cv.replaceWith(n); scene = s; S.dataset.rendu = 'dessin'; brancher(n); cadrer(); scene.demarrer(vivre); });
+  let vue = false, partie = false; // la 3D tourne seulement quand elle est à l'écran, dans un onglet visible
+  const veiller = () => vue && !document.hidden ? scene.demarrer(vivre) : scene.arreter();
+  cv.addEventListener('webglcontextlost', () => { if (partie) return; const n = cv.cloneNode(); scene.arreter(); const s = new SceneDessin(n, scene.o); s.changer(scene.piece); s.viser(scene.vise); cv.replaceWith(n); scene = s; S.dataset.rendu = 'dessin'; brancher(n); cadrer(); veiller(); });
   const p = decoder(args.get('piece'));
   if (/^[0-9a-v]{32}$/.test(args.get('s') || '')) courbe = [...args.get('s')].map(v => parseInt(v, 32));
-  if (p) { Object.assign(piece, p); nom = (args.get('nom') || '').slice(0, 36).trim() || nommer(piece); scene.changer({ ...piece, emp: [...piece.emp] }, true); scene.viser({ ...JOUR, soir: 1, cadre: .9, tangage: regard(p.forme) }, true); fiche(false); } else composer();
+  if (p) { Object.assign(piece, p); nom = (args.get('nom') || '').slice(0, 36).trim() || nommer(piece); scene.changer({ ...piece, emp: [...piece.emp] }, true); scene.viser({ ...FICHE, tangage: regard(p.forme) }, true); fiche(false); } else composer();
   cadrer(); scene.a && Object.assign(scene.a, scene.vise);
   new ResizeObserver(cadrer).observe(S);
-  new IntersectionObserver(x => { x.at(-1).isIntersecting && !document.hidden ? scene.demarrer(vivre) : scene.arreter(); }).observe(S);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { scene.arreter(); if (micro) { fermerMicro(); montrer('depart'); dire('Votre pièce vous attend. Reprenez votre souffle quand vous voulez.'); } } else scene.demarrer(vivre); });
+  new IntersectionObserver(x => { vue = x.at(-1).isIntersecting; veiller(); }).observe(S);
+  addEventListener('pagehide', e => { scene.arreter(); if (!e.persisted) { partie = true; scene.quitter?.(); } }); addEventListener('pageshow', e => { if (e.persisted) veiller(); });
+  document.addEventListener('visibilitychange', () => { veiller(); if (document.hidden) { if (micro) { fermerMicro(); montrer('depart'); dire('Votre pièce vous attend. Reprenez votre souffle quand vous voulez.'); } } });
   requestAnimationFrame(() => requestAnimationFrame(() => S.classList.add('prete')));
   window.__souffle = { get etape() { return etape; }, get piece() { return { ...piece, emp: [...piece.emp] }; }, get micro() { return micro ? micro.ouvert : false; }, get carte() { return carte; }, jeu, get scene() { return scene; }, code: () => afficher(coder(piece)) };
 }

@@ -93,6 +93,22 @@ export class Detecteur {
   }
 }
 
+// ---------- Rattrapage : sur un appareil chargé, le son manqué entre deux images est relu par pas de 33 ms ----------
+const N = 2048, PAS = .033, FEN = Float64Array.from({ length: N }, (_, i) => .42 - .5 * Math.cos(2 * Math.PI * i / N) + .08 * Math.cos(4 * Math.PI * i / N)), re = new Float64Array(N), im = new Float64Array(N);
+// Le même spectre que celui du navigateur (fenêtre de Blackman, décibels), calculé sur un extrait choisi.
+export function analyser(onde, sortie) {
+  for (let i = 0; i < N; i++) { re[i] = onde[i] * FEN[i]; im[i] = 0; }
+  for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { const x = re[i]; re[i] = re[j]; re[j] = x; } }
+  for (let l = 2; l <= N; l <<= 1) for (let k = 0; k < l / 2; k++) { const a = -2 * Math.PI * k / l, c = Math.cos(a), s = Math.sin(a); for (let u = k; u < N; u += l) { const v = u + l / 2, x = re[v] * c - im[v] * s, y = re[v] * s + im[v] * c; re[v] = re[u] - x; im[v] = im[u] - y; re[u] += x; im[u] += y; } }
+  for (let i = 0; i < N / 2; i++) sortie[i] = 20 * Math.log10(Math.hypot(re[i], im[i]) / N + 1e-9);
+}
+// long : les derniers échantillons entendus ; dt : secondes à relire. Rend la dernière mesure.
+export function rattraper(det, long, freq, dt, spectre) {
+  const pas = Math.round(freq * PAS), n = Math.max(1, Math.min(Math.floor((long.length - N) / pas) + 1, Math.round(dt / PAS))); let m;
+  for (let i = n - 1; i >= 0; i--) { const fin = long.length - i * pas, onde = long.subarray(fin - N, fin); analyser(onde, spectre); m = det.mesurer(onde, spectre, dt / n); }
+  return m;
+}
+
 // ---------- Micro refusé ou absent : une erreur lisible ----------
 const CADENAS = 'Autorisez le micro pour souffler : touchez le cadenas à gauche de l’adresse, puis Autorisations, Micro.';
 export class ErreurMicro extends Error {
@@ -139,18 +155,21 @@ export async function ecouter(suivi) {
     const delai = Math.round(performance.now() - debut), autorisation = await autorisationMicro(), infos = { detail: e.message || '', autorisation, avant: await avant, delai, politique };
     ctx?.close(); throw new ErreurMicro(e.name || 'Error', causeMicro({ name: e.name, ...infos }), { ...infos, sansInvite: delai < 300 });
   } finally { clearInterval(patience); }
-  const piste = flux.getAudioTracks()[0]; let source, an;
+  const piste = flux.getAudioTracks()[0]; let source, an, memoire;
   try {
     if (!ctx || ctx.state === 'closed') ctx = new (window.AudioContext || window.webkitAudioContext)();
     await Promise.race([ctx.resume(), new Promise(f => setTimeout(f, 600))]); // Safari peut laisser cette promesse en suspens
     an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; an.minDecibels = -140;
-    source = ctx.createMediaStreamSource(flux); source.connect(an);
+    source = ctx.createMediaStreamSource(flux); source.connect(an); memoire = ctx.createAnalyser(); memoire.fftSize = 32768; source.connect(memoire);
   } catch (e) { flux.getTracks().forEach(t => t.stop()); ctx?.close(); throw new ErreurMicro(e.name || 'Error', 'autre', { detail: e.message, autorisation: 'granted' }); }
-  const det = new Detecteur(ctx.sampleRate), onde = new Float32Array(2048), spectre = new Float32Array(1024);
-  let av = performance.now(), ouvert = true;
+  const det = new Detecteur(ctx.sampleRate), onde = new Float32Array(2048), spectre = new Float32Array(1024), long = new Float32Array(32768);
+  let av = performance.now(), son = ctx.currentTime, ouvert = true;
   const id = setInterval(() => {
-    const m = performance.now(), dt = Math.min(.5, (m - av) / 1000); av = m;
+    // Le temps se compte à l'horloge du son : chaque instant est lu une seule fois, même quand l'appareil prend du retard.
+    const m = performance.now(), s = ctx.currentTime, neuf = s - son; if (neuf < .02 && m - av < 250) return;
+    const dt = Math.min(.68, neuf < .02 ? (m - av) / 1000 : neuf); av = m; son = s;
     if (ctx.state !== 'running') ctx.resume().catch(() => 0);
+    if (dt > .05) { memoire.getFloatTimeDomainData(long); suivi(rattraper(det, long, ctx.sampleRate, dt, spectre), dt); return; }
     an.getFloatTimeDomainData(onde); an.getFloatFrequencyData(spectre);
     suivi(det.mesurer(onde, spectre, dt), dt);
   }, 33);
