@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept Tendance Bois · Terrasses, pergolas et menuiserie sur mesure à La Réunion</title>
+<meta name="description" content="Terrasses, decks, pergolas, claustras et mobilier en bois sur mesure. Concept Tendance Bois, L'Étang-Salé.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Concept Tendance Bois, L'Étang-Salé">
+<meta property="og:description" content="Terrasses, pergolas, claustras et mobilier en bois sur mesure à La Réunion.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/concept-tendance-bois/img/deck-vue-mer.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/concept-tendance-bois/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#fff4e6;--sable:#ceb797;--brun:#6f4e22;--nuit:#27190a;--texte:#3d2a13;--miel:#f0b45c;--rail:200px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--creme);color:var(--texte);font:400 17px/1.6 "Rethink Sans",system-ui,sans-serif}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.6rem);color:var(--nuit)}
+h3{font-size:1.3rem;line-height:1.25;font-weight:700;color:var(--nuit)}
+:focus-visible{outline:3px solid #b0651a;outline-offset:3px}
+.ctb-ruban{background:var(--nuit);color:var(--creme);font-size:14px;line-height:1.4;text-align:center;padding:9px 16px}
+.ctb-page{display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+/* rail */
+.ctb-rail{position:sticky;top:0;height:100vh;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--sable);z-index:20;background:var(--creme)}
+.ctb-logo{display:block;width:142px}
+.ctb-nav{display:flex;flex-direction:column}
+.ctb-nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;color:var(--brun);position:relative}
+.ctb-nav a::before{content:"";width:0;height:8px;background:var(--brun);margin-right:0;transition:width .3s,margin .3s}
+.ctb-nav a:hover::before,.ctb-nav a.ici::before{width:26px;margin-right:10px}
+.ctb-tel{font-weight:700;text-decoration:none;color:var(--nuit);min-height:44px;display:flex;align-items:center}
+.ctb-ouvrir{display:none}
+/* ouverture */
+.ctb-hero{position:relative;min-height:calc(100vh - 38px);display:flex;align-items:flex-end;overflow:hidden;background:var(--nuit);color:#fff}
+.ctb-fond{position:absolute;inset:0;overflow:hidden}
+.ctb-fond img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:ctbzoom 24s ease-out both}
+.ctb-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,17,6,.94) 0,rgba(28,17,6,.8) 42%,rgba(28,17,6,.12) 78%,rgba(28,17,6,0))}
+@keyframes ctbzoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+#ctb-copeaux{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ctb-dit{position:relative;padding:48px clamp(20px,5vw,72px) 56px;max-width:900px}
+.ctb-dit h1{font-size:clamp(2.5rem,6.6vw,5.4rem);text-shadow:0 2px 22px rgba(20,10,0,.5)}
+.ctb-dit p{font-size:clamp(1.06rem,1.6vw,1.28rem);max-width:35em;margin:20px 0 28px;text-shadow:0 1px 12px rgba(20,10,0,.6)}
+.ctb-actions{display:flex;flex-wrap:wrap;gap:12px}
+.ctb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;font:700 1rem/1.2 inherit;font-family:inherit;text-decoration:none;border:2px solid transparent;border-radius:3px;cursor:pointer;text-align:center;transition:background .2s,color .2s}
+.ctb-miel{background:var(--miel);color:var(--nuit)}.ctb-miel:hover{background:#ffcb7d}
+.ctb-trait{border-color:#fff;color:#fff;background:rgba(28,17,6,.55)}.ctb-trait:hover{background:#fff;color:var(--nuit)}
+/* sections */
+.ctb-sec{padding:clamp(64px,9vw,128px) clamp(20px,5vw,72px)}
+.ctb-intro{max-width:38em;margin-top:18px}
+/* etapes */
+.ctb-chantier{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:center}
+.ctb-scene{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sable)}
+.ctb-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.ctb-scene img.vu{visibility:visible}
+.ctb-lame{position:absolute;left:0;width:100%;height:12.6%;background-size:100% 794%;animation:ctbpose .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ctbpose{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.ctb-pas{list-style:none;margin:0;padding:0}
+.ctb-pas button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--sable);padding:16px 0;font:inherit;color:var(--texte);cursor:pointer;display:block}
+.ctb-pas li:last-child button{border-bottom:1px solid var(--sable)}
+.ctb-pas b{display:block;font-size:1.2rem;line-height:1.3;color:var(--brun)}
+.ctb-pas button[aria-pressed=true]{padding-left:18px;box-shadow:inset 8px 0 0 var(--brun)}
+.ctb-pas button[aria-pressed=true] b{color:var(--nuit)}
+/* realisations */
+.ctb-dehors{background:#f3e2c9}
+.ctb-duo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(20px,3vw,40px);margin-top:48px}
+.ctb-duo figure{margin:0}
+.ctb-cadre{overflow:hidden;aspect-ratio:4/3}
+.ctb-cadre img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+figure:hover .ctb-cadre img{transform:scale(1.035)}
+figcaption{padding-top:16px;max-width:36em}
+figcaption p{margin-top:6px}
+.g7{grid-column:span 7}.g5{grid-column:span 5}.g6{grid-column:span 6}.g12{grid-column:span 12}
+.haut .ctb-cadre{aspect-ratio:4/5}
+.g5.bas{align-self:end}
+.large{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+/* essences */
+.ctb-bois{background:var(--brun);color:var(--creme)}
+.ctb-bois h2{color:#fff}
+.ctb-bois dl{margin:44px 0 0}
+.ctb-bois dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 40px;padding:22px 0;border-top:1px solid rgba(255,244,230,.4);align-items:baseline}
+.ctb-bois dt{font-size:clamp(1.7rem,3.6vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.ctb-bois dd{margin:0;max-width:34em}
+/* plan */
+.ctb-plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);margin-top:44px;align-items:center}
+.ctb-plan fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}
+.ctb-plan legend,.ctb-plan label.t{font-weight:700;color:var(--nuit);padding:0;display:flex;justify-content:space-between;width:100%}
+.ctb-plan input[type=range]{width:100%;height:44px;accent-color:var(--brun);margin:0;display:block}
+.ctb-choix{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ctb-choix label{position:relative;cursor:pointer}
+.ctb-choix input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ctb-choix span{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--brun);border-radius:3px;font-weight:600;color:var(--brun)}
+.ctb-choix input:checked+span{background:var(--brun);color:#fff}
+.ctb-choix input:focus-visible+span{outline:3px solid #b0651a;outline-offset:3px}
+.ctb-dessin svg{display:block;width:100%;height:auto}
+.ctb-m2{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--nuit);font-variant-numeric:tabular-nums}
+.ctb-note{font-size:.95rem;margin-top:8px}
+.ctb-brun{background:var(--brun);color:#fff}.ctb-brun:hover{background:var(--nuit)}
+.ctb-ligne{border-color:var(--brun);color:var(--brun)}.ctb-ligne:hover{background:var(--brun);color:#fff}
+/* contact */
+.ctb-fin{background:var(--nuit);color:var(--creme)}
+.ctb-fin h2{color:#fff;max-width:15em}
+.ctb-coord{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 72px;margin-top:40px}
+.ctb-gros{display:inline-flex;align-items:center;min-height:48px;font-size:clamp(2rem,5.4vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;text-decoration:none;color:var(--miel);white-space:nowrap}
+.ctb-liens{margin:18px 0 0;padding:0;list-style:none}
+.ctb-liens a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.ctb-fin table{border-collapse:collapse;width:100%}
+.ctb-fin caption{text-align:left;font-weight:700;color:#fff;font-size:1.2rem;padding-bottom:10px}
+.ctb-fin th,.ctb-fin td{border-top:1px solid rgba(255,244,230,.25);padding:10px 0;text-align:left;font-weight:500}
+.ctb-fin td{text-align:right;font-variant-numeric:tabular-nums}
+.ctb-pied{background:var(--nuit);color:var(--sable);font-size:14px;text-align:center;padding:0 20px 28px}
+.ctb-pied p+p{margin-top:8px}
+@media(max-width:960px){
+ .ctb-page{display:block}
+ html{scroll-padding-top:84px}
+ .ctb-rail{height:auto;flex-direction:row;align-items:center;padding:8px 20px;border-right:0;border-bottom:1px solid var(--sable)}
+ .ctb-logo{width:104px}
+ .ctb-tel{display:none}
+ .ctb-ouvrir{display:block;min-height:44px;padding:8px 18px;background:var(--brun);color:#fff;border:0;border-radius:3px;font:700 1rem inherit;font-family:inherit;cursor:pointer}
+ .ctb-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--creme);padding:8px 20px 20px;border-bottom:1px solid var(--sable);box-shadow:0 18px 30px rgba(39,25,10,.18)}
+ .ctb-nav.la{display:flex}
+ .ctb-nav a{font-size:1.5rem;font-weight:800;min-height:56px;border-bottom:1px solid var(--sable)}
+ .ctb-hero{min-height:calc(100svh - 120px)}
+}
+@media(max-width:760px){
+ .ctb-chantier,.ctb-plan,.ctb-coord,.large{grid-template-columns:minmax(0,1fr)}
+ .g7,.g5,.g6{grid-column:span 12}
+ .haut .ctb-cadre{aspect-ratio:1}
+ .ctb-bois dl div{grid-template-columns:minmax(0,1fr)}
+ .ctb-dessin{order:-1}
+ .ctb-dit{padding-bottom:104px}
+ .ctb-fond::after{background:linear-gradient(to top,rgba(28,17,6,.94) 0,rgba(28,17,6,.8) 68%,rgba(28,17,6,.15) 92%,rgba(28,17,6,0))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#ctb-copeaux{display:none}}
+</style>
+</head>
+<body>
+<div class="ctb-ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Concept Tendance Bois</div>
+<div class="ctb-page">
+<header class="ctb-rail">
+  <a href="#accueil" class="ctb-logo"><img src="img/logo.png" alt="Concept Tendance Bois"></a>
+  <button class="ctb-ouvrir" type="button" aria-expanded="false" aria-controls="ctb-nav">Menu</button>
+  <nav class="ctb-nav" id="ctb-nav" aria-label="Rubriques">
+    <a href="#etapes">Les étapes</a><a href="#dehors">Dehors</a><a href="#dedans">Dedans</a><a href="#essences">Les bois</a><a href="#plan">Votre projet</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="ctb-tel" href="tel:+262692451367">0692 45 13 67</a>
+</header>
+<main>
+<section class="ctb-hero" id="accueil">
+  <div class="ctb-fond"><img src="img/deck-vue-mer.jpg" alt="Deck en Itauba et pergola face à l'océan, rénové par Concept Tendance Bois" fetchpriority="high"></div>
+  <canvas id="ctb-copeaux" aria-hidden="true"></canvas>
+  <div class="ctb-dit">
+    <h1>Le bois, du deck à la tête de lit.</h1>
+    <p>Terrasses, pergolas, claustras et mobilier sur mesure : depuis L'Étang-Salé, Concept Tendance Bois aménage vos extérieurs et vos intérieurs à La Réunion.</p>
+    <div class="ctb-actions"><a class="ctb-btn ctb-miel" href="#plan">Dessiner ma terrasse</a><a class="ctb-btn ctb-trait" href="#dehors">Voir les réalisations</a></div>
+  </div>
+</section>
+
+<section class="ctb-sec" id="etapes">
+  <h2>Du terrain brut à la terrasse</h2>
+  <p class="ctb-intro">Un même jardin, quatre moments du chantier. Touchez une étape et regardez la terrasse en Muiracatiara prendre forme.</p>
+  <div class="ctb-chantier">
+    <div class="ctb-scene" id="ctb-scene">
+      <img class="vu" src="img/etape-1-terrain.jpg" alt="Le terrain au départ du chantier, solives posées au sol">
+      <img src="img/etape-2-solivage.jpg" alt="Le solivage en bois installé sur ses plots">
+      <img src="img/etape-3-lames.jpg" alt="Les lames en cours de pose">
+      <img src="img/etape-4-terrasse.jpg" alt="La terrasse terminée devant les baies vitrées">
+    </div>
+    <ol class="ctb-pas" id="ctb-pas">
+      <li><button type="button" aria-pressed="true"><b>Le terrain</b>Le bois arrive, l'emplacement se dessine.</button></li>
+      <li><button type="button" aria-pressed="false"><b>Le solivage</b>Une structure robuste, sur plots réglables.</button></li>
+      <li><button type="button" aria-pressed="false"><b>Les lames</b>Le platelage en Muiracatiara avance, rang après rang.</button></li>
+      <li><button type="button" aria-pressed="false"><b>La terrasse</b>Finitions soignées, et la maison gagne une pièce dehors.</button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ctb-sec ctb-dehors" id="dehors">
+  <h2>Dehors, vivre plus grand</h2>
+  <div class="ctb-duo">
+    <figure class="g7"><div class="ctb-cadre"><img loading="lazy" src="img/deck-itauba.jpg" srcset="img/deck-itauba-760.jpg 760w, img/deck-itauba.jpg 1438w" sizes="(max-width:760px) 100vw, 55vw" alt="Deck en Itauba autour d'une piscine avec vue sur la mer"></div>
+      <figcaption><h3>Un deck rénové autour de la piscine</h3><p>Structure contrôlée et renforcée, bandes d'étanchéité sur le solivage, puis nouveau platelage en Itauba. Août 2026.</p></figcaption></figure>
+    <figure class="g5 bas haut"><div class="ctb-cadre"><img loading="lazy" src="img/extension-terrasse.jpg" srcset="img/extension-terrasse-760.jpg 760w, img/extension-terrasse.jpg 1079w" sizes="(max-width:760px) 100vw, 55vw" alt="Extension de terrasse en bois avec garde-corps noir et vue dégagée"></div>
+      <figcaption><h3>Une terrasse qui s'agrandit</h3><p>Lambourdage bois sur la structure métallique existante, pose des lames, découpes et ajustements. Décembre 2026.</p></figcaption></figure>
+    <figure class="g12 large"><div class="ctb-cadre"><img loading="lazy" src="img/pergola-pin.jpg" srcset="img/pergola-pin-760.jpg 760w, img/pergola-pin.jpg 1438w" sizes="(max-width:760px) 100vw, 55vw" alt="Sous-face en pin et poutres d'une pergola en bois"></div>
+      <figcaption><h3>Une pergola tout en bois</h3><p>Assemblages à entailles, sous-face en pin classe 4 et saturateur teinte miel. Un chéneau intégré récupère les eaux de pluie. Décembre 2026.</p></figcaption></figure>
+    <figure class="g6"><div class="ctb-cadre"><img loading="lazy" src="img/deck-sureleve.jpg" srcset="img/deck-sureleve-760.jpg 760w, img/deck-sureleve.jpg 1438w" sizes="(max-width:760px) 100vw, 55vw" alt="Deck en bois surélevé dans la continuité d'une maison"></div>
+      <figcaption><h3>Un deck surélevé</h3><p>Structure porteuse, solivage protégé et raccord avec la terrasse d'origine. Décembre 2026.</p></figcaption></figure>
+    <figure class="g6"><div class="ctb-cadre"><img loading="lazy" src="img/abris-jardin.jpg" srcset="img/abris-jardin-760.jpg 760w, img/abris-jardin.jpg 1438w" sizes="(max-width:760px) 100vw, 55vw" alt="Abris de jardin en bois à lames horizontales contre une maison"></div>
+      <figcaption><h3>Des abris contre la maison</h3><p>Lames horizontales, grandes portes, étagères à l'intérieur et ferrures noires. Octobre 2026.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="ctb-sec" id="dedans">
+  <h2>Dedans, la chaleur du bois</h2>
+  <div class="ctb-duo">
+    <figure class="g12 large"><div class="ctb-cadre"><img loading="lazy" src="img/chambre-limbali.jpg" srcset="img/chambre-limbali-760.jpg 760w, img/chambre-limbali.jpg 1438w" sizes="(max-width:760px) 100vw, 55vw" alt="Chambre blanche avec tête de lit en bois exotique Limbali"></div>
+      <figcaption><h3>Une chambre en Limbali</h3><p>Tête de lit, sommier encastré, chevets suspendus, habillage mural et encadrement de miroir : tout se répond, éclairages compris. Août 2026.</p></figcaption></figure>
+    <figure class="g5"><div class="ctb-cadre"><img loading="lazy" src="img/habillage-palette.jpg" srcset="img/habillage-palette-760.jpg 760w, img/habillage-palette.jpg 1438w" sizes="(max-width:760px) 100vw, 55vw" alt="Habillage mural en bois esprit palette dans des bureaux"></div>
+      <figcaption><h3>Un mur esprit palette</h3><p>Des nuances naturelles pour réchauffer les bureaux d'un cabinet à Saint-Denis. Octobre 2026.</p></figcaption></figure>
+    <figure class="g7"><div class="ctb-cadre"><img loading="lazy" src="img/claustra-bureaux.jpg" srcset="img/claustra-bureaux-760.jpg 760w, img/claustra-bureaux.jpg 1438w" sizes="(max-width:760px) 100vw, 55vw" alt="Claustra en bois aux lignes géométriques dans des bureaux"></div>
+      <figcaption><h3>Un claustra géométrique</h3><p>Dans les mêmes bureaux, il sépare les espaces et laisse circuler la lumière.</p></figcaption></figure>
+    <figure class="g12 large"><div class="ctb-cadre"><img loading="lazy" src="img/rangement-porte.jpg" srcset="img/rangement-porte-760.jpg 760w, img/rangement-porte.jpg 1438w" sizes="(max-width:760px) 100vw, 55vw" alt="Cloison de rangement en pin à lames horizontales et pentures noires"></div>
+      <figcaption><h3>Un rangement bien à l'abri</h3><p>Une cloison en pin traité classe 4 ajustée sous la poutre. Les lames se poursuivent sur la porte, relevées de pentures noires. Novembre 2026.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="ctb-sec ctb-bois" id="essences">
+  <h2>Quatre bois, quatre caractères</h2>
+  <dl>
+    <div><dt>Itauba</dt><dd>Bois exotique naturellement durable, adapté aux extérieurs réunionnais. Choisi pour le deck autour de la piscine.</dd></div>
+    <div><dt>Muiracatiara</dt><dd>Reconnu pour sa résistance aux intempéries, sa longévité et ses nuances naturelles. Choisi pour la terrasse sur plots.</dd></div>
+    <div><dt>Limbali</dt><dd>Un bois exotique qui contraste avec le blanc et le noir. Choisi pour la chambre sur mesure.</dd></div>
+    <div><dt>Pin classe 4</dt><dd>Un pin traité, clair et chaleureux. Choisi pour la sous-face de la pergola et la cloison de rangement.</dd></div>
+  </dl>
+</section>
+
+<section class="ctb-sec" id="plan">
+  <h2>Dessinez votre terrasse</h2>
+  <p class="ctb-intro">Donnez les dimensions, choisissez le bois : votre demande part déjà claire, prête pour l'étude et le devis personnalisé.</p>
+  <form class="ctb-plan" id="ctb-form">
+    <div>
+      <fieldset><label class="t" for="ctb-l">Longueur <output id="ctb-lo">5 m</output></label><input id="ctb-l" type="range" min="2" max="12" step="0.5" value="5"></fieldset>
+      <fieldset><label class="t" for="ctb-p">Profondeur <output id="ctb-po">3 m</output></label><input id="ctb-p" type="range" min="1.5" max="8" step="0.5" value="3"></fieldset>
+      <fieldset><legend>Le bois</legend><div class="ctb-choix">
+        <label><input type="radio" name="bois" value="Itauba" checked><span>Itauba</span></label>
+        <label><input type="radio" name="bois" value="Muiracatiara"><span>Muiracatiara</span></label>
+        <label><input type="radio" name="bois" value="à choisir avec vous"><span>À choisir ensemble</span></label></div></fieldset>
+      <fieldset><legend>La formule</legend><div class="ctb-choix">
+        <label><input type="radio" name="formule" value="fourniture et pose" checked><span>Fourniture et pose</span></label>
+        <label><input type="radio" name="formule" value="pose, j'ai déjà les matériaux"><span>J'ai déjà les matériaux</span></label></div></fieldset>
+    </div>
+    <div class="ctb-dessin">
+      <svg id="ctb-svg" viewBox="0 0 600 420" role="img" aria-label="Plan de votre terrasse vu de dessus"></svg>
+      <p class="ctb-m2" id="ctb-m2" aria-live="polite">15 m²</p>
+      <p class="ctb-note">Dessin indicatif, teintes comprises.</p>
+      <div class="ctb-actions" style="margin-top:20px"><a class="ctb-btn ctb-brun" id="ctb-wa" target="_blank" rel="noopener" href="https://wa.me/262692451367">Envoyer sur WhatsApp</a><a class="ctb-btn ctb-ligne" id="ctb-ml" href="mailto:ctb.reunion@gmail.com">Envoyer par e-mail</a></div>
+    </div>
+  </form>
+</section>
+
+<section class="ctb-sec ctb-fin" id="contact">
+  <h2>« Donnons vie à vos projets. »</h2>
+  <div class="ctb-coord">
+    <div><p>Une terrasse, une pergola, un rangement ou une chambre à imaginer ? Parlons-en.</p>
+      <a class="ctb-gros" href="tel:+262692451367">0692 45 13 67</a>
+      <ul class="ctb-liens"><li><a href="mailto:ctb.reunion@gmail.com">ctb.reunion@gmail.com</a></li><li><a href="https://www.instagram.com/concept_tendance_bois/" target="_blank" rel="noopener">Instagram : @concept_tendance_bois</a></li><li><a href="https://www.facebook.com/profile.php?id=61586572601586" target="_blank" rel="noopener">Facebook : Concept Tendance Bois</a></li></ul></div>
+    <table><caption>Horaires à L'Étang-Salé</caption><tbody><tr><th scope="row">Lundi au vendredi</th><td>8h – 17h</td></tr><tr><th scope="row">Samedi</th><td>9h – 15h</td></tr><tr><th scope="row">Dimanche</th><td>Fermé</td></tr></tbody></table>
+  </div>
+</section>
+<footer class="ctb-pied"><p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Concept Tendance Bois.</p>
+<p class="atma-credit" style="font-size:12px;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></footer>
+</main>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// menu
+var nav=$('ctb-nav'),ouv=document.querySelector('.ctb-ouvrir');
+function menu(o){nav.classList.toggle('la',o);ouv.setAttribute('aria-expanded',o);ouv.textContent=o?'Fermer':'Menu'}
+ouv.onclick=function(){menu(!nav.classList.contains('la'))};
+nav.onclick=function(e){if(e.target.closest('a'))menu(false)};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('la')){menu(false);ouv.focus()}});
+var liens=[].slice.call(nav.querySelectorAll('a'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)liens.forEach(function(a){a.classList.toggle('ici',a.hash==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+// etapes : la photo suivante se pose lame par lame
+var sc=$('ctb-scene'),im=[].slice.call(sc.querySelectorAll('img')),bt=[].slice.call($('ctb-pas').querySelectorAll('button')),cur=0,tm;
+function fixer(){sc.querySelectorAll('.ctb-lame').forEach(function(l){l.remove()});im.forEach(function(x,i){x.classList.toggle('vu',i===cur)})}
+bt.forEach(function(b,i){b.onclick=function(){
+ if(i===cur)return;clearTimeout(tm);fixer();cur=i;
+ bt.forEach(function(x,j){x.setAttribute('aria-pressed',j===i)});
+ if(calme)return fixer();
+ for(var k=0;k<8;k++){var l=document.createElement('div');l.className='ctb-lame';l.style.cssText='top:'+k*12.5+'%;background-image:url("'+im[i].src+'");background-position:0 '+k/7*100+'%;animation-delay:'+k*70+'ms';sc.appendChild(l)}
+ tm=setTimeout(fixer,1100)}});
+// plan
+var T={'Itauba':['#a9762f','#b98540','#9c6b29'],'Muiracatiara':['#8c4a26','#9d5a31','#7b3f20'],'à choisir avec vous':['#c3a67c','#ceb797','#b99a6e']};
+function n(v){return String(v).replace('.',',')}
+function plan(){
+ var L=+$('ctb-l').value,P=+$('ctb-p').value,f=$('ctb-form').elements,b=f.bois.value,m=n(Math.round(L*P*100)/100);
+ $('ctb-lo').textContent=n(L)+' m';$('ctb-po').textContent=n(P)+' m';$('ctb-m2').textContent=m+' m²';
+ var e=Math.min(520/L,350/P),w=L*e,h=P*e,x=(560-w)/2,y=(370-h)/2+6,r=Math.round(P/.145),t=h/r,s='';
+ for(var i=0;i<r;i++){var c=T[b],j=x+w*(.25+((i*37)%50)/100);
+  s+='<rect x="'+x+'" y="'+(y+i*t)+'" width="'+(j-x-.8)+'" height="'+(t-1)+'" fill="'+c[i%3]+'"/><rect x="'+(j+.8)+'" y="'+(y+i*t)+'" width="'+(x+w-j-.8)+'" height="'+(t-1)+'" fill="'+c[(i+1)%3]+'"/>'}
+ var q='font-family="Rethink Sans,sans-serif" font-size="20" font-weight="700" fill="#27190a" text-anchor="middle"';
+ s+='<path d="M'+x+' '+(y+h+12)+'H'+(x+w)+'M'+(x+w+12)+' '+y+'V'+(y+h)+'" stroke="#6f4e22" stroke-width="2"/><text x="'+(x+w/2)+'" y="'+(y+h+35)+'" '+q+'>'+n(L)+' m</text><text transform="translate('+(x+w+34)+' '+(y+h/2)+') rotate(-90)" '+q+'>'+n(P)+' m</text>';
+ $('ctb-svg').innerHTML=s;
+ var d='Bonjour, je souhaite un devis pour une terrasse en bois de '+n(L)+' m sur '+n(P)+' m ('+m+' m²). Bois : '+b+'. Formule : '+f.formule.value+'. Ma commune : ';
+ $('ctb-wa').href='https://wa.me/262692451367?text='+encodeURIComponent(d);
+ $('ctb-ml').href='mailto:ctb.reunion@gmail.com?subject='+encodeURIComponent('Projet de terrasse, '+m+' m²')+'&body='+encodeURIComponent(d)}
+$('ctb-form').addEventListener('input',plan);$('ctb-form').addEventListener('submit',function(e){e.preventDefault()});plan();
+// copeaux
+if(!calme){var cv=$('ctb-copeaux'),g=cv.getContext('2d'),W,H,A=[],vis=true;
+ function dim(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}dim();addEventListener('resize',dim);
+ for(var i=0;i<24;i++)A.push({x:Math.random(),y:Math.random(),r:3+Math.random()*5,v:.0004+Math.random()*.0007,a:Math.random()*6,s:.008+Math.random()*.014});
+ new IntersectionObserver(function(e){var o=vis;vis=e[0].isIntersecting;if(vis&&!o)requestAnimationFrame(tour)}).observe(cv);
+ function tour(){if(!vis)return;g.clearRect(0,0,W,H);g.lineWidth=1.8;
+  A.forEach(function(p){p.y+=p.v;p.a+=p.s;if(p.y>.62){p.y=-.03;p.x=Math.random()}
+   g.save();g.globalAlpha=.6*Math.max(0,1-p.y/.62);g.translate(p.x*W+Math.sin(p.a)*16,p.y*H);g.rotate(p.a);g.strokeStyle='#ffdca3';g.beginPath();g.arc(0,0,p.r,0,4.2);g.stroke();g.restore()});
+  requestAnimationFrame(tour)}
+ requestAnimationFrame(tour)}
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Concept Tendance Bois" defer></script>
+</body>
+</html>
