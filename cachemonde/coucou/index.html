@@ -92,6 +92,8 @@ async function demarrer() {
     ancre.onTargetLost = () => { vu = false; if (!salue) $("bulle").textContent = "📷 Vise la carte « Message secret »"; };
     await mind.start();
     camera = mind;
+    // carte maison : Pépin apparaît tout seul devant la caméra
+    setTimeout(() => { if (!salue) surEcran(); }, 6000);
     if (!salue) $("bulle").textContent = "📷 Vise la carte « Message secret »";
     const horloge = new THREE.Clock();
     renderer.setAnimationLoop(() => {
