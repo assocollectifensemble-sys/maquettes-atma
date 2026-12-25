@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pépin te fait coucou</title>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/icone-192.png">
+<meta name="theme-color" content="#a8d5e2">
+<style>
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#fbf3e4;color:#2f3e5c;font-family:Fredoka,system-ui,sans-serif}
+#zone{position:fixed;inset:0;overflow:hidden;isolation:isolate}
+.ecran{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#bas{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 16px calc(18px + env(safe-area-inset-bottom));pointer-events:none}
+#bas>*{pointer-events:auto}
+#bulle{background:#fffdf7;border-radius:18px;padding:10px 18px;font-size:20px;box-shadow:0 4px 18px #0003;text-align:center}
+.btn{display:block;width:min(340px,100%);border:0;border-radius:40px;padding:16px;font:600 21px Fredoka,system-ui,sans-serif;background:#d9653f;color:#fff;text-decoration:none;text-align:center;box-shadow:0 5px 0 #a8452a}
+.btn.clair{background:#fffdf7;color:#2f3e5c;box-shadow:0 4px 12px #0002;font-size:17px;padding:11px}
+h1{margin:0;font-size:32px;color:#b44e2d}#salut svg,#devant svg{width:min(300px,75vw);height:auto}
+#devant{position:fixed;left:0;right:0;top:18%;z-index:4;display:flex;justify-content:center;pointer-events:none}
+.bras{transform-origin:126px 104px;animation:coucou .8s ease-in-out infinite alternate}
+@keyframes coucou{from{transform:rotate(-22deg)}to{transform:rotate(16deg)}}
+[hidden]{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head><body>
+<div id="zone"></div>
+<div id="devant" hidden></div>
+<div class="ecran" id="accueil">
+  <h1>Quelqu'un t'attend !</h1><div id="salut"></div>
+  <button class="btn" id="voir">👋 Voir Pépin</button>
+</div>
+<div id="bas" hidden>
+  <div id="bulle">📷 Vise la carte « Message secret »</div>
+  <button class="btn clair" id="ici">✨ Faire apparaître Pépin ici</button>
+  <a class="btn" id="entrer" href="../" hidden>🚀 Entrer dans l'aventure</a>
+  <button class="btn clair" id="installer" hidden>📲 Mettre l'appli sur le téléphone</button>
+</div>
+<audio id="voix" src="coucou.mp3" preload="auto"></audio>
+<script src="../js/pepin.js"></script>
+<script type="module">
+const $ = id => document.getElementById(id);
+// Pépin SVG : le bras levé est regroupé pour pouvoir l'agiter
+const svg = window.PEPIN.coucou().replace(/(<path d="M126 104[^>]*\/><circle cx="146"[^>]*\/>)/, '<g class="bras">$1</g>');
+$("salut").innerHTML = svg; $("devant").innerHTML = svg;
+
+let invite = null, salue = false, pret = false, camera = null;
+const ios = /iPad|iPhone|iPod/.test(navigator.userAgent), installee = matchMedia("(display-mode: standalone)").matches;
+function proposerAppli() {
+  if (!pret || installee) return;
+  if (invite) $("installer").hidden = false;
+  else if (ios) { $("installer").hidden = false; $("installer").textContent = "📲 Partager ⬆️ puis « Sur l'écran d'accueil »"; }
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); invite = e; proposerAppli(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(() => {});
+$("installer").onclick = () => { if (invite) { invite.prompt(); invite = null; $("installer").hidden = true; } };
+
+function saluer() {
+  $("bulle").textContent = "Coucou ! Moi c'est Pépin 🦔";
+  $("voix").currentTime = 0; $("voix").play().catch(() => {});
+  if (salue) return; salue = true;
+  setTimeout(() => { $("entrer").hidden = false; $("ici").hidden = true; pret = true; proposerAppli(); window.__coucou = "pret"; }, 3500);
+}
+function surEcran() { $("devant").hidden = false; saluer(); }
+$("ici").onclick = surEcran;
+
+async function demarrer() {
+  // débloque le son pendant l'appui
+  const v = $("voix"); v.muted = true; v.play().then(() => { if (!salue) v.pause(); v.muted = false; }).catch(() => { v.muted = false; });
+  $("accueil").hidden = true; $("bas").hidden = false;
+  $("bulle").textContent = "Pépin arrive…";
+  try {
+    const THREE = await import("three");
+    const { MindARThree } = await import("./vendor/mindar-image-three.prod.js");
+    const mind = new MindARThree({ container: $("zone"), imageTargetSrc: "cible.mind", maxTrack: 1, uiLoading: "no", uiScanning: "no", uiError: "no",
+      filterMinCF: 0.0001, filterBeta: 0.001, warmupTolerance: 3, missTolerance: 10 });
+    const { renderer, scene, camera: cam } = mind;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    // 9 poses du bras, dessinées en textures
+    const poses = await Promise.all(Array.from({ length: 9 }, (_, i) => new Promise((ok, ko) => {
+      const s = svg.replace('<g class="bras">', `<g transform="rotate(${-22 + i * 4.75} 126 104)">`).replace("<svg", '<svg width="1120" height="1040"');
+      const img = new Image();
+      img.onload = () => { const c = document.createElement("canvas"); c.width = 1120; c.height = 1040; c.getContext("2d").drawImage(img, 0, 0, 1120, 1040);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; ok(t); };
+      img.onerror = ko; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+    })));
+    // cible : largeur 1, hauteur 1,414. Pépin debout sur la carte, penché vers l'enfant
+    const debout = new THREE.Group(); debout.position.set(0, -0.35, 0); debout.rotation.x = 0.5;
+    const pepin = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.25 * 13 / 14), new THREE.MeshBasicMaterial({ map: poses[4], transparent: true, depthTest: false, side: THREE.DoubleSide }));
+    pepin.position.set(0, 0.56, 0.02); debout.add(pepin);
+    const ancre = mind.addAnchor(0); ancre.group.add(debout);
+    let vu = false, taille = 0;
+    ancre.onTargetFound = () => { vu = true; window.__cible = "trouvee"; $("devant").hidden = true; saluer(); };
+    ancre.onTargetLost = () => { vu = false; if (!salue) $("bulle").textContent = "📷 Vise la carte « Message secret »"; };
+    await mind.start();
+    camera = mind;
+    if (!salue) $("bulle").textContent = "📷 Vise la carte « Message secret »";
+    const horloge = new THREE.Clock();
+    renderer.setAnimationLoop(() => {
+      const dt = Math.min(0.05, horloge.getDelta()), t = horloge.elapsedTime;
+      taille += ((vu ? 1 : 0) - taille) * Math.min(1, dt * 5);
+      debout.scale.setScalar(Math.max(0.001, taille));
+      pepin.material.map = poses[Math.round(4 + 4 * Math.sin(t * 6))];
+      pepin.position.y = 0.56 + 0.03 * Math.abs(Math.sin(t * 3));
+      renderer.render(scene, cam);
+    });
+  } catch (e) {
+    console.warn("ra", e);
+    surEcran();
+  }
+}
+$("voir").onclick = demarrer;
+</script>
+</body></html>
