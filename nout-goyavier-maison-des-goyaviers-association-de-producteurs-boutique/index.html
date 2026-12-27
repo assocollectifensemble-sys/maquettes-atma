@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nout Goyavier · La boutique de la Maison des Goyaviers</title>
+<meta name="description" content="Sorbets, coulis et goyaviers de La Plaine-des-Palmistes : composez votre panier et choisissez votre créneau de retrait à la Maison des Goyaviers.">
+<meta property="og:title" content="Nout Goyavier · La boutique du goyavier péi">
+<meta property="og:description" content="Une boutique en ligne imaginée pour les producteurs de la Maison des Goyaviers.">
+<meta property="og:url" content="https://maquettes.atma-digital.re/nout-goyavier-maison-des-goyaviers-association-de-producteurs-boutique/">
+<meta property="og:image" content="https://maquettes.atma-digital.re/nout-goyavier-maison-des-goyaviers-association-de-producteurs-boutique/img/goyavier-mur.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='12' fill='%23b0142c'/%3E%3Cpath d='M16 8q2-7 10-6-2 7-10 6' fill='%2324593a'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paytone;src:url(img/paytone.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Onest;src:url(img/onest.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--fruit:#b0142c;--nuit:#4a0716;--chair:#ffd9d2;--lait:#fff6f3;--feuille:#24593a;--pousse:#d7e8c4;--encre:#35101a;--doux:#6f3f49}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--lait);color:var(--encre);font:400 17px/1.55 Onest,system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:Paytone,Onest,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.6vw,3.1rem)}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--feuille);outline-offset:3px}
+.w{width:min(1160px,calc(100% - 36px));margin-inline:auto}
+.ruban{background:var(--feuille);color:#fff;text-align:center;font-size:14px;padding:8px 14px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:14px;border:2px solid var(--fruit);background:var(--fruit);color:#fff;font-weight:700;text-decoration:none;text-align:center;transition:background .2s,color .2s}
+.bt:hover{background:var(--nuit);border-color:var(--nuit)}
+.bt.clair{background:transparent;color:var(--fruit)}
+.bt.clair:hover{background:var(--fruit);color:#fff;border-color:var(--fruit)}
+/* accueil */
+.acc{background:var(--chair);padding:22px 0 0;overflow:hidden}
+.acc .g{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,5vw,70px);align-items:center}
+.logo{display:block;width:190px;background:#fff;border-radius:14px;padding:8px 12px}
+h1{font-size:clamp(2.5rem,6vw,4.7rem);color:var(--fruit);margin:26px 0 18px}
+.lead{font-size:1.14rem;max-width:33em}
+.bts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.etat{font-size:15px;color:var(--nuit);padding-bottom:34px}
+.etat b{color:var(--feuille)}
+.scene{position:relative;align-self:end;height:min(620px,76vh);min-height:500px}
+.scene>img{position:absolute;inset:0 0 70px;width:100%;height:calc(100% - 70px);object-fit:cover;border-radius:190px 190px 0 0}
+.fr{position:absolute;width:58px;height:58px;border:0;border-radius:50%;background:none;padding:6px;z-index:3}
+.fr svg{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 6px rgba(40,0,10,.4))}
+.fr:hover svg{transform:rotate(-8deg) scale(1.08)}
+.barq{position:absolute;left:50%;bottom:0;width:min(400px,94%);transform:translateX(-50%);z-index:2}
+.barq svg{display:block;width:100%}
+.barq text{font-family:Paytone,sans-serif}
+.dit{position:absolute;left:50%;bottom:26px;width:min(330px,78%);transform:translateX(-50%);text-align:center;font-size:15px;font-weight:700;line-height:1.3;color:var(--nuit);z-index:4}
+.dit button{border:0;background:none;padding:6px;min-height:44px;font-weight:700;color:var(--fruit);text-decoration:underline;text-underline-offset:3px}
+/* onglets */
+.ong{position:sticky;top:0;z-index:20;background:var(--nuit);color:#fff}
+.ong .w{display:flex;align-items:center;gap:10px;padding:10px 0}
+.ong nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.ong nav::-webkit-scrollbar{display:none}
+.ong nav a{white-space:nowrap;text-decoration:none;padding:11px 15px;border-radius:12px;font-weight:600;font-size:16px;color:#fff}
+.ong nav a:hover{background:rgba(255,255,255,.14)}
+.ong nav a.ici{background:var(--chair);color:var(--nuit)}
+.pan{flex:none;border:0;background:#fff;color:var(--nuit);border-radius:12px;min-height:46px;padding:8px 14px;font-weight:700}
+.pan b{display:inline-block;min-width:24px;background:var(--fruit);color:#fff;border-radius:12px;padding:0 6px;margin-left:4px;text-align:center}
+/* étal */
+.bloc{padding:clamp(56px,8vw,100px) 0}
+.tete{display:grid;grid-template-columns:1fr 1fr;gap:12px 50px;align-items:end;margin-bottom:34px}
+.etal{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.pr{grid-column:span 2;background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pr.xl{grid-column:span 3}
+.vis{aspect-ratio:4/3;width:100%;border:0;padding:0;display:block;overflow:hidden;background:var(--chair)}
+.vis img,.vis svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.vis:hover img,.vis:hover svg{transform:scale(1.04)}
+.pr .t{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pr h3{font-size:1.4rem;color:var(--fruit)}
+.pr .t p{color:var(--doux);font-size:16px}
+.pr .prix{font-weight:700;color:var(--encre)!important;margin-top:auto;padding-top:6px}
+.quand{font-size:14.5px;font-weight:600;color:var(--feuille)!important}
+/* route */
+.route{background:var(--feuille);color:#fff}
+.route .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px);align-items:center}
+.route .ph{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:end}
+.route .ph img{width:100%;object-fit:cover;border-radius:20px}
+.route .ph img:first-child{aspect-ratio:3/4}.route .ph img:last-child{aspect-ratio:3/4}
+.route p{margin-top:16px}
+.cinq{font-family:Paytone;font-size:clamp(3rem,8vw,5rem);line-height:1;color:var(--pousse);margin-top:22px!important}
+.route .bt{background:#fff;color:var(--feuille);border-color:#fff;margin-top:24px}
+.route .bt:hover{background:var(--pousse)}
+/* faits */
+.faits{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:0;margin:0;list-style:none}
+.faits b{display:block;font:400 clamp(2.6rem,6vw,4.4rem)/1 Paytone;color:var(--fruit);margin-bottom:8px}
+.src{font-size:14.5px;color:var(--doux);margin-top:26px}
+.an{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:46px}
+.an span{background:#fff;border-radius:8px;text-align:center;padding:14px 0;font-size:14px;font-weight:600}
+.an .m{background:var(--fruit);color:#fff}
+/* venir */
+.venir{background:var(--chair)}
+.venir .g{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,70px);align-items:center}
+.venir img{border-radius:22px;width:100%;aspect-ratio:5/4;object-fit:cover}
+.venir dl{margin:22px 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px}
+.venir dt{font-weight:700}.venir dd{margin:0;overflow-wrap:anywhere}
+/* offre */
+.offre .c{background:#fff;border:2px solid var(--fruit);border-radius:22px;padding:clamp(22px,4vw,44px)}
+.offre p{margin-top:14px;max-width:62ch}
+footer{background:var(--nuit);color:#fff;padding:34px 0 110px;font-size:15px}
+/* fenêtres */
+dialog{border:0;padding:0;color:var(--encre);background:var(--lait)}
+dialog::backdrop{background:rgba(74,7,22,.62)}
+#fiche{width:min(820px,calc(100% - 24px));border-radius:24px;max-height:92vh}
+#fiche .g{display:grid;grid-template-columns:1fr 1fr}
+#fiche .im{background:var(--chair);min-height:100%}
+#fiche .im img,#fiche .im svg{width:100%;height:100%;object-fit:cover;display:block}
+#fiche .t{padding:26px;display:flex;flex-direction:column;gap:14px}
+#fiche h2{font-size:1.9rem;color:var(--fruit)}
+.x{border:0;background:var(--chair);color:var(--nuit);border-radius:12px;min-height:44px;padding:6px 16px;font-weight:700;align-self:flex-end}
+#tiroir{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(480px,100%);max-width:none}
+#tiroir .i{padding:20px;display:flex;flex-direction:column;gap:16px;min-height:100%}
+#tiroir h2{font-size:1.7rem;color:var(--fruit)}
+.li{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px}
+.li small{display:block;color:var(--doux);font-size:14px}
+.q{display:flex;align-items:center;gap:4px;flex:none}
+.q button{width:44px;height:44px;border:0;border-radius:12px;background:var(--chair);color:var(--nuit);font-weight:700;font-size:20px}
+.q b{min-width:26px;text-align:center}
+.jo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;margin:0}
+.jo legend{font-weight:700;margin-bottom:8px}
+.jo label{position:relative;background:#fff;border:2px solid transparent;border-radius:12px;min-height:50px;display:grid;place-items:center;text-align:center;font-size:15px;font-weight:600;line-height:1.2;padding:6px;cursor:pointer}
+.jo input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+.jo label:has(:checked){border-color:var(--fruit);background:var(--chair)}
+.jo label:has(:focus-visible){outline:3px solid var(--feuille)}
+.ch{display:grid;gap:6px;font-weight:700}
+.ch input{font:inherit;font-weight:400;min-height:50px;border-radius:12px;border:2px solid #c9959f;background:#fff;color:var(--encre);padding:8px 14px;width:100%}
+.note{background:var(--pousse);color:#173b26;border-radius:14px;padding:12px 14px;font-size:15.5px}
+.bas{margin-top:auto;display:grid;gap:10px}
+.msg{color:var(--fruit);font-weight:700}
+@media(max-width:860px){
+ .acc .g,.route .g,.venir .g,.tete{grid-template-columns:1fr}
+ .etat{padding-bottom:0}.scene{height:520px;min-height:0}
+ .pr,.pr.xl{grid-column:span 3}
+ .an{grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:600px){
+ .pr,.pr.xl{grid-column:1/-1}.scene{height:460px}.dit{bottom:4px;font-size:14px}
+ .faits{grid-template-columns:1fr}
+ #fiche .g{grid-template-columns:1fr}#fiche .im{min-height:0;aspect-ratio:16/10;overflow:hidden}
+ .bts .bt{width:100%}.pan span{display:none}
+ .venir dl{grid-template-columns:1fr;gap:2px}.venir dd{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f0566a"/><stop offset=".45" stop-color="#b0142c"/><stop offset="1" stop-color="#5c0717"/></radialGradient>
+<symbol id="goy" viewBox="0 0 48 48"><circle cx="24" cy="26" r="20" fill="url(#gf)"/><path d="M17 9l3 4 4-6 4 6 3-4 1 7q-8 4-16 0z" fill="#3b5a2a"/><ellipse cx="16" cy="21" rx="4" ry="6" fill="#fff" opacity=".35" transform="rotate(25 16 21)"/></symbol>
+<symbol id="v-goyavier" viewBox="0 0 400 300"><rect width="400" height="300" fill="#ffd9d2"/><path d="M0 230h400v70H0z" fill="#f2b3ab"/><circle cx="160" cy="125" r="52" fill="#c92f45"/><circle cx="238" cy="125" r="52" fill="#d9485b"/><circle cx="199" cy="82" r="50" fill="#e26375"/><path d="M96 150h208l-26 104q-2 8-10 8H132q-8 0-10-8z" fill="#fff"/><path d="M96 150h208l-5 20H101z" fill="#24593a"/><use href="#goy" x="318" y="206" width="54" height="54"/><use href="#goy" x="36" y="214" width="46" height="46"/></symbol>
+<symbol id="v-tomate" viewBox="0 0 400 300"><rect width="400" height="300" fill="#ffe2bd"/><path d="M0 230h400v70H0z" fill="#f5c58c"/><circle cx="160" cy="125" r="52" fill="#d9501f"/><circle cx="238" cy="125" r="52" fill="#e8692f"/><circle cx="199" cy="82" r="50" fill="#f08347"/><path d="M96 150h208l-26 104q-2 8-10 8H132q-8 0-10-8z" fill="#fff"/><path d="M96 150h208l-5 20H101z" fill="#b0142c"/><ellipse cx="344" cy="226" rx="24" ry="32" fill="#b5301a"/><path d="M344 194q2-14 12-18" stroke="#24593a" stroke-width="5" fill="none"/><ellipse cx="56" cy="232" rx="20" ry="27" fill="#c23a1d"/><path d="M56 205q-2-12-10-15" stroke="#24593a" stroke-width="5" fill="none"/></symbol>
+<symbol id="v-jus" viewBox="0 0 400 300"><rect width="400" height="300" fill="#d7e8c4"/><path d="M0 236h400v64H0z" fill="#b5d198"/><path d="M146 52h108l-14 200q-1 8-9 8h-62q-8 0-9-8z" fill="#fff" opacity=".75"/><path d="M152 100h96l-11 148q0 5-6 5h-62q-6 0-6-5z" fill="#c92f45"/><path d="M152 100h96l-2 16h-92z" fill="#e26375"/><path d="M206 100l26-76" stroke="#24593a" stroke-width="8" stroke-linecap="round"/><use href="#goy" x="272" y="204" width="54" height="54"/><use href="#goy" x="78" y="210" width="46" height="46"/></symbol>
+</defs></svg>
+
+<div class="ruban">Maquette privée imaginée par <b>Aurélie et Jonathan · ATMA Digital</b></div>
+
+<header class="acc"><div class="w g">
+ <div>
+  <span class="logo"><img src="img/logo.webp" width="712" height="262" alt="Les Producteurs Nout'Goyaviers"></span>
+  <h1>Le goyavier péi, dans votre panier</h1>
+  <p class="lead">Sorbets, coulis et fruits de saison : choisissez en ligne, puis passez les chercher à la Maison des Goyaviers, à La Plaine-des-Palmistes.</p>
+  <div class="bts"><a class="bt" href="#etal">Choisir mes produits</a><a class="bt clair" href="#route">Cueillir sur la Route des Goyaviers</a></div>
+  <p class="etat" id="etat">Ouvert du lundi au vendredi, de 9h à 12h et de 13h30 à 16h</p>
+ </div>
+ <div class="scene" id="scene">
+  <img src="img/goyavier-mur.webp" width="1050" height="1400" alt="Une main présente une branche de goyavier et ses fruits mûrs">
+  <div class="barq"><svg viewBox="0 0 400 170" aria-hidden="true"><g id="tas"></g><path d="M14 62h372l-30 96q-3 10-14 10H58q-11 0-14-10z" fill="#fff"/><path d="M8 52h384q6 0 5 7l-2 11H5L3 59q-1-7 5-7z" fill="#f3dcd7"/></svg></div>
+  <p class="dit" id="dit" aria-live="polite">Goyaviers de La Plaine-des-Palmistes</p>
+ </div>
+</div></header>
+
+<div class="ong"><div class="w">
+ <nav aria-label="Rubriques"><a href="#etal">L'étal</a><a href="#route">La cueillette</a><a href="#filiere">Les producteurs</a><a href="#venir">Venir</a></nav>
+ <button class="pan" type="button" data-panier><span>Mon </span>panier <b id="nb">0</b></button>
+</div></div>
+
+<main>
+<section class="bloc" id="etal"><div class="w">
+ <div class="tete"><h2>L'étal de la Maison</h2><p>Les prix et formats prendront leur place ici dès que l'association les communique. La commande est une démonstration à essayer librement.</p></div>
+ <div class="etal">
+  <article class="pr xl" data-id="sorbet-goyavier"><button class="vis" type="button" aria-label="Voir le sorbet goyavier"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#v-goyavier"/></svg></button><div class="t"><h3>Sorbet goyavier</h3><p>Une pause fraîcheur aux saveurs péi, pour découvrir ou redécouvrir le goyavier.</p><p class="quand">À retirer à la Maison des Goyaviers</p><p class="prix">Prix à confirmer</p><button class="bt" type="button" data-plus>Ajouter au panier</button></div></article>
+  <article class="pr xl" data-id="sorbet-tomate"><button class="vis" type="button" aria-label="Voir le sorbet tomate arbuste"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#v-tomate"/></svg></button><div class="t"><h3>Sorbet tomate arbuste</h3><p>Une saveur originale, pour les curieux et les amoureux des produits locaux.</p><p class="quand">À retirer à la Maison des Goyaviers</p><p class="prix">Prix à confirmer</p><button class="bt" type="button" data-plus>Ajouter au panier</button></div></article>
+  <article class="pr" data-id="coulis"><button class="vis" type="button" aria-label="Voir le coulis de goyaviers"><img src="img/coulis.webp" width="1000" height="1297" alt="Deux bouteilles de coulis de goyaviers" loading="lazy"></button><div class="t"><h3>Coulis de goyaviers</h3><p>Bouteille de 335 g préparée par Les Gourmandises de Sonia.</p><p class="quand">Disponibilité à confirmer</p><p class="prix">Prix à confirmer</p><button class="bt" type="button" data-plus>Ajouter au panier</button></div></article>
+  <article class="pr" data-id="barquette"><button class="vis" type="button" aria-label="Voir la barquette de goyaviers frais"><img src="img/stand.webp" width="1000" height="888" alt="Barquettes de goyaviers frais sur un stand" loading="lazy"></button><div class="t"><h3>Goyaviers frais</h3><p>La barquette de fruits rouges, comme sur les stands du Marché des Goyaviers.</p><p class="quand">Récolte d'avril à août</p><p class="prix">Prix à confirmer</p><button class="bt" type="button" data-plus>Réserver pour la saison</button></div></article>
+  <article class="pr" data-id="jus"><button class="vis" type="button" aria-label="Voir le jus de goyavier"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#v-jus"/></svg></button><div class="t"><h3>Jus de goyavier</h3><p>Le fruit à boire bien frais, une fierté des producteurs de la Plaine.</p><p class="quand">Récolte d'avril à août</p><p class="prix">Prix à confirmer</p><button class="bt" type="button" data-plus>Réserver pour la saison</button></div></article>
+ </div>
+</div></section>
+
+<section class="bloc route" id="route"><div class="w g">
+ <div class="ph"><img src="img/sentier.webp" width="1000" height="750" alt="Promeneurs de dos sur un sentier entre les goyaviers" loading="lazy"><img src="img/feuillage.webp" width="800" height="1067" alt="Goyavier et ses fruits" loading="lazy"></div>
+ <div><h2>La Route des Goyaviers</h2><p>Panier en main, on récolte les petits fruits rouges, puis on découvre comment ils deviennent confitures, gelées et douceurs.</p>
+ <p class="cinq">5 €</p><p>par adulte, tarif publié par l'office de tourisme de l'Est. Dates fixées avec l'association, au rythme de la récolte.</p>
+ <button class="bt" type="button" id="cueil">Ajouter une place</button></div>
+</div></section>
+
+<section class="bloc" id="filiere"><div class="w">
+ <div class="tete"><h2>Derrière chaque fruit, des producteurs</h2><p>Nout Goyavier réunit des personnes qui font connaître le goyavier comme une culture à part entière et la valorisent, des exploitations agricoles à tout le territoire.</p></div>
+ <ul class="faits"><li><b>50</b>producteurs environ, réunis autour du goyavier</li><li><b>70 t</b>de goyaviers récoltées en 2024</li><li><b>2025</b>l'année d'ouverture de l'atelier de transformation</li></ul>
+ <p class="src">Chiffres : Le Quotidien de La Réunion, 25 mai 2026.</p>
+ <div class="an" role="img" aria-label="Saison du goyavier : d'avril à août"><span>janv.</span><span>févr.</span><span>mars</span><span class="m">avril</span><span class="m">mai</span><span class="m">juin</span><span class="m">juil.</span><span class="m">août</span><span>sept.</span><span>oct.</span><span>nov.</span><span>déc.</span></div>
+ <p class="src">En rouge, la saison du goyavier.</p>
+</div></section>
+
+<section class="bloc venir" id="venir"><div class="w g">
+ <img src="img/champ.webp" width="900" height="1020" alt="Parcelle de goyaviers au pied des montagnes" loading="lazy">
+ <div><h2>On vous attend à la Maison</h2>
+ <dl><dt>Adresse</dt><dd>2 avenue du Stade, 97431 La Plaine-des-Palmistes</dd><dt>Horaires</dt><dd>Du lundi au vendredi, 9h à 12h et 13h30 à 16h</dd><dt>Téléphone</dt><dd><a href="tel:+262693829690">06 93 82 96 90</a></dd><dt>E-mail</dt><dd><a href="mailto:lesproducteursnoutgoyavier@gmail.com">lesproducteursnoutgoyavier@gmail.com</a></dd></dl>
+ <div class="bts"><a class="bt" href="https://www.google.com/maps/search/?api=1&amp;query=Maison+des+Goyaviers+2+avenue+du+Stade+La+Plaine-des-Palmistes" target="_blank" rel="noopener">Ouvrir l'itinéraire</a><a class="bt clair" href="https://www.facebook.com/noutgoyavier974/" target="_blank" rel="noopener">Suivre sur Facebook</a></div></div>
+</div></section>
+
+<section class="bloc offre"><div class="w"><div class="c">
+ <h2>Cette boutique peut devenir la vôtre</h2>
+ <p>Nous l'avons imaginée à partir de vos publications. Vous validez les produits, les prix et les créneaux, et nous la mettons en ligne avec vous.</p>
+ <p><b>Dès 950 €, puis 19 €/mois</b> pour la maintenance, ou <b>59 €/mois</b> avec le suivi webmaster et le référencement (SEO).</p>
+</div></div></section>
+</main>
+<footer><div class="w">Nout Goyavier · Maison des Goyaviers, La Plaine-des-Palmistes. Maquette de démonstration. Photos : page Facebook de l'association. Sorbets et jus : illustrations.</div></footer>
+
+<dialog id="fiche" aria-labelledby="ft"><div class="g"><div class="im" id="fi"></div><div class="t"><button class="x" type="button" data-ferme>Fermer</button><h2 id="ft"></h2><p id="fd"></p><p class="note" id="fn"></p><p><b id="fp"></b></p><button class="bt" type="button" id="fa">Ajouter au panier</button></div></div></dialog>
+<dialog id="tiroir" aria-labelledby="tt"><div class="i" id="ti"></div></dialog>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var P={
+ 'sorbet-goyavier':{n:'Sorbet goyavier',d:"Le parfum emblème de l'association, présenté sur sa page le 28 octobre 2026.",i:'Pensez au sac isotherme : le sorbet voyage au frais, de la Maison à chez vous.'},
+ 'sorbet-tomate':{n:'Sorbet tomate arbuste',d:'La saveur surprise de la Maison, présentée le 29 octobre 2026.',i:'Pensez au sac isotherme : le sorbet voyage au frais, de la Maison à chez vous.'},
+ 'coulis':{n:'Coulis de goyaviers',d:'Bouteille de 335 g, préparée par Les Gourmandises de Sonia. À verser sur un dessert, une glace ou un fromage blanc.',i:"Composition et date à lire sur l'étiquette, à la remise du produit."},
+ 'barquette':{n:'Goyaviers frais',s:1,d:'Des petits fruits rouges et parfumés, cueillis dans les Hauts.',i:"Réservation pour la récolte, d'avril à août : l'association vous prévient dès les premiers fruits."},
+ 'jus':{n:'Jus de goyavier',s:1,d:'Le goyavier à boire bien frais.',i:"Réservation pour la récolte, d'avril à août : l'association vous prévient dès le premier pressage."},
+ 'cueillette':{n:'Route des Goyaviers, 1 adulte',s:1,p:5}
+};
+var pan={},etape=0,choix={},fiche=$('#fiche'),tir=$('#tiroir'),ti=$('#ti'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function total(){return Object.keys(pan).reduce(function(a,k){return a+pan[k]},0)}
+function maj(){$('#nb').textContent=total()}
+function plus(id,b){pan[id]=(pan[id]||0)+1;maj();if(b){var t=b.dataset.t||(b.dataset.t=b.textContent);b.textContent='Ajouté, '+pan[id]+' au panier';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=t},1800)}}
+function voir(id){var p=P[id],v=$('[data-id="'+id+'"] .vis').firstElementChild.cloneNode(true);$('#fi').replaceChildren(v);$('#ft').textContent=p.n;$('#fd').textContent=p.d;$('#fn').textContent=p.i;$('#fp').textContent='Prix à confirmer';var a=$('#fa');delete a.dataset.t;clearTimeout(a._t);a.textContent=p.s?'Réserver pour la saison':'Ajouter au panier';a.onclick=function(){plus(id,a)};fiche.showModal()}
+$$('.pr').forEach(function(c){var id=c.dataset.id;$('.vis',c).onclick=function(){voir(id)};$('[data-plus]',c).onclick=function(){plus(id,this)}});
+$('#cueil').onclick=function(){plus('cueillette',this)};
+$('[data-ferme]').onclick=function(){fiche.close()};
+[fiche,tir].forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+
+/* heure de La Réunion (UTC+4), jours fériés à date fixe */
+var FER=['1-1','5-1','5-8','7-14','8-15','11-1','11-11','12-20','12-25'];
+function reu(){return new Date(Date.now()+144e5)}
+function ouvre(d){var j=d.getUTCDay();return j>0&&j<6&&FER.indexOf((d.getUTCMonth()+1)+'-'+d.getUTCDate())<0}
+function dit(d,o){return d.toLocaleDateString('fr-FR',Object.assign({timeZone:'UTC'},o))}
+function jours(n){var r=[],d=reu();while(r.length<n){d=new Date(+d+864e5);if(ouvre(d))r.push(d)}return r}
+(function(){var d=reu(),m=d.getUTCHours()*60+d.getUTCMinutes(),o=ouvre(d)&&((m>=540&&m<720)||(m>=810&&m<960)),e=$('#etat'),b=document.createElement('b');
+ b.textContent=o?'La Maison est ouverte en ce moment. ':'Prochain retrait possible : '+dit(jours(1)[0],{weekday:'long',day:'numeric',month:'long'})+'. ';e.prepend(b)})();
+
+/* panier et commande */
+function el(h){ti.innerHTML=h;tir.scrollTop=0;var f=$('.x',ti);if(f)f.onclick=function(){tir.close()}}
+var haut=function(t){return '<button class="x" type="button">Fermer</button><h2 id="tt" tabindex="-1">'+t+'</h2>'};
+function net(s){var d=document.createElement('i');d.textContent=s;return d.innerHTML}
+function direct(){return Object.keys(pan).some(function(k){return !P[k].s})}
+function saison(){return Object.keys(pan).some(function(k){return P[k].s})}
+function somme(){var c=(pan.cueillette||0)*5,reste=Object.keys(pan).some(function(k){return !P[k].p});return c?(c+' €'+(reste?' + produits au prix à confirmer':'')):'Prix à confirmer par la Maison'}
+function lignes(){return Object.keys(pan).map(function(k){return pan[k]+' × '+P[k].n})}
+function vue(){
+ if(etape===0){
+  if(!total()){el(haut('Votre panier')+'<p>Votre panier attend ses premiers goyaviers.</p><div class="bas"><button class="bt" type="button" id="go">Voir l\'étal</button></div>');$('#go').onclick=function(){tir.close();$('#etal').scrollIntoView()};return}
+  el(haut('Votre panier')+Object.keys(pan).map(function(k){return '<div class="li"><div><b>'+P[k].n+'</b><small>'+(P[k].p?P[k].p+' € par adulte':'Prix à confirmer')+(P[k].s?', selon la récolte':'')+'</small></div><div class="q"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Retirer un : '+P[k].n+'">−</button><b>'+pan[k]+'</b><button type="button" data-k="'+k+'" data-d="1" aria-label="Ajouter un : '+P[k].n+'">+</button></div></div>'}).join('')+'<div class="bas"><p><b>Total : '+somme()+'</b></p><button class="bt" type="button" id="go">'+(direct()?'Choisir mon retrait':'Continuer')+'</button></div>');
+  $$('[data-k]',ti).forEach(function(b){b.onclick=function(){var k=b.dataset.k,d=+b.dataset.d;pan[k]+=d;if(pan[k]<1)delete pan[k];maj();vue();var m=$('[data-k="'+k+'"][data-d="'+d+'"]',ti)||$('#go',ti);m.focus()}});
+  $('#go').onclick=function(){etape=1;vue()};
+ }else if(etape===1){
+  var J=jours(6),H=['9h à 10h','10h à 11h','11h à 12h','13h30 à 14h30','14h30 à 16h'],h=haut(direct()?'Votre retrait':'Vos coordonnées');
+  if(direct())h+='<fieldset class="jo"><legend>Jour</legend>'+J.map(function(d,i){var t=dit(d,{weekday:'long',day:'numeric',month:'long'});return '<label><input type="radio" name="jour" value="'+t+'"'+((choix.jour?choix.jour===t:!i)?' checked':'')+'>'+dit(d,{weekday:'short',day:'numeric',month:'short'})+'</label>'}).join('')+'</fieldset><fieldset class="jo"><legend>Créneau</legend>'+H.map(function(t,i){return '<label><input type="radio" name="heure" value="'+t+'"'+((choix.heure?choix.heure===t:!i)?' checked':'')+'>'+t+'</label>'}).join('')+'</fieldset>';
+  if(saison())h+='<p class="note">Fruits, jus et cueillette suivent la récolte, d\'avril à août : l\'association vous prévient au bon moment.</p>';
+  h+='<label class="ch">Prénom<input id="pre" autocomplete="given-name" value="'+net(choix.nom||'').replace(/"/g,'&quot;')+'"></label><label class="ch">Téléphone<input id="tel" type="tel" inputmode="tel" autocomplete="tel" value="'+net(choix.tel||'').replace(/"/g,'&quot;')+'"></label><p class="msg" id="er" role="alert"></p><div class="bas"><button class="bt" type="button" id="go">Voir le récapitulatif</button><button class="bt clair" type="button" id="re">Revenir au panier</button></div>';
+  el(h);
+  function garde(){choix.nom=$('#pre').value.trim();choix.tel=$('#tel').value.trim();if(direct()){choix.jour=$('[name=jour]:checked').value;choix.heure=$('[name=heure]:checked').value}else{choix.jour=choix.heure=''}}
+  $('#re').onclick=function(){garde();etape=0;vue()};
+  $('#go').onclick=function(){garde();if(!choix.nom){$('#er').textContent='Indiquez votre prénom pour continuer.';$('#pre').focus();return}if(choix.tel.replace(/\D/g,'').length<10){$('#er').textContent='Indiquez un téléphone à 10 chiffres.';$('#tel').focus();return}etape=2;vue()};
+ }else if(etape===2){
+  el(haut('Tout est prêt ?')+lignes().map(function(l){return '<div class="li"><b>'+l+'</b></div>'}).join('')+(choix.jour?'<p><b>Retrait :</b> '+choix.jour+', de '+choix.heure+'<br>2 avenue du Stade, La Plaine-des-Palmistes</p>':'')+(saison()?'<p><b>Produits de saison :</b> l\'association vous prévient dès la récolte.</p>':'')+'<p><b>Total : '+somme()+'</b></p><p class="note">Paiement de démonstration : la commande est fictive et la page garde vos informations dans votre navigateur.</p><div class="bas"><button class="bt" type="button" id="go">Valider la commande d\'essai</button><button class="bt clair" type="button" id="re">Modifier</button></div>');
+  $('#re').onclick=function(){etape=1;vue()};$('#go').onclick=function(){etape=3;vue()};
+ }else{
+  el(haut('Merci '+net(choix.nom)+' !')+'<p>Votre commande d\'essai est complète.'+(choix.jour?' Sur la vraie boutique, la Maison la préparerait pour '+choix.jour+', de '+choix.heure+'.':' Sur la vraie boutique, la Maison vous préviendrait dès la récolte.')+'</p><p class="note">Côté association, chaque commande arriverait par e-mail avec les produits, le jour et le créneau.</p><div class="bas"><button class="bt" type="button" id="go">Recommencer l\'essai</button></div>');
+  pan={};choix={};etape=0;maj();$('#go').onclick=function(){tir.close();$('#etal').scrollIntoView()};
+ }
+ var t=$('#tt');if(etape)t.focus({preventScroll:true});
+}
+$$('[data-panier]').forEach(function(b){b.onclick=function(){etape=0;vue();tir.showModal()}});
+
+/* la barquette à remplir */
+var sc=$('#scene'),tas=$('#tas'),dt=$('#dit'),pos=[[14,20],[70,14],[42,30],[78,42],[10,46],[56,52]],n=0,idees=['sorbet-goyavier','coulis','sorbet-tomate'],tour=0;
+function fruit(x,y,s){return '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#goy"/></svg>'}
+function pose(){n=0;tas.innerHTML='';dt.textContent='Touchez les goyaviers pour remplir la barquette';pos.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='fr';b.setAttribute('aria-label','Cueillir le goyavier '+(i+1));b.style.left=p[0]+'%';b.style.top=p[1]+'%';b.innerHTML=fruit();b.onclick=function(){cueille(b)};sc.appendChild(b)})}
+function cueille(b){if(b._f)return;b._f=1;var i=n++,cx=[70,125,180,235,290,150][i],cy=[14,8,12,6,14,-22][i],suite=function(){var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#goy');u.setAttribute('x',cx);u.setAttribute('y',cy);u.setAttribute('width',58);u.setAttribute('height',58);tas.appendChild(u);var f=document.activeElement===b;b.remove();
+  var r=$$('.fr',sc);if(f&&r[0])r[0].focus({preventScroll:true});
+  if(tas.children.length<pos.length)dt.textContent=tas.children.length+' sur '+pos.length+' dans la barquette';
+  else{var id=idees[tour++%idees.length];dt.innerHTML='Barquette pleine ! <button type="button">Goûter : '+P[id].n+'</button>';$('button',dt).onclick=function(){voir(id);pose()}}};
+ if(calme||!b.animate)return suite();
+ var a=b.getBoundingClientRect(),z=$('.barq',sc).getBoundingClientRect(),k=z.width/400,dx=z.left+(cx+29)*k-(a.left+29),dy=z.top+(cy+29)*k-(a.top+29);
+ b.animate([{transform:'none'},{transform:'translate('+dx*.3+'px,-14px)',offset:.25},{transform:'translate('+dx+'px,'+dy+'px) rotate(200deg)'}],{duration:620,easing:'ease-in'}).onfinish=suite}
+pose();
+
+/* onglet actif */
+var L=$$('.ong nav a');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)L.forEach(function(a){var on=a.hash==='#'+e.target.id;a.classList.toggle('ici',on);if(on){a.setAttribute('aria-current','true');var nv=a.parentNode;nv.scrollTo({left:a.offsetLeft-nv.offsetLeft-20})}else a.removeAttribute('aria-current')})})},{rootMargin:'-30% 0px -60%'});L.forEach(function(a){io.observe($(a.hash))})}
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Nout Goyavier" defer></script>
+</body>
+</html>
