@@ -1,0 +1,346 @@
+/* ============================================================
+   V3.CSS — Croki v3, chargé après style.css
+   Un écran = une idée = un gros bouton en bas, sous le pouce.
+   Tout tient sans défiler dès 360 × 640.
+   Mouvements : transform et opacity uniquement.
+   ============================================================ */
+
+:root { --nuit: #12312c; --sortie: cubic-bezier(.22, 1, .36, 1); --trait: rgba(15, 107, 92, .16); }
+
+.ico { width: 26px; height: 26px; display: block; flex: none; }
+.demo svg, .dessin-oiseau, .dessin-chevre, .dessin-iguane, .dessin-croco, .dessin-seau, .dessin-panier { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------------- Structure : colonne pleine hauteur ---------------- */
+.topbar { background: var(--fond); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0; padding: calc(6px + var(--haut)) 10px 6px; max-width: 480px; margin: 0 auto; }
+.ecran { display: flex; flex-direction: column; padding: 8px 16px calc(16px + var(--bas)); }
+/* Bande + écran + pied de page remplissent exactement la hauteur du téléphone */
+body { display: flex; flex-direction: column; min-height: 100dvh; }
+.topbar, .credit-site { flex: none; width: 100%; }
+.topbar:not([hidden]) + .ecran, .ecran { flex: 1 0 auto; width: 100%; min-height: 0; padding-bottom: 10px; }
+.accueil { min-height: 0; }
+.ecran.entre > * { animation: entree .3s var(--sortie) both; }
+.ecran.entre > *:nth-child(n+2) { animation-delay: .04s; }
+@keyframes entree { from { opacity: 0; transform: translateY(12px); } }
+.deco { opacity: .5; }
+body:not([data-ecran="accueil"]) .decor { display: none; }
+
+.commande { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.commande .btn-geant { width: 100%; }
+.pile-boutons { margin: auto 0 0; padding-top: 14px; }
+.btn small { display: block; font-family: var(--texte); font-weight: 800; font-size: 16px; }
+.btn-geant { flex-direction: column; gap: 2px; min-height: 76px; }
+.btn-principal { background: var(--lagon); box-shadow: 0 5px 0 #094a40; }
+.btn-principal:active { box-shadow: 0 1px 0 #094a40; }
+.lien-discret { font-size: 16px; }
+.ico-btn { color: var(--lagon); }
+.consigne { margin: 2px 0 12px; text-align: center; font-family: var(--titre); font-weight: 500; font-size: 21px; line-height: 1.22; min-height: 2.44em; display: grid; place-items: center; text-wrap: balance; }
+.titre-defi { font-size: 27px; font-weight: 600; color: var(--lagon); text-align: center; text-wrap: balance; }
+.titre-fete { font-size: 32px; font-weight: 700; color: var(--corail); text-align: center; margin: 2px 0 10px; text-wrap: balance; }
+.petite-note { font-size: 14.5px; }
+
+/* ---------------- Bande du haut ---------------- */
+.mini-lettres span { border: 0; background: rgba(15, 107, 92, .1); color: var(--encre-douce); font-size: 17px; font-weight: 600; }
+.mini-lettres span.ici { background: var(--soleil-clair); color: #4a2a00; }
+.mini-lettres span.on { border: 0; font-size: 20px; animation: none; }
+.mini-lettres span.pose { animation: rebondit .45s var(--sortie); }
+.sac.recoit { animation: rebondit .4s var(--sortie); }
+
+/* ---------------- Croki parle ---------------- */
+.croki-dit { margin: 4px 0 10px; }
+.croki-dit.mini .croki-portrait { width: 66px; height: 82px; }
+.croki-dit.mini { margin: 0; flex: 1; min-width: 0; }
+.croki-portrait { animation: none; }
+.bulle-croki { box-shadow: none; border: 0; font-size: 18px; line-height: 1.35; }
+.mot-dore { animation: none; box-shadow: none; display: inline-block; transition: opacity .3s; }
+.mot-dore.pris { box-shadow: none; background: #ffeaa8; color: #6a3d00; }
+.mot-volant { transition: none; will-change: transform; }
+
+/* ---------------- Accueil ---------------- */
+.ecran-accueil { padding-top: calc(12px + var(--haut)); }
+.accueil { flex: 1; padding: 0; }
+.accueil-reglages { position: absolute; right: 12px; top: calc(12px + var(--haut)); z-index: 2; }
+.titre-geant { font-size: clamp(42px, 13.500vw, 58px); margin-top: 44px; text-shadow: none; text-wrap: balance; }
+.titre-geant span { display: block; font-size: .62em; font-weight: 600; transform: none; margin-bottom: 4px; }
+.accueil-scene { flex: 1; min-height: 190px; max-height: 380px; width: 100%; display: grid; place-items: center; margin: 10px 0; }
+.accueil-croki { height: 100%; max-height: 330px; min-height: 0; position: absolute; animation: salut 3s ease-in-out infinite; }
+.soleil { width: 330px; height: 330px; margin: -165px 0 0 -165px; animation-duration: 60s; }
+.accueil-phrase { margin: 0; font-size: 19px; font-weight: 700; text-wrap: balance; }
+.accueil .pile-boutons { margin-top: 0; }
+.reprise-lettres { display: flex; justify-content: center; gap: 6px; }
+.reprise-lettres span { width: 38px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(15, 107, 92, .12); color: var(--encre-douce); font: 600 20px var(--titre); }
+.reprise-lettres .on { background: var(--lagon); color: #fff; }
+
+/* ---------------- Choix des joueurs ---------------- */
+.ecran-joueurs { padding-top: calc(16px + var(--haut)); }
+.joueurs { flex: 1; display: flex; flex-direction: column; }
+.joueurs h1 { font-size: 30px; color: var(--lagon); text-align: center; margin: 22px 0 6px; text-wrap: balance; }
+.joueurs-film { border-radius: 24px; overflow: hidden; background: #ffe3a6; aspect-ratio: 640 / 290; }
+.joueurs-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.choix-mode { flex: 1; grid-template-columns: 1fr 1fr; max-height: 300px; margin: 14px 0 0; }
+.mode-carte { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; min-height: 180px; color: var(--lagon); box-shadow: 0 5px 0 var(--trait); border: 2px solid var(--trait); }
+.mode-carte .ico { width: 72px; height: 72px; stroke-width: 1.600; }
+.mode-carte b { font-size: 25px; }
+
+/* ---------------- 1. La carte ---------------- */
+.cherche { display: flex; align-items: center; gap: 8px; min-height: 132px; }
+.cherche-texte { flex: 1; min-width: 0; }
+.cherche-texte p { margin: 0 0 4px; font-weight: 800; font-size: 17px; color: var(--encre-douce); }
+.cherche-texte h1 { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 600; }
+.cherche-texte h1 b { flex: none; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 44px; font-weight: 700; background: color-mix(in srgb, var(--c) 80%, #000); }
+.cherche-dessin { position: relative; flex: none; width: 122px; height: 124px; margin: 0; display: grid; place-items: center; }
+.cherche-dessin > :first-child { width: 116px; max-height: 108px; margin: 0; }
+.cherche-dessin > svg:first-child { height: 104px; }
+.cherche-dessin figcaption { position: absolute; bottom: 0; right: 0; font-size: 12.500px; font-weight: 800; color: var(--encre-douce); background: var(--fond); padding: 0 6px; border-radius: 6px; }
+.duo { display: flex; justify-content: center; }
+.duo svg { width: 58px; height: 74px; }
+.duo svg:last-child { transform: scaleX(-1); }
+
+.plan-vue { flex: 1; position: relative; display: block; width: 100%; min-height: 220px; padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: #dfeccf; cursor: zoom-in; margin-top: 8px; }
+.plan-feuille { position: relative; }
+.plan-feuille img { display: block; width: 100%; max-width: none; }
+.plan-vue .plan-feuille { position: absolute; left: 0; top: 0; width: 230%; }
+.repere { position: absolute; display: grid; place-items: center; border-radius: 50%; font-style: normal; }
+.repere.fait { width: 24px; height: 24px; margin: -12px 0 0 -12px; background: var(--lagon); color: #fff; }
+.repere.fait .ico { width: 16px; height: 16px; stroke-width: 3.500; }
+.repere.cible { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: color-mix(in srgb, var(--c) 80%, #000); color: #fff; border: 4px solid #fff; z-index: 2; box-shadow: 0 4px 12px rgba(0, 0, 0, .3); }
+.repere.cible b { font: 700 28px/1 var(--titre); }
+.repere.cible::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 5px solid var(--corail); animation: onde 1.8s var(--sortie) infinite; }
+@keyframes onde { from { transform: scale(1); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+.plan-loupe { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--lagon); padding: 8px 14px 8px 10px; }
+.plan-loupe .ico { width: 20px; height: 20px; }
+.plan-zoom { position: relative; margin-bottom: 12px; }
+.plan-zoom.zoome .plan-feuille { width: 240%; }
+.plan-zoom.zoome img { width: 100%; }
+.plan-zoom:not(.zoome) .repere.cible { width: 36px; height: 36px; margin: -18px 0 0 -18px; border-width: 3px; }
+.plan-zoom:not(.zoome) .repere.cible b { font-size: 19px; }
+.plan-zoom:not(.zoome) .repere.fait { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+.plan-zoom:not(.zoome) .repere.fait .ico { width: 11px; height: 11px; }
+
+/* ---------------- 2. La question ---------------- */
+.question { flex: 1; display: flex; flex-direction: column; }
+.question-tete { display: flex; align-items: flex-end; gap: 4px; }
+.question-animal { display: none; }
+.question h1 { font-size: 26px; font-weight: 600; margin: 20px 0 16px; text-wrap: balance; }
+.options { gap: 12px; }
+.option { min-height: 68px; font-size: 18px; border: 2px solid var(--trait); background: #fff; line-height: 1.25; }
+.option.faux { opacity: 1; background: #ffe9e9; color: #7d5a55; }
+.opt-lettre { width: 38px; height: 38px; background: color-mix(in srgb, var(--c) 22%, #fff); }
+.option.juste { animation: none; }
+.question .indice { font-size: 18px; min-height: 2.6em; text-wrap: balance; }
+.aide-compte { display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 24px var(--titre); }
+.aide-compte button { height: 60px; padding: 4px 12px 4px 8px; border: 2px solid var(--trait); border-radius: 18px; background: #fff; display: flex; align-items: center; gap: 6px; cursor: pointer; touch-action: manipulation; }
+.aide-compte svg.dessin-oiseau { width: 36px; height: 42px; }
+.aide-compte output { min-width: 1.5em; text-align: center; font-size: 30px; }
+.aide-compte .zero { padding: 0 13px; border: 0; background: none; color: var(--encre-douce); }
+.aide-legende { text-align: center; margin: 6px 0 14px; font-size: 15px; color: var(--encre-douce); }
+
+.volet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; max-width: 480px; margin: 0 auto; padding: 20px 16px calc(18px + var(--bas)); display: flex; flex-direction: column; gap: 14px; background: var(--fond); border-radius: 30px 30px 0 0; box-shadow: 0 0 0 100vmax rgba(18, 49, 44, .45); }
+.ecran > .volet, .ecran.entre > .volet { animation: volet .36s var(--sortie) both; }
+@keyframes volet { from { transform: translateY(100%); } }
+.volet .croki-dit { align-items: flex-end; }
+.roles { margin: 0; gap: 8px; }
+.roles p { margin: 0; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, var(--c) 16%, #fff); font-size: 16px; line-height: 1.25; }
+.roles b { display: block; font: 600 18px var(--titre); }
+
+/* ---------------- 3. Le défi ---------------- */
+.zone-defi { flex: 1; display: flex; flex-direction: column; margin-top: 4px; }
+.zone-photo { margin-top: 0; flex: 1; display: flex; flex-direction: column; }
+.secours { min-height: 48px; padding: 8px 18px; border: 2px solid transparent; border-radius: 16px; background: none; color: var(--lagon); font: 700 17px var(--texte); cursor: pointer; touch-action: manipulation; }
+.secours:disabled { opacity: .4; }
+.secours.vif { background: var(--soleil-clair); color: #4a2a00; animation: rebondit .4s var(--sortie); }
+.viseur, .bassin, .voliere, .feuillage, .scene-paon, .scene-maki, .ciel-oie, .scene-seau, .tri-scene, .scene-pose { border: 0; box-shadow: none; border-radius: 28px; }
+.bassin, .voliere, .feuillage, .ciel-oie, .scene-seau { flex: 1; aspect-ratio: auto; width: 100%; min-height: 300px; height: auto; max-height: 560px; }
+.viseur { width: min(100%, 54dvh); }
+.nombre, .choix-nombres button { box-shadow: 0 4px 0 #d7cbb6; }
+
+/* La main (ou le téléphone) qui montre le geste */
+.demo { position: absolute; left: 50%; top: 50%; width: 54px; height: 60px; pointer-events: none; z-index: 5; transition: opacity .25s; }
+.demo.vue { opacity: 0; }
+.demo svg { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .3)); }
+.demo-tape svg { animation: demo-tape 1.3s ease-in-out infinite; }
+@keyframes demo-tape { 0%, 100% { transform: translate(6px, 14px); } 45% { transform: translate(-6px, 0) scale(.88); } }
+.demo-glisse { margin-left: -27px; }
+.demo-glisse svg { animation: demo-glisse 1.8s ease-in-out infinite; }
+@keyframes demo-glisse { 0%, 100% { transform: translateX(-84px); } 50% { transform: translateX(84px); } }
+.demo-penche, .demo-secoue { width: 48px; height: 84px; margin: -42px 0 0 -24px; }
+.demo-penche svg { animation: demo-penche 1.8s ease-in-out infinite; }
+@keyframes demo-penche { 0%, 100% { transform: rotate(-32deg); } 50% { transform: rotate(32deg); } }
+.demo-secoue svg { animation: demo-secoue .5s ease-in-out infinite; }
+@keyframes demo-secoue { 0%, 100% { transform: translateY(-9px) rotate(-6deg); } 50% { transform: translateY(9px) rotate(6deg); } }
+
+/* Croco */
+.yeux { width: 112px; height: 76px; }
+.compteur-bulle { box-shadow: none; }
+
+/* Paon */
+.scene-paon { flex: 1; display: flex; flex-direction: column; justify-content: center; max-height: 480px; }
+.jauge-roue { height: 14px; background: rgba(18, 49, 44, .12); }
+.jauge-roue i, .jauge-vert i, .jauge-seau i { width: 100%; transform: scaleX(0); transform-origin: left; transition: transform .2s; background: var(--lagon-clair); border-radius: 0; }
+.jauge-roue.pleine { visibility: hidden; }
+.cherche-dessin .paon, .question-animal .paon { width: 122px; }
+
+/* Maki */
+.scene-maki { flex: 1; display: flex; flex-direction: column; justify-content: center; max-height: 420px; }
+.scene-maki .maki { width: min(230px, 34dvh); }
+.ecran-defi .commande { width: 100%; }
+.pads { width: 100%; margin-top: 0; }
+.cherche-dessin .maki-svg { height: 108px; }
+.scene-pose { position: relative; flex: 1; display: grid; place-items: center; background: #ffe3a6; max-height: 480px; }
+.scene-pose > svg { width: min(74%, 280px); height: auto; }
+.rebours { position: absolute; right: 22px; top: 14px; margin: 0; min-width: 1em; text-align: center; }
+
+/* Jumelles */
+.btn-zoom { position: absolute; right: 12px; bottom: 12px; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #fff; color: var(--lagon); font: 700 20px var(--titre); z-index: 3; }
+.compteurs-jumelles span { display: flex; justify-content: center; gap: 4px; min-width: 0; padding: 6px 12px; box-shadow: none; }
+.compteurs-jumelles i { width: 32px; height: 36px; opacity: .25; filter: grayscale(1); }
+.compteurs-jumelles i.on { opacity: 1; filter: none; animation: rebondit .35s var(--sortie); }
+.rangee-boutons-compte { width: 100%; }
+.voliere::before { display: none; }
+.branches { position: absolute; inset: 0; width: 100%; height: 100%; }
+.oiseau { width: 64px; height: 72px; margin: -40px 0 0 -32px; background: none; border-radius: 16px; line-height: 1; animation: sautille 3s var(--d) ease-in-out infinite; }
+.oiseau.bleu { filter: none; }
+.oiseau > .dessin-oiseau { width: 56px; height: 64px; margin: 0 auto; }
+@keyframes sautille { 0%, 86%, 100% { transform: none; } 93% { transform: translateY(-8px); } }
+.oiseau.hop { animation: hop .4s; }
+.oiseau.trouve { animation: none; }
+.oiseau.trouve > .dessin-oiseau { opacity: .4; }
+
+/* Oie */
+.altimetre i { height: 100%; transform: scaleY(0); transform-origin: bottom; transition: transform .12s linear; border-radius: 0; background: var(--corail); }
+.oie { width: 170px; margin-left: -85px; }
+.cherche-dessin .oie-svg { height: 108px; }
+.ciel-oie.ecoute::after { display: none; }
+.btn-couac { position: relative; width: 132px; height: 132px; border: 0; background: var(--soleil); box-shadow: 0 6px 0 #c98700; font-size: 29px; }
+.btn-couac .demo { left: 62%; top: 60%; }
+.note-micro { margin: 2px 0 0; font-size: 14.500px; color: var(--encre-douce); }
+
+/* Seau */
+.scene-seau { display: block; padding: 0; background: linear-gradient(180deg, #cfeefb 0 58%, #a9d58a 58%); cursor: pointer; }
+.seau { left: 50%; top: 10%; width: 168px; height: 180px; margin-left: -84px; z-index: 1; }
+.seau.secoue { animation: secoue-seau .25s; }
+@keyframes secoue-seau { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+.pluie-foin i { top: 26%; width: 6px; height: 26px; border-radius: 4px; background: #d99a1e; rotate: var(--r); animation: brin .9s ease-in forwards; }
+@keyframes brin { to { transform: translateY(170px); opacity: .1; } }
+.troupeau { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; justify-content: space-around; }
+.troupeau svg { width: 112px; height: 116px; }
+.troupeau svg:last-child { transform: scaleX(-1); }
+.jauge-seau { position: absolute; left: 18px; right: 18px; bottom: 14px; height: 14px; border-radius: 99px; background: rgba(18, 49, 44, .18); overflow: hidden; }
+.jauge-seau i { display: block; height: 100%; background: var(--soleil); }
+.tri-scene { position: relative; flex: 1; min-height: 190px; max-height: 340px; display: grid; place-items: center; background: #fff; }
+.tri-points { position: absolute; top: 16px; display: flex; gap: 8px; }
+.tri-points i { width: 14px; height: 14px; border-radius: 50%; background: rgba(15, 107, 92, .16); }
+.tri-points i.ok { background: var(--lagon-clair); }
+.aliment { border: 0; background: none; box-shadow: none; min-height: 0; margin-top: 22px; transition: none; }
+.aliment span { font-size: 96px; }
+.aliment small { font: 600 24px var(--titre); color: var(--encre); }
+.aliment.arrive { animation: entree .28s var(--sortie) both; }
+.aliment.va-gauche, .aliment.va-droite { transition: transform .32s ease-in, opacity .32s; transform: translate(-90px, 190px) scale(.3); opacity: 0; }
+.aliment.va-droite { transform: translate(90px, 190px) scale(.3); }
+.tri-cibles { margin-top: 12px; }
+.tri-cible { min-height: 150px; border: 0; display: grid; place-items: center; touch-action: manipulation; }
+.tri-cible svg { width: 84px; height: 88px; }
+.tri-cible b { font-size: 22px; font-weight: 600; }
+.tri-cible.miam { animation: rebondit-doux .3s var(--sortie); }
+.tri-cible.guide { box-shadow: 0 0 0 5px var(--soleil); }
+@keyframes rebondit-doux { 40% { transform: scale(1.06); } }
+
+/* Chasse au vert */
+.jauge-vert { width: min(100%, 54dvh); }
+.feuille-deco { width: var(--t); }
+.feuille-deco svg { display: block; width: 100%; }
+.feuillage { background: #5da84a; }
+.bebe-iguane { width: 104px; height: 72px; margin: -36px 0 0 -52px; opacity: 1; filter: none; border-radius: 24px; }
+.bebe-iguane .dessin-iguane { animation: remue 3s var(--d) ease-in-out infinite; }
+@keyframes remue { 0%, 80%, 100% { transform: none; } 86% { transform: rotate(-5deg); } 93% { transform: rotate(5deg); } }
+.bebe-iguane.trouve { background: #fff; }
+
+/* ---------------- Récompense qui se range seule ---------------- */
+.gain { position: fixed; inset: 0; z-index: 45; pointer-events: none; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; }
+.gain::before { content: ""; position: absolute; inset: 0; background: var(--fond); animation: apparait .2s both; transition: opacity .35s; }
+.gain.part::before { opacity: 0; }
+@keyframes apparait { from { opacity: 0; } }
+.gain-objets { position: relative; display: flex; align-items: center; gap: 18px; }
+.gain-lettre { width: 132px; height: 132px; border-radius: 36px; display: grid; place-items: center; color: #fff; background: color-mix(in srgb, var(--c) 80%, #000); font: 700 86px/1 var(--titre); animation: rebondit .5s var(--sortie) both; }
+.gain-objet { font-size: 84px; line-height: 1; font-family: var(--emoji); animation: rebondit .5s .12s var(--sortie) both; }
+.gain p { position: relative; margin: 0; padding: 0 24px; font: 500 22px/1.3 var(--titre); transition: opacity .15s; }
+.gain.part p { opacity: 0; }
+
+/* ---------------- Énigme et fête ---------------- */
+.puzzle { background: none; box-shadow: none; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.case { display: grid; place-items: center; flex: 1; max-width: 50px; min-width: 0; cursor: default; }
+.case.ici { border-color: var(--corail); background: #fff; }
+.puzzle .indice { font-size: 19px; }
+.pioche { gap: 12px; margin-top: 6px; }
+.jeton { width: 72px; height: 76px; font-size: 40px; background: var(--soleil-clair); }
+.jeton.guide { box-shadow: 0 0 0 5px var(--corail); }
+.jeton.hop { animation: hop .4s; }
+.cadre-fete { box-shadow: none; flex: none; }
+.ecran-fete .croki-dit, .ecran-merci .croki-dit { flex: none; margin: 14px 0 0; }
+.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ecran-merci .tuiles { margin-top: auto; padding-top: 14px; }
+.tuile { min-height: 84px; padding: 8px 4px; border: 2px solid var(--trait); border-radius: 20px; background: #fff; color: var(--lagon); font: 600 16px/1.15 var(--titre); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+.tuile .ico { width: 30px; height: 30px; }
+.carte-golf { border-left: 0; background: #ffe9b0; box-shadow: none; font-size: 18px; }
+.carte-golf b { display: block; font: 600 20px var(--titre); }
+.carte-avis { box-shadow: none; }
+
+/* ---------------- Fenêtres ---------------- */
+.fermer { display: grid; place-items: center; color: var(--lagon); }
+.sticker { box-shadow: none; border-radius: 16px; }
+.sticker:nth-child(n) { transform: none; }
+.sticker-vide { font: 600 44px var(--titre); color: #a08d6d; background: #f6eedf; border: 0; opacity: 1; }
+.sticker figcaption { line-height: 1.2; }
+.feuille-carnet .carnet-grille { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.message-secret { margin: 16px 0 0; padding: 14px; border-radius: 18px; background: #ffe9b0; font: 600 20px/1.4 var(--titre); }
+.message-secret small { display: block; font: 800 14px var(--texte); }
+.ligne-reglage { font-size: 18px; }
+.interrupteur { height: 48px; width: 78px; }
+.interrupteur i { width: 40px; height: 40px; }
+.interrupteur.on i { transform: translateX(30px); }
+
+/* ---------------- Photo de fête prête ---------------- */
+.consigne:has(+ .zone-photo.prete) { display: none; }
+.zone-photo .photo-finale { width: auto; max-width: 100%; height: 46dvh; margin: 6px auto 0; }
+.duo-boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.duo-boutons .btn { width: 100%; padding-left: 8px; padding-right: 8px; }
+
+/* ---------------- Petits écrans ---------------- */
+@media (max-width: 370px) {
+  .titre-geant { font-size: 42px; }
+  .cherche-dessin { width: 104px; }
+  .cherche-dessin > :first-child { width: 100px; }
+  .cherche-texte h1 { font-size: 21px; gap: 8px; }
+  .cherche-texte h1 b { width: 60px; height: 60px; font-size: 36px; }
+  .jeton { width: 62px; height: 66px; font-size: 34px; }
+  .option { font-size: 17px; }
+}
+@media (max-height: 700px) {
+  .cherche { min-height: 112px; }
+  .question h1 { font-size: 22px; margin: 12px 0 10px; }
+  .options { gap: 8px; }
+  .option { min-height: 58px; }
+  .bulle-croki { font-size: 16.500px; padding: 10px 14px; }
+  .bassin, .voliere, .feuillage, .ciel-oie, .scene-seau { min-height: 240px; }
+  .titre-defi { font-size: 24px; }
+  .consigne { font-size: 19px; margin-bottom: 8px; }
+  .btn-couac { width: 108px; height: 108px; font-size: 25px; }
+  .btn-geant { min-height: 66px; font-size: 24px; }
+  .scene-maki .maki { width: 150px; }
+  .tri-cible { min-height: 124px; }
+  .titre-geant { margin-top: 30px; }
+  .declencheur { width: 80px; height: 80px; }
+  .viseur { width: min(100%, 46dvh); }
+  .zone-photo .photo-finale { height: 42dvh; }
+  .question h1 { margin: 10px 0 8px; }
+  .mode-carte { min-height: 150px; }
+}
+@media (max-height: 760px) {
+  .titre-fete { font-size: 26px; margin-bottom: 6px; }
+  .cadre-fete.grand .fete-scene { aspect-ratio: 360 / 205; }
+  .ecran-fete .croki-dit { margin-top: 8px; }
+  .tuile { min-height: 64px; font-size: 15px; gap: 2px; }
+  .tuile .ico { width: 24px; height: 24px; }
+  .aide-legende { margin-bottom: 8px; }
+  .aide-compte ~ .options { grid-template-columns: 1fr 1fr; display: grid; }
+  .aide-compte ~ .options .option { padding-left: 8px; padding-right: 8px; gap: 8px; font-size: 16px; }
+}
