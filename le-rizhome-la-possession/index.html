@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Le Rizhome · Cuisine végétarienne à La Possession</title>
+<meta name="description" content="Le Rizhome, restaurant végétarien à Sainte-Croix, La Possession. Un plat complet différent chaque jour, à table ou en barquette, du lundi au vendredi.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le Rizhome · Cuisine végétarienne à La Possession">
+<meta property="og:description" content="Un plat complet différent chaque jour, à table sous la pergola ou en barquette à emporter.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/le-rizhome-la-possession/img/terrasse.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/le-rizhome-la-possession/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Mulish:wght@400;600;800&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--feuille:#1d4a33;--nuit:#10261b;--ardoise:#262b2a;--craie:#f4f3ea;--riz:#fbfaf3;--tige:#dfe8d3;--fleur:#c2264a;--bois:#a98a68;--encre:#1c2a22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--riz);color:var(--encre);font:400 17px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,52px)}
+p{margin:0;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--fleur);outline-offset:3px}
+.rz-in{width:min(1140px,100% - 40px);margin-inline:auto}
+.rz-ruban{background:var(--nuit);color:var(--craie);text-align:center;font-size:14px;line-height:1.4;padding:9px 16px}
+.rz-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:14px;font-weight:800;text-decoration:none;text-align:center;transition:transform .2s,background .2s}
+.rz-btn:hover{transform:translateY(-2px)}
+.rz-plein{background:var(--fleur);color:#fff}.rz-plein:hover{background:#a51d3d}
+.rz-clair{background:var(--craie);color:var(--nuit)}
+/* sommaire collant */
+.rz-tete{position:sticky;top:0;z-index:30;background:var(--riz);border-bottom:1px solid #d5dcc9}
+.rz-tete .rz-in{display:flex;align-items:center;gap:22px;min-height:62px}
+.rz-nom{font:400 23px/1 "Young Serif",serif;text-decoration:none;color:var(--feuille);white-space:nowrap}
+.rz-onglets{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.rz-onglets::-webkit-scrollbar{display:none}
+.rz-onglets a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15.5px;white-space:nowrap}
+.rz-onglets a:hover,.rz-onglets a.rz-ici{background:var(--tige);color:var(--feuille)}
+/* accueil */
+.rz-hero{position:relative;min-height:min(720px,86svh);display:grid;align-items:end;overflow:hidden;background:var(--nuit);color:#fff;isolation:isolate}
+.rz-fond{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.rz-fond img{width:100%;height:100%;object-fit:cover;object-position:55% 60%;animation:rzzoom 28s ease-in-out infinite alternate}
+.rz-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,26,18,.94) 0%,rgba(10,26,18,.84) 45%,rgba(10,26,18,.42) 78%,rgba(10,26,18,.3) 100%)}
+.rz-grains{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.rz-hero .rz-in{padding:150px 0 64px}
+.rz-hero h1{font-size:clamp(42px,8vw,88px);max-width:11ch;text-shadow:0 2px 22px rgba(0,0,0,.5)}
+.rz-hero p{max-width:52ch;margin:20px 0 28px;font-size:clamp(17px,1.7vw,20px);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.rz-actes{display:flex;flex-wrap:wrap;gap:12px}
+@keyframes rzzoom{to{transform:scale(1.07)}}
+/* racine */
+.rz-racine{display:block;width:100%;height:90px;color:var(--feuille);overflow:visible}
+.rz-racine path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.rz-js .rz-racine path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.3,.6,.2,1)}
+.rz-js .rz-racine .rz-b{transition-delay:.7s;transition-duration:1.3s}
+.rz-js .rz-vu.rz-racine path{stroke-dashoffset:0}
+/* semaine */
+.rz-sem{padding:48px 0 90px}
+.rz-duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.rz-duo>*{min-width:0}
+.rz-sem p{margin-top:18px;max-width:46ch}
+.rz-prix{display:grid;gap:14px;margin:30px 0 0;padding:0;list-style:none}
+.rz-prix li{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;border-top:1px solid #cfd8c3;padding-top:14px}
+.rz-prix b{font:400 38px/1 "Young Serif",serif;color:var(--fleur);white-space:nowrap}
+.rz-tableau{background:var(--ardoise);color:var(--craie);border:14px solid var(--bois);border-radius:6px;padding:26px 30px 30px;box-shadow:0 22px 44px -18px rgba(16,38,27,.55)}
+.rz-jours{display:none}
+.rz-js .rz-jours{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:22px}
+.rz-jours button{min-height:46px;border:0;border-bottom:3px solid transparent;background:none;color:var(--craie);font:400 21px/1 "Gochi Hand",cursive;cursor:pointer;padding:0 2px}
+.rz-jours button[aria-selected=true]{border-color:#f3a9ba;color:#ffd3dc}
+.rz-jour{font-family:"Gochi Hand",cursive;font-size:clamp(22px,2.3vw,27px);line-height:1.28}
+.rz-jour h3{font:inherit;font-size:1.3em;margin-bottom:12px;color:#ffd3dc}
+.rz-jour ul{margin:0;padding:0;list-style:none}
+.rz-jour li{padding:4px 0 4px 26px;position:relative}
+.rz-jour li::before{content:"";position:absolute;left:2px;top:.72em;width:12px;height:5px;border-radius:50%;background:var(--craie);transform:rotate(-28deg)}
+.rz-jour+.rz-jour{margin-top:26px}
+.rz-js .rz-jour{margin:0;min-height:300px}
+.rz-js .rz-jour[hidden]{display:none}
+.rz-js .rz-jour li{animation:rzcraie .5s both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes rzcraie{from{opacity:0;transform:translateX(-8px)}}
+/* assiette */
+.rz-table{background:var(--feuille);color:var(--craie);padding:90px 0}
+.rz-table header{max-width:680px;margin-bottom:44px}
+.rz-table header p{margin-top:16px}
+.rz-gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.rz-gal figure{margin:0;grid-column:span 4;min-width:0}
+.rz-gal figure:nth-child(1),.rz-gal figure:nth-child(2){grid-column:span 6}
+.rz-gal .rz-cad{overflow:hidden;border-radius:12px;aspect-ratio:1/1}
+.rz-gal figure:nth-child(-n+2) .rz-cad{aspect-ratio:3/4}
+.rz-gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.rz-gal figure:hover img{transform:scale(1.04)}
+figcaption{margin-top:10px;font-size:15.5px;line-height:1.45}
+/* gouts */
+.rz-gouts{padding:90px 0}
+.rz-gouts ol{list-style:none;margin:36px 0 0;padding:0}
+.rz-gouts li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid #cfd8c3;padding:15px 0;transition:padding .3s,color .3s}
+.rz-gouts li:hover{padding-left:14px;color:var(--fleur)}
+.rz-gouts li:last-child{border-bottom:1px solid #cfd8c3}
+.rz-gouts strong{font:400 clamp(21px,3.3vw,36px)/1.2 "Young Serif",serif}
+.rz-gouts span{font-size:15px;white-space:nowrap}
+/* avis */
+.rz-avis{background:var(--tige);padding:84px 0}
+.rz-avis blockquote{margin:0;font:400 clamp(25px,3.7vw,42px)/1.28 "Young Serif",serif;max-width:25ch}
+.rz-avis .rz-duo{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.rz-avis blockquote.rz-pt{font-size:22px;line-height:1.4}
+.rz-avis cite{display:block;margin-top:16px;font:600 16px/1.5 Mulish,sans-serif}
+.rz-avis .rz-tot{margin-top:26px;border-top:2px solid var(--feuille);padding-top:16px;font-weight:800;color:var(--feuille)}
+/* fleurs */
+.rz-fleurs{padding:90px 0}
+.rz-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.rz-trio figure{margin:0}
+.rz-trio img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 12px 12px}
+.rz-fleurs p{margin-top:16px;max-width:58ch}
+/* venir */
+.rz-venir{background:var(--nuit);color:var(--craie);padding:90px 0 80px}
+.rz-venir .rz-duo{align-items:start}
+.rz-mot{margin-top:20px;font:400 28px/1.3 "Gochi Hand",cursive;color:#ffd3dc}
+.rz-venir .rz-actes{margin-top:28px}
+.rz-venir dl{margin:0;display:grid}
+.rz-venir dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid #3b5547}
+.rz-venir dt{font-weight:800}.rz-venir dd{margin:0;overflow-wrap:anywhere}
+.rz-venir dd a{display:inline-block;padding:3px 0}
+.rz-pied{background:var(--nuit);color:#c8d3c8;padding:22px 20px 30px;text-align:center;font-size:14px;border-top:1px solid #3b5547}
+.rz-pied p+p{margin-top:8px}
+.rz-js .rz-app{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rz-js .rz-app.rz-vu{opacity:1;transform:none}
+@media(max-width:820px){
+ .rz-tete .rz-in{flex-wrap:wrap;gap:0 16px;padding-top:12px}
+ .rz-onglets{margin:4px -20px 0;padding:0 12px 6px;width:calc(100% + 40px)}
+ html{scroll-padding-top:104px}
+ .rz-duo,.rz-avis .rz-duo{grid-template-columns:minmax(0,1fr);gap:36px}
+ .rz-hero{min-height:calc(100svh - 250px)}
+ .rz-hero .rz-in{padding:90px 0 24px}
+ .rz-hero p{margin:14px 0 20px}
+ .rz-pied{padding-bottom:100px}
+ .rz-gal figure,.rz-gal figure:nth-child(-n+2){grid-column:span 6}
+ .rz-gal{gap:16px 12px}
+ .rz-tableau{padding:18px 18px 24px;border-width:10px}
+ .rz-table,.rz-gouts,.rz-fleurs,.rz-venir,.rz-avis{padding-block:64px}
+ .rz-sem{padding:32px 0 64px}
+}
+@media(max-width:520px){
+ .rz-actes .rz-btn{flex:1 1 100%}
+ .rz-hero .rz-actes .rz-btn{flex:1 1 auto;padding:12px 14px;font-size:16px}
+ .rz-gal figure:nth-child(-n+2){grid-column:1/-1}
+ .rz-gouts li{display:block}.rz-gouts span{display:block;margin-top:2px}
+ .rz-trio{gap:10px}.rz-trio figcaption{font-size:14px}
+ .rz-onglets a{padding:0 10px;font-size:15px}
+ .rz-jours button{font-size:19px}
+ .rz-venir dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(max-width:360px){.rz-hero .rz-in{padding-top:40px}.rz-hero h1{font-size:36px}.rz-hero p{font-size:16px;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rz-grains{display:none}}
+</style>
+<script>document.documentElement.classList.add('rz-js')</script>
+</head>
+<body>
+<div class="rz-ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Le Rizhome</div>
+<header class="rz-tete"><div class="rz-in">
+ <a class="rz-nom" href="#haut">Le Rizhome</a>
+ <nav class="rz-onglets" aria-label="Sommaire"><a href="#semaine">Le menu</a><a href="#assiette">L’assiette</a><a href="#fleurs">Les fleurs</a><a href="#venir">Venir</a></nav>
+</div></header>
+<main id="haut">
+<section class="rz-hero">
+ <div class="rz-fond"><img src="img/terrasse.jpg" width="960" height="539" alt="La terrasse du Rizhome : tables bleues et chaises colorées sous la pergola, entourées de plantes" fetchpriority="high"></div>
+ <canvas class="rz-grains" aria-hidden="true"></canvas>
+ <div class="rz-in">
+  <h1>Demain, on mange quoi&nbsp;?</h1>
+  <p>La veille, Thierry annonce le menu du lendemain : un plat complet végétarien, différent chaque jour. À savourer sous la pergola, à Sainte-Croix, ou à emporter en barquette.</p>
+  <div class="rz-actes">
+   <a class="rz-btn rz-plein" href="https://wa.me/262693132502?text=Bonjour%20Thierry%2C%20je%20voudrais%20r%C3%A9server%20pour%20ce%20midi%20au%20Rizhome.">Réserver par WhatsApp</a>
+   <a class="rz-btn rz-clair" href="#semaine">Lire le menu</a>
+  </div>
+ </div>
+</section>
+
+<section class="rz-sem" id="semaine">
+ <div class="rz-in">
+ <svg class="rz-racine" viewBox="0 0 1140 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 40C140 8 230 74 380 42S640 14 780 48s240 26 360-8"/><path class="rz-b" pathLength="1" d="M250 56c10 18 34 16 44 32"/><path class="rz-b" pathLength="1" d="M560 27c14-14 38-10 50-26"/><path class="rz-b" pathLength="1" d="M860 62c8 14 30 10 42 26"/></svg>
+ <div class="rz-duo">
+  <div class="rz-app">
+   <h2>Cinq midis, cinq ardoises</h2>
+   <p>Voici une vraie semaine de décembre au Rizhome, telle que Thierry l’a publiée. Touchez un jour pour lire son menu.</p>
+   <ul class="rz-prix">
+    <li><b>15 €</b><span>sur place, avec thé, tisane et dessert</span></li>
+    <li><b>8 €</b><span>la barquette à emporter</span></li>
+   </ul>
+  </div>
+  <div class="rz-tableau rz-app">
+   <div class="rz-jours" role="tablist" aria-label="Jour de la semaine"></div>
+   <div class="rz-jour" data-j="Lun"><h3>Lundi 14</h3><ul><li>Trio de quinoa au lait d’amande et au curry</li><li>Pois cassés</li><li>Carottes sauce à l’orange</li><li>Courgettes au cumin et à la tomate</li><li>Protéines au lait de coco et champignons</li><li>Butternut crème de soja</li></ul></div>
+   <div class="rz-jour" data-j="Mar"><h3>Mardi 15</h3><ul><li>Semoule de maïs aux raisins</li><li>Légumes à l’orientale</li><li>Protéines de soja aux pruneaux</li><li>Pois chiches à l’aubergine et à la tomate</li><li>Potimaron au sirop de cannelle et au cumin</li></ul></div>
+   <div class="rz-jour" data-j="Mer"><h3>Mercredi 16</h3><ul><li>Parmentier végétarien</li><li>Lentilles corail</li><li>Choux rouges confits</li><li>Carottes glacées sauce sésame et gingembre</li><li>Aubergines à la sauce tomate</li></ul></div>
+   <div class="rz-jour" data-j="Jeu"><h3>Jeudi 17</h3><ul><li>Riz à l’indienne</li><li>Curry de butternut</li><li>Petits pois au lait de coco</li><li>Haricots verts</li><li>Protéines de soja sauce tandoori</li><li>Papaye verte au lait d’amandes et aux épices</li></ul></div>
+   <div class="rz-jour" data-j="Ven"><h3>Vendredi 18</h3><ul><li>Purée de patates douces</li><li>Betteraves à l’orange</li><li>Chou-fleur crème safranée</li><li>Azuki à la carotte</li><li>Butternut au thym et à la moutarde</li><li>Croquettes végétales</li></ul></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="rz-table" id="assiette">
+ <div class="rz-in">
+  <header class="rz-app"><h2>De l’ardoise à l’assiette</h2><p>Le menu s’écrit à la craie, puis tout se retrouve ensemble dans le plat : céréales ou purée, légumes, légumineuses, croquettes et sauces.</p></header>
+  <div class="rz-gal">
+   <figure class="rz-app"><div class="rz-cad"><img loading="lazy" src="img/ardoise-24-septembre.jpg" srcset="img/ardoise-24-septembre-s.jpg 560w,img/ardoise-24-septembre.jpg 1100w" sizes="(max-width:520px) 92vw,50vw" width="1100" height="1467" alt="Ardoise encadrée de bois, plat complet du jour écrit à la craie"></div><figcaption>L’ardoise du jeudi 24 septembre</figcaption></figure>
+   <figure class="rz-app"><div class="rz-cad"><img loading="lazy" src="img/plat-24-septembre.jpg" srcset="img/plat-24-septembre-s.jpg 560w,img/plat-24-septembre.jpg 1100w" sizes="(max-width:520px) 92vw,50vw" width="1100" height="1467" alt="Plat complet : croquette, légumes, radis rose et graines de courge"></div><figcaption>Et le plat complet du même jour</figcaption></figure>
+   <figure class="rz-app"><div class="rz-cad"><img loading="lazy" src="img/plat-16-septembre.jpg" srcset="img/plat-16-septembre-s.jpg 560w,img/plat-16-septembre.jpg 1100w" sizes="(max-width:820px) 46vw,33vw" width="1100" height="1467" alt="Plat végétarien coloré du 16 septembre"></div><figcaption>Mercredi 16 septembre</figcaption></figure>
+   <figure class="rz-app"><div class="rz-cad"><img loading="lazy" src="img/plat-15-septembre.jpg" srcset="img/plat-15-septembre-s.jpg 560w,img/plat-15-septembre.jpg 1100w" sizes="(max-width:820px) 46vw,33vw" width="1100" height="1467" alt="Plat végétarien du 15 septembre"></div><figcaption>Mardi 15 septembre</figcaption></figure>
+   <figure class="rz-app"><div class="rz-cad"><img loading="lazy" src="img/boulettes-coriandre.jpg" srcset="img/boulettes-coriandre-s.jpg 560w,img/boulettes-coriandre.jpg 1100w" sizes="(max-width:820px) 46vw,33vw" width="1100" height="1467" alt="Boulettes de soja à la coriandre"></div><figcaption>Boulettes de soja à la coriandre</figcaption></figure>
+   <figure class="rz-app"><div class="rz-cad"><img loading="lazy" src="img/gateau-ananas.jpg" srcset="img/gateau-ananas-s.jpg 560w,img/gateau-ananas.jpg 1100w" sizes="(max-width:820px) 46vw,33vw" width="1100" height="1467" alt="Gâteau rond décoré de tranches d’ananas"></div><figcaption>Gâteau à l’ananas</figcaption></figure>
+   <figure class="rz-app"><div class="rz-cad"><img loading="lazy" src="img/cake.jpg" srcset="img/cake-s.jpg 560w,img/cake.jpg 1100w" sizes="(max-width:820px) 46vw,33vw" width="1100" height="1467" alt="Cake doré sur une assiette blanche"></div><figcaption>Cake doré, publié le 24 septembre</figcaption></figure>
+   <figure class="rz-app"><div class="rz-cad"><img loading="lazy" src="img/plat-patates-15-septembre.jpg" srcset="img/plat-patates-15-septembre-s.jpg 560w,img/plat-patates-15-septembre.jpg 1100w" sizes="(max-width:820px) 46vw,33vw" width="1100" height="1467" alt="Plat végétarien aux couleurs chaudes, vu de près"></div><figcaption>Le même mardi, vu de près</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="rz-gouts"><div class="rz-in">
+ <h2 class="rz-app">Le goût de l’île, version végétale</h2>
+ <ol>
+  <li class="rz-app"><strong>Cari ti jack et rougail chouchou</strong><span>mercredi 23 septembre</span></li>
+  <li class="rz-app"><strong>Brède manioc au lait de coco</strong><span>mardi 1er décembre</span></li>
+  <li class="rz-app"><strong>Choux raves braisés au sirop de faham</strong><span>vendredi 18 septembre</span></li>
+  <li class="rz-app"><strong>Butternut braisé au sirop de géranium</strong><span>mercredi 7 octobre</span></li>
+  <li class="rz-app"><strong>Citrouille cap au massalé</strong><span>jeudi 8 octobre</span></li>
+ </ol>
+</div></section>
+
+<section class="rz-avis"><div class="rz-in rz-duo">
+ <div class="rz-app"><blockquote>« Une excellente découverte. Une délicieuse assiette composée variée et saine, sans oublier le bon dessert, sans gluten ! »</blockquote><cite>Agnes R., avis Facebook</cite></div>
+ <div class="rz-app"><blockquote class="rz-pt">« Excellent repas végé et excellent rapport qualité prix. »</blockquote><cite>Mélika M., avis Facebook</cite><p class="rz-tot">Recommandé par 100 % des 9 avis Facebook</p></div>
+</div></section>
+
+<section class="rz-fleurs" id="fleurs"><div class="rz-in">
+ <div class="rz-app"><h2>Un menu, une fleur</h2><p>Certains jours, Thierry accompagne le menu d’une photo de fleur. Une façon bien à lui de dire « bonne soirée » et « à bientôt ».</p></div>
+ <div class="rz-trio">
+  <figure class="rz-app"><img loading="lazy" src="img/fleur-rose.jpg" srcset="img/fleur-rose-s.jpg 560w,img/fleur-rose.jpg 1100w" sizes="33vw" width="1100" height="1467" alt="Fleur rose et blanche en gros plan"><figcaption>Avec le menu du 16 septembre</figcaption></figure>
+  <figure class="rz-app"><img loading="lazy" src="img/fleur-rouge.jpg" srcset="img/fleur-rouge-s.jpg 560w,img/fleur-rouge.jpg 1100w" sizes="33vw" width="1100" height="1467" alt="Fleur rouge vif au cœur jaune"><figcaption>Avec le menu du 22 septembre</figcaption></figure>
+  <figure class="rz-app"><img loading="lazy" src="img/fleurs-grappe.jpg" srcset="img/fleurs-grappe-s.jpg 560w,img/fleurs-grappe.jpg 1100w" sizes="33vw" width="1100" height="1467" alt="Grappe de petites fleurs rouges"><figcaption>Avec le menu du 6 octobre</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="rz-venir" id="venir"><div class="rz-in rz-duo">
+ <div class="rz-app">
+  <h2>Votre place au riz’home</h2>
+  <p class="rz-mot">« Je fais la police pour pouvoir vous garder des places au riz’home »</p>
+  <p>Thierry, le 16 octobre. Le menu du lendemain paraît la veille : un petit message, et vous convenez de votre venue avec lui.</p>
+  <div class="rz-actes">
+   <a class="rz-btn rz-plein" href="https://wa.me/262693132502?text=Bonjour%20Thierry%2C%20je%20voudrais%20r%C3%A9server%20au%20Rizhome.">Réserver par WhatsApp</a>
+   <a class="rz-btn rz-clair" href="tel:+262693132502">Appeler le 0693 13 25 02</a>
+  </div>
+ </div>
+ <dl class="rz-app">
+  <div><dt>Ouvert</dt><dd>Du lundi au vendredi, de 10 h à 15 h</dd></div>
+  <div><dt>Adresse</dt><dd>22 rue Semerle, Sainte-Croix<br>97419 La Possession<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Rizhome+22+rue+Semerle+97419+La+Possession">Voir l’itinéraire</a></dd></div>
+  <div><dt>E-mail</dt><dd><a href="mailto:rhizome974@outlook.fr">rhizome974@outlook.fr</a></dd></div>
+  <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/rizhome974/">Le menu de demain sur la page</a></dd></div>
+ </dl>
+</div></section>
+</main>
+<footer class="rz-pied"><p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications du Rizhome.</p><p class="atma-credit" style="font-size:12px;opacity:.85;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></footer>
+<script>
+(function(){
+ var $=function(s){return [].slice.call(document.querySelectorAll(s))};
+ var calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var jours=$('.rz-jour'),barre=document.querySelector('.rz-jours'),bts=[];
+ function voir(n,f){jours.forEach(function(j,i){j.hidden=i!==n;bts[i].setAttribute('aria-selected',i===n);bts[i].tabIndex=i===n?0:-1});if(f)bts[n].focus()}
+ jours.forEach(function(j,i){
+  var b=document.createElement('button');b.type='button';b.textContent=j.dataset.j;b.id='rz-o'+i;j.id='rz-j'+i;
+  b.setAttribute('role','tab');b.setAttribute('aria-controls',j.id);b.setAttribute('aria-label',j.querySelector('h3').textContent);
+  j.setAttribute('role','tabpanel');j.setAttribute('aria-labelledby',b.id);
+  [].forEach.call(j.querySelectorAll('li'),function(l,k){l.style.setProperty('--i',k)});
+  b.onclick=function(){voir(i)};
+  b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();voir((i+d+5)%5,1)}};
+  barre.appendChild(b);bts.push(b)});
+ var auj=new Date().getDay();voir(auj>0&&auj<6?auj-1:0);
+ var els=$('.rz-app,.rz-racine');
+ if('IntersectionObserver' in window&&!calme){
+  var o=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rz-vu');o.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){o.observe(e)});
+ }else els.forEach(function(e){e.classList.add('rz-vu')});
+ setTimeout(function(){els.forEach(function(e){e.classList.add('rz-vu')})},2500);
+ if('IntersectionObserver' in window){
+  var liens=$('.rz-onglets a'),s=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting)liens.forEach(function(a){a.classList.toggle('rz-ici',a.hash==='#'+e.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});
+  liens.forEach(function(a){s.observe(document.querySelector(a.hash))});
+ }
+ /* grains de riz */
+ var c=document.querySelector('.rz-grains'),x=c.getContext('2d'),g=[],w,h,vu=true,r=0;
+ if(calme||!x)return;
+ function taille(){var d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}
+ function grain(y){return{x:Math.random()*w,y:y,v:.18+Math.random()*.35,a:Math.random()*6.3,t:(Math.random()-.5)*.012,l:4+Math.random()*4,o:.12+Math.random()*.25}}
+ taille();addEventListener('resize',taille);
+ for(var i=0;i<26;i++)g.push(grain(Math.random()*h));
+ function pas(){r=0;if(!vu||document.hidden)return;x.clearRect(0,0,w,h);
+  g.forEach(function(p,i){p.y+=p.v;p.a+=p.t;p.x+=Math.sin(p.y/60+i)*.15;if(p.y>h+12)g[i]=grain(-12);
+   x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=p.o;x.fillStyle='#f4f3ea';x.beginPath();x.ellipse(0,0,p.l,p.l*.34,0,0,6.3);x.fill();x.restore()});
+  r=requestAnimationFrame(pas)}
+ function go(){if(!r)r=requestAnimationFrame(pas)}
+ document.addEventListener('visibilitychange',go);
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vu=e[0].isIntersecting;go()}).observe(c);
+ go();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Le Rizhome" defer></script>
+</body>
+</html>
