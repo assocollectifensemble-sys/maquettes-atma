@@ -1,0 +1,111 @@
+/* Villa O'Lhaya : portes en bois orangé, pierre anthracite, eau turquoise */
+:root{--fond:#fbf9f5;--sable:#f0ebe1;--bois:#a8480f;--bois-f:#8c3a0a;--miel:#f6b26b;--eau:#0d6e74;--eau-c:#d5ecea;--pierre:#23282b;--pierre-c:#32393d;--encre:#23282b;--gris:#555d60;--trait:#d8d0c1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{font-family:"Karla",system-ui,sans-serif;font-size:1.06rem;background:var(--fond);color:var(--encre);line-height:1.6;overflow-x:hidden;padding-bottom:84px}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1140px,90vw);margin:auto}
+h1,h2,h3,.cartes b,.lieux b,.cite{font-family:"Gabarito",system-ui,sans-serif;font-weight:700;line-height:1.1}
+h2{font-size:clamp(2rem,6.4vw,3.2rem);text-wrap:balance}
+.sur{font-weight:700;color:var(--bois);margin-bottom:.45rem}
+.note{color:var(--gris);margin-top:.9rem}
+.ruban{background:var(--pierre);color:#fff;font-size:.86rem;text-align:center;padding:.5rem 1rem}
+.ruban b{color:var(--miel)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.7rem 1.5rem;border-radius:999px;text-decoration:none;text-align:center;font:700 1.02rem "Karla",system-ui,sans-serif;border:2px solid var(--bois);cursor:pointer;transition:background .2s}
+.btn.plein{background:var(--bois);color:#fff}
+.btn.plein:hover{background:var(--bois-f);border-color:var(--bois-f)}
+.btn.ligne{background:#fff;color:var(--pierre);border-color:var(--pierre)}
+.btn.ligne:hover{background:var(--sable)}
+:focus-visible{outline:3px solid var(--eau);outline-offset:3px}
+section{padding:clamp(3.2rem,8vw,5.8rem) 0}
+.hero{background:var(--eau-c);display:grid}
+.hero .photo img{width:100%;height:min(56vh,460px);object-fit:cover;object-position:50% 62%}
+.hero .txt{padding:1.8rem 5vw 2.6rem}
+h1{font-size:clamp(3rem,14.5vw,6.4rem);line-height:.95;color:var(--pierre)}
+.lead{font-size:1.2rem;margin-top:1rem;max-width:36ch}
+.labels{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.2rem}
+.labels li{background:#fff;border-radius:999px;padding:.25rem .85rem;font-size:.94rem;font-weight:700}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 1.3rem;margin-top:2rem}
+.cartes b{display:block;font-size:1.25rem;margin-bottom:.3rem}
+.cartes p{color:var(--gris);line-height:1.5}
+.gal{background:var(--sable)}
+.galerie{columns:2;column-gap:.6rem;margin-top:1.9rem}
+.galerie a{display:block;margin-bottom:.6rem;break-inside:avoid;border-radius:10px;overflow:hidden}
+.galerie img{width:100%;transition:transform .4s}
+.galerie a:hover img{transform:scale(1.03)}
+.g{display:grid;gap:1.8rem}
+.capa{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem}
+.capa li{color:var(--gris)}
+.capa b{display:block;font:700 2.6rem/1 "Gabarito",sans-serif;color:var(--eau)}
+.listes{display:grid;gap:1.7rem}
+.listes h3{font-size:1.3rem;margin-bottom:.4rem}
+.listes ul{list-style:none}
+.listes li{padding:.45rem 0;border-top:1px solid var(--trait)}
+.avisS{background:var(--eau-c)}
+.nb{font:700 1.05rem "Karla",sans-serif;color:var(--gris);white-space:nowrap}
+.scores{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.4rem;margin-top:1.3rem;max-width:560px}
+.scores li{display:flex;justify-content:space-between;border-bottom:1px solid #a9cfcc;padding:.3rem 0}
+.scores b{color:var(--eau)}
+.avgrid{display:grid;gap:1rem;margin-top:2rem}
+.avis{background:#fff;border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between}
+.avis blockquote{line-height:1.55}
+.avis figcaption{margin-top:.9rem;font-size:.95rem;color:var(--gris)}
+.src{margin-top:1.4rem;color:#3f4a4d}
+.src a{display:inline-block;padding:.7rem 0;color:var(--eau);font-weight:700}
+.lieux{list-style:none}
+.lieux li{padding:1rem 0;border-top:1px solid var(--trait);display:grid;gap:.15rem}
+.lieux b{font-size:1.35rem}
+.lieux span{color:var(--gris)}
+.cuisine{background:var(--pierre);color:#fff;padding:0}
+.cuisine .photo img{width:100%;height:100%;max-height:520px;object-fit:cover}
+.cuisine .txt{padding:2.4rem 5vw 3rem}
+.cuisine .sur{color:var(--miel)}
+.cuisine p+p,.cuisine h2+p{margin-top:1rem;color:#dfe3e3;max-width:52ch}
+.cuisine .cite{font-size:clamp(1.4rem,4.6vw,1.9rem);color:var(--miel);line-height:1.25;margin-top:1.5rem}
+.cuisine .qui{font-size:.95rem}
+.reserver{background:var(--sable)}
+form{background:#fff;border-radius:16px;padding:1.4rem;display:grid;gap:.9rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+label{display:grid;gap:.25rem;font-size:.98rem;font-weight:700;min-width:0}
+input,select,textarea{font:inherit;font-weight:400;font-size:1rem;color:var(--encre);padding:.7rem .75rem;border:1px solid #7d7f7a;border-radius:10px;background:#fff;min-width:0;width:100%;min-height:48px}
+.rgpd{font-size:.9rem;color:var(--gris);line-height:1.5}
+#ok{background:var(--eau-c);border-radius:12px;padding:1rem}
+#ok p{margin-bottom:.8rem}
+footer{padding:2.4rem 0 1.5rem;font-size:.94rem;color:var(--gris)}
+footer b{color:var(--encre)}
+.gf{display:grid;gap:1.4rem}
+.fin{margin-top:1.6rem}
+#barre{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--trait);transform:translateY(110%);transition:transform .3s}
+#barre.on{transform:none}
+#barre .btn{flex:1;min-height:48px;padding:.4rem .6rem;font-size:.98rem}
+#lb{position:fixed;inset:0;background:rgba(20,24,26,.95);z-index:50;display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+#lb button{position:absolute;background:var(--pierre-c);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.6rem;cursor:pointer}
+#lb .x{top:14px;right:14px}
+#lb .p{left:10px;top:50%}
+#lb .s{right:10px;top:50%}
+@media (max-width:360px){.cartes,.row,.scores{grid-template-columns:1fr}form{padding:1.1rem}#barre .btn{font-size:.9rem}}
+@media (min-width:820px){
+ body{padding-bottom:0}
+ #barre{display:none}
+ .hero{grid-template-columns:1.05fr 1fr;height:min(84vh,780px);min-height:600px}
+ .hero .photo{order:2;min-height:0}
+ .hero .photo img{height:100%}
+ .hero .txt{align-self:center;padding:2rem 4vw 2rem max(5vw,calc((100vw - 1140px)/2))}
+ h1{font-size:clamp(4rem,7vw,6.4rem)}
+ .cartes{grid-template-columns:repeat(4,1fr);gap:2.2rem 2rem}
+ .galerie{columns:4;column-gap:.9rem}
+ .galerie a{margin-bottom:.9rem}
+ .g{grid-template-columns:.8fr 1.2fr;gap:4rem}
+ .listes{grid-template-columns:repeat(2,1fr)}
+ .avgrid{grid-template-columns:repeat(3,1fr)}
+ .cuisine{display:grid;grid-template-columns:1fr 1fr}
+ .cuisine .photo img{max-height:none;height:100%;position:absolute;inset:0}
+ .cuisine .photo{position:relative;min-height:560px}
+ .cuisine .txt{align-self:center;padding:4rem max(5vw,calc((100vw - 1140px)/2)) 4rem 4vw}
+ .gf{grid-template-columns:1fr 1fr 1.3fr 1fr}
+ form{padding:2rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
