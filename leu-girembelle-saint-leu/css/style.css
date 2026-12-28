@@ -1,0 +1,115 @@
+/* Leu Girembelle : feuillage du balcon, orange de la nappe, gris clair */
+:root{--fond:#f8faf7;--voile:#e7f0e4;--corail:#b04309;--corail-f:#923606;--peche:#ffbe8f;--lagon:#2a6139;--nuit:#173a24;--encre:#17271c;--gris:#4a5a4e;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{font-family:"Nunito Sans",system-ui,sans-serif;background:var(--fond);color:var(--encre);line-height:1.65;overflow-x:hidden;padding-bottom:84px}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1120px,90vw);margin:auto}
+h1,h2,h3,.cartes b,.pas b,.lieux b,.cite{font-family:"Gabarito",system-ui,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.95rem,6vw,3.1rem);color:var(--nuit);text-wrap:balance}
+.sur{font-size:.95rem;font-weight:700;color:var(--corail);margin-bottom:.5rem}
+.note{color:var(--gris);margin-top:1rem}
+.ruban{background:var(--nuit);color:#fff;font-size:.82rem;text-align:center;padding:.5rem 1rem}
+.ruban b{color:var(--peche)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.75rem 1.5rem;border-radius:12px;text-decoration:none;text-align:center;font:700 1rem "Nunito Sans",system-ui,sans-serif;border:2px solid var(--corail);cursor:pointer;transition:background .2s}
+.btn.plein{background:var(--corail);color:#fff}
+.btn.plein:hover{background:var(--corail-f);border-color:var(--corail-f)}
+.btn.ligne{background:#fff;color:var(--nuit);border-color:var(--lagon)}
+.btn.ligne:hover{background:var(--voile)}
+:focus-visible{outline:3px solid var(--lagon);outline-offset:3px}
+section{padding:clamp(3.2rem,8vw,5.6rem) 0}
+.hero{background:var(--voile);padding-bottom:2.5rem}
+.hero .photo img{width:100%;height:min(58vh,430px);object-fit:cover;object-position:50% 60%}
+.panneau{position:relative;background:#fff;border-radius:20px;padding:1.6rem 1.4rem;margin-top:-90px}
+h1{font-size:clamp(3rem,14vw,5.6rem);color:var(--lagon);line-height:.95}
+.lead{font-size:1.12rem;color:var(--gris);margin-top:.9rem;max-width:42ch}
+.labels{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.labels li{background:var(--voile);color:var(--nuit);border-radius:8px;padding:.25rem .7rem;font-size:.88rem;font-weight:700}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.2rem;margin-top:1.9rem}
+.cartes>div{border-top:2px solid var(--lagon);padding-top:.8rem}
+.cartes b{display:block;font-size:1.2rem;color:var(--nuit);margin-bottom:.3rem}
+.cartes p{color:var(--gris);font-size:.97rem;line-height:1.5}
+.chemin{background:var(--lagon)}
+.chemin h2{color:#fff}
+.chemin .sur{color:#ffd0ae}
+.pas{list-style:none;display:grid;gap:1.4rem;margin-top:1.9rem}
+.pas li{background:#fff;border-radius:18px;overflow:hidden}
+.pas img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pas div{padding:1.1rem 1.3rem 1.4rem}
+.pas b{font-size:1.35rem;color:var(--nuit)}
+.pas p{color:var(--gris);margin-top:.3rem}
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.9rem}
+.galerie a{display:block;border-radius:var(--r);overflow:hidden}
+.galerie img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .4s}
+.galerie a:hover img{transform:scale(1.03)}
+.g{display:grid;gap:1.8rem}
+.equip,.reserver,.hote{background:var(--voile)}
+.listes{display:grid;gap:1.6rem}
+.listes h3{font-size:1.25rem;color:var(--lagon);margin-bottom:.4rem}
+.listes ul{list-style:none}
+.listes li{padding:.45rem 0;border-top:1px solid #c2d6bd}
+.avisS{background:var(--nuit);color:#fff}
+.avisS h2{color:#fff}
+.avisS .sur,.scores b,.src a{color:var(--peche)}
+.avisS .note,.src{color:#d3e3d3}
+.nb{font:700 1rem "Nunito Sans",sans-serif;letter-spacing:0;color:#d3e3d3;white-space:nowrap}
+.scores{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.4rem;margin-top:1.3rem;max-width:560px}
+.scores li{display:flex;justify-content:space-between;border-bottom:1px solid #355c41;padding:.3rem 0;font-size:.95rem}
+.avgrid{display:grid;gap:1rem;margin-top:2rem}
+.avis{background:#214b30;border-radius:16px;padding:1.3rem;display:flex;flex-direction:column;justify-content:space-between}
+.avis blockquote{font-size:1.04rem;line-height:1.55}
+.avis figcaption{margin-top:.9rem;font-size:.9rem;color:#d3e3d3}
+.src{margin-top:1.5rem;font-size:.92rem}
+.src a{display:inline-block;padding:.65rem 0}
+.lieux{list-style:none}
+.lieux li{padding:1rem 0;border-top:1px solid #c2d6bd;display:grid;gap:.15rem}
+.lieux b{font-size:1.3rem;color:var(--lagon)}
+.lieux span{color:var(--gris)}
+.cite{font-size:clamp(1.5rem,4.6vw,2.1rem);color:var(--lagon);margin-bottom:1rem}
+.boite p+p{color:var(--gris);max-width:60ch}
+form{background:#fff;border-radius:18px;padding:1.4rem;display:grid;gap:.9rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+label{display:grid;gap:.25rem;font-size:.92rem;font-weight:700;color:var(--nuit);min-width:0}
+input,select,textarea{font:inherit;font-weight:400;font-size:1rem;color:var(--encre);padding:.7rem .75rem;border:1px solid #728a76;border-radius:10px;background:#fff;min-width:0;width:100%;min-height:48px}
+.rgpd{font-size:.85rem;color:var(--gris);line-height:1.5}
+#ok{background:var(--voile);border-radius:12px;padding:1rem}
+#ok p{margin-bottom:.8rem}
+footer{padding:2.4rem 0 1.5rem;font-size:.88rem;color:var(--gris)}
+footer b{color:var(--nuit)}
+.gf{display:grid;gap:1.4rem}
+.fin{margin-top:1.6rem}
+#barre{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #c2d6bd;transform:translateY(110%);transition:transform .3s}
+#barre.on{transform:none}
+#barre .btn{flex:1;min-height:48px;padding:.4rem .6rem;font-size:.95rem}
+#lb{position:fixed;inset:0;background:rgba(12,30,18,.95);z-index:50;display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+#lb button{position:absolute;background:#255336;color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.6rem;cursor:pointer}
+#lb .x{top:14px;right:14px}
+#lb .p{left:10px;top:50%}
+#lb .s{right:10px;top:50%}
+@media (max-width:360px){.cartes,.row,.scores{grid-template-columns:1fr}form{padding:1.1rem}#barre .btn{font-size:.88rem}}
+@media (min-width:820px){
+ body{padding-bottom:0}
+ #barre{display:none}
+ .hero{position:relative;padding:0}
+ .hero .photo img{height:min(78vh,720px)}
+ .hero .wrap{position:absolute;inset:0;display:flex;align-items:flex-end;padding-bottom:3rem}
+ .panneau{margin:0;width:min(520px,100%);padding:2.2rem}
+ h1{font-size:5.2rem}
+ .cartes{grid-template-columns:repeat(4,1fr);gap:2rem 1.8rem}
+ .pas{grid-template-columns:repeat(3,1fr)}
+ .galerie{grid-template-columns:repeat(3,1fr);gap:1rem}
+ .g{grid-template-columns:.8fr 1.2fr;gap:4rem}
+ .listes{grid-template-columns:1fr 1fr}
+ .avgrid{grid-template-columns:repeat(3,1fr)}
+ .gf{grid-template-columns:1fr 1fr 1.3fr 1fr}
+ form{padding:2rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+h1{font-size:clamp(2.6rem,12vw,4.8rem)}
+.btn{border-radius:999px}.panneau,.pas li,form,.avis{border-radius:26px}.labels li{border-radius:999px}
+.hero .photo img{object-position:50% 45%}
+@media (min-width:820px){h1{font-size:4.6rem}.hero .wrap{justify-content:flex-end}.lieux{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem}}
