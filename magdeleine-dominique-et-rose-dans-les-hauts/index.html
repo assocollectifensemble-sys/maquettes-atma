@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chambres d'hôtes Magdeleine · La Petite France, route du Maïdo</title>
+<meta name="description" content="Quatre chambres d'hôtes et une table créole chez Dominique, à La Petite France, sur la route du Maïdo.">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Chambres d'hôtes Magdeleine, La Petite France">
+<meta property="og:description" content="Quatre chambres et une table créole chez Dominique, à 30 minutes du belvédère du Maïdo.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/magdeleine-dominique-et-rose-dans-les-hauts/img/allee.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/magdeleine-dominique-et-rose-dans-les-hauts/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#1b2f42;--toit:#48677d;--abricot:#f5ab66;--palme:#d3da62;--brume:#e8eff3;--blanc:#fbfdfe;--texte:#2b3f50;--rail:84px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--blanc);color:var(--texte);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;width:100%;height:auto}a{color:inherit}h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;color:var(--nuit);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,58px);font-weight:700}h3{font-size:24px;font-weight:600}
+:focus-visible{outline:3px solid var(--abricot);outline-offset:3px}
+.md-ruban{position:relative;z-index:5;background:var(--palme);color:var(--nuit);text-align:center;font-size:14px;line-height:1.4;padding:9px 16px}
+.md-rail{position:fixed;z-index:20;left:0;top:0;bottom:0;width:var(--rail);background:var(--nuit);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
+.md-rail .md-sigle{width:46px}.md-rail nav{display:flex;flex-direction:row-reverse;writing-mode:vertical-rl;transform:rotate(180deg);gap:0}
+.md-rail nav{flex-direction:row}.md-rail nav a{padding:14px 12px;text-decoration:none;font-weight:500;font-size:15px;border-right:3px solid transparent;transition:color .2s,border-color .2s}
+.md-rail nav a:hover,.md-rail nav a.md-ici{color:var(--palme);border-color:var(--palme)}
+.md-rail .md-tel{width:46px;height:46px;border-radius:50%;background:var(--abricot);display:grid;place-items:center}
+.md-haut{display:none}
+.md-page{margin-left:var(--rail)}
+.md-hero{position:relative;min-height:min(88vh,820px);overflow:hidden;display:flex;isolation:isolate;background:var(--nuit)}
+.md-fond{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.md-fond img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;animation:md-lent 24s ease-out both;transform-origin:50% 80%}
+.md-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,47,66,.93) 0,rgba(27,47,66,.84) 42%,rgba(27,47,66,.62) 62%,rgba(27,47,66,.06) 88%)}
+@keyframes md-lent{from{transform:scale(1.12)}to{transform:scale(1)}}
+.md-hero div.md-mots{padding:clamp(48px,8vh,96px) clamp(22px,6vw,90px) 250px;max-width:980px;color:#fff}
+.md-hero h1{color:#fff;font-size:clamp(42px,7vw,92px);font-weight:700}
+.md-hero p{font-size:clamp(18px,1.7vw,22px);max-width:33em;margin:22px 0 30px}
+.md-btns{display:flex;flex-wrap:wrap;gap:12px}
+.md-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:8px;border:0;font:700 17px/1.2 Figtree,sans-serif;text-decoration:none;background:var(--abricot);color:var(--nuit);cursor:pointer;transition:transform .2s,background .2s}
+.md-btn:hover{transform:translateY(-2px);background:#ffbd80}.md-btn.md-clair{background:#fff}
+.md-sec{padding:clamp(72px,10vw,140px) clamp(22px,6vw,90px)}
+.md-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:center}
+.md-intro p{margin-top:20px;max-width:36em}.md-duo{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:end}
+.md-duo img{border-radius:10px;object-fit:cover}.md-duo img:first-child{aspect-ratio:3/4}.md-duo img:last-child{aspect-ratio:3/4}
+.md-ch{background:var(--brume)}.md-ch>p{max-width:38em;margin:18px 0 44px}
+.md-grille{display:grid;grid-template-columns:repeat(12,1fr);gap:40px 22px}
+.md-grille figure{margin:0;grid-column:span 7}.md-grille figure:nth-child(4n+2),.md-grille figure:nth-child(4n+3){grid-column:span 5}
+.md-cadre{overflow:hidden;border-radius:10px;height:clamp(230px,27vw,400px)}.md-cadre img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+figure:hover .md-cadre img{transform:scale(1.04)}figcaption{padding-top:14px}figcaption p{margin-top:4px}
+.md-inclus{margin-top:56px;display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center}
+.md-inclus img{border-radius:10px;aspect-ratio:1;object-fit:cover}.md-inclus ul{list-style:none;margin:16px 0 0;padding:0;columns:2;column-gap:40px}
+.md-inclus li{padding:9px 0;border-bottom:1px solid #c3d1da;break-inside:avoid}
+.md-table{display:grid;grid-template-columns:1fr 1fr;background:var(--abricot);color:var(--nuit)}
+.md-table img{height:100%;min-height:420px;object-fit:cover}.md-table .md-sec p{margin-top:18px;max-width:33em}
+.md-table blockquote{margin:30px 0 0;font:600 clamp(21px,2.1vw,28px)/1.32 "Bricolage Grotesque",sans-serif}
+cite{display:block;margin-top:10px;font:500 15px/1.5 Figtree,sans-serif}
+.md-aube{position:relative;overflow:hidden;color:#fff;background:#142536;isolation:isolate;padding-bottom:clamp(250px,34vw,460px)}
+.md-aube h2,.md-aube h3{color:#fff}.md-aube>p{max-width:37em;margin-top:18px}
+.md-ciel{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#142536 0,#1d3a52 calc(100% - clamp(210px,30vw,410px)),#7c6a6c calc(100% - clamp(150px,21vw,290px)),#f5ab66 calc(100% - clamp(70px,10vw,140px)));opacity:var(--j,1)}
+.md-aube canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.md-relief{position:absolute;left:0;right:0;bottom:0;height:clamp(210px,30vw,410px);width:100%;z-index:-1}
+.md-soleil{transform:translateY(calc((1 - var(--j,1))*190px))}
+.md-etapes{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.md-etapes li{border-top:3px solid var(--abricot);padding-top:16px}.md-etapes p{margin-top:8px}
+.md-ill{position:absolute;right:16px;bottom:10px;font-size:14px;color:#fff}
+.md-avis{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(34px,6vw,90px)}
+.md-avis blockquote{margin:0}.md-avis .md-grand{font:600 clamp(24px,2.7vw,37px)/1.26 "Bricolage Grotesque",sans-serif;color:var(--nuit)}
+.md-avis h2{grid-column:1/-1}.md-petits{display:grid;gap:30px;align-content:start}
+.md-sejour{background:var(--nuit);color:#fff;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px)}
+.md-sejour h2{color:#fff}.md-tarifs{margin:28px 0;padding:0;list-style:none}.md-tarifs li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #49637a}
+.md-tarifs b{white-space:nowrap;color:var(--palme);font-size:20px}
+.md-form{background:var(--blanc);color:var(--texte);border-radius:12px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start}
+.md-form h3,.md-form .md-btn,.md-form .md-large{grid-column:1/-1}.md-form label{font-weight:600;font-size:15px;min-width:0}
+.md-form input,.md-form select{display:block;width:100%;min-width:0;min-height:48px;margin-top:6px;padding:10px 12px;border:1.5px solid #7b93a4;border-radius:8px;background:#fff;color:var(--nuit);font:500 16px Figtree,sans-serif}
+.md-venir{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}.md-venir p{margin-top:16px;max-width:36em}
+.md-venir a{font-weight:600;text-underline-offset:4px}.md-venir .md-btn{margin-top:22px}
+footer{background:var(--brume);padding:34px 22px;text-align:center;font-size:14px}footer p+p{margin-top:8px}.atma-credit{font-size:12px}
+.js .md-monte{transform:translateY(26px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}.js .md-monte.md-vu{transform:none}
+@media (max-width:900px){
+:root{--rail:0px}.md-rail{display:none}
+.md-haut{display:flex;position:sticky;top:0;z-index:20;background:var(--nuit);color:#fff;justify-content:space-between;align-items:center;padding:8px 18px}
+.md-haut strong{font:600 18px "Bricolage Grotesque",sans-serif}.md-haut button{min-height:44px;padding:0 16px;border:1.5px solid #fff;border-radius:8px;background:none;color:#fff;font:600 16px Figtree,sans-serif}
+.md-haut nav{position:absolute;left:0;right:0;top:100%;background:var(--nuit);padding:6px 18px 20px;visibility:hidden;transform:translateY(-12px);opacity:0;transition:.25s}
+.md-haut.md-ouvert nav{visibility:visible;transform:none;opacity:1}.md-haut nav a{display:block;padding:13px 0;text-decoration:none;font:600 22px "Bricolage Grotesque",sans-serif;border-bottom:1px solid #49637a}
+.md-intro,.md-table,.md-avis,.md-sejour,.md-venir{grid-template-columns:minmax(0,1fr)}
+.md-grille figure,.md-grille figure:nth-child(n){grid-column:1/-1}.md-cadre{height:auto;aspect-ratio:3/2}
+.md-table img{min-height:0;height:auto;aspect-ratio:4/3}.md-etapes{grid-template-columns:1fr}
+.md-hero div.md-mots{padding-bottom:230px}}
+@media (max-width:560px){.md-inclus{grid-template-columns:1fr}.md-inclus ul{columns:1}.md-inclus img{aspect-ratio:4/3}.md-form{grid-template-columns:minmax(0,1fr)}.md-btns .md-btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .md-monte{transform:none}}
+</style></head><body>
+<aside class="md-rail" aria-label="Navigation">
+<a class="md-sigle" href="#accueil" aria-label="Accueil"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M3 31 16 13l7 9 6-7 14 16" fill="none" stroke="#d3da62" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 38h36" stroke="#f5ab66" stroke-width="3" stroke-linecap="round"/></svg></a>
+<nav><a href="#sejour">Séjour</a><a href="#avis">Avis</a><a href="#maido">Maïdo</a><a href="#table">Table d'hôtes</a><a href="#chambres">Chambres</a></nav>
+<a class="md-tel" href="tel:+262692751539" aria-label="Appeler Dominique"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1b2f42" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.200.4 2.400.6 3.600.6.600 0 1 .400 1 1V20c0 .600-.400 1-1 1A17 17 0 0 1 3 4c0-.600.400-1 1-1h3.500c.600 0 1 .400 1 1 0 1.200.200 2.400.600 3.600.100.300 0 .700-.200 1z"/></svg></a>
+</aside>
+<div class="md-page">
+<div class="md-ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Dominique Magdeleine</div>
+<div class="md-haut"><strong>Chambres Magdeleine</strong><button type="button" aria-expanded="false" aria-controls="md-menu">Menu</button>
+<nav id="md-menu"><a href="#chambres">Chambres</a><a href="#table">Table d'hôtes</a><a href="#maido">Maïdo</a><a href="#avis">Avis</a><a href="#sejour">Séjour</a></nav></div>
+<header class="md-hero" id="accueil"><div class="md-fond"><img src="img/allee.jpg" srcset="img/allee-m.jpg 720w, img/allee.jpg 1440w" sizes="100vw" width="1440" height="1080" alt="L'allée pavée bordée de palmiers qui mène à la maison"></div>
+<div class="md-mots"><h1>Dormir sur la route du Maïdo</h1>
+<p>À La Petite France, Dominique Magdeleine ouvre quatre chambres d'hôtes et sa table créole, à 30 minutes du belvédère sur Mafate.</p>
+<div class="md-btns"><a class="md-btn" href="#sejour">Préparer mon séjour</a><a class="md-btn md-clair" href="tel:+262692751539">0692 75 15 39</a></div></div></header>
+<main>
+<section class="md-sec md-intro"><div class="md-monte"><h2>Entrez dans la maison fleurie</h2>
+<p>Au bout d'une allée de palmiers, la maison blanche a gardé la fraîcheur et le calme des Hauts. On y vient pour une étape avant la randonnée, ou pour quelques jours au jardin.</p>
+<p>Dominique parle volontiers de son île. Il partage ses conseils pour choisir un point de vue sur Mafate ou organiser la journée. Des produits fermiers, des fruits et des légumes frais sont aussi proposés sur place.</p>
+<p>La maison est labellisée Gîtes de France, 3 épis.</p></div>
+<div class="md-duo md-monte"><img src="img/panneau.jpg" width="806" height="972" alt="Le panneau Table d'Hôtes au milieu des palmiers du jardin"><img src="img/facade.jpg" width="640" height="480" alt="La façade claire, ses volets bleus et ses fleurs" style="object-position:50% 50%"></div></section>
+<section class="md-sec md-ch" id="chambres"><h2>Quatre chambres, chacune avec sa salle d'eau</h2>
+<p>Elles se trouvent tout près de la maison de Dominique et partagent une salle de séjour. Les lits sont faits à votre arrivée, dès 15 h.</p>
+<div class="md-grille">
+<figure class="md-monte"><div class="md-cadre"><img loading="lazy" src="img/chambre-1.jpg" srcset="img/chambre-1-m.jpg 720w, img/chambre-1.jpg 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="631" alt="Chambre 1 : lit double, couette à grandes feuilles tropicales"></div><figcaption><h3>Chambre 1</h3><p>Un lit double, une couette à grandes feuilles, pour deux personnes.</p></figcaption></figure>
+<figure class="md-monte"><div class="md-cadre"><img loading="lazy" src="img/chambre-2.jpg" srcset="img/chambre-2-m.jpg 720w, img/chambre-2.jpg 1400w" sizes="(max-width:900px) 92vw, 38vw" width="1400" height="631" alt="Chambre 2 : un lit double et un lit simple, couettes patchwork bleues"></div><figcaption><h3>Chambre 2</h3><p>Un lit double et un lit simple, pour trois personnes.</p></figcaption></figure>
+<figure class="md-monte"><div class="md-cadre"><img loading="lazy" src="img/chambre-3.jpg" srcset="img/chambre-3-m.jpg 720w, img/chambre-3.jpg 1118w" sizes="(max-width:900px) 92vw, 38vw" width="1118" height="682" alt="Chambre 3 : lit double, couette patchwork bleue et blanche"></div><figcaption><h3>Chambre 3</h3><p>Un lit double et du patchwork bleu, pour deux personnes.</p></figcaption></figure>
+<figure class="md-monte"><div class="md-cadre"><img loading="lazy" src="img/chambre-4.jpg" srcset="img/chambre-4-m.jpg 720w, img/chambre-4.jpg 1400w" sizes="(max-width:900px) 92vw, 52vw" width="1400" height="631" alt="Chambre 4 : lit double, couette fleurie sur fond sombre"></div><figcaption><h3>Chambre 4</h3><p>Un lit double, des fleurs et des oiseaux sur la couette, pour deux personnes.</p></figcaption></figure></div>
+<div class="md-inclus"><img loading="lazy" src="img/douche.jpg" width="900" height="675" alt="La douche carrelée d'une salle d'eau"><div><h3>Compris dans votre séjour</h3><ul><li>Petit déjeuner</li><li>Draps et linge de toilette</li><li>Ménage de fin de séjour</li><li>Wi-Fi</li><li>Parking privé dans la cour</li><li>Jardin, terrasse et salon de jardin</li><li>Jeux pour les enfants</li></ul></div></div></section>
+<section class="md-table" id="table"><img loading="lazy" src="img/salle.jpg" srcset="img/salle-m.jpg 720w, img/salle.jpg 1200w" sizes="(max-width:900px) 100vw, 50vw" width="1200" height="900" alt="La salle aux murs abricot, sa table ronde et ses portes-fenêtres"><div class="md-sec"><h2>Le soir, Dominique cuisine</h2>
+<p>Des plats créoles, préparés avec les produits du terroir. La table d'hôtes se réserve à l'avance et accueille aussi les personnes de l'extérieur.</p>
+<blockquote>« Il cuisine de très bons plats créole avec de très bons produits locaux. »<cite>Jean-Paul et Béatrice, septembre 2026, Gîtes de France</cite></blockquote></div></section>
+<section class="md-sec md-aube" id="maido"><div class="md-ciel"></div><canvas aria-hidden="true"></canvas>
+<svg class="md-relief" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><g class="md-soleil"><circle cx="830" cy="150" r="120" fill="#ffd9a8" opacity=".28"/><circle cx="830" cy="150" r="58" fill="#ffe7c4"/></g><path d="M0 210 130 150l90 50 130-120 110 90 90-40 120 95 110-60 130 50 120-110 170 95v190H0z" fill="#5d6677"/><path d="M0 290 160 215l130 60 150-85 170 100 140-45 160 70 130-80 160 60v105H0z" fill="#364c61"/><path d="M0 345 220 290l210 50 240-45 250 55 280-60v110H0z" fill="#1b2f42"/></svg>
+<h2>Partir avant le soleil</h2><p>Le belvédère du Maïdo se découvre au lever du jour. Depuis La Petite France, une bonne demi-heure de route suffit pour rejoindre le cirque de Mafate.</p>
+<ol class="md-etapes"><li><h3>La veille</h3><p>Dîner à la table d'hôtes, conseils de Dominique et nuit au calme.</p></li><li><h3>À l'aube</h3><p>Environ 30 minutes de voiture jusqu'au point de vue. Prévoyez une petite laine.</p></li><li><h3>Dans la journée</h3><p>Le Grand Bénare et Mafate pour les marcheurs, Saint-Paul à une vingtaine de minutes de la maison.</p></li></ol><span class="md-ill">Illustration</span></section>
+<section class="md-sec md-avis" id="avis"><h2>Ils ont dormi ici en 2026</h2>
+<blockquote class="md-monte"><p class="md-grand">« En plus d'être bien placé,l'accueil et la gentillesse de Dominique sont remarquables. »</p><cite>michael, juillet 2026, Gîtes de France</cite></blockquote>
+<div class="md-petits"><blockquote><p>« Excellent séjour, chambre calme et confortable. »</p><cite>André, novembre 2026, Gîtes de France</cite></blockquote><blockquote><p>« Très bonne table d'hôtes, Dominique nous offre d'excellents produits de sa production. »</p><cite>Marie-Flore et Christian, septembre 2026, Gîtes de France</cite></blockquote><p><b>4,7 sur 5</b> pour 41 avis Google, <b>4,6 sur 5</b> pour 5 avis Gîtes de France (décembre 2026).</p></div></section>
+<section class="md-sec md-sejour" id="sejour"><div><h2>Votre séjour chez Dominique</h2><ul class="md-tarifs"><li><span>Chambre pour 2 personnes, petit déjeuner compris</span><b>65 €</b></li><li><span>Repas du soir pour les hôtes, par personne</span><b>23 €</b></li><li><span>Table d'hôtes seule, par personne</span><b>dès 25 €</b></li></ul><p>Tarifs relevés sur la fiche de l'Office de Tourisme de l'Ouest, confirmés par Dominique à la réservation.</p></div>
+<form class="md-form"><h3>Écrire à Dominique</h3><label>Arrivée<input type="date" name="a"></label><label>Départ<input type="date" name="d"></label><label>Voyageurs<select name="v"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><label>Table d'hôtes<select name="t"><option value="oui">Oui, avec plaisir</option><option value="à voir">À voir ensemble</option></select></label><button class="md-btn" type="submit">Ouvrir mon message WhatsApp</button><p class="md-large">Votre message est prêt à relire, vous l'envoyez quand vous voulez.</p></form></section>
+<section class="md-sec md-venir"><div><h2>Venir à La Petite France</h2><p>13, chemin de l'École, La Petite France<br>97423 Saint-Paul</p><a class="md-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=-21.0425672,55.3252173">Ouvrir l'itinéraire</a></div>
+<div><p>Depuis Saint-Paul, suivez Plateau Caillou, Le Bernica, Le Guillaume, puis la route du Maïdo. À La Petite France, prenez la direction de l'école : la maison est sur la gauche. La ligne 61 du réseau Kar'Ouest dessert aussi le quartier.</p><p><a href="tel:+262692751539">0692 75 15 39</a><br><a href="tel:+262262325350">0262 32 53 50</a><br><a href="mailto:gite.magdeleine@gmail.com">gite.magdeleine@gmail.com</a></p></div></section>
+</main>
+<footer><p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications des chambres d'hôtes Magdeleine.</p><p class="atma-credit">Site propulsé par <a href="https://atma-digital.re">Atma Digital</a></p></footer></div>
+<script>
+(function(){var D=document,$=function(s){return D.querySelector(s)},calme=matchMedia('(prefers-reduced-motion:reduce)').matches;D.documentElement.classList.add('js');
+var h=$('.md-haut'),b=h.querySelector('button');function m(o){h.classList.toggle('md-ouvert',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Fermer':'Menu'}
+b.onclick=function(){m(!h.classList.contains('md-ouvert'))};h.querySelectorAll('a').forEach(function(a){a.onclick=function(){m(false)}});D.addEventListener('keydown',function(e){if(e.key=='Escape')m(false)});
+var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('md-vu');io.unobserve(e.target)}})},{threshold:.12});D.querySelectorAll('.md-monte').forEach(function(e){io.observe(e)});
+var li=D.querySelectorAll('.md-rail nav a'),so=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting)li.forEach(function(a){a.classList.toggle('md-ici',a.hash=='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});['chambres','table','maido','avis','sejour'].forEach(function(i){so.observe(D.getElementById(i))});
+$('.md-form').onsubmit=function(e){e.preventDefault();var f=e.target,j=function(v){return v.split('-').reverse().join('/')},t='Bonjour Dominique, je souhaite réserver une chambre';if(f.a.value)t+=' à partir du '+j(f.a.value);if(f.d.value)t+=' jusqu\'au '+j(f.d.value);t+=', pour '+f.v.value+(f.v.value=='1'?' personne':' personnes')+'. Table d\'hôtes : '+f.t.value+'. Merci !';window.open('https://wa.me/262692751539?text='+encodeURIComponent(t),'_blank','noopener')};
+if(calme)return;var s=$('.md-aube'),c=s.querySelector('canvas'),x=c.getContext('2d'),W,H,j=0,vu=false,P=[];
+function t(){W=c.width=s.clientWidth;H=c.height=s.clientHeight;P=[];for(var i=0;i<34;i++)P.push({x:Math.random()*W,y:Math.random()*H*.6,r:.6+Math.random()*1.3,p:Math.random()*6})}
+function av(){var r=s.getBoundingClientRect();j=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height*1.05)));s.style.setProperty('--j',j.toFixed(3))}
+function d(n){if(!vu||D.hidden)return;x.clearRect(0,0,W,H);P.forEach(function(p){x.globalAlpha=(1-j*.8)*(.4+.35*Math.sin(n/900+p.p));x.fillStyle='#fff';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(d)}
+t();av();addEventListener('resize',function(){t();av()});addEventListener('scroll',av,{passive:true});
+new IntersectionObserver(function(l){var o=vu;vu=l[0].isIntersecting;if(vu&&!o)requestAnimationFrame(d)}).observe(s);D.addEventListener('visibilitychange',function(){if(!D.hidden&&vu)requestAnimationFrame(d)});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Chambres d'hôtes Magdeleine" defer></script>
+</body></html>

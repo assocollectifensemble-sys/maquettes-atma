@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chez Sandrine · Maison de vacances à Cilaos</title>
+<meta name="description" content="Chez Sandrine, une maison entière de 90 m² à Cilaos : varangue face aux montagnes, cheminée, deux chambres, jardin. Réservation au 06 92 35 08 60.">
+<meta property="og:title" content="Chez Sandrine · Maison de vacances à Cilaos">
+<meta property="og:description" content="Une maison colorée, une varangue face aux montagnes et une cheminée pour les soirées fraîches du cirque.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/chez-sandrine-cilaos/img/maison.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/chez-sandrine-cilaos/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--corail:#b23f27;--corail-f:#8d2e1a;--bleu:#1f4f66;--nuit:#12303f;--turq:#0d6670;--anis:#e3ea9b;--soleil:#f7cf6b;--mauve:#efe0e4;--clair:#fdfaf5;--texte:#22303a;--doux:#51606a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--texte);background:var(--clair);overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--soleil);outline-offset:3px}
+.cs-ruban{background:var(--nuit);color:#eef4f6;font-size:13px;text-align:center;padding:8px 14px;line-height:1.4}
+/* Menu à tiroir illustré */
+.cs-tete{position:sticky;top:0;z-index:50;background:var(--clair)}
+.cs-barre{max-width:1240px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cs-logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 'Bricolage Grotesque',sans-serif;color:var(--corail);white-space:nowrap}
+.cs-logo svg{width:34px;height:34px;flex:none}
+.cs-act{display:flex;gap:8px;align-items:center}
+.cs-tel{text-decoration:none;font-weight:700;color:var(--bleu);padding:10px 8px;white-space:nowrap}
+.cs-ouvre{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--corail);color:#fff;font:700 16px Figtree,sans-serif;cursor:pointer}
+.cs-ouvre svg{width:14px;height:14px;transition:transform .35s}
+.cs-ouvre[aria-expanded=true] svg{transform:rotate(180deg)}
+.cs-tiroir{position:absolute;left:0;right:0;top:100%;background:var(--nuit);color:#fff;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1),visibility .5s;max-height:calc(100vh - 64px);overflow:auto}
+.cs-tiroir.on{visibility:visible;clip-path:inset(0)}
+.cs-tiroir ul{list-style:none;max-width:1240px;margin:auto;padding:24px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cs-tiroir a{text-decoration:none;display:block;font:700 18px 'Bricolage Grotesque',sans-serif}
+.cs-tiroir img{aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:10px;transition:transform .4s}
+.cs-tiroir a:hover img{transform:translateY(-4px)}
+/* Lambrequin : la dentelle blanche du toit */
+.cs-lamb{display:block;width:100%;height:26px;background-repeat:repeat-x;background-size:44px 26px;background-position:center top}
+.cs-lamb.blanc{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 26'%3E%3Cpath fill='%23fdfaf5' fill-rule='evenodd' d='M0 0h44v8c-6 0-8 4-10 8-2 5-6 6-12 10-6-4-10-5-12-10C8 12 6 8 0 8zM22 8l-4 5 4 5 4-5z'/%3E%3C/svg%3E")}
+/* Hero */
+.cs-hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(86vh,820px);display:flex;align-items:flex-end;color:#fff}
+.cs-fond{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.cs-fond img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:cs-zoom 28s ease-in-out infinite alternate}
+.cs-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,48,63,.15) 0%,rgba(18,48,63,.74) 38%,rgba(18,48,63,.94) 100%)}
+@keyframes cs-zoom{to{transform:scale(1.1)}}
+#cs-brume{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+.cs-hero .cs-lamb{position:absolute;top:0;left:0;z-index:1}
+.cs-hero-in{max-width:1240px;width:100%;margin:auto auto 0;padding:120px 24px 64px;text-shadow:0 2px 14px rgba(10,28,38,.65)}
+.cs-hero h1{font-size:clamp(50px,11vw,136px)}
+.cs-hero p{font-size:clamp(18px,2.2vw,23px);max-width:600px;margin:14px 0 26px}
+.cs-boutons{display:flex;flex-wrap:wrap;gap:12px}
+.cs-btn{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:13px 24px;border-radius:10px;font:700 17px/1.2 Figtree,sans-serif;text-decoration:none;text-shadow:none;border:0;cursor:pointer;transition:transform .25s}
+.cs-btn:hover{transform:translateY(-2px)}
+.cs-sol{background:var(--soleil);color:#2a2008}
+.cs-lig{background:rgba(18,48,63,.75);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.cs-cor{background:var(--corail);color:#fff}
+/* Faits */
+.cs-wrap{max-width:1240px;margin:auto;padding:0 24px}
+section{scroll-margin-top:72px}
+.cs-faits{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);padding:44px 0}
+.cs-faits li{padding:0 20px;border-left:3px solid var(--corail);color:var(--doux);line-height:1.35}
+.cs-faits b{display:block;font:800 clamp(32px,4.4vw,54px)/1.05 'Bricolage Grotesque',sans-serif;color:var(--corail)}
+/* La maison */
+.cs-maison{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center;padding:50px 0 100px}
+.cs-maison img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:62% 50%}
+h2{font-size:clamp(34px,5vw,62px);color:var(--bleu);margin-bottom:18px;text-wrap:balance}
+.cs-maison p+p{margin-top:14px}
+/* Pièces : chacune sa couleur */
+.cs-piece{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.cs-piece>div{padding:clamp(40px,7vw,100px) clamp(24px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
+.cs-piece h3{font-size:clamp(30px,4vw,50px);margin-bottom:14px}
+.cs-piece p{max-width:460px}
+.cs-piece figure{overflow:hidden;min-height:440px;position:relative}
+.cs-piece figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.cs-piece:hover figure img{transform:scale(1.04)}
+.cs-piece:nth-of-type(even) figure{order:2}
+.cs-p1{background:var(--corail);color:#fff}
+.cs-p2{background:var(--anis);color:#2d3410}
+.cs-p3{background:var(--turq);color:#fff}
+.cs-p4{background:var(--soleil);color:#3a2a07}
+.cs-p5{background:var(--mauve);color:#46303a}
+.cs-intro{padding-bottom:44px}
+.cs-intro p{max-width:620px;font-size:19px;color:var(--doux)}
+/* Varangue */
+.cs-var{background:var(--nuit);color:#eaf2f5;position:relative;padding:110px 0 90px}
+.cs-var>.cs-lamb{position:absolute;top:0;left:0}
+.cs-var h2{color:#fff}
+.cs-var-g{display:grid;grid-template-columns:4fr 6fr;gap:24px;align-items:end}
+.cs-var-g img{border-radius:14px;object-fit:cover}
+.cs-var-g .v1{aspect-ratio:3/4}.cs-var-g .v2{aspect-ratio:4/3}
+.cs-var-t{max-width:680px;margin-bottom:40px;font-size:19px}
+/* Avis */
+.cs-avis{padding:100px 0}
+.cs-une{font:800 clamp(38px,7.4vw,100px)/1 'Bricolage Grotesque',sans-serif;color:var(--corail);letter-spacing:-.03em;text-wrap:balance}
+.cs-une+p{margin:16px 0 50px;color:var(--doux)}
+.cs-av{columns:2;column-gap:56px}
+.cs-av blockquote{break-inside:avoid;padding:22px 0;border-top:1px solid #cfd8dc;font-size:19px}
+.cs-av cite{display:block;margin-top:8px;font-style:normal;font-size:15px;font-weight:600;color:var(--bleu)}
+/* Séjour */
+.cs-sej{background:#e4eef2;padding:90px 0}
+.cs-sej-g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.cs-prix{font:800 clamp(52px,8vw,92px)/1 'Bricolage Grotesque',sans-serif;color:var(--corail)}
+.cs-prix small{font:600 18px Figtree,sans-serif;color:var(--texte);letter-spacing:0}
+dl{margin-top:24px}
+dl div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:12px 0;border-top:1px solid #b9cbd3}
+dt{font-weight:700;color:var(--bleu)}
+.cs-form{background:#fff;border-radius:14px;padding:32px}
+.cs-form h3{font-size:30px;color:var(--bleu);margin-bottom:18px}
+.cs-form label{display:block;font-weight:600;margin-bottom:14px}
+.cs-form input,.cs-form select{display:block;width:100%;min-width:0;min-height:50px;margin-top:6px;padding:10px 12px;border:1.5px solid #6d828d;border-radius:8px;background:#fff;color:var(--texte);font:400 17px Figtree,sans-serif;-webkit-appearance:none;appearance:none}
+.cs-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cs-sej-g>*,.cs-maison>*,.cs-venir>*{min-width:0}
+.cs-form .cs-btn{width:100%}
+.cs-info{min-height:26px;margin:2px 0 12px;font-weight:600;color:var(--corail-f)}
+.cs-alt{margin-top:14px;text-align:center}
+.cs-alt a{font-weight:700;color:var(--corail-f);display:inline-block;padding:10px 4px}
+/* Venir */
+.cs-venir{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:100px 0}
+.cs-venir img{border-radius:14px;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%}
+.cs-venir ul{list-style:none;margin:20px 0 26px}
+.cs-venir li{padding:10px 0;border-top:1px solid #cfd8dc}
+footer{background:var(--nuit);color:#d5e1e6;text-align:center;padding:40px 24px 30px;font-size:14px}
+footer b{color:#fff}footer p+p{margin-top:8px}
+.js .cs-rev{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.js .cs-rev.vu{opacity:1;transform:none}
+@media(max-width:860px){
+ .cs-barre{padding:8px 16px}.cs-tel{display:none}
+ .cs-tiroir ul{grid-template-columns:1fr;gap:0;padding:8px 16px 110px}
+ .cs-tiroir a{display:flex;align-items:center;gap:16px;padding:9px 0;font-size:22px;border-bottom:1px solid rgba(255,255,255,.18)}
+ .cs-tiroir img{width:84px;height:auto;margin:0;flex:none}
+ .cs-wrap{padding:0 20px}
+ .cs-hero{min-height:0}
+ .cs-fond::after{background:linear-gradient(180deg,rgba(18,48,63,.3) 0%,rgba(18,48,63,.8) 28%,rgba(18,48,63,.92) 100%)}
+ .cs-hero-in{padding:64px 20px 110px}
+ .cs-hero p{margin:10px 0 18px}
+ .cs-faits{grid-template-columns:1fr 1fr;gap:26px 0}.cs-faits li{padding:0 12px}
+ .cs-maison,.cs-sej-g,.cs-venir{grid-template-columns:minmax(0,1fr);gap:30px}
+ .cs-maison{padding:20px 0 70px}.cs-avis,.cs-venir{padding:70px 0}.cs-sej{padding:64px 0}
+ .cs-piece{grid-template-columns:1fr}.cs-piece:nth-of-type(even) figure{order:0}
+ .cs-piece figure{min-height:0;aspect-ratio:4/3}
+ .cs-piece.haute figure{aspect-ratio:4/5}
+ .cs-piece>div{padding:34px 20px 46px}
+ .cs-var{padding:80px 0 60px}.cs-var-g{grid-template-columns:1fr}.cs-var-g .v1{aspect-ratio:4/5}
+ .cs-av{columns:1}
+}
+@media(max-width:480px){.cs-boutons .cs-btn{width:100%}.cs-form{padding:24px 18px}}
+@media(max-width:360px){.cs-logo{font-size:19px}.cs-duo{grid-template-columns:1fr;gap:0}dl div{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#cs-brume{display:none}.js .cs-rev{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="cs-ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Chez Sandrine</div>
+<header class="cs-tete">
+ <div class="cs-barre">
+  <a class="cs-logo" href="#accueil"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 17 17 4l15 13" fill="none" stroke="#1f4f66" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 17 17 9l10 8v13H7z" fill="#b23f27"/><path d="m17 14 4 5-4 5-4-5z" fill="#fff"/></svg>Chez Sandrine</a>
+  <div class="cs-act"><a class="cs-tel" href="tel:+262692350860">06 92 35 08 60</a>
+  <button class="cs-ouvre" type="button" aria-expanded="false" aria-controls="cs-tiroir">Visiter<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 4 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+ </div>
+ <nav class="cs-tiroir" id="cs-tiroir" aria-label="Menu principal"><ul>
+  <li><a href="#pieces"><img src="img/salon-800.jpg" alt="">Les pièces</a></li>
+  <li><a href="#varangue"><img src="img/varangue.jpg" alt="">La varangue</a></li>
+  <li><a href="#avis"><img src="img/sejour-800.jpg" alt="">Les avis</a></li>
+  <li><a href="#sejour"><img src="img/chambre-turquoise-800.jpg" alt="">Tarif et dates</a></li>
+  <li><a href="#venir"><img src="img/montagnes-800.jpg" alt="">Venir</a></li>
+ </ul></nav>
+</header>
+<main>
+<div class="cs-hero" id="accueil">
+ <div class="cs-fond"><img src="img/vue-cilaos.jpg" srcset="img/vue-cilaos-800.jpg 800w, img/vue-cilaos.jpg 1440w" sizes="100vw" alt="Les montagnes du cirque de Cilaos et les toits du village"></div>
+ <canvas id="cs-brume" aria-hidden="true"></canvas>
+ <span class="cs-lamb blanc" aria-hidden="true"></span>
+ <div class="cs-hero-in"><h1>Chez Sandrine</h1>
+  <p>Votre maison à Cilaos : une varangue face aux montagnes, une cheminée pour les soirées fraîches et des couleurs dans chaque pièce.</p>
+  <div class="cs-boutons"><a class="cs-btn cs-sol" href="#sejour">Demander mes dates</a><a class="cs-btn cs-lig" href="tel:+262692350860">Appeler Sandrine</a></div>
+ </div>
+</div>
+
+<div class="cs-wrap"><ul class="cs-faits">
+ <li><b>90 m²</b>la maison entière pour vous</li>
+ <li><b>7</b>personnes accueillies</li>
+ <li><b>2</b>chambres et leurs 4 lits</li>
+ <li><b>9,0/10</b>57 avis sur Booking</li>
+</ul></div>
+
+<section class="cs-wrap cs-maison cs-rev" id="maison">
+ <img src="img/maison.jpg" srcset="img/maison-800.jpg 800w, img/maison.jpg 1600w" sizes="(max-width:860px) 100vw, 58vw" alt="La maison corail au toit bleu, bordée de lambrequins blancs">
+ <div><h2>La maison corail au toit bleu</h2>
+  <p>On la reconnaît à ses murs vifs et à la dentelle blanche de ses lambrequins. Elle vous attend chemin du Brûlé Marron, à l'entrée de Cilaos, à 1,2 km du village.</p>
+  <p>L'accueil y est la plus belle note sur Booking : 9,6 sur 10. Les voyageurs parlent d'une hôte chaleureuse, à l'écoute et de bon conseil.</p></div>
+</section>
+
+<section id="pieces">
+ <div class="cs-wrap cs-intro cs-rev"><h2>Chaque pièce a sa couleur</h2><p>Du salon corail à la chambre turquoise, on passe d'une ambiance à l'autre en poussant une porte.</p></div>
+ <section class="cs-piece cs-p1"><figure><img loading="lazy" src="img/salon.jpg" srcset="img/salon-800.jpg 800w, img/salon.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="Salon aux murs corail, canapé, coussins colorés et cheminée"></figure><div><h3>Le salon et sa cheminée</h3><p>Le canapé, les coussins vifs, la télévision et le feu de bois pour se réchauffer après la randonnée.</p></div></section>
+ <section class="cs-piece cs-p2"><figure><img loading="lazy" src="img/sejour.jpg" srcset="img/sejour-800.jpg 800w, img/sejour.jpg 1080w" sizes="(max-width:860px) 100vw, 50vw" alt="Grande pièce de vie vert anis ouverte sur la cuisine"></figure><div><h3>La grande pièce de vie</h3><p>Du vert anis aux murs et de l'espace pour tous : on cuisine, on met la table et on continue la conversation depuis le canapé.</p></div></section>
+ <section class="cs-piece cs-p3"><figure><img loading="lazy" src="img/chambre-turquoise.jpg" srcset="img/chambre-turquoise-800.jpg 800w, img/chambre-turquoise.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="Chambre turquoise avec ses lits et son escalier de bois"></figure><div><h3>La chambre turquoise</h3><p>La chambre des familles : un grand lit double, deux lits simples et un escalier de bois qui grimpe vers la mezzanine.</p></div></section>
+ <section class="cs-piece cs-p4 haute"><figure><img loading="lazy" src="img/chambre-papillons.jpg" alt="Chambre double lumineuse aux rideaux à papillons"></figure><div><h3>La chambre aux papillons</h3><p>Un grand lit double, une belle lumière et des papillons plein les rideaux.</p></div></section>
+ <section class="cs-piece cs-p5"><figure><img loading="lazy" src="img/cuisine.jpg" srcset="img/cuisine-800.jpg 800w, img/cuisine.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="Cuisine blanche équipée et table en bois"></figure><div><h3>La cuisine</h3><p>Four, réfrigérateur, machine à café, bouilloire et une table en bois où tout le monde se retrouve. Le lave-linge est à votre disposition.</p></div></section>
+</section>
+
+<section class="cs-var" id="varangue"><span class="cs-lamb blanc" aria-hidden="true"></span><div class="cs-wrap">
+ <h2>La varangue, face aux montagnes</h2>
+ <p class="cs-var-t">Le café du matin, le barbecue du soir, et le relief du cirque pour décor. Le jardin prolonge la maison, la voiture se gare sur place.</p>
+ <div class="cs-var-g cs-rev"><img class="v1" loading="lazy" src="img/varangue.jpg" alt="La varangue carrelée ouverte sur les montagnes"><img class="v2" loading="lazy" src="img/montagnes.jpg" srcset="img/montagnes-800.jpg 800w, img/montagnes.jpg 1440w" sizes="(max-width:860px) 100vw, 58vw" alt="Vue sur les montagnes et la végétation de Cilaos"></div>
+</div></section>
+
+<section class="cs-wrap cs-avis" id="avis">
+ <p class="cs-une">« Chez Sandrine, on est bien. »</p><p>Marie, La Réunion, mai 2026, sur Booking</p>
+ <div class="cs-av">
+  <blockquote>« Très spacieux et vue magnifiques. »<cite>Kaf, décembre 2026</cite></blockquote>
+  <blockquote>« L'accueil et la gentillesse de Sandrine, hôte à l'écoute et de bons conseils »<cite>Stephanie, août 2026</cite></blockquote>
+  <blockquote>« Les équipements, la propreté, la literie : parfait. »<cite>Jeremy, août 2026</cite></blockquote>
+  <blockquote>« Parfait. Encore mieux que sur les photos »<cite>Sorya, juin 2026</cite></blockquote>
+ </div>
+</section>
+
+<section class="cs-sej" id="sejour"><div class="cs-wrap cs-sej-g">
+ <div><h2>Votre séjour</h2>
+  <p class="cs-prix">710 € <small>la semaine</small></p><p>Tarif 2026 publié sur reunion.fr. Pour un week-end ou quelques nuits, Sandrine vous donne le prix de vos dates.</p>
+  <dl><div><dt>Durée</dt><dd>À partir de 2 nuits</dd></div><div><dt>Arrivée</dt><dd>De 14 h à 19 h</dd></div><div><dt>Départ</dt><dd>De 9 h 30 à 10 h</dd></div><div><dt>Sur place</dt><dd>Wi-Fi, parking privé, télévision, chauffage, barbecue, lave-linge, fer à repasser</dd></div><div><dt>À emporter</dt><dd>Vos serviettes de toilette</dd></div><div><dt>Garantie</dt><dd>Dépôt de 200 € en espèces, rendu au départ après l'état des lieux</dd></div></dl></div>
+ <form class="cs-form" id="cs-form"><h3>Demander mes dates</h3>
+  <div class="cs-duo"><label>Arrivée<input type="date" id="cs-a" required></label><label>Départ<input type="date" id="cs-d" required></label></div>
+  <label>Voyageurs<select id="cs-n"><option>1 personne</option><option selected>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes</option><option>7 personnes</option></select></label>
+  <p class="cs-info" id="cs-info" aria-live="polite"></p>
+  <button class="cs-btn cs-cor" type="submit">Envoyer par WhatsApp</button>
+  <p class="cs-alt">Ou de vive voix : <a href="tel:+262692350860">06 92 35 08 60</a></p>
+ </form>
+</div></section>
+
+<section class="cs-wrap cs-venir" id="venir">
+ <div><h2>À l'entrée de Cilaos</h2><p>15 b, chemin du Brûlé Marron, 97413 Cilaos</p>
+  <ul><li>Le village et ses commerces à 1,2 km</li><li>Le Piton des Neiges à 5 km</li><li>Randonnée, vélo, lac et accrobranche autour de vous</li></ul>
+  <a class="cs-btn cs-cor" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chez+Sandrine%2C+15+Bis+Chemin+du+Brule+Marron%2C+Cilaos+97413">Ouvrir l'itinéraire</a></div>
+ <img loading="lazy" src="img/vue-cilaos.jpg" srcset="img/vue-cilaos-800.jpg 800w, img/vue-cilaos.jpg 1440w" sizes="(max-width:860px) 100vw, 58vw" alt="Le village de Cilaos au pied des montagnes">
+</section>
+</main>
+<footer><p><b>Chez Sandrine</b> · 15 b, chemin du Brûlé Marron, 97413 Cilaos · 06 92 35 08 60</p>
+<p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des annonces de Chez Sandrine sur reunion.fr et Booking.</p>
+<p class="atma-credit" style="font-size:12px;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></footer>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},b=document.querySelector('.cs-ouvre'),t=$('cs-tiroir');
+ function m(o){t.classList.toggle('on',o);b.setAttribute('aria-expanded',o)}
+ b.onclick=function(){m(!t.classList.contains('on'))};
+ t.addEventListener('click',function(e){if(e.target.closest('a'))m(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.classList.contains('on')){m(false);b.focus()}});
+ document.addEventListener('click',function(e){if(!e.target.closest('.cs-tete'))m(false)});
+ /* Apparitions */
+ var r=document.querySelectorAll('.cs-rev');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.08});r.forEach(function(e){io.observe(e)})}else r.forEach(function(e){e.classList.add('vu')});
+ setTimeout(function(){r.forEach(function(e){e.classList.add('vu')})},2500);
+ /* Demande de dates */
+ var a=$('cs-a'),d=$('cs-d'),i=$('cs-info');
+ function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+ function plus(v,n){var p=v.split('-');return iso(new Date(+p[0],p[1]-1,+p[2]+n))}
+ function fr(v){return v.split('-').reverse().join('/')}
+ function nuits(){return Math.round((Date.parse(d.value)-Date.parse(a.value))/864e5)}
+ a.min=iso(new Date());d.min=plus(a.min,2);
+ function maj(){if(a.value){d.min=plus(a.value,2);if(d.value&&d.value<d.min)d.value=d.min}i.textContent=a.value&&d.value?nuits()+' nuits, du '+fr(a.value)+' au '+fr(d.value):''}
+ a.onchange=d.onchange=maj;
+ $('cs-form').onsubmit=function(e){e.preventDefault();maj();
+  window.open('https://wa.me/262692350860?text='+encodeURIComponent('Bonjour Sandrine, votre maison à Cilaos est-elle libre du '+fr(a.value)+' au '+fr(d.value)+' ('+nuits()+' nuits) pour '+$('cs-n').value+' ? Merci !'),'_blank','noopener')};
+ /* Brume du cirque */
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var c=$('cs-brume'),x=c.getContext('2d'),W,H,n=[],vis=true,run=false;
+ function taille(){W=c.width=Math.ceil(c.clientWidth/2);H=c.height=Math.ceil(c.clientHeight/2)}
+ taille();addEventListener('resize',taille);
+ for(var k=0;k<14;k++)n.push({x:Math.random(),y:.18+Math.random()*.4,r:.12+Math.random()*.16,v:.00012+Math.random()*.0002,o:.1+Math.random()*.14});
+ function f(){if(!vis||document.hidden){run=false;return}run=true;x.clearRect(0,0,W,H);n.forEach(function(p){p.x+=p.v;if(p.x-p.r>1.1)p.x=-p.r;var R=p.r*Math.max(W,320),g=x.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'rgba(255,255,255,'+p.o+')');g.addColorStop(1,'rgba(255,255,255,0)');x.save();x.translate(p.x*W,p.y*H);x.scale(1.7,.4);x.fillStyle=g;x.fillRect(-R,-R,2*R,2*R);x.restore()});requestAnimationFrame(f)}
+ function go(){if(!run)f()}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)go()}).observe(c);else go();
+ document.addEventListener('visibilitychange',go);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Chez Sandrine" defer></script>
+</body>
+</html>
