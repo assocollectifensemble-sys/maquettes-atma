@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fleur de Peau · Fleurs de La Réunion, composées à Saint-Denis</title>
+<meta name="description" content="La boutique en ligne de Pauline, fleuriste à Saint-Denis : bouquets de saison, compositions de table, mariages et abonnements pour les entreprises.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fleur de Peau, la boutique en ligne">
+<meta property="og:description" content="Choisissez vos couleurs, écrivez votre carte : Pauline compose avec les fleurs de La Réunion.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/fleur-de-peau-pauline-saint-denis-boutique/img/og.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/fleur-de-peau-pauline-saint-denis-boutique/">
+<meta name="theme-color" content="#481f3f">
+<link rel="icon" href="img/logo.webp">
+<style>
+@font-face{font-family:Rosarivo;src:url(img/rosarivo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rosarivo;font-style:italic;src:url(img/rosarivo-i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:400 700;src:url(img/figtree.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plume;src:url(img/plume.woff2) format("woff2");font-display:swap}
+:root{--prune:#481f3f;--nuit:#2e1228;--voile:#6d4a64;--blanc:#fffdfe;--brume:#f6eff5;--filet:#d9c6d4;--teinte:#f4c8b9;--vif:#b5322f}
+html[data-ton=rose]{--teinte:#f2cbdb}
+html[data-ton=bleu]{--teinte:#d8d2ee}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanc);color:var(--nuit);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p,ul,figure,fieldset,blockquote{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+ul{list-style:none}
+h1,h2,h3{font-family:Rosarivo,Georgia,serif;font-weight:400;color:var(--prune);line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+h3{font-size:1.5rem}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--vif);outline-offset:3px}
+.fp-l{width:min(1180px,100% - 40px);margin-inline:auto}
+.fp-bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:1px solid var(--prune);background:var(--prune);color:#fff;text-decoration:none;font-weight:600;border-radius:3px;text-align:center;transition:background .2s,color .2s}
+.fp-bt:hover{background:var(--nuit)}
+.fp-bt.fp-cl{background:transparent;color:var(--prune)}
+.fp-bt.fp-cl:hover{background:var(--prune);color:#fff}
+
+.fp-ruban{background:var(--nuit);color:#fff;text-align:center;font-size:.875rem;padding:8px 16px}
+.fp-tete{position:sticky;top:0;z-index:20;background:var(--blanc);border-bottom:1px solid var(--filet)}
+.fp-tete .fp-l{display:flex;align-items:center;gap:28px;min-height:72px}
+.fp-marque{font:400 1.6rem/1 Rosarivo,serif;color:var(--prune);text-decoration:none;white-space:nowrap}
+.fp-nav{display:flex;gap:26px;margin-left:auto}
+.fp-nav a{position:relative;text-decoration:none;padding:12px 0;font-weight:500;white-space:nowrap}
+.fp-nav svg{position:absolute;left:0;bottom:5px;width:100%;height:7px;fill:none;stroke:var(--vif);stroke-width:2;stroke-linecap:round;stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoffset .35s}
+.fp-nav a:hover svg,.fp-nav a.on svg{stroke-dashoffset:0}
+.fp-pan{min-height:44px;padding:8px 16px;border:1px solid var(--prune);background:none;color:var(--prune);font-weight:600;border-radius:3px;white-space:nowrap}
+.fp-pan:hover{background:var(--brume)}
+
+.fp-hero{background:var(--teinte);transition:background .6s}
+.fp-hero .fp-l{display:grid;grid-template-columns:1fr minmax(0,500px);gap:56px;align-items:center;padding-block:44px}
+.fp-hero h1{font-size:clamp(2.6rem,5.6vw,4.7rem);line-height:1.02}
+.fp-hero h1 em{display:block}
+.fp-hero .fp-in{max-width:44ch;margin:20px 0 26px;font-size:1.125rem}
+.fp-tons{display:flex;gap:10px;margin:10px 0 26px}
+.fp-tons label{position:relative;flex:0 1 128px;cursor:pointer}
+.fp-tons input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fp-tons img{aspect-ratio:1;object-fit:cover;border-radius:3px;border:3px solid transparent;transition:border-color .2s}
+.fp-tons span{display:block;margin-top:6px;font-weight:600;font-size:.95rem}
+.fp-tons input:checked~img{border-color:var(--prune)}
+.fp-tons input:focus-visible~img{outline:3px solid var(--vif);outline-offset:2px}
+.fp-q{font-weight:600;color:var(--prune)}
+.fp-scene{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.fp-scene img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.fp-scene img.on{opacity:1}
+
+.fp-sec{padding-block:clamp(64px,9vw,116px)}
+.fp-chapo{max-width:60ch;margin-top:16px;color:var(--voile);font-size:1.1rem}
+
+.fp-compo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:64px;align-items:start;margin-top:44px}
+.fp-et{padding-block:24px;border-top:1px solid var(--filet)}
+.fp-et:first-child{border-top:0;padding-top:0}
+.fp-et legend,.fp-et>label{display:block;font:400 1.35rem/1.2 Rosarivo,serif;color:var(--prune);margin-bottom:14px;padding:0}
+.fp-bud{display:flex;align-items:center;gap:16px}
+.fp-bud button{width:50px;height:50px;border:1px solid var(--prune);background:none;border-radius:3px;font-size:1.5rem;line-height:1;color:var(--prune)}
+.fp-bud button:hover{background:var(--brume)}
+.fp-bud output{min-width:4.5ch;text-align:center;font:400 2.2rem/1 Rosarivo,serif;color:var(--prune)}
+.fp-aide{font-size:.95rem;color:var(--voile);margin-top:10px}
+textarea,input[type=text],input[type=date],select{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--voile);border-radius:3px;background:#fff}
+textarea{min-height:104px;resize:vertical}
+.fp-idees{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fp-idees button{min-height:44px;padding:8px 14px;border:1px solid var(--filet);background:var(--brume);border-radius:3px;font-size:.95rem}
+.fp-idees button:hover{border-color:var(--prune)}
+.fp-apercu{position:sticky;top:100px;background:var(--teinte);padding:28px 28px 32px;transition:background .6s;border-radius:3px}
+.fp-apercu>img{aspect-ratio:1;object-fit:cover;border-radius:3px}
+.fp-carte{position:relative;margin:-70px 0 24px auto;width:86%;min-height:158px;background:#fff;padding:24px 22px;transform:rotate(-2deg);box-shadow:0 12px 26px -12px rgba(46,18,40,.5);display:grid;align-content:center}
+.fp-carte p{font:400 1.12rem/1.75 Plume,cursive;color:var(--prune);overflow-wrap:anywhere;white-space:pre-line}
+.fp-apercu .fp-bt{width:100%}
+.fp-res{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px;font-weight:600}
+
+.fp-bout{background:var(--brume)}
+.fp-gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 48px;margin-top:48px}
+.fp-pr img{aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.fp-pr h3{margin:20px 0 6px}
+.fp-tail{display:flex;gap:8px;margin:16px 0}
+.fp-tail label{position:relative;flex:1}
+.fp-tail input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fp-tail span{display:grid;place-items:center;min-height:50px;border:1px solid var(--voile);border-radius:3px;font-weight:600;background:#fff}
+.fp-tail input:checked+span{background:var(--prune);border-color:var(--prune);color:#fff}
+.fp-tail input:focus-visible+span{outline:3px solid var(--vif);outline-offset:2px}
+.fp-pr .fp-bt{width:100%}
+.fp-note{font-weight:600;color:var(--prune);margin:16px 0;min-height:50px;display:flex;align-items:center}
+.fp-plus{margin-top:64px;border-top:1px solid var(--prune)}
+.fp-plus li{display:grid;grid-template-columns:1fr auto auto;gap:8px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--filet)}
+.fp-plus b{font:400 1.35rem/1.2 Rosarivo,serif;color:var(--prune);display:block}
+.fp-plus strong{font:400 1.5rem/1 Rosarivo,serif;color:var(--prune)}
+
+.fp-mar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--prune);color:#fff}
+.fp-mar>img{height:100%;min-height:560px;object-fit:cover}
+.fp-mar>div{padding:clamp(48px,7vw,104px) clamp(20px,6vw,88px);align-self:center;max-width:680px}
+.fp-mar h2{color:#fff}
+.fp-mar p{margin-top:18px}
+.fp-mar ul{margin:28px 0 32px}
+.fp-mar li{padding:13px 0;border-top:1px solid rgba(255,255,255,.28)}
+.fp-mar .fp-bt{background:#fff;color:var(--prune);border-color:#fff}
+.fp-mar .fp-bt:hover{background:var(--teinte)}
+
+.fp-ent{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.fp-ent img{aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.fp-ent .fp-bt{margin-top:28px}
+.fp-ent ul{margin-top:24px}
+.fp-ent li{padding:12px 0;border-top:1px solid var(--filet)}
+
+.fp-mot{background:var(--teinte);transition:background .6s;text-align:center}
+.fp-mot blockquote{font:italic 400 clamp(1.8rem,4.6vw,3.5rem)/1.18 Rosarivo,serif;color:var(--prune);max-width:20ch;margin-inline:auto;text-wrap:balance}
+.fp-mot cite{display:block;margin-top:20px;font-style:normal;font-weight:600}
+.fp-avis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:56px;text-align:left}
+.fp-avis figcaption{margin-top:10px;font-weight:600;font-size:.95rem}
+
+.fp-his{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center}
+.fp-his img{aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.fp-his p{margin-top:18px;max-width:58ch}
+.fp-his .fp-dit{font:italic 400 1.5rem/1.35 Rosarivo,serif;color:var(--prune)}
+
+.fp-pra{background:var(--brume)}
+.fp-pra dl{margin:40px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.fp-pra dl div{padding:22px 0;border-top:1px solid var(--filet)}
+.fp-pra dt{font:400 1.35rem/1.2 Rosarivo,serif;color:var(--prune)}
+.fp-pra dd{margin:8px 0 0}
+.fp-liens{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+footer{background:var(--nuit);color:#fff;text-align:center;padding:44px 20px 36px;font-size:.95rem}
+footer p+p{margin-top:12px}
+
+.fp-dlg{border:0;padding:0;margin:0 0 0 auto;width:min(460px,100vw);max-width:none;height:100dvh;max-height:none;background:var(--blanc);color:var(--nuit)}
+.fp-dlg::backdrop{background:rgba(46,18,40,.55)}
+.fp-dlg>div{padding:24px 24px 110px}
+.fp-dt{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+.fp-dt h2{font-size:2rem}
+.fp-x{min-height:44px;padding:8px 14px;border:1px solid var(--filet);background:none;border-radius:3px}
+.fp-li{padding:16px 0;border-bottom:1px solid var(--filet);display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+.fp-li small{font-size:.92rem;color:var(--voile);overflow-wrap:anywhere}
+.fp-li button{border:0;background:none;text-decoration:underline;min-height:44px;padding:0;justify-self:end}
+.fp-tot{display:flex;justify-content:space-between;font:400 1.6rem/1 Rosarivo,serif;color:var(--prune);padding:22px 0}
+.fp-ch{margin-bottom:18px}
+.fp-ch>label,.fp-ch>legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
+.fp-dlg .fp-bt{width:100%}
+.fp-demo{font-size:.92rem;color:var(--voile);margin-top:12px}
+
+@media (max-width:900px){
+ .fp-tete .fp-l{flex-wrap:wrap;gap:0 16px;padding-top:10px}
+ .fp-pan{margin-left:auto}
+ .fp-nav{order:3;width:100%;margin:0;gap:12px;justify-content:space-between;font-size:.875rem;overflow-x:auto;scrollbar-width:none}
+ .fp-nav::-webkit-scrollbar{display:none}
+ html{scroll-padding-top:120px}
+ .fp-hero .fp-l,.fp-compo,.fp-mar,.fp-ent,.fp-his{grid-template-columns:minmax(0,1fr);gap:32px}
+ .fp-hero .fp-l{padding-block:26px 32px;gap:24px}
+ .fp-hero .fp-in{margin:14px 0 18px;font-size:1.0625rem}
+ .fp-tons{margin-bottom:20px}
+ .fp-scene{max-width:560px}
+ .fp-mar{gap:0}
+ .fp-mar>img{min-height:0;aspect-ratio:4/5}
+ .fp-apercu{position:static}
+ .fp-avis{grid-template-columns:1fr;gap:26px}
+ .fp-his>img{order:-1}
+}
+@media (max-width:620px){
+ .fp-gr,.fp-pra dl{grid-template-columns:minmax(0,1fr)}
+ .fp-plus li{grid-template-columns:1fr auto}
+ .fp-plus .fp-bt{grid-column:1/-1}
+ .fp-marque{font-size:1.45rem}
+ .fp-apercu{padding:18px 18px 22px}
+ .fp-hero .fp-bt{width:100%}
+}
+@media (max-width:370px){
+ .fp-l{width:calc(100% - 28px)}
+ .fp-nav{gap:7px;font-size:.78rem}
+ .fp-hero .fp-l{padding-top:16px}
+ .fp-hero h1{font-size:2.15rem}
+ .fp-hero .fp-in{font-size:1rem;margin:10px 0 12px}
+ .fp-hero .fp-tons img{aspect-ratio:4/3}
+ .fp-hero .fp-tons span{font-size:.82rem}
+ .fp-hero .fp-tons{margin-bottom:14px}
+ .fp-hero .fp-bt{padding-inline:12px}
+}
+@media (max-width:370px) and (max-height:720px){
+ .fp-hero .fp-l{padding-top:10px}
+ .fp-hero h1{font-size:1.9rem}
+ .fp-hero .fp-in{margin:6px 0 8px;font-size:.95rem;line-height:1.45}
+ .fp-hero .fp-tons{margin:6px 0 10px}
+ .fp-hero .fp-tons img{aspect-ratio:2/1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="fp-ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Fleur de Peau</div>
+
+<header class="fp-tete"><div class="fp-l">
+ <a class="fp-marque" href="#haut">Fleur de Peau</a>
+ <nav class="fp-nav" aria-label="Rubriques">
+  <a href="#composer">Bouquet</a><a href="#boutique">Boutique</a><a href="#mariages">Mariages</a><a href="#entreprises">Entreprises</a><a href="#pauline">Pauline</a>
+ </nav>
+ <button class="fp-pan" type="button" data-ouvre>Panier (<span data-nb>0</span>)</button>
+</div></header>
+
+<main id="haut">
+<section class="fp-hero"><div class="fp-l">
+ <div>
+  <h1>Les fleurs d’ici, <em>cueillies en saison</em></h1>
+  <p class="fp-in">Pauline compose à Saint-Denis avec ce qui grandit à La Réunion chaque semaine. Choisissez une ambiance, elle s’occupe du reste.</p>
+  <fieldset>
+   <legend class="fp-q">Quelle couleur vous ressemble aujourd’hui ?</legend>
+   <div class="fp-tons">
+    <label><input type="radio" name="ton" value="vif" checked><img src="img/saison-vif.webp" alt="" width="880" height="1100"><span>Éclatant</span></label>
+    <label><input type="radio" name="ton" value="rose"><img src="img/saison-rose.webp" alt="" width="880" height="1100"><span>Tout en rose</span></label>
+    <label><input type="radio" name="ton" value="bleu"><img src="img/saison-bleu.webp" alt="" width="880" height="1100"><span>Bleu lavande</span></label>
+   </div>
+  </fieldset>
+  <a class="fp-bt" href="#composer">Composer mon bouquet, dès 30 €</a>
+ </div>
+ <div class="fp-scene">
+  <img class="on" data-t="vif" src="img/saison-vif.webp" alt="Bouquet de saison aux couleurs vives, composé par Fleur de Peau" width="880" height="1100">
+  <img data-t="rose" src="img/saison-rose.webp" alt="Bouquet de saison dans les tons roses, composé par Fleur de Peau" width="880" height="1100">
+  <img data-t="bleu" src="img/saison-bleu.webp" alt="Bouquet de saison bleu et lavande, composé par Fleur de Peau" width="880" height="1100">
+ </div>
+</div></section>
+
+<section class="fp-sec" id="composer"><div class="fp-l">
+ <h2>Votre bouquet, votre petit mot</h2>
+ <p class="fp-chapo">Chaque bouquet est unique : il suit la récolte de la semaine et l’ambiance que vous choisissez. La carte est écrite à la main.</p>
+ <div class="fp-compo">
+  <div>
+   <fieldset class="fp-et"><legend>Votre ambiance</legend>
+    <div class="fp-tail">
+     <label><input type="radio" name="ton2" value="vif" checked><span>Éclatant</span></label>
+     <label><input type="radio" name="ton2" value="rose"><span>Rose</span></label>
+     <label><input type="radio" name="ton2" value="bleu"><span>Lavande</span></label>
+    </div>
+   </fieldset>
+   <fieldset class="fp-et"><legend>Votre budget</legend>
+    <div class="fp-bud"><button type="button" data-bud="-5" aria-label="Réduire de 5 euros">−</button><output id="fp-bud" aria-live="polite">30 €</output><button type="button" data-bud="5" aria-label="Ajouter 5 euros">+</button></div>
+    <p class="fp-aide">Les bouquets de saison commencent à 30 €. Plus le budget monte, plus le bouquet est généreux.</p>
+   </fieldset>
+   <div class="fp-et"><label for="fp-mot">Votre carte</label>
+    <textarea id="fp-mot" maxlength="110" placeholder="Écrivez votre mot ici"></textarea>
+    <div class="fp-idees"><button type="button">Merci, du fond du cœur.</button><button type="button">Belle année à toi !</button><button type="button">Bienvenue, petit trésor.</button></div>
+   </div>
+  </div>
+  <aside class="fp-apercu" aria-label="Aperçu de votre bouquet">
+   <img id="fp-ph" src="img/saison-vif.webp" alt="L’ambiance choisie pour votre bouquet" width="880" height="1100">
+   <div class="fp-carte"><p id="fp-ec">Merci, du fond du cœur.</p></div>
+   <div class="fp-res"><span id="fp-rt">Bouquet éclatant</span><span id="fp-rp">30 €</span></div>
+   <button class="fp-bt" type="button" id="fp-ajb">Ajouter au panier</button>
+  </aside>
+ </div>
+</div></section>
+
+<section class="fp-sec fp-bout" id="boutique"><div class="fp-l">
+ <h2>La boutique</h2>
+ <p class="fp-chapo">Pour la table, pour un anniversaire, pour le plaisir d’avoir des fleurs chez soi.</p>
+ <div class="fp-gr">
+  <article class="fp-pr">
+   <img src="img/table.webp" alt="Composition basse d’œillets roses et de feuillage, posée entre deux bougies" width="880" height="1101" loading="lazy">
+   <h3>La composition de table</h3>
+   <p>Des fleurs et du feuillage dans leur contenant, prêts à poser au milieu des assiettes.</p>
+   <fieldset><legend class="fp-aide">Trois tailles</legend><div class="fp-tail">
+    <label><input type="radio" name="taille" value="35" checked><span>35 €</span></label>
+    <label><input type="radio" name="taille" value="45"><span>45 €</span></label>
+    <label><input type="radio" name="taille" value="65"><span>65 €</span></label></div></fieldset>
+   <button class="fp-bt" type="button" id="fp-ajt">Ajouter au panier</button>
+  </article>
+  <article class="fp-pr">
+   <img src="img/vase.webp" alt="Fleurs rouges, roses et mauves dans un vase blanc" width="900" height="1125" loading="lazy">
+   <h3>Le vase et son bouquet</h3>
+   <p>La première collection de céramiques de Pauline : dix pièces façonnées par elle, chacune avec son bouquet de saison. Elle arrive pour la Saint-Valentin 2027.</p>
+   <p class="fp-note">Prix annoncé à la sortie de la collection</p>
+   <button class="fp-bt fp-cl" type="button" id="fp-ajv">Précommander le mien</button>
+  </article>
+ </div>
+ <ul class="fp-plus">
+  <li><div><b>Le chandelier fleuri</b>Une bougie et sa couronne de fleurs, pour les soirs où l’on reçoit.</div><strong>25 €</strong><button class="fp-bt fp-cl" type="button" data-aj="Le chandelier fleuri" data-px="25">Ajouter</button></li>
+  <li><div><b>La Gourmandise</b>Une mini-composition de fleurs du jour, la petite attention qui fait plaisir.</div><strong>15 €</strong><button class="fp-bt fp-cl" type="button" data-aj="La Gourmandise" data-px="15">Ajouter</button></li>
+ </ul>
+</div></section>
+
+<section class="fp-mar" id="mariages">
+ <img src="img/mariage.webp" alt="Salle de réception fleurie : grande composition colorée et suspensions de fleurs" width="1000" height="1250" loading="lazy">
+ <div>
+  <h2>Le jour J, tout en fleurs</h2>
+  <p>C’est le mariage d’une amie qui a mené Pauline vers les fleurs. Elle accompagne aujourd’hui les mariés, les lieux de réception et les wedding planners de l’île.</p>
+  <ul>
+   <li>Bouquet de mariée, boutonnières, fleurs pour la coiffure</li>
+   <li>Décor de la cérémonie, du vin d’honneur et des tables</li>
+   <li>Installation calée sur le planning du lieu, validée la veille</li>
+   <li>Une seule interlocutrice, joignable le jour J</li>
+  </ul>
+  <a class="fp-bt" target="_blank" rel="noopener" href="https://wa.me/262692991430?text=Bonjour%20Pauline%2C%20j%E2%80%99aimerais%20vous%20parler%20des%20fleurs%20de%20notre%20mariage.">Raconter mon mariage</a>
+ </div>
+</section>
+
+<section class="fp-sec" id="entreprises"><div class="fp-l fp-ent">
+ <div>
+  <h2>Un accueil fleuri, toute l’année</h2>
+  <p class="fp-chapo">Pour une entreprise, une seule personne s’occupe des fleurs, du vase, de la livraison et du remplacement.</p>
+  <ul>
+   <li>Abonnement pour l’accueil et les bureaux</li>
+   <li>Fêtes d’équipe, avec un bouquet à rapporter chez soi</li>
+   <li>Naissances, départs à la retraite, cadeaux clients</li>
+   <li>Atelier floral pour une équipe ou un CSE</li>
+  </ul>
+  <a class="fp-bt" target="_blank" rel="noopener" href="https://wa.me/262692991430?text=Bonjour%20Pauline%2C%20j%E2%80%99aimerais%20un%20devis%20pour%20fleurir%20mon%20entreprise.">Demander un devis</a>
+ </div>
+ <img src="img/entreprise.webp" alt="Bouquet multicolore posé sur une nappe à carreaux" width="1080" height="720" loading="lazy">
+</div></section>
+
+<section class="fp-sec fp-mot"><div class="fp-l">
+ <blockquote>« Pauline fait les plus beaux bouquets de l’île. C’est dit. »</blockquote>
+ <cite>Alice I., avis Google</cite>
+ <div class="fp-avis">
+  <figure><p>« Les bouquets sont splendides et tiennent bien. Des fleurs fraîches et en plus locales ! »</p><figcaption>JMSM S., avis Google</figcaption></figure>
+  <figure><p>« Je n’ai jamais vu de bouquet de mariée en graminées aussi beau et singulier que le mien. »</p><figcaption>Johanna G., avis Google</figcaption></figure>
+  <figure><p>« Le choix des couleurs est toujours harmonieux. »</p><figcaption>Julien S., avis Google</figcaption></figure>
+ </div>
+ <p class="fp-aide" style="margin-top:40px;color:inherit">5 sur 5 sur Google, 11 avis relevés le 30 décembre 2026</p>
+</div></section>
+
+<section class="fp-sec" id="pauline"><div class="fp-l fp-his">
+ <div>
+  <h2>De la serre à votre table</h2>
+  <p>Pauline Fillion travaillait dans une association culturelle quand une amie lui a confié la couronne de son mariage. Elle a créé Fleur de Peau en 2020, à Saint-Denis.</p>
+  <p>Les œillets, les dahlias et les tournesols viennent des serres de l’île. À l’atelier, chaque tige est triée, nettoyée, effeuillée. Puis on mélange les couleurs et les textures, et on noue le ruban.</p>
+  <p class="fp-dit">« Une fleur a la magie de nous faire sourire naturellement et de nous ramener à l’instant présent. »</p>
+  <p>Pauline, sur LinkedIn</p>
+ </div>
+ <img src="img/serre.webp" alt="Rangs de fleurs roses et rouges sous une serre" width="900" height="1125" loading="lazy">
+</div></section>
+
+<section class="fp-sec fp-pra" id="pratique"><div class="fp-l">
+ <h2>Recevoir ses fleurs</h2>
+ <dl>
+  <div><dt>Livraison</dt><dd>À Saint-Denis et Sainte-Clotilde, à vélo dès que possible. Pauline confirme le créneau et les frais avec vous.</dd></div>
+  <div><dt>Retrait à l’atelier</dt><dd>À Saint-Denis, sur rendez-vous. L’adresse vous est donnée à la confirmation.</dd></div>
+  <div><dt>Une réponse dans la journée</dt><dd>Au <a href="tel:+262692991430">0692 99 14 30</a>, par téléphone ou WhatsApp.</dd></div>
+  <div><dt>Les prochains rendez-vous</dt><dd>Pauline installe ses fleurs dans des boutiques de l’île. Les dates sont annoncées sur Instagram.</dd></div>
+ </dl>
+ <div class="fp-liens">
+  <a class="fp-bt" target="_blank" rel="noopener" href="https://wa.me/262692991430">Écrire à Pauline</a>
+  <a class="fp-bt fp-cl" target="_blank" rel="noopener" href="https://www.instagram.com/fleurdepeau_pauline/">Instagram</a>
+  <a class="fp-bt fp-cl" target="_blank" rel="noopener" href="https://fr.linkedin.com/company/fleurdepeau-reunion">LinkedIn</a>
+  <a class="fp-bt fp-cl" target="_blank" rel="noopener" href="https://maps.google.com/?cid=13061198300264958922&amp;hl=fr">Avis Google</a>
+ </div>
+</div></section>
+</main>
+
+<footer>
+ <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Fleur de Peau. Photos : Fleur de Peau.</p>
+ <p>Tarifs relevés sur ses publications de décembre 2026, à confirmer avec Pauline. Le paiement est une démonstration.</p>
+ <p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+
+<dialog class="fp-dlg" id="fp-dlg" aria-labelledby="fp-dh"><div>
+ <div class="fp-dt"><h2 id="fp-dh">Votre panier</h2><button class="fp-x" type="button" data-ferme>Fermer</button></div>
+ <div id="fp-vide"><p>Votre panier attend ses premières fleurs.</p><p style="margin-top:20px"><button class="fp-bt" type="button" data-ferme>Choisir mes fleurs</button></p></div>
+ <form id="fp-f">
+  <div id="fp-ls"></div>
+  <div class="fp-tot"><span>Total</span><span id="fp-to"></span></div>
+  <fieldset class="fp-ch"><legend>Comment recevoir vos fleurs ?</legend><div class="fp-tail" style="margin:0">
+   <label><input type="radio" name="mode" value="Livraison" checked><span>Livraison</span></label>
+   <label><input type="radio" name="mode" value="Retrait"><span>Retrait</span></label></div></fieldset>
+  <div class="fp-ch" id="fp-qz"><label for="fp-zo">Votre quartier</label><select id="fp-zo"><option>Saint-Denis</option><option>Sainte-Clotilde</option></select></div>
+  <div class="fp-ch"><label for="fp-da">Pour quel jour ?</label><input type="date" id="fp-da" required></div>
+  <div class="fp-ch"><label for="fp-no">Votre prénom</label><input type="text" id="fp-no" autocomplete="given-name" required></div>
+  <button class="fp-bt" type="submit">Valider ma commande</button>
+  <p class="fp-demo">Démonstration : la commande reste sur cette page.</p>
+ </form>
+ <div id="fp-ok" tabindex="-1" hidden><p id="fp-okt" style="font:400 1.6rem/1.3 Rosarivo,serif;color:var(--prune)"></p><p style="margin:16px 0 24px">Sur la vraie boutique, le paiement se fait ici et Pauline reçoit aussitôt la commande, avec le texte de la carte.</p><button class="fp-bt" type="button" data-ferme>Revenir aux fleurs</button></div>
+</div></dialog>
+
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+ var noms={vif:'éclatant',rose:'tout en rose',bleu:'bleu lavande'},ton='vif',bud=30,pan=[],K='fleur-de-peau-panier';
+ try{pan=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+ function maj(){
+  document.documentElement.dataset.ton=ton;
+  $$('.fp-scene img').forEach(function(i){i.classList.toggle('on',i.dataset.t===ton)});
+  $$('[name=ton],[name=ton2]').forEach(function(r){r.checked=r.value===ton});
+  $('#fp-ph').src='img/saison-'+ton+'.webp';
+  $('#fp-rt').textContent='Bouquet '+noms[ton];
+  $('#fp-bud').textContent=$('#fp-rp').textContent=bud+' €';
+  $('[data-bud="-5"]').disabled=bud<=30;
+ }
+ $$('[name=ton],[name=ton2]').forEach(function(r){r.addEventListener('change',function(){ton=r.value;maj()})});
+ $$('[data-bud]').forEach(function(b){b.onclick=function(){bud=Math.min(150,Math.max(30,bud+ +b.dataset.bud));maj()}});
+ var mot=$('#fp-mot');
+ function ecrit(){$('#fp-ec').textContent=mot.value.trim()||'Merci, du fond du cœur.'}
+ mot.addEventListener('input',ecrit);
+ $$('.fp-idees button').forEach(function(b){b.onclick=function(){mot.value=b.textContent;ecrit()}});
+
+ function dessine(){
+  try{localStorage.setItem(K,JSON.stringify(pan))}catch(e){}
+  $$('[data-nb]').forEach(function(n){n.textContent=pan.length});
+  var l=$('#fp-ls');l.textContent='';
+  pan.forEach(function(p,i){
+   var d=document.createElement('div');d.className='fp-li';
+   [['span',p.n],['span',p.p?p.p+' €':'À venir'],['small',p.d||''],['button','Retirer']].forEach(function(x){var e=document.createElement(x[0]);e.textContent=x[1];d.appendChild(e)});
+   var b=d.lastChild;b.type='button';b.setAttribute('aria-label','Retirer '+p.n);b.onclick=function(){pan.splice(i,1);dessine()};
+   l.appendChild(d)});
+  $('#fp-to').textContent=pan.reduce(function(s,p){return s+p.p},0)+' €';
+  $('#fp-vide').hidden=pan.length>0;$('#fp-f').hidden=!pan.length;
+ }
+ var dlg=$('#fp-dlg');
+ function ouvre(){$('#fp-ok').hidden=true;$('#fp-dh').textContent='Votre panier';dessine();if(!dlg.open)dlg.showModal()}
+ function aj(n,p,d){pan.push({n:n,p:p,d:d});ouvre()}
+ $('[data-ouvre]').onclick=ouvre;
+ $$('[data-ferme]').forEach(function(b){b.onclick=function(){dlg.close()}});
+ dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
+ $('#fp-ajb').onclick=function(){var m=mot.value.trim();aj('Bouquet '+noms[ton],bud,m?'Carte : « '+m+' »':'Carte à écrire avec Pauline')};
+ $('#fp-ajt').onclick=function(){aj('Composition de table',+$('[name=taille]:checked').value,'')};
+ $('#fp-ajv').onclick=function(){aj('Le vase et son bouquet',0,'Précommande, prix annoncé à la sortie')};
+ $$('[data-aj]').forEach(function(b){b.onclick=function(){aj(b.dataset.aj,+b.dataset.px,'')}});
+ $$('[name=mode]').forEach(function(r){r.addEventListener('change',function(){$('#fp-qz').hidden=r.value==='Retrait'})});
+ var j=new Date();j=new Date(j-j.getTimezoneOffset()*6e4).toISOString().slice(0,10);$('#fp-da').min=j;
+ $('#fp-f').onsubmit=function(e){e.preventDefault();
+  var jour=new Date($('#fp-da').value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  $('#fp-okt').textContent='Merci '+$('#fp-no').value.trim()+' ! '+($('[name=mode]:checked').value==='Retrait'?'Vos fleurs vous attendraient à l’atelier ':'Vos fleurs arriveraient à '+$('#fp-zo').value+' ')+jour+'.';
+  pan=[];dessine();$('#fp-vide').hidden=true;$('#fp-dh').textContent='C’est noté';$('#fp-ok').hidden=false;$('#fp-ok').focus();dlg.scrollTop=0};
+
+ $$('.fp-nav a').forEach(function(a){a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 100 7" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4C20 1 34 6 52 3s32 2 47 0"/></svg>')});
+ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){var a=$('.fp-nav a[href="#'+e.target.id+'"]');if(a)a.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-45% 0px -50% 0px'});
+  $$('section[id]').forEach(function(s){o.observe(s)})}
+ maj();dessine();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Fleur de Peau" defer></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>L'Odyssée de la Pizza · Pizzeria au feu de bois au Tampon</title>
+<meta name="description" content="Pizzas cuites au feu de bois et pirogues garnies, au 70 rue Hubert Delisle au Tampon. Sur place, à emporter ou en livraison.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L'Odyssée de la Pizza · Le Tampon">
+<meta property="og:description" content="Pizzas au feu de bois et pirogues garnies. Du mardi au samedi, midi et soir, au 70 rue Hubert Delisle.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/l-odyssee-de-la-pizza-le-tampon/img/partage.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/l-odyssee-de-la-pizza-le-tampon/">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#11203a;--mer:#1b3157;--corail:#f0704a;--braise:#ffb37a;--sable:#fbf4ea;--encre:#1c2740}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.6 Figtree,system-ui,Arial,sans-serif;color:var(--encre);background:var(--sable);overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,5.4vw,3.3rem);margin-bottom:1rem}
+h3{font-size:1.45rem;margin-bottom:.4rem}
+:focus-visible{outline:3px solid var(--corail);outline-offset:3px;border-radius:6px}
+.od-ruban{background:var(--sable);color:var(--encre);font-size:13px;line-height:1.35;text-align:center;padding:7px 14px}
+.od-in{width:min(1120px,100% - 40px);margin-inline:auto}
+.od-sec{padding:clamp(64px,9vw,112px) 0;position:relative}
+.od-nuit{background:var(--nuit);color:#f4efe6}
+.od-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--corail);background:var(--corail);color:#1a1420;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s}
+.od-btn:hover{transform:translateY(-2px)}
+.od-btn.clair{background:var(--nuit);color:#fff;border-color:#f4efe6}
+/* menu : pilule flottante */
+.od-nav{position:sticky;top:10px;z-index:50;height:0}
+.od-pil{width:max-content;max-width:calc(100% - 24px);margin:12px auto 0;background:var(--nuit);color:#fff;border:1px solid #42557c;border-radius:26px;padding:4px 8px 4px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;box-shadow:0 8px 24px rgba(8,16,32,.3)}
+.od-pil .od-nom{font-family:Marcellus,serif;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px;margin-right:10px}
+.od-nom svg{width:22px;height:22px}
+.od-pil button{display:none;min-height:44px;min-width:70px;background:none;border:0;color:#fff;font:700 15px Figtree,sans-serif;cursor:pointer}
+.od-liens{display:flex}
+.od-liens a{text-decoration:none;font-weight:600;font-size:15px;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:20px}
+.od-liens a:hover{background:var(--mer)}
+/* ouverture */
+.od-hero{position:relative;background:var(--nuit);color:#fff;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;min-height:min(780px,calc(100svh - 34px))}
+.od-hero .txt{align-self:center;padding:110px 40px 110px max(20px,calc((100vw - 1120px)/2));position:relative;z-index:2}
+.od-hero h1{font-size:clamp(2.5rem,5.6vw,4.9rem);margin:.1em 0 .35em}
+.od-hero p{max-width:33em;font-size:1.12rem}
+.od-etat{display:inline-flex;gap:9px;align-items:center;font-weight:600;font-size:.98rem;margin-bottom:8px}
+.od-etat::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--braise)}
+.od-etat.ouvert::before{background:#5fe09a}
+.od-hero .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.od-hero .bg{position:relative;overflow:hidden}
+.od-hero .bg img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 62%;animation:od-zoom 24s ease-in-out infinite alternate}
+.od-hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--nuit),rgba(17,32,58,0) 34%)}
+.od-hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+@keyframes od-zoom{to{transform:scale(1.09)}}
+.od-vague{display:block;width:100%;height:46px;position:absolute;left:0;bottom:-1px;z-index:3}
+/* pirogue */
+.od-pir{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,80px);align-items:center}
+.od-cadre{border-radius:18px;overflow:hidden;background:var(--mer)}
+.od-cadre img{height:100%;object-fit:cover}
+.od-pir .od-cadre{aspect-ratio:4/5;max-width:440px}
+.od-ingr{list-style:none;display:flex;flex-wrap:wrap;gap:4px 0;font-family:Marcellus,serif;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.4;margin:18px 0}
+.od-ingr li:not(:last-child)::after{content:"~";color:#b5431f;margin:0 .45em}
+/* galerie */
+.od-gal{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:34px}
+.od-gal figure{grid-column:span 4}
+.od-gal figure:nth-child(1),.od-gal figure:nth-child(5){grid-column:span 5}
+.od-gal figure:nth-child(2),.od-gal figure:nth-child(4){grid-column:span 3}
+.od-gal .od-cadre{height:clamp(260px,33vw,400px)}
+.od-gal .od-cadre img{transition:transform .7s}
+.od-gal figure:hover img{transform:scale(1.04)}
+figcaption{font-size:.97rem;margin-top:9px}
+/* prix */
+.od-prix{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;margin-top:30px}
+.od-prix>div{border-top:1px solid #6b7da3;padding:22px 0}
+.od-prix b{font:400 2.7rem/1 Marcellus,serif;color:var(--braise);display:block;margin-bottom:10px}
+/* preparer l'appel */
+.od-cap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,5vw,64px);margin-top:26px}
+fieldset{border:0;margin-bottom:22px}
+legend,.od-lab{font-weight:700;display:block;margin-bottom:9px}
+.od-choix{display:flex;flex-wrap:wrap;gap:10px}
+.od-choix label{position:relative;cursor:pointer}
+.od-choix input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.od-choix span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border:2px solid #8d98ae;border-radius:12px;background:#fff;font-weight:600}
+.od-choix input:checked+span{background:var(--nuit);border-color:var(--nuit);color:#fff}
+.od-choix input:focus-visible+span{outline:3px solid var(--corail);outline-offset:3px}
+.od-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select,input[type=text]{width:100%;min-height:48px;border:2px solid #8d98ae;border-radius:12px;background:#fff;color:var(--encre);font:400 1rem Figtree,sans-serif;padding:0 12px}
+.od-dit{background:var(--nuit);color:#fff;border-radius:18px;padding:28px;align-self:start}
+.od-dit blockquote{font:400 1.45rem/1.4 Marcellus,serif;margin:10px 0 22px}
+.od-dit .act{display:flex;flex-wrap:wrap;gap:10px}
+/* route */
+.od-route{position:relative;margin-top:44px;padding-left:74px}
+.od-route svg.r{position:absolute;left:0;top:0;width:56px;height:100%}
+.od-bat{position:absolute;left:8px;top:0;width:40px;height:40px;will-change:transform}
+.od-et{padding:4px 0 54px;max-width:35em}
+.od-et:last-child{padding-bottom:6px}
+.od-et h3{font-size:clamp(1.6rem,3.6vw,2.3rem);color:var(--braise)}
+.od-avis{font:400 clamp(1.5rem,3.8vw,2.6rem)/1.3 Marcellus,serif;max-width:23em}
+.od-avis+p{margin-top:18px}
+.od-deux{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.od-lieu{aspect-ratio:4/3}
+.od-hor{width:100%;border-collapse:collapse;margin:20px 0 24px}
+.od-hor th,.od-hor td{text-align:left;padding:12px 0;border-bottom:1px solid #cfc5b4;font-weight:400;vertical-align:top}
+.od-hor th{font-weight:700;padding-right:18px}
+.od-act{display:flex;flex-wrap:wrap;gap:12px}
+footer{background:var(--nuit);color:#e9e4da;text-align:center;padding:44px 20px 60px;font-size:.95rem}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 24px;margin-bottom:16px}
+footer nav a{min-height:44px;display:flex;align-items:center}
+.js .od-ap{transform:translateY(26px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .od-ap.vu{transform:none}
+@media (max-width:820px){
+.od-pil{width:calc(100% - 24px);justify-content:space-between}
+.od-pil button{display:block}
+.od-liens{display:none;width:100%;flex-direction:column;padding-bottom:8px}
+.od-pil.ouvre .od-liens{display:flex}
+.od-pil.ouvre button{color:var(--braise)}
+html:not(.js) .od-liens{display:flex}
+.od-hero{display:block;min-height:0}
+.od-hero .bg{height:clamp(200px,38svh,420px)}
+.od-hero .bg::after{background:linear-gradient(0deg,var(--nuit),rgba(17,32,58,0) 40%)}
+.od-hero .txt{padding:4px 20px 92px}
+.od-hero h1{font-size:clamp(2rem,9.4vw,3rem);margin:0 0 .3em}
+.od-hero p{font-size:1.02rem;line-height:1.45}
+.od-hero .act{margin-top:16px;gap:10px;flex-wrap:nowrap}
+.od-hero .act .od-btn{flex:1;padding:10px 8px;font-size:.96rem;text-align:center}
+.od-pir,.od-cap,.od-deux{grid-template-columns:1fr}
+.od-prix{grid-template-columns:1fr}
+.od-gal{grid-template-columns:1fr 1fr;gap:16px 12px}
+.od-gal figure:nth-child(n){grid-column:auto}
+.od-gal figure:nth-child(1){grid-column:1/-1}
+.od-gal .od-cadre{height:auto;aspect-ratio:4/5}
+.od-gal figure:nth-child(1) .od-cadre{aspect-ratio:1}
+}
+@media (max-width:350px){.od-hero .bg{height:170px}.od-duo{grid-template-columns:1fr}.od-route{padding-left:62px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .od-ap{transform:none}}
+</style>
+</head>
+<body>
+<div class="od-ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour L'Odyssée de la Pizza</div>
+<div class="od-nav"><nav class="od-pil" aria-label="Menu principal">
+<a class="od-nom" href="#haut"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 3v24H6C8 17 12 9 19 3z" fill="#f0704a"/><path d="M22 9c6 5 9 11 10 18H22z" fill="#ffb37a"/><path d="M4 30h32c-3 5-7 7-11 7H14c-5 0-8-2-10-7z" fill="#fff"/></svg>L'ODYSSÉE</a>
+<button type="button" aria-expanded="false" aria-controls="liens">Menu</button>
+<div class="od-liens" id="liens"><a href="#pirogue">La Pirogue</a><a href="#four">Pizzas</a><a href="#commande">Commander</a><a href="#histoire">Histoire</a><a href="#venir">Venir</a></div>
+</nav></div>
+<main id="haut">
+<section class="od-hero">
+<div class="bg"><img src="img/four.webp" width="1080" height="1920" alt="Deux pizzas cuisent près des flammes dans le four de L'Odyssée" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+<div class="txt"><span class="od-etat" id="etat">Du mardi au samedi, midi et soir</span>
+<h1>La pizza au feu de bois part à l'aventure</h1>
+<p>Au 70 rue Hubert Delisle, au Tampon : sur place, à emporter ou en livraison.</p>
+<div class="act"><a class="od-btn" href="tel:+262693448424">06 93 44 84 24</a><a class="od-btn clair" href="#commande">Préparer ma commande</a></div></div>
+<svg class="od-vague" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C150 4 300 4 450 24s300 20 450 2 220-16 300-4v24H0z" fill="#fbf4ea"/></svg>
+</section>
+
+<section class="od-sec" id="pirogue"><div class="od-in od-pir">
+<div class="od-cadre od-ap"><img src="img/pirogue.webp" width="540" height="960" loading="lazy" alt="Pirogue de L'Odyssée : pâte allongée et dorée, fromage fondu et oignons verts"></div>
+<div class="od-ap"><h2>Embarquez sur la Pirogue Maïdo</h2>
+<p>Une pâte tout en longueur, bien dorée, chargée d'un bout à l'autre. À bord de la version Maïdo :</p>
+<ul class="od-ingr"><li>base crème</li><li>mozza</li><li>saucisses fumées</li><li>Piton Maïdo</li><li>pomme de terre</li><li>oignons</li><li>gros piments</li><li>oignons verts</li><li>thym</li></ul>
+<a class="od-btn" href="#commande" data-cap="maido">Choisir la Pirogue Maïdo</a></div>
+</div></section>
+
+<section class="od-sec od-nuit" id="four"><div class="od-in">
+<div class="od-ap"><h2>De la spirale de tomate à la croûte dorée</h2><p style="max-width:36em">La sauce tourne, les garnitures arrivent, puis le feu fait son travail.</p></div>
+<div class="od-gal">
+<figure class="od-ap"><div class="od-cadre"><img src="img/spirale.webp" width="1080" height="1920" loading="lazy" style="object-position:50% 68%" alt="Sauce tomate étalée en spirale sur une pâte à pizza"></div><figcaption>La sauce, en spirale</figcaption></figure>
+<figure class="od-ap"><div class="od-cadre"><img src="img/pizza-roquette.webp" width="1000" height="1333" loading="lazy" alt="Pizza couverte de roquette fraîche"></div><figcaption>Roquette fraîche à la sortie du four</figcaption></figure>
+<figure class="od-ap"><div class="od-cadre"><img src="img/pizza-olives.webp" width="1000" height="1333" loading="lazy" style="object-position:60% 55%" alt="Pizza aux olives noires et oignons verts sur planche en bois"></div><figcaption>Olives noires et oignons verts</figcaption></figure>
+<figure class="od-ap"><div class="od-cadre"><img src="img/pizza-part.webp" width="1000" height="1333" loading="lazy" alt="Part de pizza au fromage fondu sur une planche"></div><figcaption>La part à saisir tant qu'elle est chaude</figcaption></figure>
+<figure class="od-ap"><div class="od-cadre"><img src="img/snack.webp" width="1000" height="1333" loading="lazy" style="object-position:50% 78%" alt="Deux pains garnis de crudités et de sésame"></div><figcaption>Côté snack, généreusement garni</figcaption></figure>
+<figure class="od-ap"><div class="od-cadre"><img src="img/sandwich.webp" width="1000" height="1333" loading="lazy" style="object-position:50% 75%" alt="Pain doré garni de salade sur une planche"></div><figcaption>Un pain doré, une salade croquante</figcaption></figure>
+</div>
+<div class="od-prix od-ap">
+<div><b>19,99 €</b><h3>La formule</h3><p>Une pizza au choix, une boisson 33 cl, puis un snack ou un dessert.</p></div>
+<div><b>4 € l'unité</b><h3>Les pains à partager</h3><p>Trois recettes « qui mettent tout le monde d'accord » : ail, persillade ou chèvre miel.</p></div>
+</div></div></section>
+
+<section class="od-sec" id="commande"><div class="od-in">
+<div class="od-ap"><h2>« Tu commandes par téléphone, tu viens, c'est prêt »</h2><p>Choisissez ici, et votre phrase est prête à lire au téléphone.</p></div>
+<form class="od-cap" onsubmit="return false">
+<div><fieldset><legend>Ce qui vous fait envie</legend><div class="od-choix">
+<label><input type="checkbox" value="une Pirogue Maïdo" id="maido" checked><span>Pirogue Maïdo</span></label>
+<label><input type="checkbox" value="une formule à 19,99 €"><span>Formule à 19,99 €</span></label>
+<label><input type="checkbox" value="une pizza de votre carte"><span>Pizza de la carte</span></label>
+<label><input type="checkbox" value="un pain à l'ail"><span>Pain à l'ail</span></label>
+<label><input type="checkbox" value="un pain persillade"><span>Pain persillade</span></label>
+<label><input type="checkbox" value="un pain chèvre miel"><span>Pain chèvre miel</span></label></div></fieldset>
+<fieldset><legend>Votre façon d'en profiter</legend><div class="od-choix">
+<label><input type="radio" name="mode" value="à emporter" checked><span>À emporter</span></label>
+<label><input type="radio" name="mode" value="sur place"><span>Sur place</span></label>
+<label><input type="radio" name="mode" value="en livraison"><span>En livraison</span></label></div></fieldset>
+<div class="od-duo"><div><label class="od-lab" for="heure">Heure souhaitée</label><select id="heure"><optgroup label="Midi"><option>11h30</option><option>12h</option><option>12h30</option><option>13h</option><option>13h30</option></optgroup><optgroup label="Soir"><option>18h</option><option>18h30</option><option selected>19h</option><option>19h30</option><option>20h</option><option>20h30</option><option>21h</option></optgroup></select></div>
+<div><label class="od-lab" for="nom">Votre prénom</label><input type="text" id="nom" maxlength="30" autocomplete="given-name"></div></div></div>
+<div class="od-dit"><h3>À dire au téléphone</h3><blockquote id="dit" aria-live="polite">Bonjour, je voudrais une Pirogue Maïdo, à emporter, pour 19h.</blockquote>
+<div class="act"><a class="od-btn" href="tel:+262693448424">Appeler L'Odyssée</a><button class="od-btn clair" type="button" id="copie">Copier la phrase</button></div></div>
+</form></div></section>
+
+<section class="od-sec od-nuit" id="histoire"><div class="od-in">
+<div class="od-ap"><h2>L'odyssée d'Isaac et Cécile</h2><p style="max-width:36em">Ils ont raconté leur parcours dans une vidéo, avec ces mots : « L'Odyssée, c'est notre histoire ».</p></div>
+<div class="od-route" id="route"><svg class="r" viewBox="0 0 56 400" preserveAspectRatio="none" aria-hidden="true"><path d="M28 0C60 70-4 130 28 200s-32 130 0 200" fill="none" stroke="#f0704a" stroke-width="2" stroke-dasharray="7 8" vector-effect="non-scaling-stroke"/></svg>
+<svg class="od-bat" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#11203a"/><path d="M19 5v19H9C10 16 13 10 19 5z" fill="#f0704a"/><path d="M22 10c5 4 7 9 8 14h-8z" fill="#ffb37a"/><path d="M7 27h26c-2 4-6 6-9 6h-8c-4 0-7-2-9-6z" fill="#fff"/></svg>
+<div class="od-et od-ap"><h3>Dix ans en métropole</h3><p>Lui se présente comme « bricoleur et entrepreneur dans l'âme », elle comme « créative et décoratrice à ses heures perdues ».</p></div>
+<div class="od-et od-ap"><h3>5 janvier 2024</h3><p>La date qu'ils ont inscrite en grand dans leur film. Juste après, on y voit les pizzas dans le four et Isaac tout sourire.</p></div>
+<div class="od-et od-ap"><h3>70 rue Hubert Delisle</h3><p>La nouvelle adresse, avec l'enseigne au voilier corail. Midi et soir, le Tampon y a trouvé son escale pizza.</p></div>
+</div></div></section>
+
+<section class="od-sec"><div class="od-in od-ap">
+<blockquote class="od-avis">« Les pizzas sont exceptionnelles, avec des produits d'une fraîcheur remarquable et des associations vraiment maîtrisées. »</blockquote>
+<p>Vita' Lé-Thi, avis Google 2026. L'Odyssée y est notée 5,0 sur 5, avec 45 avis au 30 décembre 2026.</p></div></section>
+
+<section class="od-sec" id="venir" style="padding-top:0"><div class="od-in">
+<div class="od-deux"><div class="od-cadre od-lieu od-ap"><img src="img/enseigne.webp" width="1000" height="1333" loading="lazy" alt="Enseigne bleu marine de L'Odyssée pizzeria, avec son voilier corail"></div>
+<div class="od-ap"><h2>Jetez l'ancre au Tampon</h2><p>70 rue Hubert Delisle, 97430 Le Tampon</p>
+<table class="od-hor"><tr><th scope="row">Mardi à samedi</th><td>11h30 à 14h<br>18h à 21h30</td></tr><tr><th scope="row">Dimanche, lundi</th><td>Repos de l'équipage</td></tr></table>
+<div class="od-act"><a class="od-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.2841879,55.5219121">Itinéraire</a><a class="od-btn clair" href="tel:+262693448424">06 93 44 84 24</a></div></div></div>
+<figure class="od-ap" style="margin-top:44px"><div class="od-cadre" style="aspect-ratio:16/9"><img src="img/salle.webp" width="1000" height="1333" loading="lazy" style="object-position:50% 60%" alt="Salle de L'Odyssée : plantes, miroir et vitrine à boissons"></div><figcaption>La salle, claire et décorée avec soin</figcaption></figure>
+</div></section>
+</main>
+<footer><nav aria-label="Réseaux"><a href="https://www.facebook.com/profile.php?id=61553120441160">Facebook</a><a href="https://www.instagram.com/lodysseedelapizza/">Instagram</a><a href="mailto:lodyssee.reunion@gmail.com">lodyssee.reunion@gmail.com</a></nav>
+<p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de L'Odyssée de la Pizza.</p>
+<p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center;margin-top:12px">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></footer>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// menu
+var pil=$('.od-pil'),bt=pil.querySelector('button');
+function ferme(){pil.classList.remove('ouvre');bt.setAttribute('aria-expanded','false');bt.textContent='Menu'}
+bt.onclick=function(){if(pil.classList.contains('ouvre'))return ferme();pil.classList.add('ouvre');bt.setAttribute('aria-expanded','true');bt.textContent='Fermer'};
+pil.querySelectorAll('.od-liens a').forEach(function(a){a.onclick=ferme});
+addEventListener('keydown',function(e){if(e.key==='Escape')ferme()});
+// ouvert maintenant ? heure de La Reunion (UTC+4)
+(function(){var d=new Date(Date.now()+4*36e5),j=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes(),e=$('#etat'),t;
+var jours=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],f=j<2;
+if(!f&&m>=690&&m<840){t="Ouvert jusqu'à 14h";e.classList.add('ouvert')}
+else if(!f&&m>=1080&&m<1290){t="Ouvert jusqu'à 21h30";e.classList.add('ouvert')}
+else if(!f&&m<690)t="Ouvre aujourd'hui à 11h30";
+else if(!f&&m<1080)t="Ouvre ce soir à 18h";
+else{var n=(j===6||j<2)?2:j+1;t='Ouvre '+jours[n]+' à 11h30'}
+e.textContent=t})();
+// phrase a dire
+var dit=$('#dit'),fo=$('.od-cap');
+function phrase(){var c=[].map.call(fo.querySelectorAll('[type=checkbox]:checked'),function(i){return i.value}),n=$('#nom').value.trim();
+var l=c.length>1?c.slice(0,-1).join(', ')+' et '+c[c.length-1]:(c[0]||'passer une commande');
+dit.textContent='Bonjour, je voudrais '+l+', '+fo.querySelector('[name=mode]:checked').value+', pour '+$('#heure').value+(n?', au nom de '+n:'')+'.'}
+fo.addEventListener('input',phrase);phrase();
+$('[data-cap]').addEventListener('click',function(){$('#maido').checked=true;phrase()});
+$('#copie').onclick=function(){var b=this;navigator.clipboard&&navigator.clipboard.writeText(dit.textContent).then(function(){b.textContent='Phrase copiée';setTimeout(function(){b.textContent='Copier la phrase'},2200)})};
+// apparitions
+var ap=document.querySelectorAll('.od-ap');
+if('IntersectionObserver' in window&&!calme){var io=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});ap.forEach(function(e){io.observe(e)})}
+else ap.forEach(function(e){e.classList.add('vu')});
+if(calme)return;
+// le voilier suit la route
+var ro=$('#route'),ba=$('.od-bat'),att=0;
+function vogue(){att=0;var r=ro.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));
+ba.style.transform='translate('+(Math.sin(p*Math.PI*4)*9).toFixed(1)+'px,'+(p*(r.height-40)).toFixed(1)+'px) rotate('+(Math.cos(p*Math.PI*4)*7).toFixed(1)+'deg)'}
+addEventListener('scroll',function(){if(!att)att=requestAnimationFrame(vogue)},{passive:true});vogue();
+// braises
+var cv=$('.od-hero canvas'),x=cv.getContext('2d'),W,H,P=[],vis=true;
+function taille(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}taille();addEventListener('resize',taille);
+for(var i=0;i<28;i++)P.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2,v:.0006+Math.random()*.0015,k:Math.random()*6});
+new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+(function boucle(t){if(vis&&!document.hidden){x.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.v;if(p.y<0){p.y=1;p.x=Math.random()}
+x.globalAlpha=.75*Math.min(1,p.y*2);x.fillStyle='#ffb37a';x.beginPath();x.arc((p.x+Math.sin(t/1400+p.k)*.015)*W,p.y*H,p.r,0,7);x.fill()})}requestAnimationFrame(boucle)})(0);
+})();
+</script>
+<script src="/outils/cta.js" data-nom="L'Odyssée de la Pizza" defer></script>
+</body></html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pizzeria #MINA · Pizzas à emporter à la Plaine des Cafres</title>
+<meta name="description" content="Pizzeria #MINA, 14 chemin des Alpilles à la Plaine des Cafres (Le Tampon) : 22 pizzas base crème ou base tomate, à emporter ou livrées à la Plaine des Cafres. Commandes dès 17h au 0692 47 53 75.">
+<meta property="og:title" content="Pizzeria #MINA · La Plaine des Cafres">
+<meta property="og:description" content="22 pizzas base crème ou base tomate, à emporter ou livrées à la Plaine des Cafres. Commandes dès 17h, du mardi au dimanche.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/pizzeria-mina-le-tampon/img/partage.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/pizzeria-mina-le-tampon/">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#c01f2b;--rouge2:#8f121d;--jaune:#ffc928;--creme:#fff6e3;--pate:#f7e3bd;--nuit:#24110f;--txt:#3a1d18;--doux:#6d4a40;--olive:#4c6126}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Nunito,system-ui,Arial,sans-serif;color:var(--txt);background:var(--creme);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{font-family:'Lilita One',Impact,sans-serif;font-weight:400;line-height:1.08}
+h2{font-size:clamp(2rem,6vw,3.2rem);color:var(--rouge);margin-bottom:.8rem}
+.mn-wrap{width:min(1120px,90vw);margin:auto}
+.mn-sec{padding:clamp(3.4rem,8vw,6rem) 0;position:relative}
+.script{font-family:Pacifico,cursive;color:var(--rouge);font-size:1.25rem;line-height:1.5}
+.ruban-m{background:var(--nuit);color:#ffe9b8;text-align:center;font-size:.78rem;padding:.5rem 1rem;line-height:1.4}
+.mn-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.7rem 1.4rem;border-radius:16px;text-decoration:none;font-weight:800;border:3px solid var(--nuit);box-shadow:0 5px 0 var(--nuit);transition:transform .15s,box-shadow .15s;font-size:1rem;cursor:pointer;font-family:inherit}
+.mn-btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--nuit)}
+.mn-btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--nuit)}
+.b-j{background:var(--jaune);color:var(--nuit)}.b-c{background:var(--creme);color:var(--nuit)}
+a:focus-visible,button:focus-visible{outline:3px solid #1d5fd1;outline-offset:3px}
+
+/* accueil */
+.accueil{background:var(--rouge);background-image:radial-gradient(circle at 80% 30%,#d5303b 0,var(--rouge) 45%,var(--rouge2) 100%);color:#fff;overflow:hidden;position:relative;padding:1.6rem 0 5rem}
+.accueil .mn-wrap{display:grid;gap:1.8rem;position:relative;z-index:2}
+.marque{display:flex;align-items:center;gap:.8rem}
+.marque img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid var(--jaune)}
+.marque span{font-weight:800;line-height:1.25;font-size:.95rem}
+.accueil h1{font-size:clamp(2.9rem,12.5vw,6rem);color:#fff;margin:1rem 0 .6rem;text-shadow:0 5px 0 rgba(36,17,15,.55)}
+.accueil h1 i{font-style:normal;color:var(--jaune);display:block}
+.accueil .chapo{font-size:1.12rem;max-width:31rem;margin-bottom:1.2rem}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.etat{display:inline-block;margin-top:1.2rem;background:var(--nuit);color:#ffe9b8;border-radius:999px;padding:.4rem 1rem;font-size:.92rem;font-weight:600}
+.assiette{position:relative;max-width:520px;margin:auto;width:100%}
+.assiette .rond{aspect-ratio:1;border-radius:50%;overflow:hidden;border:9px solid var(--jaune);box-shadow:0 26px 50px rgba(36,17,15,.55)}
+.assiette .rond img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;animation:mnzoom 22s ease-in-out infinite alternate}
+@keyframes mnzoom{from{transform:scale(1.02)}to{transform:scale(1.14) rotate(3deg)}}
+canvas#pluie{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.coule{position:absolute;left:0;right:0;bottom:-1px;height:62px;width:100%;z-index:3;display:block}
+
+/* pastilles */
+.pastilles{position:sticky;top:0;z-index:30;background:var(--creme);border-bottom:3px solid var(--nuit)}
+.pastilles div{display:flex;gap:.5rem;overflow-x:auto;padding:.55rem 5vw;scrollbar-width:none;width:min(1244px,100%);margin:auto}
+.pastilles div::-webkit-scrollbar{display:none}
+.pastilles a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 1.05rem;border-radius:999px;text-decoration:none;font-weight:800;font-size:.95rem;background:var(--pate)}
+.pastilles a.ici{background:var(--rouge);color:#fff}
+
+/* maison */
+.maison-g{display:grid;gap:2rem;align-items:center}
+.maison-g p+p{margin-top:.9rem}
+.solo{max-width:430px;width:100%;margin:auto;transform-origin:center}
+.ph{border-radius:22px;overflow:hidden;border:3px solid var(--nuit);background:#fff}
+.ph img{width:100%;aspect-ratio:3/4;object-fit:cover}
+
+/* carte */
+.carte-s{background:var(--pate)}
+.cols{display:grid;gap:1.6rem;margin-top:1.6rem}
+.feuille{background:#fffdf7;border:3px solid var(--nuit);border-radius:26px;padding:1.4rem 1.1rem}
+.feuille h3{font-size:1.7rem;padding:.3rem 1rem;border-radius:14px;display:inline-block;margin-bottom:.6rem}
+.f-c h3{background:var(--jaune);color:var(--nuit)}.f-t h3{background:var(--rouge);color:#fff}
+.feuille ul{list-style:none}
+.pz{display:grid;grid-template-columns:1fr auto 46px;gap:.7rem;align-items:center;padding:.75rem 0;border-bottom:2px dotted #d9b98a}
+.pz:last-child{border:0}
+.pz h4{font-size:1.2rem;color:var(--nuit)}
+.pz p{font-size:.92rem;color:var(--doux);line-height:1.4}
+.pei{font:800 .72rem Nunito,sans-serif;background:var(--olive);color:#fff;border-radius:999px;padding:.15rem .55rem;margin-left:.5rem;vertical-align:middle;white-space:nowrap}
+.prix{font-family:'Lilita One',Impact,sans-serif;font-weight:400;font-size:1.25rem;color:var(--rouge);white-space:nowrap}
+.plus{width:46px;height:46px;border-radius:14px;border:3px solid var(--nuit);background:var(--jaune);color:var(--nuit);font:800 1.4rem/1 Nunito,sans-serif;cursor:pointer;transition:transform .15s}
+.plus:hover{transform:rotate(90deg)}
+.extras{margin-top:1.6rem;display:grid;gap:1.6rem}
+.sup{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin-top:.4rem}
+.sup li{background:var(--creme);border:2px solid var(--nuit);border-radius:12px;padding:.35rem .8rem;font-weight:600}
+
+/* commande */
+.bon-g{display:grid;gap:2rem;align-items:start}
+.bon{background:#fffdf7;border:3px dashed var(--rouge);border-radius:20px;padding:1.4rem 1.2rem}
+.bon h3{font-size:1.5rem;margin-bottom:.5rem;color:var(--nuit)}
+.bon ul{list-style:none}
+.bon li{display:grid;grid-template-columns:1fr auto auto auto;gap:.5rem;align-items:center;padding:.45rem 0;border-bottom:1px solid #ecd6ae;font-weight:600}
+.bon li button{width:44px;height:44px;border-radius:12px;border:2px solid var(--nuit);background:var(--pate);font:800 1.2rem/1 Nunito,sans-serif;color:var(--nuit);cursor:pointer}
+.total{display:flex;justify-content:space-between;font-family:'Lilita One',sans-serif;font-size:1.5rem;margin:.9rem 0;color:var(--rouge)}
+.bon .mn-btn{width:100%}
+.menu-note{font-size:.9rem;color:var(--doux);margin-top:.9rem}
+.etapes{list-style:none;counter-reset:e;display:grid;gap:1rem;margin-top:1rem}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:52px 1fr;gap:.9rem;align-items:center}
+.etapes li::before{content:counter(e);width:52px;height:52px;border-radius:50%;background:var(--rouge);color:#fff;font:400 1.5rem/52px 'Lilita One',sans-serif;text-align:center}
+
+/* mur photos */
+.mur-s{background:var(--nuit);color:#ffeccc}
+.mur-s h2{color:var(--jaune)}
+.mur{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem}
+.mur figure{border-radius:20px;overflow:hidden;background:#3a1d18;transition:transform .3s}
+.mur figure:hover{transform:rotate(-1deg) scale(1.02)}
+.mur img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.mur figcaption{padding:.7rem .9rem;font-size:.92rem;font-weight:600}
+
+/* avis */
+.avis-s{text-align:center}
+.avis-s blockquote{font-family:'Lilita One',Impact,sans-serif;font-size:clamp(1.7rem,5.4vw,3.1rem);line-height:1.18;color:var(--rouge);max-width:21em;margin:0 auto .8rem}
+.petits{display:grid;gap:1rem;margin-top:2rem;text-align:left}
+.petits p{background:#fffdf7;border:3px solid var(--nuit);border-radius:20px;padding:1.1rem 1.2rem}
+.petits b{display:block;margin-top:.4rem;color:var(--rouge)}
+
+/* venir */
+.venir-s{background:var(--jaune);color:var(--nuit)}
+.venir-s h2{color:var(--nuit)}
+.venir{display:grid;gap:1.6rem}
+.hor{list-style:none}
+.hor li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .7rem;border-bottom:2px solid rgba(36,17,15,.22);font-weight:600}
+.hor li.jour{background:var(--nuit);color:#ffe9b8;border-radius:10px;border-color:transparent}
+.adr p{margin-bottom:1rem}.adr a{overflow-wrap:anywhere}
+.adr strong{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.25rem}
+footer{background:var(--nuit);color:#e9cfae;text-align:center;padding:2.2rem 1.2rem;font-size:.88rem}
+.atma-credit{margin-top:.8rem}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.js .rv.vu{opacity:1;transform:none}
+@media(min-width:760px){.petits,.mur{grid-template-columns:repeat(2,1fr)}.mur{grid-template-columns:repeat(4,1fr)}.venir,.bon-g,.maison-g,.extras,.cols{grid-template-columns:1fr 1fr;gap:2.4rem}.feuille{padding:1.8rem 1.6rem}}
+@media(min-width:940px){.accueil .mn-wrap{grid-template-columns:1.1fr 1fr;align-items:center}.accueil{padding:2.4rem 0 7rem}}
+@media(max-width:360px){.marque img{width:58px;height:58px}.accueil h1{font-size:2.5rem}.mn-btn{padding:.6rem 1rem}.pz{gap:.5rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}canvas#pluie{display:none}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<p class="ruban-m">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour la Pizzeria #MINA</p>
+
+<header class="accueil" id="haut">
+<canvas id="pluie" aria-hidden="true"></canvas>
+<div class="mn-wrap">
+ <div>
+  <div class="marque"><img src="img/logo.webp" alt="Logo de la Pizzeria #MINA" width="453" height="466"><span>Pizzeria #MINA<br>La Plaine des Cafres</span></div>
+  <h1>Ce soir,<i>pizza #MINA !</i></h1>
+  <p class="chapo">22 pizzas, base crème ou base tomate, à emporter ou livrées chez vous à la Plaine des Cafres. Commandes à partir de 17h.</p>
+  <div class="acts"><a class="mn-btn b-j" href="tel:+262692475375">0692 47 53 75</a><a class="mn-btn b-c" href="#carte">Voir la carte</a></div>
+  <p class="etat" id="etat">Du mardi au dimanche, dès 17h</p>
+ </div>
+ <div class="assiette"><div class="rond"><img src="img/hero.webp" alt="Pizza base crème de la Pizzeria #MINA, dorée et parsemée d’origan" width="1000" height="1106"></div></div>
+</div>
+<svg class="coule" viewBox="0 0 1200 62" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff6e3" d="M0 62V30C60 30 70 6 120 6s50 34 100 34 60-26 120-26 60 36 130 36 60-40 130-40 70 30 130 30 60-24 120-24 60 34 120 34 60-30 110-30 60 20 120 20v22z"/></svg>
+</header>
+
+<nav class="pastilles" aria-label="Sommaire"><div><a href="#maison">La maison</a><a href="#carte">La carte</a><a href="#commande">Ma commande</a><a href="#photos">En photos</a><a href="#avis">Avis</a><a href="#venir">Venir</a></div></nav>
+
+<main>
+<section class="mn-sec" id="maison"><div class="mn-wrap maison-g">
+ <div class="rv">
+  <p class="script">Zot la aimé ?</p>
+  <h2>La pizzeria de la Plaine des Cafres</h2>
+  <p>Depuis 2023, la Pizzeria #MINA garnit ses pizzas au 14 chemin des Alpilles. Chaque soir d’ouverture, les commandes commencent à 17h, à emporter ou en livraison dans le quartier.</p>
+  <p>À la carte, les grands classiques côtoient le goût péi : sarcive et ananas, boucané et gros piment, ou saucisse fumée et tomates cerises pour la Créole.</p>
+  <p>L’équipe le dit à ses clients avec ses mots : « Merci pour votre fidélité et pour tous ces bons moments partagés autour de nos pizzas. »</p>
+ </div>
+ <div class="solo rv"><div class="ph"><img src="img/pizza-boite.webp" alt="Pizza de la Pizzeria #MINA dans sa boîte" width="1000" height="1333" loading="lazy"></div></div>
+</div></section>
+
+<section class="mn-sec carte-s" id="carte"><div class="mn-wrap">
+ <p class="script">Crème ou tomate ?</p>
+ <h2>La carte des pizzas</h2>
+ <p>Touchez le + pour préparer votre commande : le total se calcule tout seul.</p>
+ <div class="cols">
+  <div class="feuille f-c"><h3>Base crème</h3><ul><li class="pz"><div class="pz-t"><h4>La gratiné</h4><p>crème, fromage, poulet, oignons, origan</p></div><b class="prix">13 €</b><button type="button" class="plus" data-n="La gratiné" data-p="13" aria-label="Ajouter La gratiné à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>#mina</h4><p>crème, fromage, chorizo, poulet, olives, origan</p></div><b class="prix">15 €</b><button type="button" class="plus" data-n="#mina" data-p="15" aria-label="Ajouter #mina à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Chèvre miel</h4><p>crème, fromage, chèvre, miel, poulet ou lardon, origan</p></div><b class="prix">16 €</b><button type="button" class="plus" data-n="Chèvre miel" data-p="16" aria-label="Ajouter Chèvre miel à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Salmon</h4><p>crème, fromage, saumon, citron, oignons verts, olives, origan</p></div><b class="prix">16 €</b><button type="button" class="plus" data-n="Salmon" data-p="16" aria-label="Ajouter Salmon à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Poulette</h4><p>crème, fromage, poivrons, curry, poulet, olives, origan</p></div><b class="prix">16 €</b><button type="button" class="plus" data-n="Poulette" data-p="16" aria-label="Ajouter Poulette à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Fermière</h4><p>crème, fromage, pommes de terre, champignons, lardons, œuf, oignons, origan</p></div><b class="prix">16 €</b><button type="button" class="plus" data-n="Fermière" data-p="16" aria-label="Ajouter Fermière à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Tartiflette</h4><p>crème, fromage, pommes de terre, reblochon, lardons, oignons, olives, origan</p></div><b class="prix">17 €</b><button type="button" class="plus" data-n="Tartiflette" data-p="17" aria-label="Ajouter Tartiflette à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Raclette</h4><p>crème, fromage, pommes de terre, raclette, Serrano, origan</p></div><b class="prix">17 €</b><button type="button" class="plus" data-n="Raclette" data-p="17" aria-label="Ajouter Raclette à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>La montagnarde</h4><p>crème, fromage, pommes de terre, saucisses fumées, poulet, raclette, origan</p></div><b class="prix">17 €</b><button type="button" class="plus" data-n="La montagnarde" data-p="17" aria-label="Ajouter La montagnarde à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>3 ti cochon</h4><p>crème, fromage, jambon, lardons, chorizo, oignon, olives, origan</p></div><b class="prix">17 €</b><button type="button" class="plus" data-n="3 ti cochon" data-p="17" aria-label="Ajouter 3 ti cochon à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>La sarcive<em class="pei">goût péi</em></h4><p>crème, fromage, sarcive, ananas, oignons, origan</p></div><b class="prix">17 €</b><button type="button" class="plus" data-n="La sarcive" data-p="17" aria-label="Ajouter La sarcive à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>La kebab</h4><p>crème, fromage, pommes de terre, oignons, poivron, viande de kebab, origan</p></div><b class="prix">17 €</b><button type="button" class="plus" data-n="La kebab" data-p="17" aria-label="Ajouter La kebab à ma commande">+</button></li></ul></div>
+  <div class="feuille f-t"><h3>Base tomate</h3><ul><li class="pz"><div class="pz-t"><h4>Marga</h4><p>sauce tomate, fromage, origan</p></div><b class="prix">11 €</b><button type="button" class="plus" data-n="Marga" data-p="11" aria-label="Ajouter Marga à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Reine</h4><p>sauce tomate, fromage, champignons, jambon, olive, origan</p></div><b class="prix">14 €</b><button type="button" class="plus" data-n="Reine" data-p="14" aria-label="Ajouter Reine à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Tuna</h4><p>sauce tomate, fromage, thon, gros piment, origan</p></div><b class="prix">15 €</b><button type="button" class="plus" data-n="Tuna" data-p="15" aria-label="Ajouter Tuna à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Chorizo</h4><p>sauce tomate, fromage, chorizo, poivrons, olives, origan</p></div><b class="prix">15 €</b><button type="button" class="plus" data-n="Chorizo" data-p="15" aria-label="Ajouter Chorizo à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Vegan</h4><p>sauce tomate, fromage, poivron, champignons, oignons, pomme de terre, persillade, origan, tomates cerises, olives</p></div><b class="prix">15 €</b><button type="button" class="plus" data-n="Vegan" data-p="15" aria-label="Ajouter Vegan à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Créole<em class="pei">goût péi</em></h4><p>sauce tomate, fromage, saucisse fumée, gros piment, oignon, tomates cerises, origan</p></div><b class="prix">16 €</b><button type="button" class="plus" data-n="Créole" data-p="16" aria-label="Ajouter Créole à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>4 fromage</h4><p>sauce tomate, fromage chèvre, reblochon, raclette, bleu</p></div><b class="prix">16 €</b><button type="button" class="plus" data-n="4 fromage" data-p="16" aria-label="Ajouter 4 fromage à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Burger</h4><p>sauce tomate, fromage, sauce burger, bœuf, cornichon, origan</p></div><b class="prix">17 €</b><button type="button" class="plus" data-n="Burger" data-p="17" aria-label="Ajouter Burger à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>Hawaï</h4><p>sauce tomate, fromage, poulet, ananas, pomme de terre, olives, curry, origan</p></div><b class="prix">17 €</b><button type="button" class="plus" data-n="Hawaï" data-p="17" aria-label="Ajouter Hawaï à ma commande">+</button></li><li class="pz"><div class="pz-t"><h4>La boucané<em class="pei">goût péi</em></h4><p>sauce tomate, fromage, gros piment, boucané, oignons, origan</p></div><b class="prix">17 €</b><button type="button" class="plus" data-n="La boucané" data-p="17" aria-label="Ajouter La boucané à ma commande">+</button></li></ul></div>
+ </div>
+ <div class="extras">
+  <div class="feuille f-c"><h3>Le gratin</h3><ul><li class="pz"><div class="pz-t"><h4>Gratin</h4><p>crème, pomme de terre, saumon ou jambon ou poulet, fromage raclette</p></div><b class="prix">8 €</b><button type="button" class="plus" data-n="Gratin" data-p="8" aria-label="Ajouter Gratin à ma commande">+</button></li></ul></div>
+  <div class="feuille f-t"><h3>Les suppléments</h3><ul class="sup"><li>Viande 1,50 €</li><li>Légumes 1 €</li><li>Fromage 2 €</li></ul><p class="menu-note">Et la pizza du moment ? Demandez-la au téléphone.</p></div>
+ </div>
+</div></section>
+
+<section class="mn-sec" id="commande"><div class="mn-wrap bon-g">
+ <div>
+  <p class="script">Prêt en trois gestes</p>
+  <h2>Votre commande, prête à dicter</h2>
+  <ol class="etapes"><li>Choisissez vos pizzas dans la carte avec le bouton +.</li><li>Appelez à partir de 17h et lisez votre bon de commande.</li><li>Passez au 14 chemin des Alpilles, ou faites-vous livrer à la Plaine des Cafres.</li></ol>
+ </div>
+ <div class="bon" aria-live="polite"><h3>Mon bon de commande</h3><ul id="lignes"></ul><p id="vide">Votre bon se remplit dès la première pizza choisie.</p><p class="total"><span>Total</span><span id="somme">0 €</span></p><a class="mn-btn b-j" href="tel:+262692475375">Appeler le 0692 47 53 75</a><p class="menu-note">Le bon reste sur votre téléphone : la commande se confirme de vive voix. Suppléments à préciser pendant l’appel.</p></div>
+</div></section>
+
+<section class="mn-sec mur-s" id="photos"><div class="mn-wrap">
+ <h2>À l’ouverture de la boîte</h2>
+ <p>Des pizzas de la maison, publiées par l’équipe.</p>
+ <div class="mur">
+  <figure class="rv"><img src="img/pizza-tomate.webp" alt="Pizza base tomate avec oignons et piment vert" width="1000" height="1333" loading="lazy"><figcaption>Base tomate, oignons et touches de vert</figcaption></figure>
+  <figure class="rv"><img src="img/pizza-olives.webp" alt="Pizza aux olives noires, tomates et oignons" width="540" height="797" loading="lazy"><figcaption>Olives noires et fromage fondu</figcaption></figure>
+  <figure class="rv"><img src="img/pizza-filet.webp" alt="Pizza aux olives noires, nappée d’un filet de sauce" width="540" height="797" loading="lazy"><figcaption>Le filet de sauce pour finir</figcaption></figure>
+  <figure class="rv"><img src="img/pizza-chorizo.webp" alt="Pizza garnie de rondelles rouges, posée sur sa boîte" width="540" height="797" loading="lazy"><figcaption>Rondelles dorées, prête à partir</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="mn-sec avis-s" id="avis"><div class="mn-wrap">
+ <blockquote>« Très bonnes pizzas de qualité, service et personnel très bien! Je recommande à tous. »</blockquote>
+ <p><b>Marion Guichard</b>, avis Google</p>
+ <div class="petits"><p>« Toujours de bonne humeur. Pas de retard de livraison. Aimable. Pizza excellente. »<b>Marie Geraldine Hoarau</b></p><p>« Super pizzeria<br>Très bons produits,<br>Livreur très cool »<b>Christopher Begue</b></p></div>
+ <p style="margin-top:1.4rem">4,9 sur 5 sur Google, 8 avis au 30 décembre 2026</p>
+</div></section>
+
+<section class="mn-sec venir-s" id="venir"><div class="mn-wrap venir">
+ <div><h2>Les soirs d’ouverture</h2><ul class="hor" id="hor"><li data-j="1"><span>Lundi</span><span>Repos</span></li><li data-j="2"><span>Mardi</span><span>17h à 21h30</span></li><li data-j="3"><span>Mercredi</span><span>17h à 21h30</span></li><li data-j="4"><span>Jeudi</span><span>17h à 21h30</span></li><li data-j="5"><span>Vendredi</span><span>17h à 21h30</span></li><li data-j="6"><span>Samedi</span><span>17h à 21h30</span></li><li data-j="0"><span>Dimanche</span><span>17h à 21h30</span></li></ul></div>
+ <div class="adr"><h2>Nous trouver</h2>
+  <p><strong>Sur place, à emporter</strong>14 chemin des Alpilles, La Plaine des Cafres, 97418 Le Tampon</p>
+  <p><strong>En livraison</strong>Uniquement sur la Plaine des Cafres</p>
+  <p><strong>Nous écrire</strong><a href="mailto:pizzeria.mina418@gmail.com">pizzeria.mina418@gmail.com</a></p>
+  <div class="acts"><a class="mn-btn b-c" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.2342301,55.5600091">Itinéraire</a><a class="mn-btn b-c" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=100089792606928">Facebook</a></div>
+ </div>
+</div></section>
+</main>
+<footer><p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de la Pizzeria #MINA.</p><p class="atma-credit" style="font-size:12px;opacity:.72;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},bon={};
+function rendre(){var ul=$('lignes'),t=0,n=0;ul.textContent='';Object.keys(bon).forEach(function(k){var b=bon[k];t+=b.p*b.q;n+=b.q;var li=document.createElement('li');
+ var s=document.createElement('span');s.textContent=b.q+' × '+k;var pr=document.createElement('span');pr.textContent=b.p*b.q+' €';li.append(s,pr);
+ [['−',-1,'Retirer '],['+',1,'Ajouter ']].forEach(function(a){var x=document.createElement('button');x.type='button';x.textContent=a[0];x.setAttribute('aria-label',a[2]+k);x.onclick=function(){maj(k,b.p,a[1])};li.append(x)});ul.append(li)});
+ $('somme').textContent=t+' €';$('vide').hidden=n>0;var m=document.querySelector('.pastilles a[href="#commande"]');m.textContent=n?'Ma commande ('+n+')':'Ma commande'}
+function maj(k,p,d){bon[k]=bon[k]||{p:p,q:0};bon[k].q+=d;if(bon[k].q<1)delete bon[k];rendre()}
+document.querySelectorAll('.plus').forEach(function(b){b.onclick=function(){maj(b.dataset.n,+b.dataset.p,1);b.textContent='✓';setTimeout(function(){b.textContent='+'},700)}});
+/* heure de La Réunion (UTC+4) */
+var d=new Date(Date.now()+4*36e5),j=d.getUTCDay(),h=d.getUTCHours()+d.getUTCMinutes()/60,e=$('etat');
+e.textContent=j===1?'On se retrouve mardi dès 17h':h<17?'Horaires habituels : ce soir dès 17h':h<21.5?'Horaires habituels : ce soir jusqu’à 21h30':(j===0?'On se retrouve mardi dès 17h':'On se retrouve demain dès 17h');
+var l=document.querySelector('#hor li[data-j="'+j+'"]');if(l)l.classList.add('jour');
+/* apparitions + sommaire */
+var rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){i.target.classList.add('vu');o.unobserve(i.target)}})},{threshold:.12});rv.forEach(function(x){o.observe(x)});
+ var o2=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting)document.querySelectorAll('.pastilles a').forEach(function(a){a.classList.toggle('ici',a.hash==='#'+i.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('main section').forEach(function(s){o2.observe(s)})}
+setTimeout(function(){rv.forEach(function(x){x.classList.add('vu')})},2500);
+/* pluie de garnitures : olives, origan, fromage */
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var c=$('pluie'),g=c.getContext('2d'),W,H,P=[],on=true;
+function dim(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}dim();addEventListener('resize',dim);
+for(var i=0;i<24;i++)P.push({x:Math.random(),y:Math.random(),v:.25+Math.random()*.45,r:Math.random()*6,t:i%3,s:.7+Math.random()*.7});
+new IntersectionObserver(function(x){on=x[0].isIntersecting}).observe(c);
+(function f(){requestAnimationFrame(f);if(!on||document.hidden)return;g.clearRect(0,0,W,H);P.forEach(function(p){p.y+=p.v/H;p.r+=.006;if(p.y>1.05){p.y=-.05;p.x=Math.random()}
+ g.save();g.translate(p.x*W+Math.sin(p.r)*12,p.y*H);g.rotate(p.r);g.scale(p.s,p.s);g.globalAlpha=.38;
+ if(p.t===0){g.strokeStyle='#24110f';g.lineWidth=5;g.beginPath();g.arc(0,0,7,0,7);g.stroke()}
+ else if(p.t===1){g.fillStyle='#8fae4a';g.beginPath();g.ellipse(0,0,8,3.5,0,0,7);g.fill()}
+ else{g.fillStyle='#ffd968';g.fillRect(-9,-2,18,4)}g.restore()})})();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Pizzeria #MINA" defer></script>
+</body>
+</html>
