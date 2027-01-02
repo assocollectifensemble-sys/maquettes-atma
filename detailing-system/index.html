@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Detailing System · Lavage auto et detailing à Petite-Île</title>
+<meta name="description" content="Atelier de lavage auto et detailing à Petite-Île, près de Grande Anse : habitacle, carrosserie, cire, céramique, phares, jantes et étriers. Sur rendez-vous.">
+<meta property="og:title" content="Detailing System · Petite-Île">
+<meta property="og:description" content="Le spa de l'auto-moto, près de Grande Anse. Lavage, rénovation et protection sur rendez-vous.">
+<meta property="og:image" content="https://maquettes.atma-digital.re/detailing-system/img/qashqai-atelier.jpg">
+<meta property="og:url" content="https://maquettes.atma-digital.re/detailing-system/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314181a'/><circle cx='13' cy='18' r='7' fill='%23d4ec48'/><circle cx='22' cy='11' r='4' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;1,600;1,700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--encre:#14181a;--encre2:#20272a;--mousse:#f3f6f5;--blanc:#fff;--citron:#d4ec48;--texte:#2a3235;--doux:#56636a;--filet:#d5dcdb}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;color:var(--texte);background:var(--mousse);overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Kanit,system-ui,sans-serif;font-style:italic;font-weight:700;line-height:1.05;color:var(--encre);text-wrap:balance}
+h2{font-size:clamp(30px,5vw,50px)}
+:focus-visible{outline:3px solid #6d7f00;outline-offset:3px;border-radius:6px}
+.ds-large{width:min(1140px,100% - 40px);margin-inline:auto}
+.ds-ruban{background:var(--citron);color:var(--encre);text-align:center;font-size:13px;line-height:1.35;padding:7px 16px}
+.ds-tete{position:sticky;top:0;z-index:20;background:var(--encre);color:#fff}
+.ds-tete>div{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.ds-nom{font:italic 700 20px/1 Kanit,sans-serif;text-decoration:none;color:#fff;white-space:nowrap}
+.ds-nom i{color:var(--citron)}
+.ds-index{display:flex;gap:4px}
+.ds-index a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 11px;color:#fff;text-decoration:none;font-weight:500;font-size:16px}
+.ds-index svg{position:absolute;left:8px;right:8px;bottom:5px;width:calc(100% - 16px);height:8px;fill:none;stroke:var(--citron);stroke-width:3;stroke-linecap:round;stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoffset .45s}
+.ds-index a.ici svg,.ds-index a:hover svg{stroke-dashoffset:0}
+.ds-hero{position:relative;background:var(--encre);color:#fff;overflow:hidden}
+.ds-hero .ds-large{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-block:56px 130px}
+.ds-hero h1{color:#fff;font-size:clamp(46px,7.6vw,96px);line-height:.94}
+.ds-hero h1 span{display:block;animation:ds-monte .8s both cubic-bezier(.2,.8,.2,1)}
+.ds-hero h1 span+span{color:var(--citron);animation-delay:.12s}
+.ds-hero .ds-dit{margin:20px 0 26px;font-size:19px;line-height:1.5;color:#e4eaea;max-width:34ch}
+.ds-photo{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1}
+.ds-photo img{height:100%;object-fit:cover;object-position:45% 50%;animation:ds-zoom 16s ease-in-out infinite alternate}
+.ds-boutons{display:flex;flex-wrap:wrap;gap:10px}
+.ds-b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:14px;font:500 17px/1.1 Kanit,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.ds-b:hover{transform:translateY(-2px)}
+.ds-b.p{background:var(--citron);color:var(--encre)}
+.ds-b.s{border-color:#7f8c90;color:#fff}
+.ds-b.n{background:var(--encre);color:#fff}
+#ds-bulles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ds-hero .ds-large{position:relative;z-index:1}
+.ds-ecume{position:absolute;left:0;bottom:-1px;width:100%;height:70px;z-index:1;display:block}
+.ds-mot{padding:70px 0 84px}
+.ds-mot blockquote{font:italic 600 clamp(27px,4.6vw,50px)/1.18 Kanit,sans-serif;color:var(--encre);max-width:24em;text-wrap:balance}
+.ds-mot p{margin-top:16px;color:var(--doux)}
+.ds-eponge{background:var(--citron);color:var(--encre)}
+.ds-eponge .ds-large{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:60px;align-items:center;padding-block:74px}
+.ds-vitre{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1;background:#fff}
+.ds-vitre img{height:100%;object-fit:cover}
+.ds-vitre canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;transition:opacity .7s}
+.ds-eponge p{margin:16px 0 22px;max-width:44ch}
+.ds-sec{padding:84px 0}
+.ds-sec>div>p.ds-intro{margin-top:14px;max-width:56ch;color:var(--doux)}
+.ds-autos{display:grid;grid-template-columns:repeat(6,1fr);gap:36px 24px;margin-top:40px;max-width:980px}
+.ds-autos figure{grid-column:span 2}
+.ds-autos figure.g{grid-column:span 3}
+.ds-autos .c{border-radius:20px;overflow:hidden;aspect-ratio:1}
+.ds-autos .g .c{aspect-ratio:5/4}
+.ds-autos img{height:100%;object-fit:cover;transition:transform .7s}
+.ds-autos figure:hover img{transform:scale(1.04)}
+.ds-autos h3{font-size:23px;margin:16px 0 6px}
+.ds-autos time{font-size:15px;color:var(--doux)}
+.ds-autos figcaption p{font-size:16px}
+.ds-soins{background:var(--encre);color:#e4eaea}
+.ds-soins h2,.ds-soins h3{color:#fff}
+.ds-soins .ds-intro{color:#b9c4c6!important}
+.ds-liste{margin-top:36px;border-top:1px solid #3a4448}
+.ds-liste>div{display:grid;grid-template-columns:1fr 1.5fr auto;gap:8px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid #3a4448}
+.ds-liste h3{font-size:24px}
+.ds-liste b{font:italic 600 21px/1.2 Kanit,sans-serif;color:var(--citron);text-align:right}
+.ds-rdv .ds-large{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+.ds-form{background:#fff;border:1px solid var(--filet);border-radius:26px;padding:30px}
+.ds-form fieldset{border:0;padding:0;margin:0 0 22px}
+.ds-form legend,.ds-form label.l{display:block;font:500 18px/1.3 Kanit,sans-serif;color:var(--encre);margin-bottom:10px;padding:0}
+.ds-choix{display:flex;flex-wrap:wrap;gap:8px}
+.ds-choix label{position:relative;cursor:pointer}
+.ds-choix input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.ds-choix span{display:flex;align-items:center;min-height:44px;padding:6px 15px;border:1.5px solid #a9b4b6;border-radius:12px;font-size:16px;line-height:1.2;transition:background .2s}
+.ds-choix input:checked+span{background:var(--encre);border-color:var(--encre);color:#fff}
+.ds-choix input:focus-visible+span{outline:3px solid #6d7f00;outline-offset:2px}
+.ds-form input[type=text]{width:100%;min-height:50px;border:1.5px solid #a9b4b6;border-radius:12px;padding:0 15px;font:inherit;color:var(--encre);background:#fff}
+.ds-apercu{background:#e9f5d9;border-radius:4px 18px 18px 18px;padding:14px 17px;margin-bottom:18px;font-size:16px;color:#1f2b14;overflow-wrap:anywhere}
+.ds-form .ds-b{width:100%}
+.ds-infos{margin-top:28px;display:grid;gap:18px}
+.ds-infos dt{font:500 16px/1.3 Kanit,sans-serif;color:var(--doux)}
+.ds-infos dd{margin:2px 0 0;font-size:18px;color:var(--encre);overflow-wrap:anywhere}
+.ds-infos a{display:inline-block;padding:3px 0}
+.ds-pied{background:var(--encre);color:#b9c4c6;text-align:center;padding:40px 20px 34px;font-size:15px}
+.ds-pied p+p{margin-top:10px}
+.js .ds-v{transform:translateY(26px);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .ds-v.vu{transform:none}
+@keyframes ds-monte{from{opacity:0;transform:translateY(30px)}}
+@keyframes ds-zoom{to{transform:scale(1.07)}}
+@media(max-width:820px){
+ .ds-hero .ds-large{display:flex;flex-direction:column-reverse;align-items:stretch;gap:18px;padding-block:0 120px}
+ .ds-photo{margin-inline:-20px;border-radius:0;aspect-ratio:auto;height:clamp(150px,calc(100svh - 475px),300px)}
+ .ds-hero .ds-dit{margin:10px 0 16px;font-size:17px;line-height:1.4}
+ .ds-hero h1{font-size:clamp(40px,13vw,64px)}
+ .ds-boutons .ds-b{flex:1 1 0;padding:0 10px}
+ .ds-mot{padding:44px 0 60px}
+ .ds-eponge .ds-large,.ds-rdv .ds-large{grid-template-columns:minmax(0,1fr);gap:30px}
+ .ds-eponge .ds-large{padding-block:56px}
+ .ds-sec{padding:60px 0}
+ .ds-autos{grid-template-columns:minmax(0,1fr);gap:34px}
+ .ds-autos figure,.ds-autos figure.g{grid-column:auto}
+ .ds-autos .c,.ds-autos .g .c{aspect-ratio:5/4}
+ .ds-liste>div{grid-template-columns:minmax(0,1fr)}
+ .ds-liste b{text-align:left}
+ .ds-form{padding:22px 18px}
+}
+@media(max-width:460px){.ds-tete>div{gap:6px}.ds-nom{font-size:17px}.ds-index{margin-right:-8px}.ds-index a{padding:0 8px;font-size:15px}}
+@media(max-width:350px){.ds-large{width:calc(100% - 32px)}.ds-photo{margin-inline:-16px}.ds-nom{font-size:15px}.ds-index a{padding:0 6px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .ds-v{transform:none}#ds-bulles{display:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<p class="ds-ruban">Maquette offerte par <b>Jonathan · ATMA Digital</b>, créée avec plaisir pour Detailing System</p>
+<header class="ds-tete"><div class="ds-large">
+ <a class="ds-nom" href="#haut">Detailing <i>System</i></a>
+ <nav class="ds-index" aria-label="Rubriques">
+  <a href="#atelier">Atelier<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5C22 1 44 7 62 4S90 3 98 5"/></svg></a>
+  <a href="#soins">Soins<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4C20 7 40 1 60 5S88 6 98 3"/></svg></a>
+  <a href="#rdv">Rendez-vous<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5C22 1 44 7 62 4S90 3 98 5"/></svg></a>
+ </nav>
+</div></header>
+<main id="haut">
+<section class="ds-hero">
+ <canvas id="ds-bulles" aria-hidden="true"></canvas>
+ <div class="ds-large">
+  <div>
+   <h1><span>Detailing</span><span>System</span></h1>
+   <p class="ds-dit">Le spa de l'auto-moto, à Petite-Île, près de Grande Anse. Lavage, rénovation et protection, sur rendez-vous.</p>
+   <div class="ds-boutons"><a class="ds-b p" href="#rdv">Prendre rendez-vous</a><a class="ds-b s" href="tel:+262692212512">0692 21 25 12</a></div>
+  </div>
+  <div class="ds-photo"><img src="img/qashqai-atelier.jpg" width="1000" height="1000" alt="Nissan Qashqai dans l'atelier de Detailing System" fetchpriority="high"></div>
+ </div>
+ <svg class="ds-ecume" viewBox="0 0 1200 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="#f3f6f5"><rect y="52" width="1200" height="20"/><g id="ds-rond"></g></svg>
+</section>
+
+<section class="ds-mot"><div class="ds-large ds-v">
+ <blockquote>« En 2026, j'ai eu le plaisir de travailler sur des véhicules venus des quatre coins de l'île »</blockquote>
+ <p>Detailing System, sur sa page Facebook, le 1<sup>er</sup> janvier 2027</p>
+</div></section>
+
+<section class="ds-eponge"><div class="ds-large">
+ <div class="ds-vitre"><img src="img/twingo-habitacle.jpg" width="800" height="800" alt="Habitacle noir et blanc d'une Renault Twingo jaune" loading="lazy"><canvas id="ds-mousse" aria-hidden="true"></canvas></div>
+ <div>
+  <h2>À vous de passer l'éponge</h2>
+  <p>Glissez le doigt ou la souris sur la mousse : l'habitacle de cette Twingo apparaît, photographié par l'atelier en octobre 2026.</p>
+  <button class="ds-b n" type="button" id="ds-rince">Rincer d'un coup</button>
+ </div>
+</div></section>
+
+<section class="ds-sec" id="atelier"><div class="ds-large">
+ <h2>Passés par l'atelier</h2>
+ <p class="ds-intro">Cinq réalisations publiées par Detailing System ces derniers mois, avec le soin reçu par chaque véhicule.</p>
+ <div class="ds-autos">
+  <figure class="g ds-v"><div class="c"><img src="img/qashqai-habitacle.jpg" width="800" height="800" alt="Tableau de bord et sièges du Nissan Qashqai" loading="lazy"></div><figcaption><h3>Nissan Qashqai</h3><p>« Coup de propre » de fin d'année : lavage intérieur et extérieur, sièges nettoyés en profondeur par injection-extraction.</p><time datetime="2026-12-29">29 décembre 2026</time></figcaption></figure>
+  <figure class="g ds-v"><div class="c"><img src="img/etrier-rouge.jpg" width="800" height="800" alt="Étrier de frein peint en rouge avec son logo, à côté de son disque" loading="lazy"></div><figcaption><h3>Étriers rouge vif</h3><p>La nouveauté de l'atelier : mise en peinture des jantes et des étriers, logo compris, « pour un super look ».</p><time datetime="2026-12-07">7 décembre 2026</time></figcaption></figure>
+  <figure class="ds-v"><div class="c"><img src="img/peugeot-208-arriere.jpg" width="800" height="800" alt="Peugeot 208 blanche vue de trois quarts arrière dans l'atelier" loading="lazy"></div><figcaption><h3>Peugeot 208</h3><p>Lavage complet, cire hydrophobe et brillante, rénovation des phares.</p><time datetime="2026-10-29">29 octobre 2026</time></figcaption></figure>
+  <figure class="ds-v"><div class="c"><img src="img/twingo-portes-ouvertes.jpg" width="800" height="800" alt="Renault Twingo jaune, portes ouvertes" loading="lazy"></div><figcaption><h3>Renault Twingo</h3><p>Semi-rénovation : « une carrosserie éclatante et un intérieur propre et rafraîchi ».</p><time datetime="2026-10-20">20 octobre 2026</time></figcaption></figure>
+  <figure class="ds-v"><div class="c"><img src="img/ioniq5-profil.jpg" width="800" height="800" alt="Hyundai Ioniq 5 blanche dans l'atelier, portière ouverte" loading="lazy"></div><figcaption><h3>Hyundai Ioniq 5</h3><p>Traitement graphène 5 ans sur un véhicule neuf : carrosserie, vitres et jantes protégées.</p><time datetime="2026-10-14">14 octobre 2026</time></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="ds-sec ds-soins" id="soins"><div class="ds-large">
+ <h2>Les soins de l'atelier</h2>
+ <p class="ds-intro">Pour l'entretien courant, une voiture tout juste achetée ou une vente à préparer. Le tarif se confirme selon le véhicule.</p>
+ <div class="ds-liste">
+  <div class="ds-v"><h3>Lavage et sièges</h3><p>Carrosserie, jantes, habitacle, coffre et vitres, avec shampoing des sièges et désinfection.</p><b>à partir de 120 €</b></div>
+  <div class="ds-v"><h3>Rénovation des phares</h3><p>Une optique claire, à faire seule ou en complément d'un lavage complet.</p><b>50 € TTC</b></div>
+  <div class="ds-v"><h3>Cire de protection</h3><p>Décontamination de la carrosserie, puis pose d'une cire hydrophobe et brillante.</p><b>environ 6 mois</b></div>
+  <div class="ds-v"><h3>Graphène et céramique</h3><p>« L'eau et la saleté glissent sans accrocher. » Brillance accrue et entretien simplifié.</p><b>graphène : 5 ans</b></div>
+  <div class="ds-v"><h3>Jantes et étriers</h3><p>Préparation, réparation et peinture des jantes, traitement céramique, étriers peints avec logo.</p><b>sur demande</b></div>
+  <div class="ds-v"><h3>Lustrage et polissage</h3><p>Correction des défauts de la carrosserie, pour retrouver une teinte profonde.</p><b>sur demande</b></div>
+  <div class="ds-v"><h3>Motos et professionnels</h3><p>Lavage et polissage moto, intérieur de bus, parcs de location ou de vente.</p><b>selon vos besoins</b></div>
+ </div>
+</div></section>
+
+<section class="ds-sec ds-rdv" id="rdv"><div class="ds-large">
+ <div>
+  <h2>Votre place à l'atelier</h2>
+  <p style="margin-top:14px">Choisissez, le message s'écrit tout seul. Il part ensuite sur le WhatsApp de l'atelier, qui vous répond avec un créneau et un tarif.</p>
+  <dl class="ds-infos">
+   <div><dt>Téléphone et WhatsApp</dt><dd><a href="tel:+262692212512">0692 21 25 12</a></dd></div>
+   <div><dt>Atelier</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=16+chemin+Neuf+97429+Petite-%C3%8Ele" target="_blank" rel="noopener">16 chemin Neuf, 97429 Petite-Île</a></dd></div>
+   <div><dt>Horaires, sur rendez-vous</dt><dd>Du lundi au vendredi, dès 8 h 30 et jusqu'à 17 h 30, avec une pause le midi</dd></div>
+   <div><dt>E-mail</dt><dd><a href="mailto:detailingsystem974@gmail.com">detailingsystem974@gmail.com</a></dd></div>
+   <div><dt>Actualités</dt><dd><a href="https://www.facebook.com/p/Detailing-System-100063744905324/" target="_blank" rel="noopener">La page Facebook de l'atelier</a></dd></div>
+  </dl>
+ </div>
+ <form class="ds-form" id="ds-form">
+  <fieldset><legend>Ce qui lui ferait du bien</legend><div class="ds-choix">
+   <label><input type="checkbox" name="s" value="lavage et shampoing des sièges" checked><span>Lavage et sièges</span></label>
+   <label><input type="checkbox" name="s" value="rénovation des phares"><span>Phares</span></label>
+   <label><input type="checkbox" name="s" value="cire de protection"><span>Cire</span></label>
+   <label><input type="checkbox" name="s" value="protection graphène ou céramique"><span>Graphène, céramique</span></label>
+   <label><input type="checkbox" name="s" value="peinture des jantes ou des étriers"><span>Jantes, étriers</span></label>
+   <label><input type="checkbox" name="s" value="lustrage et polissage"><span>Lustrage</span></label>
+  </div></fieldset>
+  <fieldset><legend>Le moment idéal</legend><div class="ds-choix">
+   <label><input type="radio" name="m" value="un matin" checked><span>Un matin</span></label>
+   <label><input type="radio" name="m" value="un après-midi"><span>Un après-midi</span></label>
+   <label><input type="radio" name="m" value="dès que possible"><span>Dès que possible</span></label>
+  </div></fieldset>
+  <fieldset><label class="l" for="ds-v">Votre véhicule</label><input type="text" id="ds-v" maxlength="60" placeholder="Ex. Peugeot 208 blanche" autocomplete="off"></fieldset>
+  <p class="ds-apercu" id="ds-msg" aria-live="polite">Bonjour Detailing System, je souhaite un rendez-vous pour mon véhicule.</p>
+  <a class="ds-b p" id="ds-wa" target="_blank" rel="noopener" href="https://wa.me/262692212512?text=Bonjour%20Detailing%20System%2C%20je%20souhaite%20un%20rendez-vous%20pour%20mon%20v%C3%A9hicule.">Envoyer sur WhatsApp</a>
+ </form>
+</div></section>
+</main>
+<footer class="ds-pied">
+ <p>Maquette privée imaginée par Jonathan, ATMA Digital, à partir des publications de Detailing System.</p>
+ <p class="atma-credit" style="font-size:12px;text-align:center">Site propulsé par <a href="https://atma-digital.re" style="color:inherit;text-decoration:underline">Atma Digital</a></p>
+</footer>
+<script>
+(function(){
+var d=document,$=function(i){return d.getElementById(i)},calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* écume de transition */
+var g='',x=0,i=0;while(x<1210){var r=14+((i*37)%23);g+='<circle cx="'+x+'" cy="'+(56-(i*13)%9)+'" r="'+r+'"/>';x+=r*1.15;i++}$('ds-rond').innerHTML=g;
+/* apparitions et rubrique active */
+var io=new IntersectionObserver(function(e){e.forEach(function(n){if(n.isIntersecting){n.target.classList.add('vu');io.unobserve(n.target)}})},{rootMargin:'0px 0px -6% 0px'});
+d.querySelectorAll('.ds-v').forEach(function(n){io.observe(n)});
+var liens=[].slice.call(d.querySelectorAll('.ds-index a'));
+var ia=new IntersectionObserver(function(e){e.forEach(function(n){var l=liens.filter(function(a){return a.hash==='#'+n.target.id})[0];l.classList.toggle('ici',n.isIntersecting);if(n.isIntersecting)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')})},{rootMargin:'-45% 0px -50% 0px'});
+['atelier','soins','rdv'].forEach(function(s){ia.observe($(s))});
+/* bulles du haut de page */
+if(!calme){var c=$('ds-bulles'),k=c.getContext('2d'),W,H,B=[],vis=true,tourne=false;
+ var taille=function(){var q=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*q;c.height=H*q;k.setTransform(q,0,0,q,0,0)};taille();addEventListener('resize',taille);
+ for(i=0;i<24;i++)B.push({x:Math.random(),y:Math.random(),r:3+Math.random()*13,v:.15+Math.random()*.4,p:Math.random()*6});
+ var pas=function(){if(!vis||d.hidden){tourne=false;return}tourne=true;k.clearRect(0,0,W,H);B.forEach(function(b){b.y-=b.v/H;b.p+=.012;if(b.y<-.05){b.y=1.05;b.x=Math.random()}var X=b.x*W+Math.sin(b.p)*9,Y=b.y*H;k.beginPath();k.arc(X,Y,b.r,0,7);k.strokeStyle='rgba(255,255,255,.2)';k.lineWidth=1;k.stroke();k.beginPath();k.arc(X-b.r*.35,Y-b.r*.35,b.r*.18,0,7);k.fillStyle='rgba(212,236,72,.4)';k.fill()});requestAnimationFrame(pas)};
+ new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!tourne)pas()}).observe(c);
+ d.addEventListener('visibilitychange',function(){if(!d.hidden&&vis&&!tourne)pas()})}
+/* mousse à essuyer */
+var m=$('ds-mousse'),z=m.getContext('2d'),N=600,prec=null,b=$('ds-rince'),propre=false;m.width=m.height=N;
+function mousser(){z.globalCompositeOperation='source-over';z.fillStyle='#edf3f3';z.fillRect(0,0,N,N);for(var i=0;i<620;i++){var X=Math.random()*N,Y=Math.random()*N,r=6+Math.random()*26,f=z.createRadialGradient(X-r*.3,Y-r*.3,r*.1,X,Y,r);f.addColorStop(0,'#fff');f.addColorStop(.8,'#f4f8f8');f.addColorStop(1,'#cfdcdd');z.fillStyle=f;z.beginPath();z.arc(X,Y,r,0,7);z.fill()}
+ essuie(70,200,520,150);essuie(520,150,90,300);essuie(90,300,530,270)}
+function essuie(a,b1,c1,e){z.globalCompositeOperation='destination-out';z.lineWidth=92;z.lineCap='round';z.beginPath();z.moveTo(a,b1);z.lineTo(c1,e+.1);z.stroke()}
+function etat(p){propre=p;m.style.opacity=p?0:1;m.style.pointerEvents=p?'none':'auto';b.textContent=p?'Remettre de la mousse':"Rincer d'un coup"}
+m.addEventListener('pointermove',function(e){var q=m.getBoundingClientRect(),X=(e.clientX-q.left)*N/q.width,Y=(e.clientY-q.top)*N/q.height;if(prec)essuie(prec[0],prec[1],X,Y);prec=[X,Y]});
+['pointerleave','pointerup','pointercancel'].forEach(function(n){m.addEventListener(n,function(){prec=null})});
+b.onclick=function(){if(propre)mousser();etat(!propre)};mousser();
+/* message de rendez-vous */
+var f=$('ds-form');function ecrire(){var s=[].map.call(f.querySelectorAll('[name=s]:checked'),function(n){return n.value}),v=$('ds-v').value.trim(),q=f.querySelector('[name=m]:checked').value;
+ var l=s.length>1?s.slice(0,-1).join(', ')+' et '+s[s.length-1]:s[0];
+ var t='Bonjour Detailing System, je souhaite un rendez-vous pour '+(v?'mon véhicule ('+v+')':'mon véhicule')+(l?' : '+l:'')+'. Le moment idéal : '+q+'. Merci !';
+ $('ds-msg').textContent=t;$('ds-wa').href='https://wa.me/262692212512?text='+encodeURIComponent(t)}
+f.addEventListener('input',ecrire);f.addEventListener('submit',function(e){e.preventDefault()});ecrire();
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Detailing System" defer></script>
+</body>
+</html>

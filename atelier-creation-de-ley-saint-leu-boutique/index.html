@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier de Création de Ley · La boutique des objets gravés, Saint-Leu</title>
+<meta name="description" content="Stylos en bois, flûtes, porte-alliance lumineux, gourdes et couvertures : l'atelier de Saint-Leu grave et floque le prénom de votre choix.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Atelier de Création de Ley, la boutique">
+<meta property="og:description" content="Écrivez un prénom, regardez-le se graver, commandez.">
+<meta property="og:url" content="https://maquettes.atma-digital.re/atelier-creation-de-ley-saint-leu-boutique/">
+<meta property="og:image" content="https://maquettes.atma-digital.re/atelier-creation-de-ley-saint-leu-boutique/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23163f78'/%3E%3Cpath d='M16 25 6 15a6 6 0 0 1 10-7 6 6 0 0 1 10 7z' fill='%23ecd3a6'/%3E%3C/svg%3E">
+<link rel="preload" href="img/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lexend;src:url(img/lexend.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Yellow;src:url(img/yellowtail.woff2) format("woff2");font-display:swap}
+:root{--bleu:#163f78;--nuit:#0c2850;--bois:#ecd3a6;--brule:#4a2a10;--rose:#c8205f;--fond:#f3f6fb;--blanc:#fff;--encre:#12243f;--gris:#48597a;--filet:#cbd6e8;--r:6px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1rem/1.6 Lexend,system-ui,sans-serif;color:var(--encre);background:var(--fond)}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #f0a400;outline-offset:3px}
+[hidden]{display:none!important}
+.ley-w{width:min(1050px,100% - 40px);margin-inline:auto}
+.ley-demo{background:var(--encre);color:#fff;font-size:.8rem;text-align:center;padding:6px 14px;margin:0}
+.ley-haut{background:var(--blanc);border-bottom:1px solid var(--filet)}
+.ley-haut .ley-w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.ley-nom{font-weight:700;text-decoration:none;line-height:1.15;color:var(--bleu);font-size:1.05rem}
+.ley-nom span{font-weight:400;color:var(--gris);font-size:.8rem;display:block}
+.ley-bp{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:var(--r);background:var(--rose);color:#fff;font-weight:600;text-decoration:none;text-align:center}
+.ley-bp:hover{background:#a81750}
+.ley-bs{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:2px solid currentColor;border-radius:var(--r);background:none;font-weight:600;text-decoration:none;text-align:center}
+.ley-pan{min-height:44px;padding:8px 14px;border:2px solid var(--bleu);border-radius:var(--r);background:none;color:var(--bleu);font-weight:600;white-space:nowrap}
+
+/* haut de page : le tissu bleu de ses photos, et l'objet qui se grave */
+.ley-etabli{background-color:var(--bleu);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1.6'%3E%3Cpath d='M0 36a36 36 0 0 1 72 0M12 36a24 24 0 0 1 48 0M24 36a12 12 0 0 1 24 0M-36 18a36 36 0 0 1 72 0M-24 18a24 24 0 0 1 48 0M-12 18a12 12 0 0 1 24 0M36 18a36 36 0 0 1 72 0M48 18a24 24 0 0 1 48 0M60 18a12 12 0 0 1 24 0'/%3E%3C/g%3E%3C/svg%3E");color:#fff;padding:clamp(20px,3.6vw,46px) 0 clamp(24px,2.4vw,30px);overflow:hidden}
+.ley-tete{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 56px}
+.ley-tete h1{margin:0;font-size:clamp(1.9rem,5.2vw,3.9rem);line-height:1.06;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.ley-tete p{margin:0;max-width:44ch}
+.ley-champ{display:flex;gap:10px;margin-top:6px}
+.ley-champ input{flex:1;min-width:0;min-height:52px;border:0;border-radius:var(--r);padding:8px 16px;background:#fff;color:var(--encre);font-size:1.1rem}
+.ley-lab{display:block;font-weight:600;margin-bottom:2px}
+.ley-objet{position:relative;height:clamp(84px,13vw,160px);margin:clamp(16px,2.6vw,32px) 0 clamp(14px,1.8vw,22px) max(20px,calc((100vw - 1050px)/2));filter:drop-shadow(0 16px 14px rgba(4,16,38,.45))}
+.ley-corps{position:absolute;inset:0;display:flex;align-items:center}
+.ley-txt{font-family:Yellow,cursive;line-height:1.2;white-space:nowrap;display:block;padding:0 .12em}
+.ley-zone{display:flex;align-items:center;justify-content:center;overflow:hidden;height:100%}
+.ley-stylo .ley-pointe{width:15%;height:56%;background:linear-gradient(90deg,transparent 78%,rgba(20,32,54,.5) 78% 80%,transparent 80% 90%,rgba(20,32,54,.5) 90% 92%,transparent 92%),linear-gradient(#f5f7fa,#9aa5b5 45%,#5e6a7c 70%,#c8d0da);clip-path:polygon(0 46%,13% 43%,15% 34%,62% 6%,100% 0,100% 100%,62% 94%,15% 66%,13% 57%,0 54%)}
+.ley-stylo .ley-zone{width:70%;height:60%;border-radius:3px;background:repeating-linear-gradient(91.4deg,rgba(120,72,22,.13) 0 2px,transparent 2px 13px,rgba(120,72,22,.07) 13px 15px,transparent 15px 31px),linear-gradient(#f7e6c5,#ecd3a6 42%,#d9b67e 82%,#b98f55);color:var(--brule)}
+.ley-stylo .ley-bout{flex:1;height:56%;position:relative;background:linear-gradient(#fafbfc,#a6b0be 45%,#667387 72%,#ced5de)}
+.ley-stylo .ley-bout:before{content:"";position:absolute;right:20%;top:-17%;width:150%;height:17%;border-radius:8px 3px 0 8px;background:linear-gradient(#fff,#8e9aab)}
+.ley-lame .ley-manche{width:19%;height:46%;border-radius:40px 4px 4px 40px;background:repeating-linear-gradient(97deg,#e4d2ae 0 6px,#bb9e6c 6px 8px)}
+.ley-lame .ley-zone{width:81%;height:80%;border-radius:4px 0 0 60% / 4px 0 0 30%;background:linear-gradient(174deg,#fbfcfe,#d3dae4 40%,#f4f6f9 58%,#b3becc);color:#33445e}
+.ley-plaid .ley-zone{width:100%;height:100%;border-radius:18px 0 0 18px;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.35) 0 2px,transparent 3px) 0 0/11px 11px,linear-gradient(#f9d8df,#f2bfcb 60%,#e3a3b3);color:#1a2f63}
+.ley-choix{display:flex;flex-wrap:wrap;gap:8px}
+.ley-choix button{min-height:44px;padding:8px 16px;border-radius:var(--r);border:2px solid rgba(255,255,255,.6);background:var(--nuit);color:#fff;font-weight:600}
+.ley-choix button[aria-pressed=true]{background:#fff;color:var(--bleu);border-color:#fff}
+
+/* sommaire collant */
+.ley-som{position:sticky;top:0;z-index:20;background:var(--blanc);border-bottom:1px solid var(--filet)}
+.ley-som div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.ley-som div::-webkit-scrollbar{display:none}
+.ley-som button{flex:none;min-height:54px;padding:8px 14px;border:0;border-bottom:4px solid transparent;background:none;font-weight:600;color:var(--gris)}
+.ley-som button[aria-pressed=true]{color:var(--bleu);border-color:var(--rose)}
+
+.ley-sec{padding:clamp(40px,6vw,80px) 0}
+h2{margin:0 0 .5em;font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.ley-int{max-width:60ch;margin:0 0 28px;color:var(--gris)}
+.ley-gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+.ley-c{display:flex;flex-direction:column;background:none;border:0;padding:0;text-align:left;text-decoration:none}
+.ley-c .ley-ph{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);background:#dbe4f1}
+.ley-c img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ley-c:hover img{transform:scale(1.04)}
+.ley-c b{margin-top:12px;font-weight:600;line-height:1.3}
+.ley-c span{color:var(--gris);font-size:.92rem}
+.ley-pr{color:var(--bleu)!important;font-weight:600}
+.ley-liste{list-style:none;margin:0;padding:0;border-top:2px solid var(--bleu)}
+.ley-liste li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--filet)}
+.ley-liste b{font-weight:600}.ley-liste small{display:block;color:var(--gris);font-size:.88rem}
+.ley-liste .ley-act{display:flex;align-items:center;gap:14px}
+.ley-liste .ley-act button{min-height:44px;padding:6px 14px;border:2px solid var(--bleu);border-radius:var(--r);background:#fff;color:var(--bleu);font-weight:600}
+.ley-note{font-size:.88rem;color:var(--gris);margin:16px 0 0}
+
+.ley-serie{background:var(--bois);color:#3a2008}
+.ley-serie .ley-w{display:grid;gap:26px;align-items:center}
+.ley-serie img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r)}
+.ley-serie p{max-width:52ch}
+.ley-et{display:grid;gap:22px;padding:0;margin:0;list-style:none}
+.ley-et li{border-top:2px solid var(--bleu);padding-top:14px}
+.ley-et b{display:block;font-size:1.1rem}
+.atma-credit{color:#c9d6ea!important}
+.ley-pied{background:var(--nuit);color:#fff;padding:clamp(38px,5vw,64px) 0 30px}
+.ley-pied .ley-w{display:grid;gap:26px}
+.ley-pied a{display:inline-block;padding:6px 0}
+.ley-pied h2{margin-bottom:.3em}.ley-pied p{margin:0 0 6px}
+.ley-ac{display:flex;flex-wrap:wrap;gap:10px}
+.ley-ac a{padding:10px 20px}
+
+/* fiche, panier, commande */
+.ley-vue{padding:22px 0 70px;min-height:70vh}
+.ley-ret{background:none;border:0;padding:10px 0;min-height:44px;font-weight:600;color:var(--bleu);text-decoration:underline;text-underline-offset:4px}
+.ley-fi{display:grid;gap:26px;margin-top:8px}
+.ley-fi>div{min-width:0}
+.ley-fi .ley-gp{width:auto;max-width:100%;height:auto;max-height:70vh;border-radius:var(--r)}
+.ley-fi h1,.ley-vue h1{margin:0 0 .3em;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;letter-spacing:-.02em}
+.ley-gpr{font-size:1.35rem;font-weight:600;color:var(--bleu);margin:0}
+.ley-f{margin:18px 0 0}
+.ley-f label,.ley-f legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
+.ley-f input,.ley-f select{width:100%;min-height:50px;padding:8px 14px;border:2px solid #7f90ad;border-radius:var(--r);background:#fff}
+fieldset{border:0;padding:0;min-width:0}
+.ley-op{display:flex;flex-wrap:wrap;gap:8px}
+.ley-op button{min-height:46px;padding:8px 16px;border:2px solid #7f90ad;border-radius:var(--r);background:#fff}
+.ley-op button[aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.ley-ap{height:120px;border-radius:var(--r);margin-top:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ley-ap.bois{background:repeating-linear-gradient(91.4deg,rgba(120,72,22,.13) 0 2px,transparent 2px 13px),linear-gradient(#f7e6c5,#e3c48f);color:var(--brule)}
+.ley-ap.verre{background:linear-gradient(100deg,#123766,#1d4f8f 40%,#123766);color:#fff}
+.ley-ap.metal{background:linear-gradient(174deg,#fbfcfe,#d3dae4 50%,#f0f3f7);color:#33445e}
+.ley-ap.tissu{background:linear-gradient(#f9d8df,#f2bfcb);color:#1a2f63}
+.ley-ap .cap,.ley-cap{font-family:Lexend,sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ley-q{display:inline-flex;align-items:center;border:2px solid #7f90ad;border-radius:var(--r);background:#fff}
+.ley-q button{width:46px;height:46px;border:0;background:none;font-size:1.3rem}
+.ley-q output{min-width:34px;text-align:center;font-weight:600}
+.ley-lg{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--filet)}
+.ley-lg img,.ley-lg i{width:72px;height:88px;object-fit:cover;border-radius:var(--r)}
+.ley-lg i{display:flex;align-items:center;justify-content:center;background:var(--bois);color:var(--brule);font:400 2.2rem Yellow,cursive}
+.ley-lg p{margin:0;overflow-wrap:anywhere}
+.ley-lb{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:8px}
+.ley-tot{display:flex;justify-content:space-between;gap:16px;font-size:1.15rem;font-weight:600;padding:18px 0 0;margin:0}
+.ley-col{max-width:680px}
+.ley-err{color:#a3123f;font-weight:600;margin:12px 0 0}
+.ley-toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-160%);background:var(--nuit);color:#fff;padding:12px 20px;border-radius:var(--r);z-index:60;transition:transform .35s cubic-bezier(.2,.8,.2,1);width:max-content;max-width:calc(100vw - 32px)}
+.ley-toast.vu{transform:translate(-50%,0)}
+@media(min-width:760px){
+ .ley-tete{grid-template-columns:1.25fr 1fr;align-items:end}
+ .ley-gr{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+ .ley-c.gd{grid-column:span 2}.ley-c.gd .ley-ph{aspect-ratio:auto;height:100%;min-height:0}
+ .ley-c .ley-ph{flex:1}
+ .ley-liste{columns:2;column-gap:56px;border-top:0}.ley-liste li{break-inside:avoid}
+ .ley-serie .ley-w{grid-template-columns:320px 1fr;gap:64px}
+ .ley-et{grid-template-columns:repeat(3,1fr);gap:32px}
+ .ley-pied .ley-w{grid-template-columns:1.2fr 1fr}
+ .ley-fi{grid-template-columns:1fr 1fr;gap:56px}
+}
+@media(max-width:759px){.ley-tete p.ley-sous{font-size:.95rem}.ley-c.gd{grid-column:1/-1}.ley-c.gd .ley-ph{aspect-ratio:3/2}.ley-stylo .ley-zone{width:82%}.ley-stylo .ley-pointe{width:12%}}
+@media(max-width:400px){.ley-haut .ley-w{min-height:56px}.ley-choix{gap:6px}.ley-choix button{padding:8px 11px;font-size:.88rem}.ley-tete h1{font-size:1.75rem}.ley-champ{flex-wrap:nowrap}.ley-champ .ley-bp{padding:10px 14px}}
+@media(prefers-reduced-motion:no-preference){.ley-grave{animation:ley-g .7s cubic-bezier(.3,.7,.2,1)}@keyframes ley-g{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -5% 0 0)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="ley-demo">Maquette de démonstration : commande et paiement fictifs</p>
+<header class="ley-haut"><div class="ley-w">
+ <a class="ley-nom" href="#/">Atelier de Création de Ley<span>Gravure et flocage, Saint-Leu</span></a>
+ <button class="ley-pan" type="button" data-va="#/panier">Panier (<span id="nb">0</span>)</button>
+</div></header>
+
+<main id="accueil">
+<section class="ley-etabli">
+ <div class="ley-w ley-tete">
+  <h1>Écrivez un prénom, il se grave.</h1>
+  <form id="fh">
+   <label class="ley-lab" for="nomh">Votre prénom ou petit mot</label>
+   <div class="ley-champ"><input id="nomh" maxlength="22" autocomplete="off" value="Mon prénom"><button class="ley-bp" type="submit">Commander</button></div>
+  </form>
+ </div>
+ <div class="ley-objet ley-stylo" id="objet" aria-hidden="true"></div>
+ <div class="ley-w"><div class="ley-choix" role="group" aria-label="Choisir l'objet à personnaliser">
+  <button type="button" data-o="stylo" aria-pressed="true">Stylo en bois</button>
+  <button type="button" data-o="lame" aria-pressed="false">Couteau à gâteau</button>
+  <button type="button" data-o="plaid" aria-pressed="false">Couverture</button>
+ </div></div>
+</section>
+
+<nav class="ley-som" aria-label="Rayons"><div class="ley-w" id="rayons"><button type="button" data-r="tout" aria-pressed="true">Tout l'atelier</button><button type="button" data-r="mariage" aria-pressed="false">Mariage</button><button type="button" data-r="quotidien" aria-pressed="false">Fêtes et quotidien</button><button type="button" data-r="bureau" aria-pressed="false">Équipes et bureau</button></div></nav>
+
+<section class="ley-sec" id="boutique"><div class="ley-w">
+ <h2 id="titreR">Les créations de l'atelier</h2>
+ <p class="ley-int" id="introR">Chaque pièce est faite à la demande, avec votre texte. Touchez un objet pour l'essayer à votre nom.</p>
+ <div class="ley-gr" id="grille"><a class="ley-c" href="#/p/porte-alliance"><div class="ley-ph"><img src="img/porte-alliance.webp" alt="Écrin bleu ouvert et éclairé, entouré de roses blanches sur un socle transparent gravé" loading="lazy" style="object-position:50% 58%"></div><b>Porte-alliance lumineux</b><span>L'écrin s'éclaire à l'ouverture</span><span class="ley-pr">Prix à confirmer</span></a><a class="ley-c" href="#/p/flutes"><div class="ley-ph"><img src="img/flutes.webp" alt="Deux flûtes de champagne gravées d'un nom et d'un dauphin" loading="lazy"></div><b>Flûtes de champagne</b><span>Gravées pour les mariés</span><span class="ley-pr">Prix à confirmer</span></a><a class="ley-c gd" href="#/p/infini"><div class="ley-ph"><img src="img/infini.webp" alt="Signe infini bleu imprimé en 3D, avec initiales et cœurs pailletés" loading="lazy"></div><b>Infini en impression 3D</b><span>Initiales et cœurs pailletés</span><span class="ley-pr">Prix à confirmer</span></a><a class="ley-c" href="#/p/couteau-pelle"><div class="ley-ph"><img src="img/couteau-pelle.webp" alt="Couteau et pelle à gâteau gravés, manches en ficelle et fleurs blanches, dans leur boîte transparente" loading="lazy"></div><b>Couteau et pelle à gâteau</b><span>Lames gravées, fleurs blanches</span><span class="ley-pr">Prix à confirmer</span></a><a class="ley-c" href="#/p/stylo"><div class="ley-ph"><img src="img/stylos.webp" alt="Stylos en bois clair gravés sur un tissu bleu" loading="lazy"></div><b>Stylo en bois gravé</b><span>À un nom, ou en série</span><span class="ley-pr">Prix à confirmer</span></a><a class="ley-c" href="#/p/gourde"><div class="ley-ph"><img src="img/gourde.webp" alt="Gourde argentée au décor pailleté rose, petits motifs clairs et initiales" loading="lazy"></div><b>Gourde personnalisée</b><span>Initiales, motifs, paillettes</span><span class="ley-pr">20 €</span></a><a class="ley-c" href="#/p/verres"><div class="ley-ph"><img src="img/verres.webp" alt="Neuf verres à pied gravés, disposés sur une table en bois" loading="lazy"></div><b>Verres de fête gravés</b><span>Un texte par invité</span><span class="ley-pr">Prix à confirmer</span></a></div>
+</div></section>
+
+<section class="ley-serie ley-sec"><div class="ley-w">
+ <img src="img/stylos.webp" width="526" height="716" loading="lazy" alt="Stylos en bois clair gravés, rangés en deux colonnes sur un tissu bleu à motif d'éventails">
+ <div><h2>40 stylos gravés pour une même équipe</h2>
+ <p>C'est l'une des dernières commandes sorties de l'atelier, fin décembre. Un nom par stylo, ou le même texte pour tous : associations, entreprises, écoles et comités d'entreprise indiquent leur quantité, et l'atelier répond avec un prix pour la série.</p>
+ <button class="ley-bp" type="button" data-va="#/p/stylo?q=40">Préparer une série</button></div>
+</div></section>
+
+<section class="ley-sec"><div class="ley-w">
+ <h2>Et aussi, avec votre photo ou votre texte</h2>
+ <p class="ley-int">Les classiques du catalogue de l'atelier, à offrir pour une naissance, un anniversaire ou un départ.</p>
+ <ul class="ley-liste" id="liste"><li><div><b>Couverture au prénom</b><small>Toute douce, prénom en flocage</small></div><div class="ley-act"><span class="ley-pr">25 €</span><button type="button" data-va="#/p/couverture" aria-label="Choisir : Couverture au prénom">Choisir</button></div></li><li><div><b>Cadre en verre</b><small>Avec votre photo</small></div><div class="ley-act"><span class="ley-pr">27 €</span><button type="button" data-va="#/p/cadre" aria-label="Choisir : Cadre en verre">Choisir</button></div></li><li><div><b>Coussin photo</b><small>Cœur ou carré</small></div><div class="ley-act"><span class="ley-pr">30 €</span><button type="button" data-va="#/p/coussin" aria-label="Choisir : Coussin photo">Choisir</button></div></li><li><div><b>Puzzle photo</b><small>120 pièces</small></div><div class="ley-act"><span class="ley-pr">20 €</span><button type="button" data-va="#/p/puzzle" aria-label="Choisir : Puzzle photo">Choisir</button></div></li><li><div><b>Décapsuleur</b><small>Gravé à votre texte</small></div><div class="ley-act"><span class="ley-pr">12 €</span><button type="button" data-va="#/p/decapsuleur" aria-label="Choisir : Décapsuleur">Choisir</button></div></li><li><div><b>Porte-clés</b><small>Un prénom, une date</small></div><div class="ley-act"><span class="ley-pr">15 €</span><button type="button" data-va="#/p/porte-cles" aria-label="Choisir : Porte-clés">Choisir</button></div></li><li><div><b>Chope de bière</b><small>Votre phrase préférée</small></div><div class="ley-act"><span class="ley-pr">17 €</span><button type="button" data-va="#/p/chope" aria-label="Choisir : Chope de bière">Choisir</button></div></li><li><div><b>Gourde à paille</b><small>Pratique pour les enfants</small></div><div class="ley-act"><span class="ley-pr">20 €</span><button type="button" data-va="#/p/paille" aria-label="Choisir : Gourde à paille">Choisir</button></div></li><li><div><b>Bouteille isotherme</b><small>Pour la route ou le bureau</small></div><div class="ley-act"><span class="ley-pr">27 €</span><button type="button" data-va="#/p/isotherme" aria-label="Choisir : Bouteille isotherme">Choisir</button></div></li></ul>
+ <p class="ley-note">Prix relevés dans les publications de l'atelier, à confirmer avec l'atelier avant la mise en ligne.</p>
+</div></section>
+
+<section class="ley-sec" style="background:#fff"><div class="ley-w">
+ <h2>De votre message à l'objet</h2>
+ <ol class="ley-et">
+  <li><b>Vous écrivez</b>Le prénom, la date ou le petit mot, dans l'écriture que vous préférez. L'aperçu se met à jour sous vos yeux.</li>
+  <li><b>L'atelier valide</b>L'orthographe est relue avec vous, l'atelier confirme le prix et la date, puis lance la gravure ou le flocage.</li>
+  <li><b>Vous recevez</b>Retrait chemin Dubuisson à Saint-Leu, ou envoi dans l'île. Modalités à confirmer avec l'atelier.</li>
+ </ol>
+</div></section>
+</main>
+
+<main id="vue" class="ley-vue" hidden><div class="ley-w" id="contenu" tabindex="-1" style="outline:0"></div></main>
+
+<footer class="ley-pied"><div class="ley-w">
+ <div><h2>Une idée à graver ? Parlez-en à l'atelier.</h2>
+ <p>353 chemin Dubuisson, Saint-Leu, La Réunion</p>
+ <p><a href="mailto:Latelierdecreationdeley@gmail.com" style="overflow-wrap:anywhere">Latelierdecreationdeley@gmail.com</a></p></div>
+ <div class="ley-ac" style="align-content:start">
+  <a class="ley-bp" href="tel:+262693472131">0693 47 21 31</a>
+  <a class="ley-bs" href="https://www.facebook.com/profile.php?id=100086445252835" target="_blank" rel="noopener">Page Facebook</a>
+  <a class="ley-bs" href="https://www.google.com/maps/search/?api=1&amp;query=353+chemin+Dubuisson+Saint-Leu+R%C3%A9union" target="_blank" rel="noopener">Itinéraire</a>
+ </div>
+</div></footer>
+<div class="ley-toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var P=[
+{id:'porte-alliance',n:'Porte-alliance lumineux',r:'mariage',p:null,i:'img/porte-alliance.webp',m:'verre',t:"L'écrin s'éclaire à l'ouverture",d:"Un écrin bleu entouré de roses blanches, posé sur un socle gravé aux prénoms des futurs mariés. Il s'illumine dès qu'on l'ouvre.",ex:'Prénom & Prénom',alt:"Écrin bleu ouvert et éclairé, entouré de roses blanches sur un socle transparent gravé",pos:'50% 58%'},
+{id:'flutes',n:'Flûtes de champagne',r:'mariage',p:null,i:'img/flutes.webp',m:'verre',t:'Gravées pour les mariés',d:"Deux flûtes gravées à vos noms, avec le motif qui vous ressemble : un animal, une fleur, une date.",ex:'Mr & Mme',alt:"Deux flûtes de champagne gravées d'un nom et d'un dauphin"},
+{gd:1,id:'infini',n:'Infini en impression 3D',r:'mariage',p:null,i:'img/infini.webp',m:'tissu',t:'Initiales et cœurs pailletés',d:"Le signe infini imprimé en 3D, avec vos initiales et deux cœurs pailletés. Un souvenir de couple ou un cadeau d'anniversaire de mariage.",ex:'A & L',alt:"Signe infini bleu imprimé en 3D, avec initiales et cœurs pailletés"},
+{id:'couteau-pelle',n:'Couteau et pelle à gâteau',r:'mariage',p:null,i:'img/couteau-pelle.webp',m:'metal',t:'Lames gravées, fleurs blanches',d:"Le duo pour couper la pièce montée : lames gravées, manches habillés de ficelle et de fleurs blanches, présentés dans leur boîte.",ex:'Prénom & Prénom',alt:"Couteau et pelle à gâteau gravés, manches en ficelle et fleurs blanches, dans leur boîte transparente"},
+{id:'stylo',n:'Stylo en bois gravé',r:'bureau',p:null,i:'img/stylos.webp',m:'bois',t:'À un nom, ou en série',d:"Un stylo à bille en bois clair, gravé d'un prénom ou du nom de votre équipe. À offrir seul, ou à commander en série.",ex:'Mon prénom',alt:"Stylos en bois clair gravés sur un tissu bleu"},
+{id:'gourde',n:'Gourde personnalisée',r:'quotidien',p:20,i:'img/gourde.webp',m:'metal',t:'Initiales, motifs, paillettes',d:"Initiales, prénom ou décor complet tout autour de la gourde. Modèle présenté : décor pailleté rose à petits motifs clairs.",ex:'Mes initiales',alt:"Gourde argentée au décor pailleté rose, petits motifs clairs et initiales",src:'Prix publié en août 2025, à confirmer pour ce décor'},
+{id:'verres',n:'Verres de fête gravés',r:'quotidien',p:null,i:'img/verres.webp',m:'verre',t:'Un texte par invité',d:"Des verres à pied gravés pour une communion, un anniversaire ou une grande tablée. Chaque invité repart avec le sien.",ex:'La fête de…',alt:"Neuf verres à pied gravés, disposés sur une table en bois"},
+{id:'couverture',n:'Couverture au prénom',r:'quotidien',p:25,m:'tissu',t:'Toute douce, prénom en flocage',d:"Une couverture moelleuse, décorée du prénom de votre choix. Une belle idée pour une naissance.",ex:'Mon prénom',src:'Prix publié en octobre 2025, à confirmer'},
+{id:'cadre',n:'Cadre en verre',p:27,m:'verre',t:'Avec votre photo',ex:'Mon texte'},
+{id:'coussin',n:'Coussin photo',p:30,m:'tissu',t:'Cœur ou carré',ex:'Mon texte'},
+{id:'puzzle',n:'Puzzle photo',p:20,m:'bois',t:'120 pièces',ex:'Mon texte'},
+{id:'decapsuleur',n:'Décapsuleur',p:12,m:'bois',t:'Gravé à votre texte',ex:'Mon prénom'},
+{id:'porte-cles',n:'Porte-clés',p:15,m:'bois',t:'Un prénom, une date',ex:'Mon prénom'},
+{id:'chope',n:'Chope de bière',p:17,m:'verre',t:'Votre phrase préférée',ex:'Mon texte'},
+{id:'paille',n:'Gourde à paille',p:20,m:'metal',t:'Pratique pour les enfants',ex:'Mon prénom'},
+{id:'isotherme',n:'Bouteille isotherme',p:27,m:'metal',t:'Pour la route ou le bureau',ex:'Mon prénom'}];
+var R={tout:["Tout l'atelier","Les créations de l'atelier","Chaque pièce est faite à la demande, avec votre texte. Touchez un objet pour l'essayer à votre nom."],mariage:['Mariage','Pour le grand jour',"Des prénoms gravés du porte-alliance jusqu'au couteau à gâteau : un ensemble assorti, à garder longtemps."],quotidien:['Fêtes et quotidien','À table, au lit, sur la route',"Des objets qui servent chaque jour, et que l'on reconnaît au premier coup d'œil."],bureau:['Équipes et bureau','Un cadeau pour chaque collègue',"Un seul stylo ou une série entière : indiquez votre quantité, l'atelier prépare le prix."]};
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var parId=function(id){return P.filter(function(p){return p.id===id})[0]};
+var prix=function(p){return p.p==null?'Prix à confirmer':p.p+' €'};
+var CLE='ley-panier',pan=[];try{pan=JSON.parse(sessionStorage.getItem(CLE))||[]}catch(e){}
+pan=pan.filter(function(l){return parId(l.id)});
+function garde(){try{sessionStorage.setItem(CLE,JSON.stringify(pan))}catch(e){}$('#nb').textContent=pan.reduce(function(a,l){return a+l.q},0)}
+function dit(t){var x=$('#toast');x.textContent=t;x.classList.add('vu');clearTimeout(dit.t);dit.t=setTimeout(function(){x.classList.remove('vu')},2400)}
+/* ajuste le texte à la zone */
+function ajuste(t,z,max){t.style.fontSize=max+'px';var l=z.clientWidth*.92,w=t.scrollWidth;if(w>l)t.style.fontSize=Math.max(12,max*l/w)+'px'}
+
+var nom='Mon prénom',objet='stylo';
+function dessine(anime){var o=$('#objet');o.className='ley-objet ley-'+objet;
+ var t='<span class="ley-txt">'+esc(nom||'Mon prénom')+'</span>',z='<div class="ley-zone">'+t+'</div>';
+ o.innerHTML='<div class="ley-corps">'+(objet==='stylo'?'<div class="ley-pointe"></div>'+z+'<div class="ley-bout"></div>':objet==='lame'?'<div class="ley-manche"></div>'+z:z)+'</div>';
+ var x=o.querySelector('.ley-txt'),y=o.querySelector('.ley-zone');ajuste(x,y,y.clientHeight*(objet==="stylo"?.8:.66));if(anime)x.classList.add('ley-grave')}
+$('#nomh').addEventListener('input',function(){nom=this.value.trim();dessine()});
+$('#nomh').addEventListener('focus',function(){this.select()});
+$('#fh').addEventListener('submit',function(e){e.preventDefault();location.hash='#/p/'+{stylo:'stylo',lame:'couteau-pelle',plaid:'couverture'}[objet]});
+document.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){objet=b.dataset.o;document.querySelectorAll('[data-o]').forEach(function(c){c.setAttribute('aria-pressed',c===b)});dessine(true)}});
+addEventListener('resize',function(){if(!$('#accueil').hidden)dessine()});
+
+function rayon(r){$('#rayons').innerHTML=Object.keys(R).map(function(k){return'<button type="button" data-r="'+k+'" aria-pressed="'+(k===r)+'">'+R[k][0]+'</button>'}).join('');
+ $('#titreR').textContent=R[r][1];$('#introR').textContent=R[r][2];
+ $('#grille').innerHTML=P.filter(function(p){return p.i&&(r==='tout'||p.r===r)}).map(function(p){return'<a class="ley-c'+(p.gd&&r==='tout'?' gd':'')+'" href="#/p/'+p.id+'"><div class="ley-ph"><img src="'+p.i+'" alt="'+p.alt+'" loading="lazy"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'></div><b>'+p.n+'</b><span>'+p.t+'</span><span class="ley-pr">'+prix(p)+'</span></a>'}).join('');
+ document.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){rayon(b.dataset.r);$('#boutique').scrollIntoView();var n=document.querySelector('[data-r="'+b.dataset.r+'"]');n.focus({preventScroll:true})}})}
+$('#liste').innerHTML=P.filter(function(p){return!p.i}).map(function(p){return'<li><div><b>'+p.n+'</b><small>'+p.t+'</small></div><div class="ley-act"><span class="ley-pr">'+prix(p)+'</span><button type="button" data-va="#/p/'+p.id+'" aria-label="Choisir : '+p.n+'">Choisir</button></div></li>'}).join('');
+
+function fiche(p,q){var st='script';q=q||1;
+ $('#contenu').innerHTML='<button class="ley-ret" type="button" data-va="#/">Retour à la boutique</button><div class="ley-fi"><div>'+(p.i?'<img class="ley-gp" src="'+p.i+'" alt="'+p.alt+'">':'')+'<div class="ley-ap '+p.m+'" id="ap"><span class="ley-txt"></span></div><p class="ley-note">Aperçu de l\'écriture. L\'atelier vous confirme le rendu final sur l\'objet.</p></div><div><h1>'+p.n+'</h1><p class="ley-gpr">'+prix(p)+'</p>'+(p.p!=null?'<p class="ley-note" style="margin-top:2px">'+(p.src||'Prix relevé au catalogue de décembre 2024, à confirmer')+'</p>':'')+'<p>'+(p.d||p.t+". Réalisé à la demande par l\'atelier, avec le texte de votre choix.")+'</p><form id="ff"><div class="ley-f"><label for="tx">Texte à personnaliser</label><input id="tx" maxlength="28" autocomplete="off" placeholder="'+esc(p.ex)+'" value="'+(nom&&nom!=='Mon prénom'?esc(nom):'')+'"></div><fieldset class="ley-f"><legend>Écriture</legend><div class="ley-op"><button type="button" data-s="script" aria-pressed="true"><span style="font:400 1.35rem/1 Yellow,cursive">Manuscrite</span></button><button type="button" data-s="cap" aria-pressed="false"><span class="ley-cap">Capitales</span></button></div></fieldset><div class="ley-f"><label for="nt">Un détail pour l\'atelier (facultatif)</label><input id="nt" maxlength="120" placeholder="Une date, un motif, une couleur"></div><fieldset class="ley-f"><legend>Quantité</legend><div class="ley-q"><button type="button" data-q="-1" aria-label="Moins">−</button><output id="qt">'+q+'</output><button type="button" data-q="1" aria-label="Plus">+</button></div></fieldset><p class="ley-err" id="er" role="alert" hidden></p><p><button class="ley-bp" type="submit">Ajouter au panier</button></p></form></div></div>';
+ var tx=$('#tx'),sp=$('#ap .ley-txt');
+ function ap(){sp.textContent=tx.value.trim()||p.ex;sp.classList.toggle('cap',st==='cap');ajuste(sp,$('#ap'),st==='cap'?38:62)}
+ tx.oninput=function(){nom=tx.value.trim();$('#er').hidden=true;ap()};ap();
+ document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){st=b.dataset.s;document.querySelectorAll('[data-s]').forEach(function(c){c.setAttribute('aria-pressed',c===b)});ap()}});
+ document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){q=Math.min(200,Math.max(1,q+ +b.dataset.q));$('#qt').textContent=q}});
+ $('#ff').onsubmit=function(e){e.preventDefault();if(!tx.value.trim()){var r=$('#er');r.textContent='Écrivez le texte à personnaliser, puis ajoutez au panier.';r.hidden=false;tx.focus();return}
+  pan.push({id:p.id,x:tx.value.trim(),s:st,d:$('#nt').value.trim(),q:q});garde();dit('Ajouté au panier');location.hash='#/panier'}}
+function total(){var t=0,c=false;pan.forEach(function(l){var p=parId(l.id);if(p.p==null)c=true;else t+=p.p*l.q});return(t?t+' €':'')+(c?(t?' + articles à confirmer':'À confirmer par l\'atelier'):'')}
+function panier(){if(!pan.length){$('#contenu').innerHTML='<h1>Votre panier vous attend</h1><p>Choisissez un objet, écrivez un prénom, il prendra place ici.</p><button class="ley-bp" type="button" data-va="#/">Voir les créations</button>';return}
+ $('#contenu').innerHTML='<div class="ley-col"><button class="ley-ret" type="button" data-va="#/">Continuer mes achats</button><h1>Votre panier</h1>'+pan.map(function(l,i){var p=parId(l.id);return'<div class="ley-lg">'+(p.i?'<img src="'+p.i+'" alt="">':'<i aria-hidden="true">'+p.n[0]+'</i>')+'<div><p><b>'+p.n+'</b></p><p>« '+esc(l.x)+' », '+(l.s==='cap'?'capitales':'écriture manuscrite')+'</p>'+(l.d?'<p>'+esc(l.d)+'</p>':'')+'<div class="ley-lb"><div class="ley-q"><button type="button" data-l="'+i+'" data-d="-1" aria-label="Moins">−</button><output>'+l.q+'</output><button type="button" data-l="'+i+'" data-d="1" aria-label="Plus">+</button></div><span class="ley-pr">'+(p.p==null?'À confirmer':p.p*l.q+' €')+'</span><button class="ley-ret" type="button" data-x="'+i+'">Retirer</button></div></div></div>'}).join('')+'<p class="ley-tot"><span>Total estimé</span><span style="text-align:right">'+total()+'</span></p><p class="ley-note">L\'atelier confirme le prix de chaque pièce avant de la réaliser.</p><p><button class="ley-bp" type="button" data-va="#/commande">Passer commande</button></p></div>';
+ document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){var l=pan[b.dataset.l];l.q=Math.min(200,Math.max(1,l.q+ +b.dataset.d));garde();panier()}});
+ document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){pan.splice(b.dataset.x,1);garde();panier()}})}
+function commande(){if(!pan.length)return panier();var mode='retrait',pay='carte';
+ $('#contenu').innerHTML='<div class="ley-col"><button class="ley-ret" type="button" data-va="#/panier">Retour au panier</button><h1>Votre commande</h1><p>Écran de démonstration : vos réponses restent sur votre appareil.</p><form id="fc" novalidate><div class="ley-f"><label for="cn">Nom et prénom</label><input id="cn" autocomplete="name"></div><div class="ley-f"><label for="ct">Téléphone</label><input id="ct" type="tel" autocomplete="tel"></div><fieldset class="ley-f"><legend>Réception</legend><div class="ley-op" data-g="mode"><button type="button" data-v="retrait" aria-pressed="true">Retrait à Saint-Leu</button><button type="button" data-v="envoi" aria-pressed="false">Envoi dans l\'île</button></div></fieldset><div class="ley-f" id="ad" hidden><label for="ca">Adresse d\'envoi</label><input id="ca" autocomplete="street-address"></div><div class="ley-f"><label for="cd">Pour quelle date ?</label><input id="cd" type="date"></div><fieldset class="ley-f"><legend>Paiement (démonstration)</legend><div class="ley-op" data-g="pay"><button type="button" data-v="carte" aria-pressed="true">Carte bancaire</button><button type="button" data-v="place" aria-pressed="false">Sur place</button></div></fieldset><p class="ley-tot"><span>Total estimé</span><span style="text-align:right">'+total()+'</span></p><p class="ley-err" id="er" role="alert" hidden></p><p><button class="ley-bp" type="submit">Valider la démonstration</button></p></form></div>';
+ document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var g=b.parentNode;if(g.dataset.g==='mode'){mode=b.dataset.v;$('#ad').hidden=mode!=='envoi'}else pay=b.dataset.v;g.querySelectorAll('button').forEach(function(c){c.setAttribute('aria-pressed',c===b)})}});
+ $('#fc').onsubmit=function(e){e.preventDefault();var n=$('#cn').value.trim(),t=$('#ct').value.replace(/\D/g,''),m=!n?'Indiquez votre nom.':t.length<9?'Indiquez un téléphone à 10 chiffres.':mode==='envoi'&&!$('#ca').value.trim()?"Indiquez l'adresse d'envoi.":'';
+  if(m){$('#er').textContent=m;$('#er').hidden=false;return}
+  var li=pan.map(function(l){return'<li>'+l.q+' × '+parId(l.id).n+' « '+esc(l.x)+' »</li>'}).join('');pan=[];garde();
+  $('#contenu').innerHTML='<div class="ley-col"><h1>Merci '+esc(n.split(' ')[0])+', votre commande est prête.</h1><p>Sur le vrai site, l\'atelier reçoit à cet instant votre demande complète, texte et écriture compris :</p><ul>'+li+'</ul><p>'+(mode==='envoi'?"Envoi dans l'île":'Retrait à Saint-Leu')+', paiement '+(pay==='carte'?'par carte':'sur place')+'. Ceci est une démonstration : la commande reste fictive.</p><button class="ley-bp" type="button" data-va="#/">Revenir à la boutique</button></div>';scrollTo(0,0);$('#contenu').focus({preventScroll:true})}}
+function route(){var h=location.hash,m=h.match(/^#\/p\/([\w-]+)(?:\?q=(\d+))?/),p=m&&parId(m[1]),v=p||/^#\/(panier|commande)/.test(h);
+ $('#accueil').hidden=!!v;$('#vue').hidden=!v;
+ if(p)fiche(p,+m[2]||1);else if(h==='#/panier')panier();else if(h==='#/commande')commande();else{$('#nomh').value=nom||'Mon prénom';dessine()}
+ scrollTo({top:0,behavior:'instant'});if(v)$('#contenu').focus({preventScroll:true})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-va]');if(b)location.hash=b.dataset.va});
+addEventListener('hashchange',route);rayon('tout');garde();route();
+if(document.fonts)document.fonts.load('40px Yellow').then(function(){if(!$('#accueil').hidden)dessine(true)});
+})();
+</script>
+<script src="/outils/cta.js" data-nom="Atelier de Création de Ley" defer></script>
+</body>
+</html>
